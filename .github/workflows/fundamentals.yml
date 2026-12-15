@@ -25,6 +25,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write     # to start the deploy after a refresh; see the last step
 
 jobs:
   refresh:
@@ -45,6 +46,7 @@ jobs:
         run: python3 bump-assets.py
 
       - name: Commit if anything changed
+        id: commit
         run: |
           if [ -z "$(git status --porcelain)" ]; then
             echo "No change in fundamentals; nothing to commit."
@@ -57,3 +59,15 @@ jobs:
 
           Automated by .github/workflows/fundamentals.yml."
           git push
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # A push made with the job's own token never starts another workflow, so
+      # without this step the refreshed data was committed daily but never
+      # published: the live site sat on 21 September's numbers until 16
+      # December. Starting the deploy by hand is the one thing that token may
+      # do. Every guard still runs before anything goes live.
+      - name: Publish the new data
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run checks.yml --ref main

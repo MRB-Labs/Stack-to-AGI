@@ -178,6 +178,12 @@ Written down because each cost real time.
   operators appear, not the order of their bodies.** Mixing them put a test
   script into commit eacf9f0's message. One heredoc per command line; write a
   commit message to a file and use `git commit -F`.
+- **A push made with a workflow's own `GITHUB_TOKEN` starts no other
+  workflow.** The daily fundamentals refresh committed new data every day from
+  21 September to 16 December and none of it was published, because the deploy
+  only runs on push. The refresh now starts "Checks and deploy" itself with
+  `gh workflow run`, the one trigger that token is allowed. The canary had been
+  failing the whole time; check the Actions tab, not only the deploys.
 - **zsh does not word-split an unquoted `$c`** — a loop running guard commands
   reported five false failures until each was `eval`'d.
 
