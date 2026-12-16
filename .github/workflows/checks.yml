@@ -110,7 +110,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
 
       - name: Stage the site
         run: |
@@ -122,9 +122,12 @@ jobs:
                 --exclude='atlas-editor.*' --exclude='*.py' ./ _site/
           touch _site/.nojekyll
 
-      - uses: actions/upload-pages-artifact@v3
+      # Moved to the Node 24 releases on 2026-12-16: on v3/v4 the upload
+      # reported success and deploy-pages then found no artifact. v4+ skip
+      # dotfiles; .nojekyll is not needed when Actions does the deploying.
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
