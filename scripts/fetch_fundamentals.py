@@ -71,9 +71,6 @@ def get(path, key, budget, params=None):
             time.sleep(1); continue
     return None
 
-def chunks(xs, n):
-    for i in range(0, len(xs), n): yield xs[i:i + n]
-
 def pick(d, *names):
     """First present key of several. Guards against FMP field renames."""
     for n in names:
@@ -204,7 +201,6 @@ def selftest():
     assert num('12.5') == 12.5 and num(None) is None and num('x') is None
     assert pick({'a': 1}, 'z', 'a') == 1 and pick({'a': None}, 'a', 'b') is None
     assert BASE.endswith('/stable'), 'should target the current API, not /api/v3'
-    assert list(chunks([1, 2, 3, 4, 5], 2)) == [[1, 2], [3, 4], [5]]
     b = Budget(2)
     assert b.take() and b.take() and not b.take() and b.stopped == 'call budget reached'
     b = Budget(10); b.rate_limited = 3

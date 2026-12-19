@@ -2264,8 +2264,7 @@ function fundamentalsBlock(name){
   return (rows.length?`<h5 class="cod-h">Key statistics${cur?` <span>${cur}</span>`:''}</h5>${grid(rows)}`:'')+
     (fin.length?`<h5 class="cod-h">Latest annual results${f.fiscalYear?` <span>FY${f.fiscalYear}`+
       `${f.reportCurrency&&f.reportCurrency!==cur?' · '+f.reportCurrency:''}</span>`:''}</h5>${grid(fin)}`:'')+
-    (stamp?`<p class="cod-stamp">Fundamentals as of ${stamp}`+
-      `${FUNDA_META&&FUNDA_META.placeholder?' · sample data until the first scheduled refresh':''}</p>`:'');
+    (stamp?`<p class="cod-stamp">Fundamentals as of ${stamp}</p>`:'');
 }
 
 

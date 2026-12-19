@@ -10,7 +10,7 @@ Two jobs, both about things that drift silently:
   statement. Maintained by hand across eight pages it drifts, and it had:
   method.html said revision 9 while every other page said 10, and credited a
   logo source the others did not. It now comes from content/footer.html, with
-  the revision from content/REVISION and the date from the last commit.
+  the revision from content/REVISION and the date from content/UPDATED.
 
 Idempotent. Run it after changing style.css, script.js or the footer.
 """
