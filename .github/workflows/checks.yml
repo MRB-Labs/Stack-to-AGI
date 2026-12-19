@@ -14,11 +14,6 @@ permissions:
   pages: write
   id-token: write
 
-# One deploy at a time, and never cancel one half-way.
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   # Runners are pinned to ubuntu-24.04 (pinned on 2026-09-19): ubuntu-latest
   # moves to Ubuntu 26 on 2026-10-19, and the browser job's Playwright 1.47 may
@@ -105,6 +100,12 @@ jobs:
     needs: [guards, browsers]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    # One deploy at a time, and never cancel one half-way. The queue is on this
+    # job alone: GitHub cancels a waiting run when a newer one joins the queue,
+    # so a pull request's checks sharing it could cancel a waiting deploy.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -115,11 +116,18 @@ jobs:
       - name: Stage the site
         run: |
           mkdir -p _site
-          # atlas-editor.* is the local-only layout editor, and *.py are the
-          # build scripts and guards: none of it is part of the public site.
+          # atlas-editor.* is the local-only layout editor, *.py are the build
+          # scripts and guards, and the folders and notes below are working
+          # files: none of it is part of the public site. They were served
+          # until 2026-12-19. CHANGELOG.md stays: the privacy page cites it.
           rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
                 --exclude='CLEAN' --exclude='.DS_Store' \
-                --exclude='atlas-editor.*' --exclude='*.py' ./ _site/
+                --exclude='atlas-editor.*' --exclude='*.py' \
+                --exclude='/brand' --exclude='/content' --exclude='/docs' \
+                --exclude='/diagrams' --exclude='/scripts' \
+                --exclude='/CLAUDE.md' --exclude='/TODO.md' \
+                --exclude='/README.md' --exclude='assets/atlas/README.md' \
+                ./ _site/
           touch _site/.nojekyll
 
       # Moved to the Node 24 releases on 2026-12-16: on v3/v4 the upload

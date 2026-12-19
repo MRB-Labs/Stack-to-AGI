@@ -25,6 +25,13 @@ def main():
         "--exclude='*.py'",
         "--exclude='.github'",
         "--exclude='CLEAN'",
+        "--exclude='/brand'",
+        "--exclude='/content'",
+        "--exclude='/docs'",
+        "--exclude='/diagrams'",
+        "--exclude='/scripts'",
+        "--exclude='/CLAUDE.md'",
+        "--exclude='/TODO.md'",
     ]
     for token in required_excludes:
         if token not in txt:

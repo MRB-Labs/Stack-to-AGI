@@ -106,6 +106,7 @@ def refresh(key, budget, retry_all=False):
     # batch-quote is not in the free plan: it returned nothing for all 144
     # symbols on the first run while per-symbol calls worked. Symbols that have
     # missed repeatedly are skipped so they stop consuming the daily budget.
+    fetched = 0
     for sym in sorted(by_symbol):
         if budget.left < 1: break
         names = by_symbol[sym]
@@ -114,8 +115,12 @@ def refresh(key, budget, retry_all=False):
         data = get('quote', key, budget, {'symbol': sym}) or []
         if data and not seen_keys['quote']: seen_keys['quote'] = sorted(data[0].keys())
         if not data:
+            # A run cut short by the quota or the clock asked nothing of this
+            # symbol. Counting that as a miss once dropped companies for good.
+            if budget.stopped or budget.rate_limited >= 3: break
             for name in names: out[name]['misses'] = out[name].get('misses', 0) + 1
             continue
+        fetched += 1
         for q in data:
             for name in names:
                 out[name].update({
@@ -189,7 +194,7 @@ def refresh(key, budget, retry_all=False):
         'generated': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'source': 'Financial Modeling Prep',
         'companies': out,
-    }, {'calls': budget.used, 'quotes': have_quote, 'statements': have_stmt,
+    }, {'calls': budget.used, 'fetched': fetched, 'quotes': have_quote, 'statements': have_stmt,
         'refreshedStatements': refreshed, 'total': len(syms), 'missing': missing,
         'missingUS': missing_us, 'missingIntl': missing_intl,
         'skipped': len(skipped), 'unknownFields': unknown, 'stopped': budget.stopped}
@@ -206,6 +211,24 @@ def selftest():
     assert not b.take() and b.stopped == 'daily quota reached'
     b = Budget(10, seconds=-1)
     assert not b.take() and b.stopped == 'time budget reached'
+    # a run stopped by the quota after one quote must not charge a miss to the
+    # symbols it never asked about, and must report the one quote it got
+    global get
+    real_get, calls = get, []
+    def fake_get(path, key, budget, params=None):
+        if path != 'quote' or not budget.take(): return None
+        calls.append(params['symbol'])
+        if len(calls) == 1: return [{'price': 1.0}]
+        budget.rate_limited = 3; return None
+    get = fake_get
+    try: payload, stats = refresh('test', Budget(500))
+    finally: get = real_get
+    assert stats['fetched'] == 1 and len(calls) == 2, (stats['fetched'], calls)
+    prev = {}
+    if os.path.exists(OUT): prev = json.load(open(OUT)).get('companies', {})
+    charged = [n for n, v in payload['companies'].items()
+               if v.get('misses', 0) > (prev.get(n) or {}).get('misses', 0)]
+    assert not charged, f'stopped run charged misses: {charged[:5]}'
     syms = json.load(open(SYMBOLS))['symbols']
     assert len(syms) > 100, 'symbol map looks empty'
     bad = [s for s in syms.values() if not s or ' ' in s]
@@ -227,32 +250,20 @@ if __name__ == '__main__':
         print('::error::FMP_API_KEY is not set'); raise SystemExit(1)
     payload, stats = refresh(key, Budget(a.budget, a.seconds), retry_all=a.retry_all)
 
-    # A run that returns nothing must be loud. Writing an empty file and exiting
-    # green is indistinguishable from a quiet week, so a change to FMP's terms
-    # or a revoked key would look like normal operation for months.
-    kept = len(payload.get('companies') or {})
-    if not kept:
-        print('::error::No company data came back — refusing to overwrite '
-              'the published file with an empty one. Check FMP_API_KEY and '
-              'the plan; the previous data stays live.')
-        raise SystemExit(1)
-    was = 0
-    if os.path.exists(OUT):
-        try:
-            with open(OUT) as f:
-                was = len(json.load(f).get('companies') or {})
-        except (OSError, ValueError):
-            was = 0
-    if was and kept < was * 0.8:
-        print(f'::error::Coverage collapsed from {was} to {kept} companies. '
-              f'That is a data-source failure, not a refresh; keeping the '
-              f'previous file. Re-run with a wider budget if it is genuine.')
+    # A run that returns nothing must be loud. Exiting green is
+    # indistinguishable from a quiet week, so a change to FMP's terms or a
+    # revoked key would look like normal operation for months. Count what came
+    # back this run: the file always lists every company, carried over from the
+    # last run, so its size says nothing about whether the feed still works.
+    if not stats['fetched']:
+        print('::error::No quote came back this run — refusing to commit. '
+              'Check FMP_API_KEY and the plan; the previous data stays live.')
         raise SystemExit(1)
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, 'w') as f:
         json.dump(payload, f, ensure_ascii=False, separators=(',', ':'), sort_keys=True)
-    print(f'wrote {kept} companies (was {was})')
+    print(f"wrote {len(payload['companies'])} companies, {stats['fetched']} quotes fetched this run")
     if stats['stopped']:
         print(f"::notice::Run ended early — {stats['stopped']}. Progress is saved; the next run continues.")
     print(f"calls={stats['calls']} quotes={stats['quotes']}/{stats['total']} "

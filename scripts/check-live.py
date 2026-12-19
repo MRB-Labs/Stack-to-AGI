@@ -83,9 +83,13 @@ def main():
     try:
         _, raw = get(base + 'assets/market/fundamentals.json')
         data = json.loads(raw)
-        n = len(data.get('companies') or {})
-        age = (datetime.now(timezone.utc)
-               - datetime.fromisoformat(data['generated'])).days
+        companies = data.get('companies') or {}
+        n = len(companies)
+        # Age from the newest quote, not from 'generated': that is stamped on
+        # every run, even one where every request failed.
+        newest = max((c['quoteAt'] for c in companies.values() if c.get('quoteAt')),
+                     default='1970-01-01T00:00:00+00:00')
+        age = (datetime.now(timezone.utc) - datetime.fromisoformat(newest)).days
         if n == 0:
             bad.append('fundamentals.json carries no companies')
         if age > STALE_DAYS:

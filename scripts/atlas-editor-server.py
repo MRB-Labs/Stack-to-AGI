@@ -311,6 +311,13 @@ def commit_and_push() -> dict:
 
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     _git(["commit", "-m", f"Update atlas layout from visual editor ({stamp})"])
+    # The fundamentals job commits to main every morning, so this copy is
+    # usually behind and a bare push is refused. Replay the save on top first.
+    pull = _git(["pull", "--rebase"], check=False)
+    if pull.returncode:
+        _git(["rebase", "--abort"], check=False)
+        message = pull.stderr.strip() or pull.stdout.strip() or "git pull failed"
+        raise ValueError(f"Saved and committed locally, but could not update from GitHub: {message}")
     push = _git(["push"], check=False)
     if push.returncode:
         message = push.stderr.strip() or push.stdout.strip() or "git push failed"
@@ -336,6 +343,12 @@ class Handler(SimpleHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/__atlas_editor/save":
             self.send_error(HTTPStatus.NOT_FOUND)
+            return
+        # Only the editor itself may save. Without this, any web page open in
+        # the same browser could post here and push its own words to the site.
+        port = self.server.server_address[1]
+        if self.headers.get("Origin") not in {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}:
+            self.send_error(HTTPStatus.FORBIDDEN, "Saves are accepted only from the editor page")
             return
         try:
             length = int(self.headers.get("Content-Length", "0"))
