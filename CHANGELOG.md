@@ -54,6 +54,8 @@ step in `docs/RELEASE.md`.
 - A quieter frame around the content: solid panels instead of frosted glass,
   no glows or colour gradients, labels in sentence case rather than capitals,
   and the map as the one place that carries colour.
+- Four sentences on the environment, markets and projects pages say what
+  they mean directly, without first saying what they do not mean.
 - Every page carries a summary of the ten layers that reads without JavaScript.
 - Each page loads only the data it uses.
 - A site icon, and complete descriptions and previews when a page is shared.
