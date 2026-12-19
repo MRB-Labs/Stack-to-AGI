@@ -2807,3 +2807,6 @@ footer{
 /* on a phone the panel is the map's bottom sheet; it must sit over the menu bar */
 @media (max-width:1080px){ .atlas.dc-pop{z-index:70} }
 .dc-pop .atlas-panel.is-open{pointer-events:auto}
+/* .atlas-panel sets display:flex, which beats the UA [hidden] rule: without
+   this the closed panel stays in the page as an empty, unnamed dialog */
+.dc-pop .atlas-panel[hidden]{display:none}
