@@ -408,6 +408,7 @@ function chainPane(n,col){
     <div class="vc-covers" role="tablist" aria-label="Chains in this layer">${branches.map((b,bi)=>
       `<button type="button" role="tab" class="vc-tab vc-cover" id="vc-${n}-${bi}-tab" aria-controls="vc-${n}-${bi}" aria-selected="${bi===0}"${bi?' tabindex="-1"':''} style="${coverPos(bi,0)}">`+
       `<span class="vcv-art" style="--sh:${bi}"><span class="vcv-k">Layer ${n} &middot; ${bi+1} of ${branches.length}</span>`+
+      `<span class="vcv-ico">${(typeof ISO!=='undefined')?ISO.sub(n,bi):''}</span>`+
       `<span class="vcv-t">${_esc(b.t)}</span>`+
       `<span class="vcv-dots" aria-hidden="true">${b.stages.map(st=>`<i${st.c?' class="c"':''}></i>`).join('')}</span></span></button>`).join('')}</div>
     <button type="button" class="vc-arrow" data-dir="-1" aria-label="Previous chain">&lsaquo;</button>
@@ -532,8 +533,9 @@ function metricsBlock(n, col){
 function howPane(L,col){
   const d=HOWTO[L.n];
   if(!d) return '<p class="sub">Description unavailable.</p>';
-  return `<div class="tab-intro" style="--tint:${col}">
-      <h4>What this layer is</h4><p>${d.what}</p></div>
+  const art=(typeof ISO!=='undefined')?ISO.layer(L.n):'';
+  return `<div class="tab-intro${art?' has-iso':''}" style="--tint:${col}">
+      <div><h4>What this layer is</h4><p>${d.what}</p></div>${art?`<div class="tab-iso" style="--c:${col}">${art}</div>`:''}</div>
     <div class="how-stats">${d.econ.map(x=>`<div><b class="num">${_esc(x[0])}</b><span>${_esc(x[1])}</span></div>`).join('')}</div>
     <h4 class="mini-h">The engineering that governs the layer</h4>
     <p class="sub">Each of these is a physical constraint, not a market condition. They are why the layer has the shape it has.</p>

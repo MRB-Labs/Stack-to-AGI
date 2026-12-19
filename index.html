@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=dfd79d1a">
+<link rel="stylesheet" href="style.css?v=7b6d489d">
 <link rel="stylesheet" href="assets/atlas/atlas.css?v=4cdfaf2b">
 </head>
 <body>
@@ -83,45 +83,25 @@
         <p class="d-sub">Read as a chain, the infrastructure stack is a value chain. Close it — actuators change the world, sensors observe the change — and it becomes a flywheel. That is the road to AGI, and it is what makes the thesis compound rather than merely grow.</p>
         <div class="dia-shell is-loop">
         <div class="dia-chart">
-        <svg id="loopsvg" viewBox="0 0 620 360" role="group" aria-labelledby="d2t d2d">
-          <title id="d2t">The compounding loop</title>
-          <desc id="d2d">A four-stage cycle: observe, learn, act, change, returning to observe.</desc>
-          <defs>
-            <marker id="loopArrow" markerWidth="9" markerHeight="9" refX="7.5" refY="4.5" orient="auto">
-              <path d="M1 1 L8 4.5 L1 8 Z" fill="currentColor"/>
-            </marker>
-          </defs>
-          <path class="loop-orbit" d="M160 102 C246 34 374 34 460 102 C532 164 532 244 460 306 C374 374 246 374 160 306 C88 244 88 164 160 102 Z"/>
-          <path class="loop-route r-observe" d="M214 86 C270 48 350 48 406 86" marker-end="url(#loopArrow)"/>
-          <path class="loop-route r-learn" d="M470 126 C520 172 520 220 470 266" marker-end="url(#loopArrow)"/>
-          <path class="loop-route r-act" d="M406 306 C350 338 270 338 214 306" marker-end="url(#loopArrow)"/>
-          <path class="loop-route r-change" d="M150 266 C100 220 100 172 150 126" marker-end="url(#loopArrow)"/>
-          <g class="loop-node" data-stage="observe" tabindex="0" role="button" aria-label="Observe">
-          <rect x="82" y="58" width="170" height="76" rx="14" class="bx b10"/>
-          <text class="bt" x="167" y="90" text-anchor="middle">Observe</text>
-          <text class="bs" x="167" y="112" text-anchor="middle">Sensors capture reality</text>
-          </g>
-          <g class="loop-node" data-stage="learn" tabindex="0" role="button" aria-label="Learn">
-          <rect x="368" y="58" width="170" height="76" rx="14" class="bx b8"/>
-          <text class="bt" x="453" y="90" text-anchor="middle">Learn</text>
-          <text class="bs" x="453" y="112" text-anchor="middle">Data becomes models</text>
-          </g>
-          <g class="loop-node" data-stage="act" tabindex="0" role="button" aria-label="Act">
-          <rect x="368" y="226" width="170" height="76" rx="14" class="bx b9"/>
-          <text class="bt" x="453" y="258" text-anchor="middle">Act</text>
-          <text class="bs" x="453" y="280" text-anchor="middle">Robots and agents work</text>
-          </g>
-          <g class="loop-node" data-stage="change" tabindex="0" role="button" aria-label="Change">
-          <rect x="82" y="226" width="170" height="76" rx="14" class="bx b10"/>
-          <text class="bt" x="167" y="258" text-anchor="middle">Change</text>
-          <text class="bs" x="167" y="280" text-anchor="middle">New state, new data</text>
-          </g>
-          <g class="loop-core" aria-hidden="true">
-            <circle cx="310" cy="180" r="37"/>
-            <path d="M294 174 H319 L309 163"/>
-            <path d="M326 186 H301 L311 197"/>
-          </g>
-        </svg>
+        <div id="loopsvg" class="loop-flow" role="group" aria-labelledby="d2t" aria-describedby="d2d">
+          <span class="loop-sr" id="d2t">The compounding loop</span>
+          <span class="loop-sr" id="d2d">A four-stage cycle: observe, learn, act, change, returning to observe.</span>
+          <div class="loop-row">
+          <div class="loop-node b-observe" data-stage="observe" tabindex="0" role="button" aria-label="Observe">
+            <i class="bk" aria-hidden="true"></i><span class="bt">Observe</span><span class="bs">Sensors capture reality</span>
+          </div>
+          <div class="loop-node b-learn" data-stage="learn" tabindex="0" role="button" aria-label="Learn">
+            <i class="bk" aria-hidden="true"></i><span class="bt">Learn</span><span class="bs">Data becomes models</span>
+          </div>
+          <div class="loop-node b-act" data-stage="act" tabindex="0" role="button" aria-label="Act">
+            <i class="bk" aria-hidden="true"></i><span class="bt">Act</span><span class="bs">Robots and agents work</span>
+          </div>
+          <div class="loop-node b-change" data-stage="change" tabindex="0" role="button" aria-label="Change">
+            <i class="bk" aria-hidden="true"></i><span class="bt">Change</span><span class="bs">New state, new data</span>
+          </div>
+          </div>
+          <div class="loop-back" aria-hidden="true"></div>
+        </div>
         </div>
         <div class="dia-info" id="loopinfo" aria-live="polite"></div>
         </div>
@@ -161,7 +141,7 @@
 <script src="assets/atlas/atlas-layout.js?v=fa468b57"></script>
 <script src="assets/atlas/atlas-geometry.js?v=b8a93ce7"></script>
 <script src="assets/atlas/atlas-data.js?v=6d7c9381"></script>
-<script src="script.js?v=da25bde5"></script>
+<script src="script.js?v=3566566f"></script>
 <script src="assets/atlas/atlas.js?v=5b10fa3a"></script>
 </body>
 </html>

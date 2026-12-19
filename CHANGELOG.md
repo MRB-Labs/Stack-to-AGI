@@ -9,6 +9,14 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 10
 
+### Drawings
+
+- Each layer's "What this layer is" box carries an isometric line drawing of
+  the layer in its own colour, and every chain in the value chain cover flow
+  has a small one of its own. They are drawn in code, not images.
+- The loop on the overview is redrawn as four coloured stages in a row with a
+  line running back from the last to the first; on a phone it is a column.
+
 ### The overview map
 
 - The hand-drawn schematic is replaced by an interactive map of the stack,

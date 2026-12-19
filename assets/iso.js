@@ -1,0 +1,212 @@
+/* Isometric line drawings: one scene per layer, one symbol per chain.
+
+   Drawn in code, in the style of the layer cards on the @StackToAGI posts:
+   a slab, a few objects on it, outlined in the layer's colour with faintly
+   tinted faces. No images and no words: geometry only, so the copy guard has
+   nothing to watch here. The colour comes from CSS (--c on the svg).
+
+   Axes: x runs to the lower right, y to the lower left, z up. Draw back to
+   front: an object with a smaller x + y sits behind one with a larger sum.
+   Faces carry three tints, t (top), s1 (the face towards +y, lower left) and
+   s2 (the face towards +x, lower right). l is a bare line, w a wire, d dashed. */
+(function(){
+const CS=Math.cos(Math.PI/6), U=14;
+
+function kit(){
+  let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
+  const P=(x,y,z)=>{const p=[(x-y)*CS*U,(x+y)*.5*U-z*U];
+    if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0]; if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1]; return p;};
+  const f=n=>n.toFixed(1);
+  const pts=a=>a.map(p=>f(p[0])+' '+f(p[1])).join(' L');
+  const poly=(a,c)=>`<path class="${c}" d="M${pts(a)} Z"/>`;
+  const line=(a,c)=>`<path class="${c||'l'}" d="M${pts(a)}"/>`;
+  const ring=(cx,cy,z,r,a0,a1,n)=>{const o=[];n=n||28;
+    for(let i=0;i<=n;i++){const t=a0+(a1-a0)*i/n; o.push(P(cx+r*Math.cos(t),cy+r*Math.sin(t),z));} return o;};
+  const D=Math.PI/180, FRONT0=-45*D, FRONT1=135*D;
+  const k={
+    plate(w,d,h){return k.box(0,0,-(h||.35),w,d,h||.35,'pl');},
+    box(x,y,z,w,d,h,c){const v=(i,j,m)=>P(x+i*w,y+j*d,z+m*h); c=c||'';
+      return poly([v(1,0,0),v(1,1,0),v(1,1,1),v(1,0,1)],'s2 '+c)+
+             poly([v(0,1,0),v(1,1,0),v(1,1,1),v(0,1,1)],'s1 '+c)+
+             poly([v(0,0,1),v(1,0,1),v(1,1,1),v(0,1,1)],'t '+c);},
+    /* a box whose top is inset on every side: an ingot, a stepped roof */
+    frustum(x,y,z,w,d,h,i){const b=(a,j)=>P(x+a*w,y+j*d,z), t=(a,j)=>P(x+i+a*(w-2*i),y+i+j*(d-2*i),z+h);
+      return poly([b(1,0),b(1,1),t(1,1),t(1,0)],'s2')+poly([b(0,1),b(1,1),t(1,1),t(0,1)],'s1')+
+             poly([t(0,0),t(1,0),t(1,1),t(0,1)],'t');},
+    /* a solid of revolution from [z, r] rings: drums, towers, discs */
+    lathe(cx,cy,rings,c){const L=rings.map(q=>P(cx+q[1]*Math.cos(FRONT1),cy+q[1]*Math.sin(FRONT1),q[0])),
+        R=rings.map(q=>P(cx+q[1]*Math.cos(FRONT0),cy+q[1]*Math.sin(FRONT0),q[0])),
+        b=rings[0], top=rings[rings.length-1];
+      const side=ring(cx,cy,b[0],b[1],FRONT0,FRONT1).concat(L.slice(1),R.slice(1).reverse());
+      return poly(side,'s1 '+(c||''))+poly(ring(cx,cy,top[0],top[1],0,2*Math.PI),'t '+(c||''));},
+    cyl(cx,cy,z,r,h,c){return k.lathe(cx,cy,[[z,r],[z+h,r]],c);},
+    ellipse(cx,cy,z,r,c){return poly(ring(cx,cy,z,r,0,2*Math.PI),c||'t');},
+    /* a circle standing in a vertical plane: wheels, nodes on a panel */
+    vcircle(cx,cy,cz,r,axis,c){const o=[];for(let i=0;i<=24;i++){const t=i/24*2*Math.PI,a=r*Math.cos(t),b=r*Math.sin(t);
+      o.push(axis==='x'?P(cx,cy+a,cz+b):P(cx+a,cy,cz+b));} return poly(o,c||'t');},
+    /* a flat panel standing on the plane x = const or y = const */
+    panel(x,y,z,len,h,axis,c){const v=axis==='x'?[P(x,y,z),P(x,y+len,z),P(x,y+len,z+h),P(x,y,z+h)]
+        :[P(x,y,z),P(x+len,y,z),P(x+len,y,z+h),P(x,y,z+h)]; return poly(v,c||'s1');},
+    pyramid(x,y,w,h){const a=P(x+w/2,y+w/2,h),b=(i,j)=>P(x+i*w,y+j*w,0);
+      return poly([b(1,0),b(1,1),a],'s2')+poly([b(0,1),b(1,1),a],'s1');},
+    line(a,c){return line(a.map(q=>P(q[0],q[1],q[2])),c);},
+    curve(a,b,sag,c){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-sag], A=P(...a),B=P(...b),M=P(...m);
+      return `<path class="${c||'w'}" d="M${f(A[0])} ${f(A[1])} Q${f(M[0])} ${f(M[1])} ${f(B[0])} ${f(B[1])}"/>`;},
+    /* horizontal slots on the lower-left face of a box: windows, rack units */
+    slotsY(x,y,z,w,h,n,c){let s='';for(let i=0;i<n;i++){const x0=x+(i+.2)*w/n,x1=x+(i+.8)*w/n;
+      s+=poly([P(x0,y,z),P(x1,y,z),P(x1,y,z+h),P(x0,y,z+h)],c||'s2');} return s;},
+    rowsY(x,y,z,w,h,n){let s='';for(let i=1;i<=n;i++){const zz=z+i*h/(n+1); s+=line([P(x+.12,y,zz),P(x+w-.12,y,zz)],'l f');} return s;},
+    pylon(x,y,h){const b=.5,t=.1,L=[[-1,-1],[1,-1],[1,1],[-1,1]];let s='';
+      const at=(q,z)=>{const r=b+(t-b)*z/h;return [x+q[0]*r,y+q[1]*r,z];};
+      L.forEach(q=>{s+=k.line([at(q,0),at(q,h)]);});
+      for(let z=0;z<h-.3;z+=h/4){const z2=z+h/4; [[0,1],[1,2],[2,3]].forEach(e=>{
+        s+=k.line([at(L[e[0]],z),at(L[e[1]],z2)])+k.line([at(L[e[1]],z),at(L[e[0]],z2)]);});}
+      [h*.72,h*.9].forEach((z,i)=>{const r=1.1-i*.25; s+=k.line([[x,y-r,z],[x,y+r,z]])+
+        k.line([[x,y-r,z],[x,y-r,z-.35]])+k.line([[x,y+r,z],[x,y+r,z-.35]]);});
+      return s;},
+    tube(a,b,wide){const A=P(...a),B=P(...b),d=`M${f(A[0])} ${f(A[1])} L${f(B[0])} ${f(B[1])}`;
+      return `<path class="tube-o" style="stroke-width:${wide+2}" d="${d}"/><path class="tube" style="stroke-width:${wide}" d="${d}"/>`;},
+    svg(body,label){const pad=6,w=maxX-minX+2*pad,h=maxY-minY+2*pad;
+      return `<svg class="iso" viewBox="${f(minX-pad)} ${f(minY-pad)} ${f(w)} ${f(h)}" aria-hidden="true" focusable="false">${body}</svg>`;}
+  };
+  return k;
+}
+
+/* ── the ten layer scenes ─────────────────────────────────────────────── */
+const LAYER={
+1:k=>k.plate(11,10)+
+  k.box(1.2,1.6,0,3.6,3,2.6)+k.slotsY(1.5,4.6,.6,3,1.3,4)+
+  k.lathe(6.8,1.6,[[0,1.55],[1.4,1.25],[2.8,1.0],[3.8,1.0],[4.6,1.1]])+
+  k.box(4.85,2.6,0,.5,.5,4.4)+
+  k.lathe(8.8,3.4,[[0,1.45],[1.3,1.15],[2.6,.92],[3.5,.92],[4.2,1.02]])+
+  k.box(.8,5.6,0,1.3,1.3,.9)+k.cyl(1.15,5.95,.9,.12,.35)+k.cyl(1.5,6.2,.9,.12,.35)+
+  k.box(2.4,5.9,0,1.3,1.3,.9)+k.cyl(2.75,6.25,.9,.12,.35)+k.cyl(3.1,6.5,.9,.12,.35)+
+  k.box(4,6.2,0,1.3,1.3,.9)+k.cyl(4.35,6.55,.9,.12,.35)+k.cyl(4.7,6.8,.9,.12,.35)+
+  k.pylon(7.6,5.4,4.2)+k.curve([7.6,4.3,3.0],[5.3,2.9,3.2],.5)+k.curve([7.6,6.5,3.0],[5.3,4.9,3.2],.5)+
+  k.pylon(6.6,8,3.8)+k.curve([6.6,6.9,2.75],[7.6,4.3,3.0],.4)+k.curve([6.6,9.1,2.75],[7.6,6.5,3.0],.4),
+2:k=>k.plate(11,10)+
+  [[3.4,0],[2.75,-.5],[2.1,-1],[1.45,-1.5],[.8,-2]].map((q,i)=>k.ellipse(5.6,3.6,q[1],q[0],i?'s1':'t')).join('')+
+  k.frustum(.6,4.6,0,1.3,.75,.6,.18)+k.frustum(1.2,5.8,0,1.3,.75,.6,.18)+k.frustum(2.4,6.2,0,1.3,.75,.6,.18)+k.frustum(3.2,7.4,0,1.3,.75,.6,.18)+
+  k.pyramid(9,1.2,.8,1.7)+k.pyramid(9.6,2.7,.6,1.2)+k.pyramid(8.4,3,.7,1.4)+
+  k.cyl(6.4,7.6,0,.65,1.2)+k.cyl(7.7,7.9,0,.65,1.2),
+3:k=>k.plate(11,10)+
+  k.box(4,.6,0,3.6,2.6,1.7)+k.box(4.4,.9,1.7,2.6,1.8,.45)+k.slotsY(4.2,3.2,.35,3.2,1,5)+
+  k.ellipse(3.6,5.4,0,2.6,'t')+
+  [-2,-1,0,1,2].map(i=>{const r=2.6,o=i*.9,h=Math.sqrt(r*r-o*o);return k.line([[3.6+o,5.4-h,0],[3.6+o,5.4+h,0]],'l f')+k.line([[3.6-h,5.4+o,0],[3.6+h,5.4+o,0]],'l f');}).join('')+
+  k.box(8,3.6,0,1.5,1.5,2)+k.cyl(8.75,4.35,2,.45,.5)+k.box(9,5.6,0,1.4,1.4,1.3)+
+  k.box(6,7.4,0,2.2,1.7,.2)+k.box(6.3,7.6,.2,1.6,1.3,.18)+k.box(6.5,7.75,.38,.6,1,.3)+k.box(7.2,7.75,.38,.6,1,.3),
+4:k=>k.plate(11,11)+k.box(.5,.5,0,10,10,.12,'pl')+
+  [0,1,2,3].map(i=>k.box(1.2,.9,.12+i*.28,1.8,1.8,.24)).join('')+
+  k.box(2.4,3.2,.12,3,3,.22)+k.box(3.1,3.9,.34,1.6,1.6,.25)+
+  [0,1,2,3,4,5].map(i=>k.line([[2.6+i*.5,6.2,.12],[2.6+i*.5,6.6,.12]])).join('')+
+  [0,1,2].map(i=>k.box(7.2+i*.65,1.2,.12,.25,3.8,1.6)+[0,1,2,3].map(j=>k.panel(7.45+i*.65,1.5+j*.85,.4,.6,.9,'x','s2')).join('')).join('')+
+  k.box(6.4,1,.12,.9,.9,.6)+k.box(6.4,1,.72,.9,.9,.12)+
+  k.box(1.6,7,.12,6.4,1.5,1)+k.slotsY(1.9,8.5,.3,5.8,.45,9)+
+  [2.4,3.4,4.4].map(x=>k.curve([x,8.5,.4],[x+.6,9.8,.12],-.2,'w')).join(''),
+5:k=>k.plate(11,10)+
+  k.panel(1,1,0,6.6,3.6,'y','s1 back')+k.panel(1,1,0,5.6,3.6,'x','s2 back')+
+  [0,1,2].map(r=>[0,1,2,3,4].map(c=>k.box(1.8+c*1.15,1.8+r*1.55,0,.75,.75,2.3)+k.rowsY(1.8+c*1.15,2.55+r*1.55,0,.75,2.3,4)).join('')).join('')+
+  k.box(8.2,5,0,1.4,1.4,.9)+k.ellipse(8.9,5.7,.9,.45,'s1')+
+  k.box(8.8,6.9,0,1.4,1.4,.9)+k.ellipse(9.5,7.6,.9,.45,'s1')+
+  k.box(4.6,7.2,0,2.4,1.6,1.3)+k.line([[5.8,7.2,1.3],[5.8,5.9,2.8]],'w'),
+6:k=>k.plate(11,10)+
+  k.box(4,.8,0,1.5,1.3,3.6)+[0,1,2].map(r=>k.slotsY(4.1,2.1,.3+r*1.15,1.3,.85,5,'s2')).join('')+
+  k.box(5.8,1.3,0,1.5,1.3,3.2)+[0,1,2].map(r=>k.slotsY(5.9,2.6,.3+r*1.0,1.3,.75,5,'s2')).join('')+
+  [0,.18,.36,.54].map(z=>k.box(1,4,z,3,2.2,.1)).join('')+k.line([[1.6,4.5,.64],[3.4,4.5,.64]],'l f')+k.line([[1.6,5,.64],[3,5,.64]],'l f')+
+  k.lathe(8.4,4.4,[[0,1.1],[2.4,1.1]])+k.ellipse(8.4,4.4,.8,1.1,'l f')+k.ellipse(8.4,4.4,1.6,1.1,'l f')+
+  k.lathe(8.6,6.8,[[0,.95],[1.8,.95]])+k.ellipse(8.6,6.8,.9,.95,'l f')+
+  k.box(3.4,6.8,0,.9,.9,.7)+k.box(4.2,7.8,0,.9,.9,.7)+k.box(5.6,7,0,.9,.9,.7)+k.box(6.4,8,0,.9,.9,.7)+
+  k.line([[4.3,7.25,.35],[4.6,7.8,.35]],'w')+k.line([[5.1,8.25,.35],[5.6,7.45,.35]],'w'),
+7:k=>k.plate(11,10)+
+  k.box(1.2,4.6,0,1.6,1.6,.35)+k.box(1.2,4.6,.35,1.6,1.6,.35)+k.box(1.2,4.6,.7,1.6,1.6,.35)+
+  k.panel(4.6,.4,.2,7,5,'x','s2 glass')+
+  (()=>{const cols=[[1.2,[1.4,2.4,3.4]],[2.8,[.9,1.8,2.7,3.6,4.5]],[4.6,[.9,1.8,2.7,3.6,4.5]],[6.2,[1.6,2.6,3.6]]];let s='';
+    for(let i=0;i<cols.length-1;i++) cols[i][1].forEach(a=>cols[i+1][1].forEach(b=>{s+=k.line([[4.6,cols[i][0],a+.2],[4.6,cols[i+1][0],b+.2]],'w');}));
+    cols.forEach(c=>c[1].forEach(z=>{s+=k.vcircle(4.6,c[0],z+.2,.22,'x','t');}));return s;})()+
+  k.box(5.6,6.8,0,.8,.8,.7)+k.box(6.5,6.9,0,.8,.8,1.2)+k.box(7.4,7,0,.8,.8,.95)+k.box(8.3,7.1,0,.8,.8,1.6),
+8:k=>k.plate(11,10)+
+  k.panel(4,1,0,2.6,4.4,'y','s1')+k.panel(4,1,4,2.6,.4,'y','t')+[0,1,2,3,4,5].map(i=>k.line([[4.3,1,3.4-i*.5],[6.2,1,3.4-i*.5]],'l f')).join('')+
+  k.panel(6.6,2.6,0,2.2,3.6,'y','s1')+k.panel(6.6,2.6,3.2,2.2,.4,'y','t')+k.box(6.9,2.6,.7,.7,0,.7)+[0,1].map(r=>[0,1].map(c=>k.panel(6.9+c*.9,2.6,.6+r*1.1,.7,.8,'y','s2')).join('')).join('')+
+  k.panel(7.4,4.4,0,2.2,3.6,'y','s1')+k.panel(7.4,4.4,3.2,2.2,.4,'y','t')+k.panel(7.6,4.4,.3,.5,2.6,'y','s2')+[0,1,2,3,4].map(i=>k.line([[8.3,4.4,2.6-i*.45],[9.4,4.4,2.6-i*.45]],'l f')).join('')+
+  k.line([[2.5,5.1,.6],[4.2,5.8,.2]],'w')+k.line([[3.4,7.5,.6],[4.2,6.4,.2]],'w')+k.line([[5.8,6.6,.6],[5,6.2,.2]],'w')+
+  k.box(1.6,4.4,0,1.4,1.4,1.3)+k.line([[2.3,5.1,1.3],[2.3,5.1,1.9]])+k.ellipse(2.3,5.1,1.95,.1,'t')+k.slotsY(1.9,5.8,.5,.8,.25,1)+
+  k.cyl(4.6,6.2,0,1,.4)+k.ellipse(4.6,6.2,.4,.55,'l f')+
+  k.box(2.6,6.9,0,1.4,1.4,1.3)+k.line([[3.3,7.6,1.3],[3.3,7.6,1.9]])+k.ellipse(3.3,7.6,1.95,.1,'t')+k.slotsY(2.9,8.3,.5,.8,.25,1)+
+  k.box(5.8,6.2,0,1.4,1.4,1.3)+k.line([[6.5,6.9,1.3],[6.5,6.9,1.9]])+k.ellipse(6.5,6.9,1.95,.1,'t')+k.slotsY(6.1,7.6,.5,.8,.25,1),
+9:k=>k.plate(11,10)+
+  k.cyl(2.4,3.2,0,.4,.8)+k.vcircle(2.4,3.2,1.9,1.15,'x','s1')+k.line([[2.4,3.2,1.9],[2.9,2.8,2.6]])+
+  k.curve([2.9,2.8,2.6],[6.2,1.2,5.2],-1.2,'d')+k.curve([6.2,1.2,5.2],[7.8,4.6,2.6],-.8,'d')+
+  k.box(3.2,.55,5.45,2.2,.9,.06)+[1,2,3].map(i=>k.line([[3.2+i*.55,.55,5.51],[3.2+i*.55,1.45,5.51]],'l f')).join('')+
+  k.box(5.4,.2,4.8,1.4,1.4,1.4)+k.cyl(6.1,.9,6.2,.55,.25)+
+  k.box(6.8,.55,5.45,2.2,.9,.06)+[1,2,3].map(i=>k.line([[6.8+i*.55,.55,5.51],[6.8+i*.55,1.45,5.51]],'l f')).join('')+
+  k.cyl(3.8,6.8,0,1.6,.25)+k.cyl(3.8,6.8,.25,1.25,.9)+k.cyl(3.8,6.8,1.15,1.6,.25)+k.ellipse(3.8,6.8,1.4,.35,'l f')+
+  (()=>{let s='';const x=7.8,y=5.6,h=3.4;[[-1,0],[1,0],[0,-1],[0,1]].forEach(q=>{s+=k.line([[x+q[0]*.45,y+q[1]*.45,0],[x,y,h]]);});
+    [1,1.9,2.7].forEach(z=>{const r=.45*(1-z/h);s+=k.line([[x-r,y,z],[x,y+r,z],[x+r,y,z]]);});
+    s+=k.box(x-.35,y-.12,h-.5,.18,.24,.5)+k.box(x+.17,y-.12,h-.5,.18,.24,.5);return s;})(),
+10:k=>k.plate(12,10)+
+  k.cyl(2.6,2.2,0,1.25,.5)+k.cyl(2.6,2.2,.5,.85,.7)+k.vcircle(2.6,2.2,1.55,.36,'y','s2')+
+  k.tube([2.6,2.2,1.6],[3.2,.6,4.6],.42*U)+k.vcircle(3.2,.6,4.6,.3,'y','s2')+k.tube([3.2,.6,4.6],[5.2,.8,3.0],.36*U)+
+  k.line([[5.2,.8,3.0],[5.4,.6,2.5]])+k.line([[5.2,.8,3.0],[5.5,1.1,2.5]])+
+  (()=>{const x=9.4,y=2.6,z=2.8,r=1.15;let o='';
+    [[-1,0],[0,-1]].forEach(q=>{o+=k.ellipse(x+q[0]*r*1.2,y+q[1]*r*1.2,z+.35,.62,'s1 glass');});
+    o+=k.line([[x-r*1.2,y,z+.3],[x+r*1.2,y,z+.3]])+k.line([[x,y-r*1.2,z+.3],[x,y+r*1.2,z+.3]]);
+    o+=k.box(x-.45,y-.45,z,.9,.9,.5)+k.cyl(x,y,z-.3,.25,.3);
+    [[1,0],[0,1]].forEach(q=>{o+=k.ellipse(x+q[0]*r*1.2,y+q[1]*r*1.2,z+.35,.62,'s1 glass');});return o;})()+
+  k.box(3,6,.3,3.8,1.6,.8)+k.box(3.4,6.1,1.1,1.8,1.3,.75)+k.cyl(4.3,6.75,1.85,.28,.25)+
+  k.vcircle(3.9,7.6,.3,.42,'y','s2')+k.vcircle(6.4,7.6,.3,.42,'y','s2')
+};
+
+/* ── one symbol per chain, smaller and plainer ────────────────────────── */
+const tower=(k,x,y)=>k.lathe(x,y,[[0,1.2],[1.1,.95],[2.2,.78],[3,.78],[3.6,.86]]);
+const rack=(k,x,y,h)=>k.box(x,y,0,.8,.8,h)+k.rowsY(x,y+.8,0,.8,h,4);
+const db=(k,x,y,h)=>k.lathe(x,y,[[0,.8],[h,.8]])+k.ellipse(x,y,h/2,.8,'l f');
+const SUB={
+1:[k=>k.plate(6,6)+k.pylon(3,3,4.4)+k.curve([3,1.9,3.2],[.6,.2,2.4],.4)+k.curve([3,4.1,3.2],[4.6,6,2.2],.4),
+   k=>k.plate(6,6)+k.box(1.4,1.4,0,3,2.6,2)+[0,1,2].map(i=>k.cyl(2+i*.9,2.7,2,.16,.7)).join('')+[0,1,2,3,4].map(i=>k.panel(4.4,1.7+i*.45,.3,.25,1.4,'x','s2')).join(''),
+   k=>k.plate(6,6)+tower(k,1.7,3.9)+tower(k,4.1,1.6),
+   k=>k.plate(6,6)+k.box(1,1.4,0,4,3.2,1.3)+[0,1,2].map(i=>[0,1].map(j=>k.cyl(1.8+i*1.2,2.2+j*1.5,1.3,.35,.35)).join('')).join('')],
+2:[k=>k.plate(6,6)+[[2.4,0],[1.85,-.45],[1.3,-.9],[.75,-1.35]].map((q,i)=>k.ellipse(3,3,q[1],q[0],i?'s1':'t')).join(''),
+   k=>k.plate(6,6)+k.frustum(.8,1.4,0,1.6,.9,.7,.22)+k.frustum(1.4,2.8,0,1.6,.9,.7,.22)+k.frustum(1.1,2,.7,1.6,.9,.7,.22)+k.cyl(4.2,3.4,0,.7,1.4)+k.cyl(3.6,4.9,0,.7,1.4)],
+3:[k=>k.plate(6,6)+k.box(1.2,1.2,0,3.6,3.6,.3)+k.box(2.1,2.1,.3,1.8,1.8,.25)+
+     [[1.4,1.6,2.1,2.4],[1.4,4.4,2.1,3.6],[4.6,1.6,3.9,2.4],[4.6,4.4,3.9,3.6]].map(q=>k.line([[q[0],q[1],.3],[q[2],q[3],.3]],'l f')).join(''),
+   k=>k.plate(6,6)+k.box(.8,1.4,0,3.4,2.6,2.6)+k.cyl(4.8,2.7,0,.7,1.8)+k.box(4.1,3.9,0,1.4,1.2,.6)+k.slotsY(1.1,4,.6,2.8,.9,3),
+   k=>k.plate(6,6)+k.box(1,1.2,0,4,3,1.8)+k.box(1.5,1.6,1.8,3,2.2,.5)+k.slotsY(1.2,4.2,.4,3.6,1,5),
+   k=>k.plate(6,6)+k.box(1,1,0,4,4,.25)+k.box(1.5,1.5,.25,3,3,.25)+k.box(2,2,.5,2,2,.25)+k.box(2.4,2.4,.75,1.2,1.2,.6)],
+4:[k=>k.plate(6,6)+k.box(1.2,1.2,0,3.6,3.6,.25)+k.box(2,2,.25,2,2,.3)+[0,1,2,3,4].map(i=>k.line([[1.6+i*.7,4.8,0],[1.6+i*.7,5.3,0]])).join(''),
+   k=>k.plate(6,6)+rack(k,1,2,3)+rack(k,2.1,2,3)+rack(k,3.2,2,3)+rack(k,4.3,2,3),
+   k=>k.plate(7,6)+k.box(.8,.8,0,3,2.4,2.2)+k.slotsY(1,3.2,.5,2.6,.8,4)+
+     k.box(4,3.8,.25,2.6,1.3,.6)+k.box(4.4,3.9,.85,1.4,1.1,.55)+k.vcircle(4.6,5.1,.25,.34,'y','s2')+k.vcircle(6.1,5.1,.25,.34,'y','s2')],
+5:[k=>k.plate(6,6)+k.panel(1,1,0,4,2.6,'y','s1 back')+k.panel(1,1,0,4,2.6,'x','s2 back')+
+     k.line([[1,1,2.6],[5,5,2.6]],'l f')+k.line([[1,5,0],[1,5,2.6]],'l f')+k.line([[5,1,0],[5,1,2.6]],'l f')+k.box(3.4,3.4,0,1,1,.8),
+   k=>k.plate(6,6)+k.box(.8,.8,0,1.8,1.8,3)+k.box(3,1,0,1.8,1.6,2)+k.box(1.6,3.4,0,2.6,1.6,1.2),
+   k=>k.plate(6,6)+k.panel(.8,.8,0,4.4,2.4,'y','s1 back')+k.panel(.8,.8,0,4.4,2.4,'x','s2 back')+
+     [0,1].map(r=>[0,1,2].map(c=>rack(k,1.5+c*1.1,1.5+r*1.6,1.7)).join('')).join('')],
+6:[k=>k.plate(6,6)+[0,.15,.3].map(z=>k.box(.8,2.6,z,2.2,1.8,.1)).join('')+k.line([[3.2,3.5,.5],[3.9,3.5,.5]])+db(k,4.6,3.2,2),
+   k=>k.plate(6,6)+db(k,2,1.6,1.6)+db(k,4.2,1.8,2.2)+db(k,1.8,3.9,2.2)+db(k,4,4.2,1.4)],
+7:[k=>k.plate(6,6)+k.panel(3,.4,.2,5,3.4,'x','s2 glass')+
+     (()=>{const c=[[1.2,[1,2,3]],[2.7,[.7,1.6,2.5,3.3]],[4.2,[1.2,2.2]]];let s='';
+       for(let i=0;i<2;i++)c[i][1].forEach(a=>c[i+1][1].forEach(b=>{s+=k.line([[3,c[i][0],a+.2],[3,c[i+1][0],b+.2]],'w');}));
+       c.forEach(q=>q[1].forEach(z=>{s+=k.vcircle(3,q[0],z+.2,.22,'x','t');}));return s;})(),
+   k=>k.plate(6,6)+k.box(4.2,.6,0,.9,.9,.8)+k.box(2.6,2,0,1.3,1.3,1.6)+k.box(.7,3.5,0,1.6,1.6,2.8)],
+8:[k=>k.plate(6,6)+k.panel(1,1.2,0,3.2,3.2,'y','s1')+[0,1,2,3].map(i=>k.line([[1.3,1.2,2.6-i*.55],[3.8,1.2,2.6-i*.55]],'l f')).join('')+
+     k.panel(2.4,3.2,0,3,2.6,'y','s1')+k.panel(2.7,3.2,.3,.8,2,'y','s2')+[0,1,2].map(i=>k.line([[3.8,3.2,2-i*.5],[5.1,3.2,2-i*.5]],'l f')).join(''),
+   k=>k.plate(6,6)+k.line([[1.6,2.1,.5],[3,3,.2]],'w')+k.line([[4.3,1.7,.5],[3,3,.2]],'w')+k.line([[2.3,4.5,.5],[3,3,.2]],'w')+
+     k.box(1,1.4,0,1.2,1.2,1.1)+k.line([[1.6,2,1.1],[1.6,2,1.6]])+k.box(3.8,1,0,1.2,1.2,1.1)+k.line([[4.4,1.6,1.1],[4.4,1.6,1.6]])+
+     k.cyl(3,3,0,.8,.35)+k.box(1.8,4,0,1.2,1.2,1.1)+k.line([[2.4,4.6,1.1],[2.4,4.6,1.6]])],
+9:[k=>k.plate(6,6)+k.cyl(2.6,3.2,0,1.6,.25)+k.cyl(2.6,3.2,.25,1.2,.9)+k.cyl(2.6,3.2,1.15,1.6,.25)+k.ellipse(2.6,3.2,1.4,.35,'l f')+
+     k.curve([3.8,4.4,.6],[5.4,5.6,0],-.1,'w'),
+   k=>k.plate(6,6)+k.cyl(1.8,3.8,0,.35,.7)+k.vcircle(1.8,3.8,1.7,1,'x','s1')+k.curve([1.8,3.8,1.7],[4.4,1.4,4.4],-.9,'d')+
+     k.panel(2.6,.2,4,1.3,.8,'x','s2 glass')+k.box(3.8,.6,3.9,1,1,1)+k.panel(4.8,.2,4,1.5,.8,'y','s1 glass')],
+10:[k=>k.plate(6,6)+k.cyl(3,3,0,1.6,.5)+k.cyl(3,3,.5,1.3,1.2)+k.cyl(3,3,1.7,.9,.6)+k.cyl(3,3,2.3,.35,.9),
+    k=>k.plate(6,6)+k.cyl(2,2.6,0,1,.45)+k.cyl(2,2.6,.45,.7,.55)+k.tube([2,2.6,1.4],[2.4,1.2,4],.36*U)+k.vcircle(2.4,1.2,4,.26,'y','s2')+
+      k.tube([2.4,1.2,4],[4.4,1.6,2.6],.3*U)+k.line([[4.4,1.6,2.6],[4.6,1.4,2.1]])+k.line([[4.4,1.6,2.6],[4.7,1.9,2.1]]),
+    k=>k.plate(7,6)+k.box(1.4,2.8,.35,4.4,1.8,.9)+k.box(1.9,2.9,1.25,2,1.5,.8)+k.cyl(2.9,3.65,2.05,.3,.3)+
+      k.vcircle(2.4,4.6,.35,.45,'y','s2')+k.vcircle(5,4.6,.35,.45,'y','s2')]
+};
+
+const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
+window.ISO={
+  layer:n=>LAYER[n]?draw(LAYER[n]):'',
+  sub:(n,bi)=>SUB[n]&&SUB[n][bi]?draw(SUB[n][bi]):''
+};
+})();

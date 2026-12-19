@@ -1274,11 +1274,7 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 
 /* The loop: same highlight grammar as the moat scatter */
 #loopsvg .loop-node{cursor:pointer}
-#loopsvg .loop-node rect,#loopsvg .loop-node text{transition:opacity .16s var(--ease)}
-#loopsvg.mx-hl .loop-node:not(.on) rect,#loopsvg.mx-hl .loop-node:not(.on) text{opacity:.3}
-#loopsvg .loop-node.on rect{stroke-width:2.4}
 #loopsvg .loop-node:focus{outline:none}
-#loopsvg .loop-node:focus-visible rect{stroke:var(--accent); stroke-width:2.6}
 
 /* Hover labels on the map punch through whatever they cross */
 #mapsvg text[data-ends]{paint-order:stroke; stroke:var(--bg); stroke-width:3.6px;
@@ -1289,14 +1285,13 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   .dia-info{min-height:0}
 }
 @media (prefers-reduced-motion:reduce){
-  #loopsvg .loop-node rect,#loopsvg .loop-node text{transition:none}
+  #loopsvg .loop-node,#loopsvg .loop-route{transition:none}
 }
 
 /* ──────────────────────────────────────────────────────────────────────────
    PER-FIGURE PROPORTIONS
    Shared format, not shared size. The map is detailed and needs the width;
-   the loop is four boxes and does not, so it renders near its natural size
-   rather than stretching to fill half the figure.
+   the loop is a row of four boxes, so its explanation sits below it.
    ────────────────────────────────────────────────────────────────────────── */
 .dia-shell.is-map{grid-template-columns:minmax(0,1fr) minmax(168px,196px)}
 /* The map earns more of the page than the other two figures: it is wider,
@@ -1314,51 +1309,64 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   background:var(--surface);
   box-shadow:var(--shadow-sm); overflow:hidden;
 }
-#loopsvg{
-  width:100%; min-height:330px; display:block;
-  color:var(--accent);
+/* The loop, drawn like the flywheel card: four stages in a row, each edged
+   in a colour of its own, grey arrows between them and one grey line running
+   back underneath from the last stage to the first. HTML rather than SVG so it
+   reflows: a row across the figure, a column on a phone. */
+.dia-shell.is-loop{grid-template-columns:1fr}
+.dia-shell.is-loop .dia-chart{padding:28px 28px 20px}
+.loop-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+.loop-flow{--g:48px; position:relative}
+.loop-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--g)}
+#loopsvg .loop-node{
+  --c:var(--accent); position:relative; display:flex; flex-direction:column; gap:6px;
+  padding:16px 18px 18px; border:1.5px solid var(--c); border-radius:12px;
+  background:color-mix(in srgb,var(--c) 7%,var(--surface));
+  transition:opacity .16s var(--ease), box-shadow .16s var(--ease);
 }
-#loopsvg .loop-orbit{
-  fill:color-mix(in srgb,var(--accent-soft) 24%,transparent);
-  stroke:color-mix(in srgb,var(--accent) 34%,transparent);
-  stroke-width:1.2; stroke-dasharray:6 8;
+#loopsvg .b-observe{--c:var(--l9)}
+#loopsvg .b-learn{--c:var(--l4)}
+#loopsvg .b-act{--c:var(--l2)}
+#loopsvg .b-change{--c:var(--l1)}
+#loopsvg .bk{width:22px; height:3px; border-radius:2px; background:var(--c); margin-bottom:6px}
+#loopsvg .bt{color:var(--ink); font-size:17px; font-weight:600; line-height:1.2}
+#loopsvg .bs{color:var(--ink2); font-size:13px; line-height:1.4}
+/* the arrow to the next stage, in the gap after each box */
+#loopsvg .loop-node:not(:last-child)::after{
+  content:''; position:absolute; top:50%; left:calc(100% + 9px); width:calc(var(--g) - 18px); height:1.5px;
+  background:var(--muted);
 }
-#loopsvg .loop-route{
-  fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round;
-  opacity:.82;
+#loopsvg .loop-node:not(:last-child)::before{
+  content:''; position:absolute; top:calc(50% - 4px); left:calc(100% + var(--g) - 16px);
+  border:4.5px solid transparent; border-left:7px solid var(--muted); border-right:0;
 }
-#loopsvg .r-observe{color:var(--l6)}
-#loopsvg .r-learn{color:var(--l7)}
-#loopsvg .r-act{color:var(--l10)}
-#loopsvg .r-change{color:var(--l1)}
-#loopsvg .loop-node .bx{
-  fill:color-mix(in srgb,var(--surface2) 76%,transparent);
-  stroke:currentColor; stroke-width:1.7;
+/* the return: down from the last stage, back along the bottom, up into the first */
+.loop-back{
+  position:relative; height:30px; margin:0 calc((100% - 3 * var(--g)) / 8);
+  border:1.5px solid var(--muted); border-top:0; border-radius:0 0 14px 14px;
 }
-#loopsvg .loop-node .b10{color:var(--l10)}
-#loopsvg .loop-node .b8{color:var(--l7)}
-#loopsvg .loop-node .b9{color:var(--l8)}
-#loopsvg .loop-node .bt{
-  fill:var(--ink); font-size:17px; font-weight:600; letter-spacing:0;
+.loop-back::before{
+  content:''; position:absolute; left:-6px; top:-2px;
+  border:5.5px solid transparent; border-bottom:8px solid var(--muted); border-top:0;
 }
-#loopsvg .loop-node .bs{
-  fill:var(--ink2); font-size:12.5px; font-weight:400;
+#loopsvg.mx-hl .loop-node:not(.on),#loopsvg.mx-hl .loop-back{opacity:.35}
+#loopsvg .loop-node.on{box-shadow:0 0 0 1.5px var(--c)}
+#loopsvg .loop-node:focus{outline:none}
+#loopsvg .loop-node:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+@media (max-width:760px){
+  .dia-shell.is-loop .dia-chart{padding:20px 52px 20px 18px}
+  .loop-flow{--g:30px}
+  .loop-row{grid-template-columns:1fr}
+  #loopsvg .loop-node:not(:last-child)::after{top:calc(100% + 6px); left:50%; width:1.5px; height:calc(var(--g) - 14px)}
+  #loopsvg .loop-node:not(:last-child)::before{top:calc(100% + var(--g) - 11px); left:calc(50% - 4px);
+    border:4.5px solid transparent; border-top:7px solid var(--muted); border-bottom:0}
+  .loop-back{position:absolute; top:38px; bottom:38px; right:-30px; width:22px; height:auto; margin:0;
+    border:1.5px solid var(--muted); border-left:0; border-radius:0 14px 14px 0}
+  .loop-back::before{left:-3px; top:-6px; border:5.5px solid transparent; border-right:8px solid var(--muted); border-left:0}
 }
-#loopsvg .loop-core{
-  fill:none; stroke:var(--accent); stroke-width:2.2; opacity:.78;
-}
-#loopsvg.mx-hl .loop-node:not(.on) rect,
-#loopsvg.mx-hl .loop-node:not(.on) text,
-#loopsvg.mx-hl .loop-route{opacity:.28}
-#loopsvg.mx-hl .loop-node.on rect{stroke-width:2.8}
 :root[data-theme="dark"] .dia-shell.is-loop .dia-chart{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 0 34px rgba(85,186,210,.08);
 }
-:root[data-theme="dark"] #loopsvg .loop-node .bx{
-  fill:color-mix(in srgb,var(--surface2) 62%,transparent);
-}
-:root[data-theme="dark"] #loopsvg .loop-node .bt{fill:var(--ink)}
-:root[data-theme="dark"] #loopsvg .loop-node .bs{fill:var(--ink2)}
 @media (max-width:1000px){
   .dia-shell.is-map{grid-template-columns:1fr}
   .dia-shell.is-loop{grid-template-columns:1fr}
@@ -2671,28 +2679,28 @@ footer{
 
 /* ── Value chain: a cover flow of chains, a track list of stages ────────── */
 /* The flow is a dark stage in both themes, as a record shelf would be. */
-.vc-flow{position:relative; height:268px; margin:6px 0 16px; border-radius:12px; overflow:hidden;
+.vc-flow{position:relative; height:296px; margin:6px 0 16px; border-radius:12px; overflow:hidden;
   background:#0d0e10; perspective:900px; touch-action:pan-y; user-select:none}
 .vc-covers{position:absolute; inset:0}
-.vc-cover{position:absolute; left:50%; top:24px; width:156px; height:156px; margin-left:-78px; padding:0;
+.vc-cover{position:absolute; left:50%; top:24px; width:180px; height:180px; margin-left:-90px; padding:0;
   border:0; background:none; cursor:pointer; border-radius:6px;
   transform:translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r));
   transition:transform .45s var(--ease, cubic-bezier(.2,.7,.2,1));
   -webkit-box-reflect:below 4px linear-gradient(transparent 64%, rgba(255,255,255,.16))}
 .vc-cover:focus-visible{outline:2px solid #fff; outline-offset:3px}
-.vcv-art{position:absolute; inset:0; border-radius:6px; padding:12px; text-align:left;
-  display:flex; flex-direction:column; justify-content:space-between; color:#fff;
+.vcv-art{position:absolute; inset:0; border-radius:6px; padding:11px 12px; text-align:left;
+  display:flex; flex-direction:column; justify-content:space-between; gap:6px; color:#fff;
   background:linear-gradient(160deg, color-mix(in srgb, var(--lc) calc(50% - var(--sh)*7%), #0b0b0c),
     color-mix(in srgb, var(--lc) 14%, #0b0b0c));
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 24px rgba(0,0,0,.45)}
 .vcv-k{font:500 10px var(--f-mono); color:rgba(255,255,255,.78)}
-.vcv-t{font:500 15px/1.22 var(--f); overflow-wrap:break-word; hyphens:auto}
+.vcv-t{font:500 14px/1.2 var(--f); overflow-wrap:break-word; hyphens:auto}
 .vcv-dots{display:flex; gap:3px}
 .vcv-dots i{flex:1; height:4px; border-radius:2px; background:rgba(255,255,255,.5)}
 .vcv-dots i.c{background:#f6b545}
 .vc-cover:not([aria-selected="true"]) .vcv-art::after{content:""; position:absolute; inset:0;
   border-radius:6px; background:rgba(0,0,0,.35)}
-.vc-arrow{position:absolute; top:88px; width:30px; height:30px; border-radius:50%; border:0; z-index:20;
+.vc-arrow{position:absolute; top:100px; width:30px; height:30px; border-radius:50%; border:0; z-index:20;
   background:rgba(255,255,255,.1); color:#e6e6e6; font-size:18px; line-height:1; cursor:pointer}
 .vc-arrow:hover{background:rgba(255,255,255,.18)}
 .vc-arrow:focus-visible{outline:2px solid #fff; outline-offset:2px}
@@ -2735,9 +2743,9 @@ footer{
 .vt-more{font:400 11.5px var(--f-mono); color:var(--muted); padding:0 4px}
 .vt-det>td{padding:6px 16px 16px 60px; background:var(--accent-soft); border-bottom:1px solid var(--line)}
 @media (max-width:640px){
-  .vc-flow{height:236px}
-  .vc-cover{width:128px; height:128px; margin-left:-64px; top:20px}
-  .vc-arrow{top:70px}
+  .vc-flow{height:262px}
+  .vc-cover{width:150px; height:150px; margin-left:-75px; top:20px}
+  .vc-arrow{top:80px}
   .vt,.vt tbody,.vt tr,.vt td{display:block}
   .vt thead{display:none}
   .vt-row{display:grid!important; grid-template-columns:34px minmax(0,1fr); padding:10px 12px 10px 0}
@@ -2749,3 +2757,28 @@ footer{
   .vt-cos{grid-column:2; margin-top:8px}
   .vt-det>td{padding:4px 10px 14px}
 }
+
+/* ── Isometric drawings (assets/iso.js): outlined in the layer colour ──── */
+.iso{display:block; width:100%; height:auto; --iso-bg:var(--surface); overflow:visible}
+.iso path{fill:none; stroke:var(--c); stroke-width:1.1; stroke-linejoin:round; stroke-linecap:round}
+.iso .t{fill:color-mix(in srgb, var(--c) 24%, var(--iso-bg))}
+.iso .s1{fill:color-mix(in srgb, var(--c) 14%, var(--iso-bg))}
+.iso .s2{fill:color-mix(in srgb, var(--c) 9%, var(--iso-bg))}
+.iso .pl{fill:color-mix(in srgb, var(--c) 4%, var(--iso-bg))}
+.iso .glass{fill:color-mix(in srgb, var(--c) 8%, transparent)}
+.iso .back{fill:color-mix(in srgb, var(--c) 6%, var(--iso-bg))}
+.iso .f{stroke-width:.7; opacity:.7}
+.iso .w{stroke:var(--muted); stroke-width:.8; opacity:.75}
+.iso .d{stroke:var(--muted); stroke-width:.9; stroke-dasharray:3 3}
+.iso .tube-o{stroke:var(--c)}
+.iso .tube{stroke:color-mix(in srgb, var(--c) 24%, var(--iso-bg))}
+.tab-intro.has-iso{display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,320px); gap:20px; align-items:center}
+.tab-iso{padding:4px 0}
+@media (max-width:760px){
+  .tab-intro.has-iso{grid-template-columns:1fr}
+  .tab-iso{order:-1; max-width:300px; margin:0 auto}
+}
+/* on a cover the drawing sits on the dark art, lit in a paler tint */
+.vcv-ico{flex:1; position:relative; min-height:0; margin:4px 0 6px}
+.vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:color-mix(in srgb, var(--lc) 55%, #fff); --iso-bg:#121214}
+.vcv-ico .iso .w,.vcv-ico .iso .d{stroke:#9a9ca1}
