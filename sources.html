@@ -66,8 +66,7 @@ a:hover{color:var(--accent-hover);border-bottom-color:currentColor}
 .topbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--bg) 88%,transparent);
   backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;gap:20px;height:60px}
-.brand{font-family:var(--font-display);letter-spacing:.02em;font-size:var(--text-sm);
-  text-transform:uppercase;color:var(--ink-muted);white-space:nowrap}
+.brand{font-family:var(--font-display);letter-spacing:0;font-size:var(--text-sm);color:var(--ink-muted);white-space:nowrap}
 .brand b{color:var(--ink);font-weight:600}
 .topnav{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
 .topnav::-webkit-scrollbar{display:none}
@@ -81,8 +80,7 @@ a:hover{color:var(--accent-hover);border-bottom-color:currentColor}
 
 /* ---------- hero ---------- */
 .hero{padding:clamp(48px,7vw,96px) 0 clamp(32px,4vw,56px);border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:.12em;
-  text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.eyebrow{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0;color:var(--accent);margin-bottom:20px}
 h1{font-family:var(--font-display);font-size:var(--text-hero);line-height:1.02;
   letter-spacing:-.02em;margin:0 0 24px;max-width:20ch;font-weight:600}
 .lede{max-width:68ch;font-size:var(--text-lg);color:var(--ink-muted);line-height:1.5;margin:0 0 32px}
@@ -96,7 +94,7 @@ h2{font-family:var(--font-display);font-size:var(--text-2xl);letter-spacing:-.01
   margin:0 0 8px;font-weight:600}
 h3{font-size:var(--text-lg);margin:36px 0 12px;font-weight:600;letter-spacing:-.01em}
 .sec-num{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--accent);
-  letter-spacing:.1em;margin-bottom:12px}
+  letter-spacing:0.02em;margin-bottom:12px}
 .sec-sub{color:var(--ink-muted);max-width:72ch;margin:0 0 32px}
 p{max-width:74ch}
 .note{background:var(--surface-2);border-left:3px solid var(--accent);padding:16px 20px;
@@ -106,8 +104,7 @@ p{max-width:74ch}
 .warn strong{color:var(--ink)}
 
 /* ---------- tier chips ---------- */
-.chip{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.08em;
-  text-transform:uppercase;padding:3px 7px;border-radius:5px;white-space:nowrap;line-height:1.3}
+.chip{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:0;padding:3px 7px;border-radius:5px;white-space:nowrap;line-height:1.3}
 .t1{background:var(--teal-soft);color:var(--teal)}
 .t2{background:var(--accent-soft);color:var(--accent)}
 .t3{background:var(--amber-soft);color:var(--amber)}
@@ -124,8 +121,7 @@ p{max-width:74ch}
 /* ---------- tables ---------- */
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);margin:18px 0 8px}
 table{width:100%;border-collapse:collapse;font-size:var(--text-sm);min-width:820px}
-thead th{text-align:left;font-family:var(--font-mono);font-size:var(--text-xs);
-  text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);font-weight:500;
+thead th{text-align:left;font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:0;color:var(--ink-faint);font-weight:500;
   padding:12px 16px;border-bottom:1px solid var(--line-strong);background:var(--surface-2);
   position:sticky;top:0}
 tbody td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -154,7 +150,7 @@ td.cav{color:var(--ink-muted);min-width:230px;font-size:var(--text-xs)}
 .cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:24px}
 .cal div{background:var(--surface-1);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
 .cal h5{margin:0 0 8px;font-family:var(--font-mono);font-size:var(--text-xs);
-  letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  letter-spacing:0;color:var(--accent)}
 .cal ul{margin:0;padding-left:16px;font-size:var(--text-xs);color:var(--ink-muted);line-height:1.7}
 
 /* ---------- protocol list ---------- */
@@ -201,8 +197,8 @@ footer p{max-width:88ch;margin:0 0 12px}
   tbody td:last-child{border-bottom:0}
   tbody td::before{
     content:attr(data-label); color:var(--ink-faint);
-    font-family:var(--font-mono); font-size:10px; text-transform:uppercase;
-    letter-spacing:.06em;
+    font-family:var(--font-mono); font-size:10px;
+    letter-spacing:0;
   }
   .cal{grid-template-columns:1fr}
   footer{padding:36px 0 58px}
