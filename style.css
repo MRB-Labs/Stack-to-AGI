@@ -2669,48 +2669,83 @@ footer{
   #main :is(ul,ol):has(> li.vrow){gap:6px}
 }
 
-/* ── Value chain: chains as tabs, one row per stage with its companies ──── */
-.vc-tabs{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 14px}
-.vc-tab{appearance:none; cursor:pointer; font:500 13px var(--f); color:var(--ink2);
-  background:transparent; border:1px solid var(--line); border-radius:8px; padding:7px 12px;
-  display:inline-flex; align-items:center; gap:8px}
-.vc-tab:hover{color:var(--ink); border-color:var(--line2)}
-.vc-tab[aria-selected="true"]{color:var(--ink); background:var(--surface2);
-  border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
-.vc-tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-.vc-tab-n{font:600 10.5px var(--f-mono); color:var(--muted)}
+/* ── Value chain: a cover flow of chains, a track list of stages ────────── */
+/* The flow is a dark stage in both themes, as a record shelf would be. */
+.vc-flow{position:relative; height:268px; margin:6px 0 16px; border-radius:12px; overflow:hidden;
+  background:#0d0e10; perspective:900px; touch-action:pan-y; user-select:none}
+.vc-covers{position:absolute; inset:0}
+.vc-cover{position:absolute; left:50%; top:24px; width:156px; height:156px; margin-left:-78px; padding:0;
+  border:0; background:none; cursor:pointer; border-radius:6px;
+  transform:translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r));
+  transition:transform .45s var(--ease, cubic-bezier(.2,.7,.2,1));
+  -webkit-box-reflect:below 4px linear-gradient(transparent 64%, rgba(255,255,255,.16))}
+.vc-cover:focus-visible{outline:2px solid #fff; outline-offset:3px}
+.vcv-art{position:absolute; inset:0; border-radius:6px; padding:12px; text-align:left;
+  display:flex; flex-direction:column; justify-content:space-between; color:#fff;
+  background:linear-gradient(160deg, color-mix(in srgb, var(--lc) calc(50% - var(--sh)*7%), #0b0b0c),
+    color-mix(in srgb, var(--lc) 14%, #0b0b0c));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 24px rgba(0,0,0,.45)}
+.vcv-k{font:500 10px var(--f-mono); color:rgba(255,255,255,.78)}
+.vcv-t{font:500 15px/1.22 var(--f); overflow-wrap:break-word; hyphens:auto}
+.vcv-dots{display:flex; gap:3px}
+.vcv-dots i{flex:1; height:4px; border-radius:2px; background:rgba(255,255,255,.5)}
+.vcv-dots i.c{background:#f6b545}
+.vc-cover:not([aria-selected="true"]) .vcv-art::after{content:""; position:absolute; inset:0;
+  border-radius:6px; background:rgba(0,0,0,.35)}
+.vc-arrow{position:absolute; top:88px; width:30px; height:30px; border-radius:50%; border:0; z-index:20;
+  background:rgba(255,255,255,.1); color:#e6e6e6; font-size:18px; line-height:1; cursor:pointer}
+.vc-arrow:hover{background:rgba(255,255,255,.18)}
+.vc-arrow:focus-visible{outline:2px solid #fff; outline-offset:2px}
+.vc-arrow[data-dir="-1"]{left:10px}
+.vc-arrow[data-dir="1"]{right:10px}
+.vc-cap{position:absolute; left:0; right:0; bottom:14px; margin:0; text-align:center; color:#ececec}
+.vc-cap b{display:block; font:500 14px var(--f)}
+.vc-cap span{font:400 12px var(--f-mono); color:#a7a9ad}
+@media (prefers-reduced-motion:reduce){ .vc-cover{transition:none} }
+
 /* not the page's section spacing, and the hidden attribute has to win */
 .chain-branch{margin:0; padding:0; border:0}
-.chain-branch[hidden],.vs-det[hidden]{display:none!important}
+.chain-branch[hidden],.vt-det[hidden]{display:none!important}
 .chain-branch>.cb-sub{margin:0 0 12px}
-.vs-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
-.vs-row{display:grid; grid-template-columns:minmax(190px,250px) minmax(0,1fr); gap:10px 20px;
-  align-items:start; padding:12px 0; border-bottom:1px solid var(--line); scroll-margin-top:20px}
-.vs-step{appearance:none; background:none; border:0; padding:2px 0; cursor:pointer; font:inherit;
-  color:var(--ink); text-align:left; display:flex; align-items:flex-start; gap:10px; width:100%}
-.vs-step:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-.vs-step:hover .vs-t,.vs-step[aria-expanded="true"] .vs-t{color:var(--accent)}
-/* the chevron says the name opens */
-.vs-step::after{content:""; flex:none; width:7px; height:7px; margin:6px 2px 0 auto;
-  border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted); transform:rotate(45deg)}
-.vs-step[aria-expanded="true"]::after{transform:rotate(-135deg); margin-top:9px}
-.vs-n{flex:none; width:22px; height:22px; border-radius:50%; display:flex; align-items:center;
-  justify-content:center; font:600 11px var(--f-mono); color:var(--muted);
-  background:var(--surface2); border:1px solid var(--line)}
-.vs-row.is-choke .vs-n{color:var(--amber); background:var(--amber-soft); border-color:var(--amber)}
-.vs-t{font-size:13.5px; font-weight:500; line-height:1.35}
+.vt{width:100%; border-collapse:collapse; font-size:13px; border:1px solid var(--line); border-radius:10px;
+  overflow:hidden; border-spacing:0}
+.vt th{text-align:left; font:500 11.5px var(--f); color:var(--muted); padding:8px 12px;
+  background:var(--surface2); border-bottom:1px solid var(--line)}
+.vt td{padding:9px 12px; vertical-align:top}
+.vt-row{cursor:pointer}
+.vt-row.is-alt>td{background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+.vt-row:hover>td{background:var(--surface2)}
+.vt-row.is-open>td{background:var(--accent-soft)}
+.vt-row.is-open .vs-step{color:var(--accent)}
+.vt-n{width:36px; text-align:right; font:500 12px var(--f-mono); color:var(--muted);
+  font-variant-numeric:tabular-nums}
+.vt-row.is-choke .vt-n{color:var(--amber)}
+.vt-step{width:30%; min-width:180px}
+.vs-step{appearance:none; background:none; border:0; padding:0; cursor:pointer; font:500 13.5px/1.35 var(--f);
+  color:var(--ink); text-align:left}
+.vs-step:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
 .vs-tag{display:block; margin-top:2px; font:500 11px var(--f); color:var(--amber)}
-.vs-cos{display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; min-width:0}
-.vs-cos>.chain-node{display:inline-flex; align-items:center; gap:7px; padding:5px 9px;
-  background:var(--surface2); border:1px solid var(--line); border-radius:8px}
-.vs-cos>button.chain-node:hover{border-color:var(--accent)}
-.vs-cos>.chain-node .cn-text{flex-direction:row; align-items:baseline; gap:6px}
-.vs-cos>.chain-node .co-logo,.vs-cos>.chain-node .co-logo-btn{flex:none}
-.vs-cos>.mkt{flex-basis:100%; margin:4px 0 0}
-.vs-det{grid-column:1 / -1; padding:4px 0 6px 32px}
+.vt-cos{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+.vt-cos>.chain-node{display:inline-flex; align-items:center; gap:6px; padding:3px 8px 3px 4px;
+  background:var(--surface); border:1px solid var(--line); border-radius:7px}
+.vt-cos>.chain-node:not(:has(img)){padding-left:8px}
+.vt-cos>button.chain-node:hover{border-color:var(--accent)}
+.vt-cos>.chain-node .cn-text{flex-direction:row; align-items:baseline; gap:5px}
+.vt-cos>.chain-node .co-logo{width:18px; height:18px; margin:0; flex:none}
+.vt-more{font:400 11.5px var(--f-mono); color:var(--muted); padding:0 4px}
+.vt-det>td{padding:6px 16px 16px 60px; background:var(--accent-soft); border-bottom:1px solid var(--line)}
 @media (max-width:640px){
-  .vc-tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-12px}
-  .vc-tab{flex:none}
-  .vs-row{grid-template-columns:minmax(0,1fr); gap:8px}
-  .vs-det{padding-left:0}
+  .vc-flow{height:236px}
+  .vc-cover{width:128px; height:128px; margin-left:-64px; top:20px}
+  .vc-arrow{top:70px}
+  .vt,.vt tbody,.vt tr,.vt td{display:block}
+  .vt thead{display:none}
+  .vt-row{display:grid!important; grid-template-columns:34px minmax(0,1fr); padding:10px 12px 10px 0}
+  .vt-row>td{padding:0; border:0; background:none!important}
+  .vt-row.is-alt{background:color-mix(in srgb, var(--surface2) 55%, transparent)}
+  .vt-row.is-open{background:var(--accent-soft)}
+  .vt-n{width:auto; text-align:right; padding-right:10px!important; line-height:18px}
+  .vt-step{width:auto; min-width:0}
+  .vt-cos{grid-column:2; margin-top:8px}
+  .vt-det>td{padding:4px 10px 14px}
 }

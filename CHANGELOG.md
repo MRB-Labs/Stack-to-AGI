@@ -33,8 +33,9 @@ step in `docs/RELEASE.md`.
   7 AI models and inference, 8 Agentic software and applications, and
   9 Connectivity and communications. They were 7, 8, 9 and 6.
 - The measurement framework in each layer description is clarified.
-- The value chain tab is a list: each chain of a layer is a tab, and every
-  stage shows its companies directly. Open a stage for what it does, its
+- The value chain tab reads like a music library: the chains of a layer are a
+  cover flow, and the one in front lists its stages as numbered rows with
+  every company in the row. Open a row for what the stage does, its
   chokepoint and what each company supplies there.
 
 ### Figures
