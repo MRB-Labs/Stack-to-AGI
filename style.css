@@ -587,32 +587,25 @@ table.co{min-width:1320px}
 
 /* Value chain */
 .chain-lead{font-size:14px; color:var(--ink2); line-height:1.6; max-width:88ch; margin:0 0 16px}
-.chain-flow{list-style:none; display:flex; gap:26px; margin:0 0 16px; padding:2px 0 6px;
-  overflow-x:auto; scrollbar-width:thin}
-.chain-stage{position:relative; flex:1 1 0; min-width:206px; border:1px solid var(--line);
-  border-top:3px solid var(--stage,var(--line2)); border-radius:10px; background:var(--surface); padding:13px 14px}
-.chain-stage:not(:last-child)::after{content:""; position:absolute; right:-19px; top:46px;
-  width:12px; height:12px; border-top:1.5px solid var(--line2); border-right:1.5px solid var(--line2);
-  transform:rotate(45deg)}
-.chain-stage.is-choke{background:var(--flag-soft); border-color:var(--flag)}
-.chain-step{font-size:9.5px; letter-spacing:0; color:var(--muted)}
-.chain-stage.is-choke .chain-step{color:var(--flag)}
-.chain-stage h5{font-size:13.5px; margin:4px 0 9px; letter-spacing:0}
+
+
+
+
+
+
+
 .chain-node{font-size:11px; color:var(--ink2); background:var(--surface2); border:1px solid var(--line);
   border-radius:5px; padding:3px 7px; line-height:1.35}
-.chain-stage.is-choke .chain-node{background:var(--surface); border-color:var(--line2)}
+
 .chain-note{font-size:10.5px; color:var(--muted); line-height:1.45; margin:9px 0 0;
   padding-top:8px; border-top:1px solid var(--line)}
 .chain-key{display:flex; flex-wrap:wrap; gap:8px 22px; margin-bottom:12px}
 .chain-key span{display:inline-flex; align-items:center; gap:7px; font-size:11px; color:var(--muted)}
 .chain-key i{width:11px; height:11px; border-radius:3px; display:block; flex:none}
 .chain-key i.k-choke{background:var(--flag-soft); border:1px solid var(--flag)}
-.chain-key i.k-flow{background:var(--surface2); border:1px solid var(--line2)}
-@media(max-width:900px){
-  .chain-flow{flex-direction:column; gap:20px}
-  .chain-stage:not(:last-child)::after{right:auto; left:24px; top:auto; bottom:-16px; transform:rotate(135deg)}
-}
-@media print{ .chain-flow{flex-wrap:wrap; overflow:visible} .chain-stage{page-break-inside:avoid} }
+
+
+
 .sc2{stroke:var(--l3); stroke-width:1.5; fill:none}
 .pw2{stroke:var(--l1); stroke-width:1.6; fill:none}
 .lb-s{fill:var(--l3); font:500 11px var(--f)}
@@ -629,11 +622,10 @@ table.co th:nth-child(7),table.co td:nth-child(7),table.co th:nth-child(8),table
 table.co th{white-space:normal}
 
 /* The chain reads left to right, so it scrolls rather than wraps */
-.chain-wrap{position:relative}
-.chain-wrap::after{content:""; position:absolute; top:0; right:0; width:34px; height:100%;
-  pointer-events:none; background:linear-gradient(to right,transparent,var(--surface2))}
+
+
 .chain-hint{font-size:11px; color:var(--muted); margin:0 0 10px}
-.chain-flow{scrollbar-width:thin}
+
 table.co td.co-n,table.co td.co-geo{white-space:normal}
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -708,7 +700,7 @@ table.co td.co-n,table.co td.co-geo{white-space:normal}
 }
 
 /* Geometry: V2 uses 10px as the default radius and lets borders do the work */
-.card,.dia,.strip,.block,.mat,.risk,.cw,.figwrap,.chain-stage,.material-hero,.humanoid-blueprint,.project-chapters,.navlinks,#stack .rail,.tw{border-radius:var(--r)}
+.card,.dia,.strip,.block,.mat,.risk,.cw,.figwrap,.material-hero,.humanoid-blueprint,.project-chapters,.navlinks,#stack .rail,.tw{border-radius:var(--r)}
 dialog,#overview .dia{border-radius:var(--r-lg)}
 .card,.dia,.block,.cw,.figwrap,.project-chapters{box-shadow:none}
 nav{box-shadow:none; border-bottom:1px solid var(--line)}
@@ -717,13 +709,13 @@ nav{box-shadow:none; border-bottom:1px solid var(--line)}
 /* Typography: V2 scale, mono reserved for small technical labels */
 h1,h2,h3,h4,h5{letter-spacing:-.018em}
 #overview .dia h3,#stack h1,#stack h2,#projects h1,#projects h2{font-weight:600}
-.eyebrow,.chain-step,.co-share,.cs,.lb,.lb-a,.lb-p,.lb-s{font-feature-settings:'tnum' 1}
-.chain-step,.eyebrow{font-family:var(--f-mono); letter-spacing:0.02em}
+.eyebrow,.co-share,.cs,.lb,.lb-a,.lb-p,.lb-s{font-feature-settings:'tnum' 1}
+.eyebrow{font-family:var(--f-mono); letter-spacing:0.02em}
 .num,td.co-share,.cv,.bar .vl{font-variant-numeric:tabular-nums}
 body{font-size:16px}
 
 /* Motion: one easing family, honoured everywhere */
-a,button,.tab,.layer-mode,.chapter-tab,.ptab,.chain-stage,.theme-toggle{transition:
+a,button,.tab,.layer-mode,.chapter-tab,.ptab,.theme-toggle{transition:
   color .18s var(--ease), background-color .18s var(--ease), border-color .18s var(--ease),
   box-shadow .18s var(--ease)}
 .bar .fl{transition:width .42s var(--ease)}
@@ -759,7 +751,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{
 [data-theme="dark"] a:focus-visible,[data-theme="dark"] button:focus-visible{outline-color:var(--accent-d)}
 
 /* Semantic colour used consistently: teal enables, amber constrains, coral warns */
-.chain-stage.is-choke .chain-step{color:var(--amber)}
+
 .chain-key i.k-choke{background:var(--amber-soft); border-color:var(--amber)}
 .cmk{stroke:var(--amber)} .cmk-t{fill:var(--amber)}
 
@@ -977,13 +969,12 @@ body.doc footer>.wrap{max-width:1280px; padding:0 30px}
    a list of names.
    ────────────────────────────────────────────────────────────────────────── */
 
-.chain-stage:not(:last-child)::after{right:-22px; top:52px}
-.cs-head{display:flex; align-items:flex-start; gap:11px; margin-bottom:10px}
-.cs-num{flex:none; width:26px; height:26px; border-radius:7px; display:grid; place-items:center;
-  font:600 12.5px var(--f-mono); background:var(--stage,var(--accent)); color:#fff}
-.cs-title{min-width:0}
-.cs-title .chain-step{display:block}
-.chain-stage h5{font-size:15.5px; margin:2px 0 0; letter-spacing:0; line-height:1.25}
+
+
+
+
+
+
 .cs-what{font-size:12.5px; line-height:1.55; color:var(--ink2); margin:0 0 13px}
 .chain-node{font-size:11px; padding:6px 8px; border-radius:7px; min-width:0;
   display:flex; align-items:flex-start; gap:7px; line-height:1.25}
@@ -1018,9 +1009,7 @@ a.chain-node.is-link>svg{margin-left:auto; opacity:.35}
 .ps-body p{font-size:11.5px; line-height:1.5; color:var(--ink2); margin:0}
 .proc-note{margin-top:0; padding-top:0; border:0}
 
-@media (max-width:760px){
-  .chain-stage{flex-basis:270px; min-width:270px}
-}
+
 
 /* ──────────────────────────────────────────────────────────────────────────
    VERTICAL VALUE CHAIN
@@ -1029,25 +1018,18 @@ a.chain-node.is-link>svg{margin-left:auto; opacity:.35}
    every supplier a full row — a large mark, what it supplies at that stage,
    and its position on the right.
    ────────────────────────────────────────────────────────────────────────── */
-.chain-wrap{overflow:visible}
-.chain-wrap::after{display:none}
-.chain-flow{display:flex; flex-direction:column; gap:0; overflow:visible;
-  margin:0 0 8px; padding:0}
-.chain-stage{flex:none; min-width:0; width:100%; border:1px solid var(--line);
-  border-radius:12px; padding:18px 20px 16px; background:var(--surface);
-  display:block; margin-bottom:34px; position:relative}
-.chain-stage:last-child{margin-bottom:6px}
-/* the connector between stages now points down */
-.chain-stage:not(:last-child)::after{content:""; position:absolute;
-  left:50%; right:auto; top:auto; bottom:-25px; width:2px; height:16px;
-  transform:translateX(-50%); background:var(--line2); border:0}
-.chain-stage:not(:last-child)::before{content:""; position:absolute;
-  left:50%; bottom:-28px; width:9px; height:9px; transform:translateX(-50%) rotate(45deg);
-  border-right:2px solid var(--line2); border-bottom:2px solid var(--line2)}
 
-.cs-head{display:flex; align-items:center; gap:13px; margin-bottom:11px}
-.cs-count{margin-left:auto; font:500 10px var(--f-mono); letter-spacing:0; color:var(--muted); white-space:nowrap}
-.chain-stage h5{font-size:18px}
+
+
+
+
+/* the connector between stages now points down */
+
+
+
+
+
+
 .cs-what{font-size:13.5px; max-width:92ch; margin:0 0 15px}
 
 .vs-rows{list-style:none; margin:0; padding:0; display:grid; gap:9px}
@@ -1079,8 +1061,8 @@ a.vr-name svg{width:9px; height:9px; opacity:.4}
   .vrow{grid-template-columns:40px minmax(0,1fr); gap:12px}
   .vr-logo{width:36px; height:36px}
   .vr-lbl{margin-top:0}
-  .cs-count{margin-left:0; width:100%}
-  .cs-head{flex-wrap:wrap}
+  
+  
 }
 
 /* The companies table lost its "critical products and services" column — that
@@ -1164,39 +1146,28 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
    The sub-layer breakdown that used to sit in the thesis pane now heads the
    value chain, where it doubles as a jump index into the stages below it.
    ────────────────────────────────────────────────────────────────────────── */
-.vc-index{border:1px solid var(--line); border-radius:12px; background:var(--surface2);
-  padding:18px 20px 16px; margin:0 0 22px}
-.vc-index-h{font-size:15.5px; font-weight:600; letter-spacing:0; margin:0; color:var(--ink)}
-.vc-index-s{font-size:12.5px; color:var(--muted); margin:4px 0 14px}
+
+
+
 /* Each chain reads left to right. Short ones fit a line; layer 5's runs to
    fourteen stages, so chains wrap onto a second row rather than squeezing
    every stage into an unreadable sliver. The connector carries across the
    wrap, so it still reads as one chain. */
-.vj-jump{list-style:none; margin:0; padding:0; display:flex; align-items:stretch;
-  gap:8px 0; flex-wrap:wrap}
-.vj-jump li{flex:1 1 132px; min-width:0; display:flex; align-items:stretch}
+
+
 /* the connector: within a chain, each stage depends on the one before it */
-.vj-jump li:not(:last-child)::after{content:""; flex:none; align-self:center; width:20px; height:9px;
-  margin:0 3px; background:var(--line2);
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 9'%3E%3Cpath d='M0 4.5h16M12.5 1 16 4.5 12.5 8' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 9'%3E%3Cpath d='M0 4.5h16M12.5 1 16 4.5 12.5 8' fill='none' stroke='%23000' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/contain}
-.vj{appearance:none; width:100%; text-align:left; cursor:pointer; font:inherit;
-  display:flex; flex-direction:column; gap:4px; background:var(--surface);
-  border:1px solid var(--line); border-radius:8px; padding:8px 9px 9px;
-  transition:border-color .16s var(--ease), transform .16s var(--ease)}
-.vj:hover{border-color:var(--accent); transform:translateY(-1px)}
-.vj:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
-.vj-n{width:19px; height:19px; border-radius:50%; background:var(--accent-soft); color:var(--accent);
-  font:600 11px var(--f-mono); display:flex; align-items:center; justify-content:center; flex:none}
-.vj b{font-size:12px; color:var(--ink); letter-spacing:0; line-height:1.22;
-  overflow-wrap:anywhere}
-.vj-f{font-size:11px; color:var(--muted); line-height:1.4}
+
+
+
+
+
+
+
 /* (No wrap at narrow widths: the row scrolls instead, so the chain survives.) */
-.vc-top-wrap{margin:18px 0 0; text-align:right}
-.vc-top{appearance:none; background:none; border:0; cursor:pointer; padding:0;
-  font:500 12.5px var(--f); color:var(--accent)}
-.vc-top:hover{text-decoration:underline}
-.chain-stage{scroll-margin-top:20px}
+
+
+
+
 .layer-diagnostic.single{grid-template-columns:1fr}
 
 /* ──────────────────────────────────────────────────────────────────────────
@@ -1538,8 +1509,8 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
   outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
 
 /* Chokepoint marking on the stage index, without recolouring the stage below. */
-.vj.is-choke{border-color:var(--amber); background:linear-gradient(var(--surface),var(--surface)) padding-box}
-.vj.is-choke .vj-n{background:var(--amber-soft); color:var(--amber)}
+
+
 
 /* ──────────────────────────────────────────────────────────────────────────
    CHOKEPOINTS AND CLICKABLE NAMES
@@ -1547,11 +1518,11 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
    The stage boxes below carry the same information in their step label, so
    colouring them too only made the page louder without saying anything new.
    ────────────────────────────────────────────────────────────────────────── */
-.chain-stage.is-choke{background:var(--surface); border-color:var(--line)}
-.chain-stage.is-choke .cs-num{background:var(--stage,var(--accent)); color:#fff}
-.chain-stage.is-choke .chain-step{color:var(--amber)}   /* the word, not the box */
-.vj.is-choke{border-color:var(--amber)}
-.vj.is-choke .vj-n{background:var(--amber-soft); color:var(--amber)}
+
+
+   /* the word, not the box */
+
+
 
 /* A company name is a name first. Clickable or not, it reads the same; the
    affordance is the cursor and a hover underline, not a permanent colour that
@@ -1596,22 +1567,16 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
    A layer is no longer one queue. Each branch is a chain in its own right,
    and a chokepoint has to state what it constrains before it earns the amber.
    ────────────────────────────────────────────────────────────────────────── */
-.chain-branch{margin:26px 0 0}
-.chain-branch:first-of-type{margin-top:18px}
-.cb-head{border-left:3px solid var(--stage); padding:2px 0 2px 13px; margin:0 0 14px}
-.cb-title{font-size:16px; font-weight:600; letter-spacing:0; margin:0; color:var(--ink)}
+
+
 .cb-sub{font-size:13.5px; line-height:1.55; color:var(--ink2); margin:4px 0 0; max-width:74ch}
 
 /* One box per chain. A layer runs several in parallel and they are different
    subjects, not one sequence — the box is what says so at a glance. */
-.vj-group{border:1px solid var(--line); border-radius:11px; background:var(--surface2);
-  padding:13px 14px 14px}
-.vj-group+.vj-group{margin-top:10px}
-.vj-gh{display:flex; align-items:center; gap:8px; font-size:12.5px; font-weight:600;
-  letter-spacing:0; color:var(--ink2); margin:0 0 9px}
-.vj-gn{display:inline-flex; align-items:center; justify-content:center; width:18px; height:18px;
-  border-radius:50%; background:var(--surface2); border:1px solid var(--line);
-  font:600 10.5px var(--f-mono); color:var(--muted); flex:none}
+
+
+
+
 
 .cq{margin:10px 0 12px; border:1px solid var(--line); border-radius:9px;
   background:var(--surface2); overflow:hidden}
@@ -1904,7 +1869,7 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
 .elc-note b{display:block; font-size:12px; font-weight:600; color:var(--ink); margin-bottom:2px}
 .elc-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:6px}
 
-.vj-group+.vj-group{margin-top:10px}
+
 .ei-notes{display:grid; gap:8px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); margin-top:12px}
 .ei-notes .elc-note{margin-top:0}
 
@@ -2075,20 +2040,12 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
    ONE CHAIN AT A TIME
    The index shows every chain; the companies below show the one selected.
    ────────────────────────────────────────────────────────────────────────── */
-.vj-group{transition:border-color .16s var(--ease), background .16s var(--ease)}
-.vj-group.is-on{border-color:var(--accent); background:var(--surface)}
-.vj-gh{width:100%; font-family:var(--f);
-  background:none; border:0; padding:0; margin:0 0 9px;
-  display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600;
-  letter-spacing:0; color:var(--ink2)}
-.vj-group.is-on .vj-gh{color:var(--ink)}
-.vj-gt{min-width:0}
-.vj-gc{font:600 10px var(--f-mono); letter-spacing:0;
-  color:var(--muted); flex:none}
 
-/* only the chosen chain's stages are in the document flow */
-.chain-branch{display:none}
-.chain-branch.is-on{display:block}
+
+
+
+
+
 
 /* ══════════════════════════════════════════════════════════════════════════
    V10 — site-wide visual upgrade, aligned to the atlas
@@ -2176,7 +2133,7 @@ nav{
 
 #overview .dia-grid{gap:22px}
 #overview .dia,#overview #cx-matrix,.card,.project-chapters,#stack .rail,.tw,.cw,.figwrap,
-.block,.verdict,.chain-stage,.material-hero,.risk-scorecard,.risk-item,.env-bd,.env-fc,
+.block,.verdict,.material-hero,.risk-scorecard,.risk-item,.env-bd,.env-fc,
 .env-layer,.env-open li,.mkt,.mtr-primary,.mtr-worked,.mfr{
   border-color:var(--chrome-line);
   background:var(--surface);
@@ -2261,7 +2218,7 @@ nav{
 .layer-head{
   padding:22px 26px 16px; border-bottom:1px solid color-mix(in srgb,var(--line) 64%,transparent);
 }
-.layer-index,.mtr-eyebrow,.mfr>summary,.chain-step,.env-ch{letter-spacing:0.02em}
+.layer-index,.mtr-eyebrow,.mfr>summary,.env-ch{letter-spacing:0.02em}
 .layer-headline h3{font-size:clamp(22px,2vw,30px); letter-spacing:-.02em}
 .layer-score{
   background:color-mix(in srgb,var(--surface2) 78%,transparent);
@@ -2404,20 +2361,13 @@ td{background:color-mix(in srgb,var(--surface) 74%,transparent)}
 tbody tr:hover td{background:color-mix(in srgb,var(--accent-soft) 42%,var(--surface))}
 .tw{overflow:auto; scrollbar-width:thin}
 
-.chain-flow{gap:30px}
-.chain-stage{
-  border-radius:12px; padding:16px; background:var(--surface);
-}
-.chain-stage.is-choke{
-  background:color-mix(in srgb,var(--amber-soft) 50%,var(--surface));
-}
-.cs-num{border-radius:8px; box-shadow:none}
+
+
+
+
 .chain-node{border-radius:10px}
-.vj-group{
-  border-color:var(--chrome-line); border-radius:12px;
-  background:color-mix(in srgb,var(--surface2) 54%,transparent);
-}
-.vj-group.is-on{background:var(--surface)}
+
+
 
 body.doc section{padding:42px 0 68px}
 body.doc section>.wrap,body.doc footer>.wrap{max-width:1360px}
@@ -2719,47 +2669,48 @@ footer{
   #main :is(ul,ol):has(> li.vrow){gap:6px}
 }
 
-/* ── Value chain: the map above, one stage open below it ─────────────────── */
-.vc-index .chain-key{margin:0 0 14px}
-.vj:hover{transform:none}
-.vj.is-sel{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); background:var(--surface)}
-.vj.is-sel .vj-n{background:var(--accent); color:#fff}
-/* a class rule must not beat the hidden attribute, and with one stage shown
-   the arrows that linked the stacked stages point at nothing */
-.chain-stage[hidden]{display:none!important}
-.chain-flow .chain-stage::before,.chain-flow .chain-stage::after{display:none}
-.chain-flow .chain-stage{margin-bottom:0}
-.cs-nav{display:flex; gap:12px; margin:16px 0 0; padding-top:12px; border-top:1px solid var(--line)}
-.cs-step{appearance:none; background:none; border:0; cursor:pointer; padding:4px 0;
-  font:500 12.5px var(--f); color:var(--accent); text-align:left; max-width:48%}
-.cs-step[data-dir="next"]{margin-left:auto; text-align:right}
-.cs-step:hover{text-decoration:underline}
-.cs-step:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
-.chain-branch{margin-top:14px; padding:0; border-bottom:0}   /* not the page's section spacing */
+/* ── Value chain: chains as tabs, one row per stage with its companies ──── */
+.vc-tabs{display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 14px}
+.vc-tab{appearance:none; cursor:pointer; font:500 13px var(--f); color:var(--ink2);
+  background:transparent; border:1px solid var(--line); border-radius:8px; padding:7px 12px;
+  display:inline-flex; align-items:center; gap:8px}
+.vc-tab:hover{color:var(--ink); border-color:var(--line2)}
+.vc-tab[aria-selected="true"]{color:var(--ink); background:var(--surface2);
+  border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent)}
+.vc-tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.vc-tab-n{font:600 10.5px var(--f-mono); color:var(--muted)}
+/* not the page's section spacing, and the hidden attribute has to win */
+.chain-branch{margin:0; padding:0; border:0}
+.chain-branch[hidden],.vs-det[hidden]{display:none!important}
+.chain-branch>.cb-sub{margin:0 0 12px}
+.vs-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
+.vs-row{display:grid; grid-template-columns:minmax(190px,250px) minmax(0,1fr); gap:10px 20px;
+  align-items:start; padding:12px 0; border-bottom:1px solid var(--line); scroll-margin-top:20px}
+.vs-step{appearance:none; background:none; border:0; padding:2px 0; cursor:pointer; font:inherit;
+  color:var(--ink); text-align:left; display:flex; align-items:flex-start; gap:10px; width:100%}
+.vs-step:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+.vs-step:hover .vs-t,.vs-step[aria-expanded="true"] .vs-t{color:var(--accent)}
+/* the chevron says the name opens */
+.vs-step::after{content:""; flex:none; width:7px; height:7px; margin:6px 2px 0 auto;
+  border-right:1.5px solid var(--muted); border-bottom:1.5px solid var(--muted); transform:rotate(45deg)}
+.vs-step[aria-expanded="true"]::after{transform:rotate(-135deg); margin-top:9px}
+.vs-n{flex:none; width:22px; height:22px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; font:600 11px var(--f-mono); color:var(--muted);
+  background:var(--surface2); border:1px solid var(--line)}
+.vs-row.is-choke .vs-n{color:var(--amber); background:var(--amber-soft); border-color:var(--amber)}
+.vs-t{font-size:13.5px; font-weight:500; line-height:1.35}
+.vs-tag{display:block; margin-top:2px; font:500 11px var(--f); color:var(--amber)}
+.vs-cos{display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; min-width:0}
+.vs-cos>.chain-node{display:inline-flex; align-items:center; gap:7px; padding:5px 9px;
+  background:var(--surface2); border:1px solid var(--line); border-radius:8px}
+.vs-cos>button.chain-node:hover{border-color:var(--accent)}
+.vs-cos>.chain-node .cn-text{flex-direction:row; align-items:baseline; gap:6px}
+.vs-cos>.chain-node .co-logo,.vs-cos>.chain-node .co-logo-btn{flex:none}
+.vs-cos>.mkt{flex-basis:100%; margin:4px 0 0}
+.vs-det{grid-column:1 / -1; padding:4px 0 6px 32px}
 @media (max-width:640px){
-  .vc-index{padding:14px 12px}
-  .vj-group{padding:11px 10px 12px}
-  .vj-jump li{flex:1 1 100%}
-  .vj-jump li:not(:last-child)::after{display:none}
-  .vj{flex-direction:row; align-items:center; gap:8px; padding:7px 9px}
-  .cs-step{max-width:none}
-  .cs-nav{flex-direction:column; gap:4px}
-  .cs-step[data-dir="next"]{margin-left:0; text-align:left}
+  .vc-tabs{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; margin-right:-12px}
+  .vc-tab{flex:none}
+  .vs-row{grid-template-columns:minmax(0,1fr); gap:8px}
+  .vs-det{padding-left:0}
 }
-/* the map has to fit a screen with room for the open stage beneath it:
-   the number beside the name, not above it */
-@media (min-width:641px){
-  .vc-index{padding:16px 18px 14px}
-  .vc-index-s{margin:4px 0 8px}
-  .vc-index .chain-key{margin:0 0 10px}
-  .vj-group{padding:9px 12px 10px}
-  .vj-group+.vj-group{margin-top:8px}
-  .vj-gh{margin:0 0 7px}
-  .vj-jump{gap:6px 0}
-  .vj-jump li{flex:1 1 150px}
-  .vj-jump li:not(:last-child)::after{width:14px; margin:0 2px}
-  .vj{flex-direction:row; align-items:flex-start; gap:7px; padding:6px 8px}
-  .vj-n{width:17px; height:17px; font-size:10px; margin-top:-1px}
-  .vj b{font-size:11.5px; overflow-wrap:normal; hyphens:auto}
-}
-.cs-head{scroll-margin-bottom:24px}

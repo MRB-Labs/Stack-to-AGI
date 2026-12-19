@@ -113,10 +113,12 @@ const logoMark=(name,cls)=>{
 const _escAttr=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
 function chainChip(name){
-  const c=(typeof CT!=='undefined')&&CT[name], mark=logoMark(name);
+  const c=(typeof CT!=='undefined')&&CT[name], f=LOGO[name];
   /* No plate when there is no mark. An empty square reads as a picture that
-     failed to load; the name alone reads as what it is. */
-  const plate=mark||'';
+     failed to load; the name alone reads as what it is. The bare image, never
+     logoMark's button: the chip is the button, and a button inside a button
+     is split apart by the browser into an empty box and a stray logo. */
+  const plate=f?`<img class="co-logo" src="assets/logos/${f}.png" alt="" loading="lazy" decoding="async">`:'';
   const body=`${plate}<span class="cn-text"><span class="cn-name">${_esc(name)}</span>`+
     (c&&c[0]?`<span class="chip-tick">${_esc(c[0])}</span>`:'<span class="chip-tick is-priv">private</span>')+`</span>`;
   if(typeof TVSYM!=='undefined'&&TVSYM[name])
@@ -347,50 +349,35 @@ function chainPane(n,col){
 
   const sid=(bi,si)=>`vc-${n}-${bi}-${si}`;
 
+  /* One row per stage: its name on the left, every company it names on the
+     right, so who is where reads without a click. The argument behind each
+     company — what it supplies here, its value, its share — and the stage's
+     own explanation open under the row when the stage name is pressed. */
   const body=branches.map((b,bi)=>{
-    const step=(si,dir)=>{ const o=b.stages[si]; return o
-      ? `<button type="button" class="cs-step" data-go="${sid(bi,si)}" data-dir="${dir}">${dir==='prev'?'&larr; ':''}${_esc(o.t)}${dir==='next'?' &rarr;':''}</button>` : ''; };
-    const stages=b.stages.map((st,si)=>`
-      <li id="${sid(bi,si)}" class="chain-stage" data-stage="${bi}-${si}" style="--stage:${col}"${bi||si?' hidden':''}>
-        <div class="cs-head">
-          <span class="cs-num">${si+1}</span>
-          <div class="cs-title">
-            <span class="chain-step">Stage ${si+1} of ${b.stages.length}</span>
-            <h5>${_esc(st.t)}</h5>
-          </div>
-          <span class="cs-count">${st.n.length} named ${st.n.length===1?'supplier':'suppliers'}</span>
+    const rows=b.stages.map((st,si)=>`
+      <li id="${sid(bi,si)}" class="vs-row${st.c?' is-choke':''}">
+        <button type="button" class="vs-step" aria-expanded="false" aria-controls="${sid(bi,si)}-d">
+          <span class="vs-n">${si+1}</span>
+          <span class="vs-t">${_esc(st.t)}${st.c?'<span class="vs-tag">Chokepoint</span>':''}</span>
+        </button>
+        <div class="vs-cos">${st.n.map(x=>chainChip(x)).join('')}${marketRow(`L${n}.${bi}.${si}`, st.n)}</div>
+        <div class="vs-det" id="${sid(bi,si)}-d" hidden>
+          ${st.w?`<p class="cs-what">${_esc(st.w)}</p>`:''}
+          ${st.c?chokeQual(st.cq):''}
+          <ul class="vs-rows">${st.n.map(x=>chainRow(x,n)).join('')}</ul>
+          ${st.note?`<p class="chain-note">${_esc(st.note)}</p>`:''}
         </div>
-        ${st.w?`<p class="cs-what">${_esc(st.w)}</p>`:''}
-        ${st.c?chokeQual(st.cq):''}
-        <ul class="vs-rows">${st.n.map(x=>chainRow(x,n)).join('')}</ul>
-        ${marketRow(`L${n}.${bi}.${si}`, st.n)}
-        ${st.note?`<p class="chain-note">${_esc(st.note)}</p>`:''}
-        ${b.stages.length>1?`<div class="cs-nav">${step(si-1,'prev')}${step(si+1,'next')}</div>`:''}
       </li>`).join('');
-    return `<section class="chain-branch${bi===0?' is-on':''}" data-branch="${bi}"${b.t?` aria-label="${_esc(b.t)}"`:''}>
-      ${b.t?`<div class="cb-head" style="--stage:${col}">
-        <h4 class="cb-title">${_esc(b.t)}</h4>
-        ${b.w?`<p class="cb-sub">${_esc(b.w)}</p>`:''}
-      </div>`:''}
-      <div class="chain-wrap"><ol class="chain-flow">${stages}</ol></div>
+    return `<section class="chain-branch" id="vc-${n}-${bi}" data-branch="${bi}"${multi?` role="tabpanel" aria-labelledby="vc-${n}-${bi}-tab"`:''}${multi&&bi?' hidden':''}>
+      ${b.w?`<p class="cb-sub">${_esc(b.w)}</p>`:''}
+      <ol class="vs-list" style="--stage:${col}">${rows}</ol>
     </section>`;}).join('');
 
-  /* The index stays an overview of every chain; the companies below show one
-     chain at a time, chosen here. Before this the pane rendered all of them
-     stacked — twenty-five stages of companies on layer 5 — so reading one
-     chain meant scrolling past the others. */
-  const index=branches.map((b,bi)=>`
-    <div class="vj-group${bi===0?' is-on':''}" data-branch="${bi}">
-      ${b.t?`<p class="vj-gh">
-        <span class="vj-gn">${bi+1}</span><span class="vj-gt">${_esc(b.t)}</span>
-        <span class="vj-gc">${b.stages.length} stages</span>
-      </p>`:''}
-      <ol class="vj-jump">${b.stages.map((st,si)=>
-        `<li><button type="button" class="vj${st.c?' is-choke':''}${bi||si?'':' is-sel'}" data-jump="${sid(bi,si)}"${bi||si?'':' aria-current="step"'}`+
-        `${st.c?' title="Chokepoint stage — qualified in the stage itself"':''}>`+
-        `<span class="vj-n">${si+1}</span><b>${_esc(st.t)}</b>`+
-        `</button></li>`).join('')}</ol>
-    </div>`).join('');
+  /* The chains of a layer are separate subjects, so they are tabs: one chain
+     on screen at a time, all of them named at the top. */
+  const tabs=multi?`<div class="vc-tabs" role="tablist" aria-label="Chains in this layer">${branches.map((b,bi)=>
+    `<button type="button" role="tab" class="vc-tab" id="vc-${n}-${bi}-tab" aria-controls="vc-${n}-${bi}" aria-selected="${bi===0}"${bi?' tabindex="-1"':''}>`+
+    `${_esc(b.t)}<span class="vc-tab-n">${b.stages.length}</span></button>`).join('')}</div>`:'';
 
   const p=(typeof PROC!=='undefined')&&PROC[n];
   const proc = p ? `
@@ -411,20 +398,12 @@ function chainPane(n,col){
     </section>` : '';
 
   return `<p class="chain-lead">${d.lead}</p>
-    <section class="vc-index" id="vc-index-${n}" role="navigation" aria-label="Stages in this layer">
-      <p class="vc-index-h">How the layer breaks down</p>
-      <p class="vc-index-s">${multi
-        ? 'This layer runs '+branches.length+' chains in parallel, each read upstream to downstream. Select any stage to see who supplies it.'
-        : 'Upstream to downstream. Select any stage to see who supplies it.'}</p>
-      <div class="chain-key">
-        <span><i class="k-choke"></i>Chokepoint &mdash; open the stage for what is constrained, where, and for how long</span>
-        <span><i class="k-flow"></i>Principal dependency within a chain; chains run in parallel</span>
-        <span><i class="k-link"></i>Listed &mdash; opens on Stock Analysis</span>
-      </div>
-      ${index}
-    </section>
+    <div class="chain-key">
+      <span><i class="k-choke"></i>Chokepoint &mdash; open the stage for what is constrained, where, and for how long</span>
+      <span><i class="k-link"></i>Listed &mdash; opens on Stock Analysis</span>
+    </div>
+    ${tabs}
     ${body}
-    <p class="vc-top-wrap"><button type="button" class="vc-top">Back to the stage index &uarr;</button></p>
     ${proc}
     ${chainDiagrams(d,col)}
     <p class="tnote">Companies are named for structural completeness of the chain, not as recommendations, and several are private, Chinese-listed or embedded inside much larger groups. Position within a stage does not imply ranking. A company can appear in more than one stage, more than one chain or more than one layer &mdash; layers 4, 7 and 8 deliberately appear in both the data centre and the machine at the edge. Product and platform names resolve to the parent listing, so Google TPU opens Alphabet and NVIDIA Jetson opens NVIDIA. Entities without a ticker are private, state-held, generic categories, or not separately listed.</p>`;
@@ -1049,57 +1028,35 @@ function selectLayerMode(panel,mode,remember=true){
   fill();
 }
 
-/* Show one chain's stages and mark it in the index. */
-function showChain(pane, bi){
-  if(!pane) return;
-  pane.querySelectorAll('.chain-branch[data-branch]').forEach(sec=>
-    sec.classList.toggle('is-on', sec.dataset.branch===String(bi)));
-  pane.querySelectorAll('.vj-group[data-branch]').forEach(g=>{
-    const on=g.dataset.branch===String(bi);
-    g.classList.toggle('is-on', on);
+/* Value chain: chain tabs, and stage rows that open for detail. Delegated
+   from the document so it holds however the panes are built or rebuilt. */
+function showChainTab(tab){
+  const list=tab.closest('[role=tablist]');
+  list.querySelectorAll('[role=tab]').forEach(t=>{
+    const on=t===tab;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex=on?0:-1;
+    const panel=document.getElementById(t.getAttribute('aria-controls'));
+    if(panel) panel.hidden=!on;
   });
 }
-
-/* One stage open at a time, under the map. Where the page moves is the
-   caller's choice: see the click handler below. */
-function selectStage(pane, id){
-  const target=document.getElementById(id);
-  if(!pane||!target||!target.dataset.stage) return;
-  showChain(pane, target.dataset.stage.split('-')[0]);
-  pane.querySelectorAll('.chain-stage[data-stage]').forEach(li=>{ li.hidden=li!==target; });
-  pane.querySelectorAll('.vj[data-jump]').forEach(b=>{
-    const on=b.dataset.jump===id;
-    b.classList.toggle('is-sel', on);
-    if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
-  });
-}
-
-/* Stage jumps and back-to-index scroll their own pane rather than navigating.
-   They were anchor hashes, which the layer deep-link handler could not match
-   and so fell through to selecting the physical world. Delegated from the
-   document so it holds however the panes are built or rebuilt. */
 document.addEventListener('click',e=>{
-  const top=e.target.closest('.vc-top');
-  if(top){
-    /* to the map itself: on a phone the page scrolls, not the pane */
-    const idx=top.closest('[data-mode-pane]')?.querySelector('.vc-index');
-    if(idx) idx.scrollIntoView({block:'start'});
-    return;
-  }
-  const go=e.target.closest('.vj[data-jump], .cs-step[data-go]');
-  if(!go) return;
-  const id=go.dataset.jump||go.dataset.go;
-  selectStage(go.closest('[data-mode-pane]'), id);
-  /* A pick on the map keeps the map in view: the page moves only far enough to
-     show the stage's heading, never past the map. On a phone the map is a long
-     list, so the stage is brought to the top instead. "Previous" and "next" sit
-     at the foot of a stage, so the new one is shown from its top. */
-  const st=document.getElementById(id), head=st&&st.querySelector('.cs-head');
-  if(!st) return;
-  if(go.classList.contains('cs-step') || matchMedia('(max-width:640px)').matches)
-    st.scrollIntoView({block:'start'});
-  else if(head && head.getBoundingClientRect().bottom>innerHeight-24)
-    head.scrollIntoView({block:'end'});
+  const tab=e.target.closest('.vc-tab');
+  if(tab){ showChainTab(tab); return; }
+  const step=e.target.closest('.vs-step');
+  if(!step) return;
+  const det=document.getElementById(step.getAttribute('aria-controls'));
+  const open=step.getAttribute('aria-expanded')!=='true';
+  step.setAttribute('aria-expanded', String(open));
+  if(det) det.hidden=!open;
+});
+/* arrow keys move along the tabs, as a tab list is expected to behave */
+document.addEventListener('keydown',e=>{
+  const tab=e.target.closest&&e.target.closest('.vc-tab');
+  if(!tab||(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')) return;
+  const all=[...tab.parentElement.querySelectorAll('.vc-tab')];
+  const next=all[(all.indexOf(tab)+(e.key==='ArrowRight'?1:all.length-1))%all.length];
+  e.preventDefault(); next.focus(); showChainTab(next);
 });
 
 function sel(i,focus){
