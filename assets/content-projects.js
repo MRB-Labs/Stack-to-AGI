@@ -58,6 +58,20 @@ const CHAIN={};
 
 
 const TICK={
+ 'Databricks':[],
+ 'Scale AI':[],
+ 'Elastic':[["ESTC", "stocks/estc"]],
+ 'Reddit':[["RDDT", "stocks/rddt"]],
+ 'Thomson Reuters':[["TRI", "stocks/tri"]],
+ 'Pure Storage':[["PSTG", "stocks/pstg"]],
+ 'Confluent':[["CFLT", "stocks/cflt"]],
+ 'Corning':[["GLW", "stocks/glw"]],
+ 'Ciena':[["CIEN", "stocks/cien"]],
+ 'Arista':[["ANET", "stocks/anet"]],
+ 'Nokia':[["HEL:NOKIA", "quote/hel/nokia"]],
+ 'Ericsson':[["STO:ERIC-B", "quote/sto/eric-b"]],
+ 'Cloudflare':[["NET", "stocks/net"]],
+ 'Coherent':[["COHR", "stocks/cohr"]],
  'GE Vernova':[['GEV','stocks/gev']],
  'Siemens Energy':[['ETR:ENR','quote/etr/enr']],
  'Schneider Electric':[['EPA:SU','quote/epa/su']],
