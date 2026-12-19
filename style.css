@@ -2735,7 +2735,7 @@ footer{
 .cs-step[data-dir="next"]{margin-left:auto; text-align:right}
 .cs-step:hover{text-decoration:underline}
 .cs-step:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
-.chain-branch{margin-top:14px}
+.chain-branch{margin-top:14px; padding:0; border-bottom:0}   /* not the page's section spacing */
 @media (max-width:640px){
   .vc-index{padding:14px 12px}
   .vj-group{padding:11px 10px 12px}
@@ -2746,3 +2746,20 @@ footer{
   .cs-nav{flex-direction:column; gap:4px}
   .cs-step[data-dir="next"]{margin-left:0; text-align:left}
 }
+/* the map has to fit a screen with room for the open stage beneath it:
+   the number beside the name, not above it */
+@media (min-width:641px){
+  .vc-index{padding:16px 18px 14px}
+  .vc-index-s{margin:4px 0 8px}
+  .vc-index .chain-key{margin:0 0 10px}
+  .vj-group{padding:9px 12px 10px}
+  .vj-group+.vj-group{margin-top:8px}
+  .vj-gh{margin:0 0 7px}
+  .vj-jump{gap:6px 0}
+  .vj-jump li{flex:1 1 150px}
+  .vj-jump li:not(:last-child)::after{width:14px; margin:0 2px}
+  .vj{flex-direction:row; align-items:flex-start; gap:7px; padding:6px 8px}
+  .vj-n{width:17px; height:17px; font-size:10px; margin-top:-1px}
+  .vj b{font-size:11.5px; overflow-wrap:normal; hyphens:auto}
+}
+.cs-head{scroll-margin-bottom:24px}

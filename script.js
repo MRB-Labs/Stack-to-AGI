@@ -1060,9 +1060,8 @@ function showChain(pane, bi){
   });
 }
 
-/* One stage open at a time, under the map. The map stays where it is; the page
-   moves only if the opened stage starts out of sight (a "next" pressed at the
-   foot of a long stage, or a tap on a phone where the map fills the screen). */
+/* One stage open at a time, under the map. Where the page moves is the
+   caller's choice: see the click handler below. */
 function selectStage(pane, id){
   const target=document.getElementById(id);
   if(!pane||!target||!target.dataset.stage) return;
@@ -1073,8 +1072,6 @@ function selectStage(pane, id){
     b.classList.toggle('is-sel', on);
     if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
   });
-  const top=target.getBoundingClientRect().top;
-  if(top<0 || top>innerHeight*0.7) target.scrollIntoView({block:'start'});
 }
 
 /* Stage jumps and back-to-index scroll their own pane rather than navigating.
@@ -1090,7 +1087,19 @@ document.addEventListener('click',e=>{
     return;
   }
   const go=e.target.closest('.vj[data-jump], .cs-step[data-go]');
-  if(go) selectStage(go.closest('[data-mode-pane]'), go.dataset.jump||go.dataset.go);
+  if(!go) return;
+  const id=go.dataset.jump||go.dataset.go;
+  selectStage(go.closest('[data-mode-pane]'), id);
+  /* A pick on the map keeps the map in view: the page moves only far enough to
+     show the stage's heading, never past the map. On a phone the map is a long
+     list, so the stage is brought to the top instead. "Previous" and "next" sit
+     at the foot of a stage, so the new one is shown from its top. */
+  const st=document.getElementById(id), head=st&&st.querySelector('.cs-head');
+  if(!st) return;
+  if(go.classList.contains('cs-step') || matchMedia('(max-width:640px)').matches)
+    st.scrollIntoView({block:'start'});
+  else if(head && head.getBoundingClientRect().bottom>innerHeight-24)
+    head.scrollIntoView({block:'end'});
 });
 
 function sel(i,focus){
