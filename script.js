@@ -2002,6 +2002,31 @@ function lockPanelHeight(panel, states){
   lockPanelHeight(info,[REST,...Object.keys(LOOPWHY).map(k=>card(k))]);
 })();
 
+/* The data centre on the overview: the drawing from assets/iso.js and a list
+   of the ten layers beside it. Pointing at a layer in either lights its parts
+   and fades the rest; a click keeps it lit until the next click. */
+(function(){
+  const map=document.getElementById('dcmap'), leg=document.getElementById('dcleg');
+  if(!map||!leg||typeof ISO==='undefined'||!ISO.dc||typeof DCMAP==='undefined') return;
+  map.innerHTML=ISO.dc();
+  leg.innerHTML=TAXONOMY.map(t=>`<li><button type="button" class="dc-key" data-l="${t.n}" aria-pressed="false" style="--c:var(--l${t.n})">`+
+    `<span class="dc-n" aria-hidden="true">${t.n}</span><span class="dc-txt"><b>${_esc(t.name)}</b><span>${DCMAP[t.n]}</span></span></button></li>`).join('');
+  const svg=map.querySelector('svg'); let pinned='';
+  const light=n=>{
+    svg.classList.toggle('is-hl',!!n); leg.classList.toggle('is-hl',!!n);
+    svg.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l===n));
+    leg.querySelectorAll('.dc-key').forEach(b=>{const on=b.dataset.l===n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on&&n===pinned));});
+  };
+  const layerAt=e=>{const g=e.target.closest&&e.target.closest('[data-l]'); return g?g.dataset.l:'';};
+  [svg,leg].forEach(el=>{
+    el.addEventListener('mouseover',e=>{const n=layerAt(e); if(n) light(n);});
+    el.addEventListener('mouseleave',()=>light(pinned));
+    el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned);});
+  });
+  leg.addEventListener('focusin',e=>{const n=layerAt(e); if(n) light(n);});
+  leg.addEventListener('focusout',()=>light(pinned));
+})();
+
 /* When the photographic globe loads, retire the drawn one beneath it. If the
    file is missing the image never fires load and the vector globe stays. */
 (function(){

@@ -2844,6 +2844,21 @@ const CONC={
    what it actually means for an embodied system and what has to be true for
    the turn to complete.
    ══════════════════════════════════════════════════════════════════════════ */
+/* The data centre drawing on the overview: what each layer is, as it appears
+   on one campus. The drawing itself is geometry, in assets/iso.js. */
+const DCMAP={
+1:'Pylons and the substation bring the grid in, generators stand by, and UPS cabinets and batteries hold the load. The air handlers and the cooling plant carry the heat out.',
+2:'Copper cable, steel and refined metal, delivered to the yard before anything is built.',
+3:'The chips themselves: accelerators and stacked memory on every server board, made in fabs far from here.',
+4:'Rows of racks full of servers, memory and switches, where the computing is done.',
+5:'The building: the shell, the floor and the halls, and the operator that sells the capacity.',
+6:'Storage cabinets and databases holding the training data and everything the models read.',
+7:'The model, trained and served on the racks below it.',
+8:'The agents and applications people use, running on the model.',
+9:'Fibre from the tower and the dish, through a vault to the network racks, and on to every row.',
+10:'Robots in the aisle and at the dock, and a drone over the yard: the machines the loop is for.'
+};
+
 const LOOPWHY={
 observe:{t:'Observe',l:'Layer 10 · sensors',
   w:'Cameras, lidar, radar, force-torque sensors at the joints, encoders reporting where each limb actually is, and microphones. For an embodied system this is not data collection in the web sense — it is measurement of a physical state that nobody wrote down.',

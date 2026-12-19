@@ -17,6 +17,11 @@ step in `docs/RELEASE.md`.
 - The value chain's cover flow is replaced by a row of cards, one per chain,
   all on show. Pointing at or clicking one lights it, fades the others and
   shows that chain's stages and companies below.
+- A new overview section, "Inside a data centre", draws one campus cut open
+  with every layer in its own colour: the grid, generators and cooling plant,
+  the materials yard, the hall and its racks, storage, the network and its
+  fibre, robots at the dock, and the chips, model and agents lifted above.
+  Pointing at a layer in the drawing or the list lights it and fades the rest.
 - The loop on the overview is redrawn as four coloured stages in a row with a
   line running back from the last to the first; on a phone it is a column.
 
