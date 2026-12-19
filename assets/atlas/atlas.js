@@ -108,28 +108,6 @@
        </marker>`).join('');
     return `<defs>
       ${flows}
-      <clipPath id="atlasGlobeClip"><circle r="52"/></clipPath>
-      <radialGradient id="atlasHalo">
-        <stop offset="55%" stop-color="#3aa7ff" stop-opacity="0"/>
-        <stop offset="72%" stop-color="#3aa7ff" stop-opacity=".22"/>
-        <stop offset="100%" stop-color="#0a2b4d" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="atlasSea" cx="32%" cy="30%">
-        <stop offset="0%"   stop-color="#2e86c8"/>
-        <stop offset="55%"  stop-color="#14538c"/>
-        <stop offset="100%" stop-color="#062744"/>
-      </radialGradient>
-      <linearGradient id="atlasLand" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%"   stop-color="#5fbf7f"/>
-        <stop offset="100%" stop-color="#2f7d63"/>
-      </linearGradient>
-      <radialGradient id="atlasNight" cx="26%" cy="28%">
-        <stop offset="42%" stop-color="#000" stop-opacity="0"/>
-        <stop offset="100%" stop-color="#020a14" stop-opacity=".82"/>
-      </radialGradient>
-      <filter id="atlasSoft" x="-60%" y="-60%" width="220%" height="220%">
-        <feGaussianBlur stdDeviation="6"/>
-      </filter>
     </defs>`;
   }
 
@@ -172,8 +150,8 @@
         || {t: k, s: []};
   }
 
-  /* Region subtitles are set in small caps in a narrow column, so they are
-     broken to fit rather than left to overflow the region they name. */
+  /* Region subtitles sit in a narrow column, so they are broken to fit
+     rather than left to overflow the region they name. */
   function wrapSub(r) {
     const max = Math.max(12, Math.floor((r.w - 40) / 5.4));
     const out = [];
@@ -299,7 +277,7 @@
   const routeEls = [...host.querySelectorAll('.rt-g')];
   const allTargets = () => [...host.querySelectorAll('.nd')]
     .concat(worldEl ? [worldEl] : []);
-  let selected = null, searchSelection = [], activeFilter = 'all';
+  let selected = null, searchSelection = [], activeFilter = 'all', hideTimer = null;
 
   const touches = (r, id) => r.dataset.from === id || r.dataset.to === id ||
     (r.dataset.ends || '').split(' ').includes(id);
@@ -402,6 +380,7 @@
 
   /* ── the detail panel ──────────────────────────────────────────────────── */
   function select(id) {
+    clearTimeout(hideTimer);   // a close a moment ago must not empty this panel
     searchSelection = [];
     const el = allTargets().find(e => e.dataset.node === id);
     selected = id;
@@ -421,7 +400,8 @@
 
   function hidePanel() {
     panel.classList.remove('is-open');
-    setTimeout(() => { panel.hidden = true; panel.innerHTML = ''; }, 240);
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { panel.hidden = true; panel.innerHTML = ''; }, 240);
   }
 
   function closePanel(restoreFocus) {
@@ -591,7 +571,7 @@
   addEventListener('resize', () => apply(true));
 
   /* ── particles: one loop, only on lit routes, stopped when unseen ──────── */
-  let raf = null, lengths = new WeakMap();
+  let raf = null, lengths = new WeakMap(), onScreen = true;
   function runDots() {
     /* At rest the core sequence keeps moving, so the map reads as something
        running rather than something drawn. Point at anything and the particles
@@ -602,7 +582,7 @@
       : r.dataset.core === '1');
     routeEls.forEach(r => r.querySelector('.rt-dot').classList.remove('is-on'));
     if (raf) { cancelAnimationFrame(raf); raf = null; }
-    if (!lit.length || reduced.matches || document.hidden) return;
+    if (!lit.length || reduced.matches || document.hidden || !onScreen) return;
     lit.forEach(r => r.querySelector('.rt-dot').classList.add('is-on'));
     const t0 = performance.now();
     (function step(t) {
@@ -618,6 +598,8 @@
     })(t0);
   }
   document.addEventListener('visibilitychange', runDots);
+  /* and stop while the map is scrolled out of view, not only when the tab is */
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; runDots(); }).observe(stage);
   reduced.addEventListener('change', runDots);
 
   fitNodes();

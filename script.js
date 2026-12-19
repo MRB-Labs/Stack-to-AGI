@@ -794,7 +794,7 @@ document.addEventListener('click',e=>{
 });
 
 let ELDATA=null;
-fetch('assets/elements/elements.json').then(r=>r.ok?r.json():null).then(d=>{ELDATA=d;}).catch(()=>{});
+const ELREADY=fetch('assets/elements/elements.json').then(r=>r.ok?r.json():null).then(d=>{ELDATA=d;}).catch(()=>{});
 
 
 function materialPane(m,col){
@@ -1276,7 +1276,7 @@ buildProjectChapters(document.getElementById('pj-hu'),'hu');
 function fill(){
   document.querySelectorAll('.fl').forEach(f=>{
     const p=f.closest('.panel');
-    if(p&&p.hidden) return;
+    if(f.style.width||(p&&p.hidden)) return;      // already filled, or not shown
     if(f.getBoundingClientRect().top<window.innerHeight+250) f.style.width=f.dataset.w+'%';
   });
 }
@@ -2071,8 +2071,7 @@ function lockPanelHeight(panel, states){
       const e=ELDATA[n.dataset.elname]; if(e) n.textContent=e.name;
     });
   };
-  const t=setInterval(()=>{ if(ELDATA){ label(); clearInterval(t); } },120);
-  setTimeout(()=>clearInterval(t),8000);
+  ELREADY.then(label);
 })();
 
 /* ══════════════════════════════════════════════════════════════════════════

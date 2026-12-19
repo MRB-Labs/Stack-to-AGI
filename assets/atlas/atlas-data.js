@@ -8,7 +8,6 @@
    ══════════════════════════════════════════════════════════════════════════ */
 
 const AtlasData = (() => {
-  const have = n => typeof window[n] !== 'undefined' ? window[n] : undefined;
   const LAYERS_T = () => (typeof LAYERS !== 'undefined' ? LAYERS : []);
   const layerOf = n => LAYERS_T().find(L => L.n === n) || null;
   const atlasGlyphs = {
@@ -45,8 +44,6 @@ const AtlasData = (() => {
       title: c ? c.t : (L ? L.t : ''),
       lines: c ? c.s : [],
       icon: atlasIcon(node.icon || (atlasGlyphs[node.id] ? node.id : node.layer), 'nd-icon', node.layer),
-      moat: L ? L.moat : undefined,
-      mark: L ? L.mk : undefined,
     };
   }
 
@@ -62,7 +59,6 @@ const AtlasData = (() => {
       n: L.n,
       title: L.t,
       moat: L.moat,
-      mark: L.mk,
       role: L.lede,
       choke: L.choke,
       /* the first fact is the layer's headline number: [value, what, as-of, source] */
@@ -120,10 +116,6 @@ const AtlasData = (() => {
             .filter(r => r[0]).map(r => [r[0], '', primary[k].layer]);
         });
 
-    const atlasSearchLayerOverrides = {
-      'tesla|tsla': [1, 10],
-    };
-
     const grouped = new Map();
     rows.forEach(([name, ticker, layer]) => {
       const node = primary[layer];
@@ -137,16 +129,11 @@ const AtlasData = (() => {
       if (!rec.layers.includes(layer)) rec.layers.push(layer);
     });
     return [...grouped.values()].map(rec => {
-      const override = atlasSearchLayerOverrides[`${rec.label.toLowerCase()}|${rec.ticker.toLowerCase()}`];
-      if (override) {
-        rec.layers = override.filter(layer => primary[layer]);
-        rec.nodes = rec.layers.map(layer => primary[layer].id);
-      }
       rec.layers.sort((a, b) => a - b);
       rec.hint = rec.layers.map(layer => title[layer]).filter(Boolean).join(' · ');
       return rec;
     });
   }
 
-  return {card, detail, worldDetail, searchIndex, layerOf, ready: () => LAYERS_T().length > 0, have};
+  return {card, detail, worldDetail, searchIndex, layerOf, ready: () => LAYERS_T().length > 0};
 })();

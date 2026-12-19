@@ -7,8 +7,8 @@ still in use:
 
 - the card titles and descriptor lines, now in `ATLAS_CARDS` in
   `assets/content.js`;
-- the continent and cloud paths, now in `assets/atlas/atlas-earth.js`, which
-  draw both the planet and the faint world behind the stack;
+- the continent and cloud paths, which drew a vector planet until the map
+  switched to `earth.webp`; they were removed on 2026-12-19 as unused;
 - `MAINTAINING-THE-SCHEMATIC.md`, whose rules on grids, arrow attachment,
   bridging and flow families shaped the atlas layout.
 

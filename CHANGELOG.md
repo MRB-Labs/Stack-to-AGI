@@ -20,6 +20,8 @@ step in `docs/RELEASE.md`.
   end. The data centre and the machine at the edge are enclosures: pointing at
   one lights everything inside it.
 - Search the map by company name or ticker.
+- Clicking a second box straight after closing a panel no longer leaves the
+  panel blank, and the map's moving dots rest while it is scrolled out of view.
 - Filter by flow — energy, materials, compute, data, intelligence, control.
   Each filter is a switch: click it again to see the whole map.
 - An arrow takes the colour of the layer it leaves; its dash pattern says what
