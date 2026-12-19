@@ -37,6 +37,13 @@ GENERIC = {
  'Utilities','Transformer makers','Turbine OEMs','Wafer makers','Magnet motor makers',
  'China separation capacity',
 }
+# Descriptions of a group rather than a company's name, such as "Regional
+# wet-bench specialists" or "Molex peers". Not a case rule: nVent, onsemi and
+# xAI are companies that start lower-case.
+GENERIC_RE = re.compile(r'\b(peers|partners|specialists?|vendors|suppliers|providers|operators|'
+                        r'organisations|integrators|ecosystem|structures|capacity|projects|producers|'
+                        r'developers|startups|houses|owners|business units|platform services|'
+                        r'internal services)\b')
 
 # Ticker suffix -> (country, stockanalysis exchange segment). Only the suffixes
 # the database actually uses; anything else is left without a quote link rather
@@ -127,7 +134,7 @@ def main():
         target = STAGE_MAP[key]
         if not target: continue
         for name, tick, status in found:
-            if name in GENERIC: continue
+            if name in GENERIC or GENERIC_RE.search(name): continue
             rec = entities.setdefault(name, {'name':name,'ticker':tick,'status':status})
             if tick and not rec['ticker']: rec['ticker'] = tick
             market.setdefault(target, []).append(name)

@@ -153,6 +153,13 @@ const CALIAS={"ASE": "ASE Technology", "Anthropic": "Anthropic (private)", "Aris
 
 /* CALIAS maps a chain name to the name the share table uses. The companies
    table starts from the other end, so it needs the reverse to find a logo. */
+/* The same company under the chain's name and the database's name. Used only
+   to keep a stage's "+N more" from counting a company the row already shows. */
+const SAME_CO={"NextEra": "NextEra Energy", "Mitsubishi Heavy": "Mitsubishi Heavy Industries", "Hemlock": "Hemlock Semiconductor", "OCI": "OCI Holdings", "JL MAG": "JL MAG Rare-Earth", "Shin-Etsu": "Shin-Etsu Chemical", "POSCO": "POSCO Holdings", "Siemens EDA": "Siemens", "Intel Foundry": "Intel", "Samsung Foundry": "Samsung Electronics", "Samsung": "Samsung Electronics", "Kioxia": "Kioxia Holdings", "SK hynix": "SK hynix/Solidigm", "Credo": "Credo Technology", "Quanta": "Quanta Computer", "Dell": "Dell Technologies", "Supermicro": "Super Micro Computer", "DPR": "DPR Construction", "Surge": "Surge AI", "Alibaba Qwen": "Alibaba", "Mistral": "Mistral AI", "Fireworks": "Fireworks AI", "Together": "Together AI", "Palo Alto Networks": "Palo Alto", "Lumen": "Lumen Technologies", "ATI Industrial": "ATI Industrial Automation", "Agility": "Agility Robotics", "Figure": "Figure AI", "UBTech": "UBTECH Robotics", "Jacobs Solutions": "Jacobs", "Trane Technologies": "Trane", "CoolIT Systems": "CoolIT", "STMicroelectronics": "STMicro", "Foxconn": "Hon Hai/Foxconn", "InnoLight": "Innolight", "Carl Zeiss SMT": "Zeiss SMT", "Hitachi High-Tech": "Hitachi", "Robert Bosch": "Bosch"};
+/* follow both tables to the end: Meta MTIA → Meta → Meta Platforms */
+const coKey=x=>{for(let i=0;i<4;i++){const y=SAME_CO[x]||CALIAS[x]; if(!y||y===x) break; x=y;} return x;};
+const sameCo=named=>{const k=new Set(named.map(coKey)); return x=>k.has(coKey(x));};
+
 const RALIAS=(()=>{const o={};Object.keys(CALIAS).forEach(k=>{const v=CALIAS[k];if(!o[v])o[v]=k;});return o;})();
 const logoFor=(name,cls)=>logoMark(name,cls)||logoMark(CALIAS[name]||'',cls)||logoMark(RALIAS[name]||'',cls)||'';
 
@@ -308,8 +315,8 @@ function chainDiagrams(d,col){
    coverage. Both are useful; conflating them would lose the distinction. */
 function marketRow(key, named){
   const all=(typeof MARKET_MAP!=='undefined'&&MARKET_MAP[key])||[];
-  const have=new Set(named||[]);
-  const rest=all.filter(x=>!have.has(x));
+  const have=sameCo(named||[]);
+  const rest=all.filter(x=>!have(x));
   if(!rest.length) return '';
   return `<details class="mkt">
     <summary><span class="mkt-n">${rest.length}</span> more companies mapped to this stage</summary>
@@ -362,8 +369,8 @@ function chainPane(n,col){
   /* The wider market map's count for a stage, shown as "+N more" in its row;
      the list itself is in the stage's detail, built by marketRow. */
   const moreN=(key,named)=>{
-    const all=(typeof MARKET_MAP!=='undefined'&&MARKET_MAP[key])||[], have=new Set(named);
-    return all.filter(x=>!have.has(x)).length;
+    const all=(typeof MARKET_MAP!=='undefined'&&MARKET_MAP[key])||[], have=sameCo(named);
+    return all.filter(x=>!have(x)).length;
   };
 
   /* A chain is read like an album's track list: one row per stage, numbered

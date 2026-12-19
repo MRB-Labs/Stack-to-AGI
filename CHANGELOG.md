@@ -33,6 +33,11 @@ step in `docs/RELEASE.md`.
   7 AI models and inference, 8 Agentic software and applications, and
   9 Connectivity and communications. They were 7, 8, 9 and 6.
 - The measurement framework in each layer description is clarified.
+- Company lists checked against the industry leaders. The value chain names
+  missing leaders at 26 stages and corrects several misplaced ones (chip test,
+  metrology, data centre design, subsea cable), and the investor page adds
+  nineteen top companies across the ten layers. A stage's "+N more" no longer
+  counts a company its row already shows, or a description of a group.
 - The value chain tab reads like a music library: the chains of a layer are a
   cover flow, and the one in front lists its stages as numbered rows with
   every company in the row. Open a row for what the stage does, its

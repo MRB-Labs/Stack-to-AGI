@@ -65,13 +65,11 @@ Arnold Magnetic Technologies,Private/other,,,
 Arrow Electronics,Public,ARW,United States,stocks/arw
 Arthur AI,Private/other,,,
 Arup,Private/other,,,
-Arup peers,Public,,,
 Ascend Elements,Private/other,,,
 ASE Technology,Public,ASX,United States,stocks/asx
 ASM International,Public,ASM.AS,Netherlands,quote/ams/asm
 ASML,Public,ASML,United States,stocks/asml
 ASMPT,Public,0522.HK,Hong Kong,quote/hkg/0522
-"Associated publishers, archives and specialist datasets",Private/other,,,
 AST SpaceMobile,Public,ASTS,United States,stocks/asts
 Astera Labs,Public,ALAB,United States,stocks/alab
 ATI,Public,ATI,United States,stocks/ati
@@ -80,7 +78,6 @@ Atlan,Private/other,,,
 Atlassian,Public,TEAM,United States,stocks/team
 Aurora Innovation,Public,AUR,United States,stocks/aur
 Aurubis,Public,NDA.DE,Germany,quote/etr/nda
-AutoGen ecosystem,Private/other,,,
 Automation Anywhere,Private/other,,,
 AutoStore,Public,AUTO.OL,Norway,quote/osl/auto
 Avnet,Public,AVT,United States,stocks/avt
@@ -136,7 +133,6 @@ Celonis,Private/other,,,
 Centrus Energy,Public,LEU,United States,stocks/leu
 Century Aluminum,Public,CENX,United States,stocks/cenx
 Cerebras,Private/other,,,
-Cerebras peers,Public,,,
 Chalco,Public,2600.HK,Hong Kong,quote/hkg/2600
 Check Point,Public,CHKP,United States,stocks/chkp
 China Northern Rare Earth,Public,600111.SS,China,quote/sha/600111
@@ -148,7 +144,6 @@ Cirba Solutions,Private/other,,,
 Cisco,Public,CSCO,United States,stocks/csco
 Claroty,Private/other,,,
 Cleveland-Cliffs,Public,CLF,United States,stocks/clf
-Cloud-provider internal services,Private/other,,,
 Cloudflare,Public,NET,United States,stocks/net
 CMOC,Public,3993.HK,Hong Kong,quote/hkg/3993
 Cockroach Labs,Private/other,,,
@@ -159,7 +154,6 @@ Cognex,Public,CGNX,United States,stocks/cgnx
 Cognition,Private/other,,,
 Cohere,Private/other,,,
 Coherent,Public,COHR,United States,stocks/cohr
-Coherent/optics internal silicon and specialist startups,Private/other,,,
 Cohu,Public,COHU,United States,stocks/cohu
 Collibra,Private/other,,,
 Colt,Private/other,,,
@@ -170,13 +164,11 @@ Commonwealth Fusion Systems,Private/other,,,
 CommScope,Public,COMM,United States,stocks/comm
 Compass Datacenters,Private/other,,,
 Confluent,Private/other,,,
-consortium cable owners,Private/other,,,
 Constellation Energy,Public,CEG,United States,stocks/ceg
 CoolIT,Private/other,,,
 CoolIT Systems,Private/other,,,
 CoorsTek,Private/other,,,
 CoreWeave,Public,CRWV,United States,stocks/crwv
-CoreWeave platform services,Private/other,,,
 Corgan,Private/other,,,
 Cornelis Networks,Private/other,,,
 Corning,Public,GLW,United States,stocks/glw
@@ -191,7 +183,6 @@ Crusoe,Private/other,,,
 Cummins,Public,CMI,United States,stocks/cmi
 Cupertino Electric,Private/other,,,
 Cushman & Wakefield,Public,CWK,United States,stocks/cwk
-CxA specialists,Private/other,,,
 CXMT,Private/other,,,
 CyberArk,Public,CYBR,United States,stocks/cybr
 Cyera,Private/other,,,
@@ -204,7 +195,6 @@ Daqo New Energy,Public,DQ,United States,stocks/dq
 Dassault Systèmes,Public,DSY.PA,France,quote/epa/dsy
 data.world,Private/other,,,
 Databricks,Private/other,,,
-Databricks peers,Public,,,
 Databricks/Mosaic AI,Private/other,,,
 Datadog,Public,DDOG,United States,stocks/ddog
 DB HiTek,Public,000990.KS,South Korea,quote/krx/000990
@@ -222,7 +212,6 @@ DISCO,Public,6146.T,Japan,quote/tyo/6146
 DJI,Private/other,,,
 DocuSign,Public,DOCU,United States,stocks/docu
 Dominion Energy,Public,D,United States,stocks/d
-Doosan Fuel Cell system partners,Private/other,,,
 DPR Construction,Private/other,,,
 Dragos,Private/other,,,
 DriveNets,Private/other,,,
@@ -316,7 +305,6 @@ Glencore,Public,GLEN.L,United Kingdom,quote/lon/glen
 GlobalFoundries,Public,GFS,United States,stocks/gfs
 Globalstar,Public,GSAT,United States,stocks/gsat
 GlobalWafers,Public,6488.TWO,Taiwan,quote/tpe/6488
-government-backed separation projects,Private/other,,,
 Graphcore,Private/other,,,
 GRC,Private/other,,,
 Green Revolution Cooling,Private/other,,,
@@ -357,7 +345,6 @@ Huawei,Private/other,,,
 Huawei Ascend,Private/other,,,
 Huawei Cloud,Private/other,,,
 Huawei Digital Power,Private/other,,,
-Huawei-related peers,Public,,,
 Huayou Cobalt,Public,603799.SS,China,quote/sha/603799
 Hubbell,Public,HUBB,United States,stocks/hubb
 Hugging Face,Private/other,,,
@@ -384,7 +371,6 @@ Intrinsic,Private/other,,,
 Intuit,Public,INTU,United States,stocks/intu
 Invenergy,Private/other,,,
 Inventec,Public,2356.TW,Taiwan,quote/tpe/2356
-Ioneer project partners and emerging developers,Private/other,,,
 IREN,Public,IREN,United States,stocks/iren
 Iridium,Public,IRDM,United States,stocks/irdm
 Iron Mountain,Public,IRM,United States,stocks/irm
@@ -400,8 +386,6 @@ JLL,Public,JLL,United States,stocks/jll
 Joby Aviation,Public,JOBY,United States,stocks/joby
 Johnson Controls,Public,JCI,United States,stocks/jci
 JSR,Private/other,,,
-Juniper,Private/other,,,
-Juniper Networks,Private/other,,,
 Kawasaki Heavy,Public,7012.T,Japan,quote/tyo/7012
 Kazatomprom,Public,KAP.L,United Kingdom,quote/lon/kap
 Keppel DC REIT,Public,AJBU.SI,Singapore,quote/sgx/ajbu
@@ -454,7 +438,6 @@ Macnica Holdings,Public,3132.T,Japan,quote/tyo/3132
 MACOM,Public,MTSI,United States,stocks/mtsi
 Magic,Private/other,,,
 Make,Private/other,,,
-Manufacturer-direct and specialist distributors,Private/other,,,
 Martian,Private/other,,,
 Marvell,Public,MRVL,United States,stocks/mrvl
 MasTec,Public,MTZ,United States,stocks/mtz
@@ -479,7 +462,6 @@ Modal,Private/other,,,
 Modine,Public,MOD,United States,stocks/mod
 Modular,Private/other,,,
 Molex,Private/other,,,
-Molex peers,Public,,,
 MongoDB,Public,MDB,United States,stocks/mdb
 Monte Carlo,Private/other,,,
 Moog,Public,MOG-A,United States,stocks/mog-a
@@ -546,7 +528,6 @@ Orano,Private/other,,,
 Orbbec,Private/other,,,
 Orca Security,Private/other,,,
 Ouster,Public,OUST,United States,stocks/oust
-Packaging partners,Private/other,,,
 PAL Robotics,Private/other,,,
 Palantir,Public,PLTR,United States,stocks/pltr
 Palo Alto,Public,PANW,United States,stocks/panw
@@ -576,7 +557,6 @@ Powertech Technology,Public,6239.TW,Taiwan,quote/tpe/6239
 Powin,Private/other,,,
 Prefect,Private/other,,,
 Privacera,Private/other,,,
-Private regional CDN providers,Private/other,,,
 Prolec GE,Private/other,,,
 Prologis  where relevant,Public,PLD,United States,stocks/pld
 ProLogium,Private/other,,,
@@ -587,7 +567,6 @@ Protect AI assets within Palo Alto,Private/other,,,
 Proterial,Public,5486.T,Japan,quote/tyo/5486
 Prysmian,Public,PRY.MI,Italy,quote/bit/pry
 PSEG,Public,PEG,United States,stocks/peg
-PSMC and regional foundry capacity,Private/other,,,
 PTC,Public,PTC,United States,stocks/ptc
 Pure Storage,Public,PSTG,United States,stocks/pstg
 Qatar Solar Technologies,Private/other,,,
@@ -605,9 +584,6 @@ Reddit,Public,RDDT,United States,stocks/rddt
 Redis,Private/other,,,
 Redpanda,Private/other,,,
 Redwood Materials,Private/other,,,
-Redwood peers,Public,,,
-Regional specialty-gas suppliers,Private/other,,,
-Regional wet-bench specialists,Private/other,,,
 Reka AI,Private/other,,,
 Related Digital,Private/other,,,
 RELX,Public,RELX,United States,stocks/relx
@@ -651,14 +627,12 @@ SCREEN Holdings,Public,7735.T,Japan,quote/tyo/7735
 Seagate,Public,STX,United States,stocks/stx
 Seegrid,Private/other,,,
 SEER Robotics,Public,6106.HK,Hong Kong,quote/hkg/6106
-Selected specialist metrology vendors,Private/other,,,
 Semtech,Public,SMTC,United States,stocks/smtc
 Sensata,Public,ST,United States,stocks/st
 ServiceNow,Public,NOW,United States,stocks/now
 SES,Public,SESG.PA,France,quote/epa/sesg
 SGB-SMIT,Private/other,,,
 SGS,Public,SGSN.SW,Switzerland,quote/swx/sgsn
-Shenghe Resources partners,Private/other,,,
 Shield AI,Private/other,,,
 Shin-Etsu Chemical,Public,4063.T,Japan,quote/tyo/4063
 Shutterstock,Public,SSTK,United States,stocks/sstk
@@ -668,7 +642,6 @@ Siemens EDA,Private/other,,,
 Siemens Energy,Public,ENR.DE,Germany,quote/etr/enr
 Sierra,Private/other,,,
 SiFive,Private/other,,,
-Siliconware within ASE and specialist packaging houses,Private/other,,,
 Siltronic,Public,WAF.DE,Germany,quote/etr/waf
 SiMa.ai,Private/other,,,
 Sinequa,Private/other,,,
@@ -698,16 +671,10 @@ Southern Company,Public,SO,United States,stocks/so
 Southern Copper,Public,SCCO,United States,stocks/scco
 Southwire,Private/other,,,
 SpaceX/Starlink,Private/other,,,
-Specialist critical-facility operators,Private/other,,,
-Specialist gearbox and precision-mechanics suppliers,Private/other,,,
-Specialist integrators,Private/other,,,
-Specialist probe/test-interface vendors,Private/other,,,
 SPIFFE/SPIRE,Private/other,,,
-SPIFFE/SPIRE ecosystem,Private/other,,,
 SQM,Public,SQM,United States,stocks/sqm
 Stability AI,Private/other,,,
 STACK Infrastructure,Private/other,,,
-State mining enterprises and regional producers,Private/other,,,
 Steel Dynamics,Public,STLD,United States,stocks/stld
 Sterling Infrastructure,Public,STRL,United States,stocks/strl
 STMicro,Public,STM,United States,stocks/stm
@@ -728,7 +695,6 @@ Swissgrid,Private/other,,,
 Symbotic,Public,SYM,United States,stocks/sym
 Synopsys,Public,SNPS,United States,stocks/snps
 Synthesis AI,Private/other,,,
-system integrators,Private/other,,,
 Taiyo Nippon Sanso via Nippon Sanso,Public,4091.T,Japan,quote/tyo/4091
 Talen Energy,Public,TLN,United States,stocks/tln
 Tata Communications,Public,TATACOMM.NS,India,quote/nse/tatacomm
@@ -750,7 +716,6 @@ Texas Instruments,Public,TXN,United States,stocks/txn
 Thales,Public,HO.PA,France,quote/epa/ho
 THK,Public,6481.T,Japan,quote/tyo/6481
 Thomson Reuters,Public,TRI,United States,stocks/tri
-thyssenkrupp Electrical Steel business units,Private/other,,,
 Tianqi Lithium,Public,9696.HK,Hong Kong,quote/hkg/9696
 Timken,Public,TKR,United States,stocks/tkr
 Together AI,Private/other,,,
@@ -760,7 +725,6 @@ Toloka,Private/other,,,
 Tongfu Microelectronics,Public,002156.SZ,China,quote/she/002156
 Tongwei,Public,600438.SS,China,quote/sha/600438
 TOPPAN Holdings,Public,7911.T,Japan,quote/tyo/7911
-Toppan Photomask/JV structures,Private/other,,,
 Tower Semiconductor,Public,TSEM,United States,stocks/tsem
 Tract,Private/other,,,
 Trane,Public,TT,United States,stocks/tt
@@ -770,7 +734,6 @@ Trina Solar,Public,688599.SS,China,quote/sha/688599
 Tsingshan Holding,Private/other,,,
 TSMC,Public,TSM,United States,stocks/tsm
 Turner,Public,ACS.MC,Spain,quote/bme/acs
-TÜV-related organisations,Public,,,
 UBTECH Robotics,Public,9880.HK,Hong Kong,quote/hkg/9880
 UiPath,Public,PATH,United States,stocks/path
 UMC,Public,UMC,United States,stocks/umc
@@ -836,7 +799,6 @@ Zipline,Private/other,,,
 Zoom,Public,ZM,United States,stocks/zm
 Zoox,Private/other,,,
 Zscaler,Public,ZS,United States,stocks/zs
-ZT Systems assets within AMD/Sanmina structures,Private/other,,,
 ZTE,Public,0763.HK,Hong Kong,quote/hkg/0763
 ZTT,Public,600522.SS,China,quote/sha/600522
 Ørsted,Public,ORSTED.CO,Denmark,quote/cph/orsted
