@@ -14,6 +14,9 @@ step in `docs/RELEASE.md`.
 - Each layer's "What this layer is" box carries an isometric line drawing of
   the layer in its own colour, and every chain in the value chain cover flow
   has a small one of its own. They are drawn in code, not images.
+- The value chain's cover flow is replaced by a row of cards, one per chain,
+  all on show. Pointing at or clicking one lights it, fades the others and
+  shows that chain's stages and companies below.
 - The loop on the overview is redrawn as four coloured stages in a row with a
   line running back from the last to the first; on a phone it is a column.
 

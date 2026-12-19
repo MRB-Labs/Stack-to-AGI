@@ -2677,39 +2677,24 @@ footer{
   #main :is(ul,ol):has(> li.vrow){gap:6px}
 }
 
-/* ── Value chain: a cover flow of chains, a track list of stages ────────── */
-/* The flow is a dark stage in both themes, as a record shelf would be. */
-.vc-flow{position:relative; height:296px; margin:6px 0 16px; border-radius:12px; overflow:hidden;
-  background:#0d0e10; perspective:900px; touch-action:pan-y; user-select:none}
-.vc-covers{position:absolute; inset:0}
-.vc-cover{position:absolute; left:50%; top:24px; width:180px; height:180px; margin-left:-90px; padding:0;
-  border:0; background:none; cursor:pointer; border-radius:6px;
-  transform:translateX(var(--x)) translateZ(var(--z)) rotateY(var(--r));
-  transition:transform .45s var(--ease, cubic-bezier(.2,.7,.2,1));
-  -webkit-box-reflect:below 4px linear-gradient(transparent 64%, rgba(255,255,255,.16))}
-.vc-cover:focus-visible{outline:2px solid #fff; outline-offset:3px}
-.vcv-art{position:absolute; inset:0; border-radius:6px; padding:11px 12px; text-align:left;
-  display:flex; flex-direction:column; justify-content:space-between; gap:6px; color:#fff;
-  background:linear-gradient(160deg, color-mix(in srgb, var(--lc) calc(50% - var(--sh)*7%), #0b0b0c),
-    color-mix(in srgb, var(--lc) 14%, #0b0b0c));
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14), 0 10px 24px rgba(0,0,0,.45)}
-.vcv-k{font:500 10px var(--f-mono); color:rgba(255,255,255,.78)}
-.vcv-t{font:500 14px/1.2 var(--f); overflow-wrap:break-word; hyphens:auto}
-.vcv-dots{display:flex; gap:3px}
-.vcv-dots i{flex:1; height:4px; border-radius:2px; background:rgba(255,255,255,.5)}
-.vcv-dots i.c{background:#f6b545}
-.vc-cover:not([aria-selected="true"]) .vcv-art::after{content:""; position:absolute; inset:0;
-  border-radius:6px; background:rgba(0,0,0,.35)}
-.vc-arrow{position:absolute; top:100px; width:30px; height:30px; border-radius:50%; border:0; z-index:20;
-  background:rgba(255,255,255,.1); color:#e6e6e6; font-size:18px; line-height:1; cursor:pointer}
-.vc-arrow:hover{background:rgba(255,255,255,.18)}
-.vc-arrow:focus-visible{outline:2px solid #fff; outline-offset:2px}
-.vc-arrow[data-dir="-1"]{left:10px}
-.vc-arrow[data-dir="1"]{right:10px}
-.vc-cap{position:absolute; left:0; right:0; bottom:14px; margin:0; text-align:center; color:#ececec}
-.vc-cap b{display:block; font:500 14px var(--f)}
-.vc-cap span{font:400 12px var(--f-mono); color:#a7a9ad}
-@media (prefers-reduced-motion:reduce){ .vc-cover{transition:none} }
+/* ── Value chain: every chain as a card, a track list of stages ────────── */
+/* All of a layer's chains stay on show. The one picked carries the layer's
+   colour; the others fade back until pointed at. */
+.vc-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:6px 0 18px}
+.vc-card{display:flex; flex-direction:column; gap:6px; min-width:0; padding:12px 14px 14px; text-align:left;
+  font:inherit; color:var(--ink); cursor:pointer; border:1px solid var(--line); border-radius:12px;
+  background:var(--surface); opacity:.5;
+  transition:opacity .16s var(--ease), border-color .16s var(--ease), background-color .16s var(--ease)}
+.vc-card:hover{opacity:.85}
+.vc-card[aria-selected="true"]{opacity:1; border-color:var(--lc);
+  background:color-mix(in srgb, var(--lc) 7%, var(--surface)); box-shadow:inset 0 3px 0 var(--lc)}
+.vc-card:focus-visible{outline:2px solid var(--accent); outline-offset:2px; opacity:1}
+.vcv-t{font:600 14.5px/1.25 var(--f); overflow-wrap:break-word}
+.vcv-m{font:400 11.5px var(--f-mono); color:var(--muted)}
+.vcv-dots{display:flex; gap:3px; margin-top:4px}
+.vcv-dots i{flex:1; height:4px; border-radius:2px; background:color-mix(in srgb, var(--muted) 45%, transparent)}
+.vcv-dots i.c{background:var(--amber)}
+@media (prefers-reduced-motion:reduce){ .vc-card{transition:none} }
 
 /* not the page's section spacing, and the hidden attribute has to win */
 .chain-branch{margin:0; padding:0; border:0}
@@ -2743,9 +2728,9 @@ footer{
 .vt-more{font:400 11.5px var(--f-mono); color:var(--muted); padding:0 4px}
 .vt-det>td{padding:6px 16px 16px 60px; background:var(--accent-soft); border-bottom:1px solid var(--line)}
 @media (max-width:640px){
-  .vc-flow{height:262px}
-  .vc-cover{width:150px; height:150px; margin-left:-75px; top:20px}
-  .vc-arrow{top:80px}
+  .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
+  .vc-card{padding:10px 10px 12px}
+  .vcv-ico{height:72px}
   .vt,.vt tbody,.vt tr,.vt td{display:block}
   .vt thead{display:none}
   .vt-row{display:grid!important; grid-template-columns:34px minmax(0,1fr); padding:10px 12px 10px 0}
@@ -2779,6 +2764,5 @@ footer{
   .tab-iso{order:-1; max-width:300px; margin:0 auto}
 }
 /* on a cover the drawing sits on the dark art, lit in a paler tint */
-.vcv-ico{flex:1; position:relative; min-height:0; margin:4px 0 6px}
-.vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:color-mix(in srgb, var(--lc) 55%, #fff); --iso-bg:#121214}
-.vcv-ico .iso .w,.vcv-ico .iso .d{stroke:#9a9ca1}
+.vcv-ico{position:relative; height:92px; margin-bottom:4px}
+.vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:var(--lc)}

@@ -348,14 +348,9 @@ function chokeQual(cq){
   </details>`;
 }
 
-/* Where a cover sits in the flow: k places from the one in front. */
-function coverPos(i,front){
-  const k=i-front, a=Math.abs(k), sgn=Math.sign(k);
-  return `--x:${k*84+sgn*64}px;--r:${-sgn*58}deg;--z:${a?0:50}px;z-index:${10-a}`;
-}
 function coverCap(b){
   const cos=new Set(b.stages.flatMap(st=>st.n)).size;
-  return `<b>${_esc(b.t)}</b><span>${b.stages.length} steps &middot; ${cos} companies named</span>`;
+  return `${b.stages.length} steps &middot; ${cos} companies named`;
 }
 
 function chainPane(n,col){
@@ -401,19 +396,15 @@ function chainPane(n,col){
       </table>
     </section>`;}).join('');
 
-  /* The chains of a layer are its albums: a cover flow, one chain in front.
-     Each cover is drawn from the layer's colour and the chain's own steps,
-     one dash per stage with chokepoints marked, never from a picture. */
-  const covers=multi?`<div class="vc-flow" style="--lc:${col}">
-    <div class="vc-covers" role="tablist" aria-label="Chains in this layer">${branches.map((b,bi)=>
-      `<button type="button" role="tab" class="vc-tab vc-cover" id="vc-${n}-${bi}-tab" aria-controls="vc-${n}-${bi}" aria-selected="${bi===0}"${bi?' tabindex="-1"':''} style="${coverPos(bi,0)}">`+
-      `<span class="vcv-art" style="--sh:${bi}"><span class="vcv-k">Layer ${n} &middot; ${bi+1} of ${branches.length}</span>`+
-      `<span class="vcv-ico">${(typeof ISO!=='undefined')?ISO.sub(n,bi):''}</span>`+
+  /* The chains of a layer, all on show as cards: the one picked is lit, the
+     rest fade back, and the stages below are that chain's. Each card is drawn
+     from the layer's colour, with one dash per stage and chokepoints marked. */
+  const covers=multi?`<div class="vc-grid" role="tablist" aria-label="Chains in this layer" style="--lc:${col}">${branches.map((b,bi)=>
+      `<button type="button" role="tab" class="vc-tab vc-card" id="vc-${n}-${bi}-tab" aria-controls="vc-${n}-${bi}" aria-selected="${bi===0}"${bi?' tabindex="-1"':''}>`+
+      `<span class="vcv-ico" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.sub(n,bi):''}</span>`+
       `<span class="vcv-t">${_esc(b.t)}</span>`+
-      `<span class="vcv-dots" aria-hidden="true">${b.stages.map(st=>`<i${st.c?' class="c"':''}></i>`).join('')}</span></span></button>`).join('')}</div>
-    <button type="button" class="vc-arrow" data-dir="-1" aria-label="Previous chain">&lsaquo;</button>
-    <button type="button" class="vc-arrow" data-dir="1" aria-label="Next chain">&rsaquo;</button>
-    <p class="vc-cap" aria-live="polite">${coverCap(branches[0])}</p>
+      `<span class="vcv-m">${coverCap(b)}</span>`+
+      `<span class="vcv-dots" aria-hidden="true">${b.stages.map(st=>`<i${st.c?' class="c"':''}></i>`).join('')}</span></button>`).join('')}
   </div>`:'';
 
   const p=(typeof PROC!=='undefined')&&PROC[n];
@@ -1066,28 +1057,18 @@ function selectLayerMode(panel,mode,remember=true){
   fill();
 }
 
-/* Value chain: a cover flow of chains, and a track list of stages whose rows
+/* Value chain: a row of chain cards, and a track list of stages whose rows
    open for detail. Delegated from the document so it holds however the panes
    are built or rebuilt. */
 function showChainTab(tab){
-  const list=tab.closest('[role=tablist]'), all=[...list.querySelectorAll('[role=tab]')];
-  const front=all.indexOf(tab);
-  all.forEach((t,i)=>{
+  if(tab.getAttribute('aria-selected')==='true') return;
+  tab.closest('[role=tablist]').querySelectorAll('[role=tab]').forEach(t=>{
     const on=t===tab;
     t.setAttribute('aria-selected', String(on));
     t.tabIndex=on?0:-1;
-    t.style.cssText=coverPos(i,front);
     const panel=document.getElementById(t.getAttribute('aria-controls'));
     if(panel) panel.hidden=!on;
   });
-  const cap=list.parentElement.querySelector('.vc-cap'), pn=document.getElementById(tab.getAttribute('aria-controls'));
-  const n=+(tab.id.match(/^vc-(\d+)-/)||[])[1], b=CHAIN[n]&&chainBranches(CHAIN[n])[front];
-  if(cap&&b) cap.innerHTML=coverCap(b);
-}
-function stepCover(flow,dir){
-  const all=[...flow.querySelectorAll('.vc-cover')];
-  const i=all.findIndex(t=>t.getAttribute('aria-selected')==='true')+dir;
-  if(all[i]) showChainTab(all[i]);
 }
 function toggleStep(step){
   const open=step.getAttribute('aria-expanded')!=='true';
@@ -1104,22 +1085,19 @@ function toggleStep(step){
 document.addEventListener('click',e=>{
   const tab=e.target.closest('.vc-tab');
   if(tab){ showChainTab(tab); return; }
-  const arrow=e.target.closest('.vc-arrow');
-  if(arrow){ stepCover(arrow.closest('.vc-flow'), +arrow.dataset.dir); return; }
   /* a press anywhere on a row opens it, except on a company, which opens its own */
   const row=e.target.closest('.vt-row');
   if(!row||e.target.closest('[data-co],a')) return;
   toggleStep(row.querySelector('.vs-step'));
 });
-/* a swipe across the covers moves the flow, as on a phone it should */
-let swipeX=null;
-document.addEventListener('pointerdown',e=>{ swipeX=e.target.closest&&e.target.closest('.vc-flow')?e.clientX:null; });
-document.addEventListener('pointerup',e=>{
-  if(swipeX==null) return;
-  const dx=e.clientX-swipeX, flow=e.target.closest&&e.target.closest('.vc-flow'); swipeX=null;
-  if(flow&&Math.abs(dx)>40) stepCover(flow, dx<0?1:-1);
+/* pointing at a chain card picks it, after a short pause so a mouse crossing
+   the row on its way to the stages does not flick through the others */
+let hoverT=null;
+document.addEventListener('pointerover',e=>{
+  const tab=e.pointerType==='mouse'&&e.target.closest&&e.target.closest('.vc-card');
+  clearTimeout(hoverT); if(tab) hoverT=setTimeout(()=>showChainTab(tab),110);
 });
-/* arrow keys: left and right along the covers, up and down along the steps */
+/* arrow keys: left and right along the chain cards, up and down along the steps */
 document.addEventListener('keydown',e=>{
   const t=e.target.closest&&e.target.closest('.vc-tab, .vs-step');
   if(!t) return;
