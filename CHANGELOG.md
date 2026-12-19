@@ -29,6 +29,8 @@ step in `docs/RELEASE.md`.
   autonomous car and a six-axis arm. The "Thermal" chain now shows liquid
   cooling at the rack and GPU, "What comes out" a die lifted from its wafer, and
   "Inside the machine" a humanoid with its edge computer and an actuator.
+- The infrastructure map loses its grid and shading: a plain background with
+  the Earth as its only picture.
 - The loop on the overview is redrawn as four coloured stages in a row with a
   line running back from the last to the first; on a phone it is a column.
 

@@ -59,7 +59,6 @@
   host.innerHTML = `
     <div class="atlas-bg" aria-hidden="true">
       <div class="atlas-bg-photo"></div>
-      <div class="atlas-bg-tint"></div>
     </div>
     ${toolbar()}
     <div class="atlas-stage" id="atlas-stage">

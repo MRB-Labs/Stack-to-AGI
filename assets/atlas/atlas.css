@@ -73,31 +73,21 @@
 }
 
 /* ── background, in separately editable layers ───────────────────────────── */
-/* The atlas background is now drawn from theme-native layers. The Earth is a
-   separate transparent asset inside the SVG, so light mode never exposes a
-   rectangular photograph behind the map. */
+/* The atlas background is one flat colour: no grid, no gradient veils. The
+   Earth is a separate transparent asset inside the SVG, so it is the only
+   picture on the map. */
 .atlas-bg{position:absolute; inset:0; pointer-events:none; z-index:0}
 .atlas-bg>*{position:absolute; inset:0}
 .atlas-bg-photo{background:var(--atlas-bg); opacity:1}
-.atlas-bg-tint{background:linear-gradient(180deg,
-  rgba(4,11,22,.85) 0%, rgba(4,11,22,.35) 22%, rgba(4,11,22,.35) 78%, rgba(4,11,22,.85) 100%)}
 
 /* ── the stage: clips, and owns pan and zoom ─────────────────────────────── */
 .atlas-stage{position:relative; z-index:1; width:100%; aspect-ratio:1760/990;
   overflow:hidden; cursor:grab; touch-action:pan-y}
 .atlas-stage.is-panning{cursor:grabbing}
 .atlas-world{position:absolute; inset:0; transform-origin:0 0;
-  background:
-    linear-gradient(rgba(120,180,225,.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120,180,225,.04) 1px, transparent 1px);
-  background-size:40px 40px;
   transition:transform var(--atlas-motion-normal) var(--atlas-ease)}
 .atlas-world.is-dragging{transition:none}
 .atlas-canvas{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-.atlas-world::before{content:''; position:absolute; inset:0; pointer-events:none;
-  background:
-    linear-gradient(90deg, rgba(4,11,22,.62) 0%, rgba(4,11,22,.34) 46%,
-    rgba(4,11,22,.08) 72%, rgba(4,11,22,0) 88%)}
 
 /* ── macro-system regions ────────────────────────────────────────────────── */
 .rg-box{fill:rgba(10,26,44,.42); stroke:currentColor; stroke-width:1.2;
