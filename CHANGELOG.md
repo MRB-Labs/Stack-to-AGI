@@ -33,6 +33,9 @@ step in `docs/RELEASE.md`.
   7 AI models and inference, 8 Agentic software and applications, and
   9 Connectivity and communications. They were 7, 8, 9 and 6.
 - The measurement framework in each layer description is clarified.
+- The value chain tab shows every chain in a layer as one map, with the
+  stage you pick open beneath it and links to the stages either side, instead
+  of one long scroll of every stage.
 
 ### Figures
 

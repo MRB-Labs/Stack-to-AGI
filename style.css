@@ -2077,23 +2077,14 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
    ────────────────────────────────────────────────────────────────────────── */
 .vj-group{transition:border-color .16s var(--ease), background .16s var(--ease)}
 .vj-group.is-on{border-color:var(--accent); background:var(--surface)}
-.vj-gh{appearance:none; width:100%; text-align:left; cursor:pointer; font-family:var(--f);
+.vj-gh{width:100%; font-family:var(--f);
   background:none; border:0; padding:0; margin:0 0 9px;
   display:flex; align-items:center; gap:9px; font-size:12.5px; font-weight:600;
   letter-spacing:0; color:var(--ink2)}
-.vj-gh:hover{color:var(--ink)}
-.vj-gh:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:5px}
 .vj-group.is-on .vj-gh{color:var(--ink)}
 .vj-gt{min-width:0}
 .vj-gc{font:600 10px var(--f-mono); letter-spacing:0;
   color:var(--muted); flex:none}
-.vj-gx{margin-left:auto; flex:none; width:15px; height:15px; position:relative}
-.vj-gx::before,.vj-gx::after{content:""; position:absolute; background:var(--muted);
-  transition:opacity .16s var(--ease)}
-.vj-gx::before{inset:6.5px 1px auto 1px; height:2px}
-.vj-gx::after{inset:1px 6.5px auto 6.5px; height:13px; width:2px}
-.vj-group.is-on .vj-gx::after{opacity:0}
-.vj-group.is-on .vj-gx::before{background:var(--accent)}
 
 /* only the chosen chain's stages are in the document flow */
 .chain-branch{display:none}
@@ -2726,4 +2717,32 @@ footer{
   #main .vrow .vr-note{grid-column:2 / -1; grid-row:3; padding:3px 0 0; border:0; font-size:12px; line-height:1.4}
   #main .vrow .vr-note:has(> .vr-none){display:none}
   #main :is(ul,ol):has(> li.vrow){gap:6px}
+}
+
+/* ── Value chain: the map above, one stage open below it ─────────────────── */
+.vc-index .chain-key{margin:0 0 14px}
+.vj:hover{transform:none}
+.vj.is-sel{border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); background:var(--surface)}
+.vj.is-sel .vj-n{background:var(--accent); color:#fff}
+/* a class rule must not beat the hidden attribute, and with one stage shown
+   the arrows that linked the stacked stages point at nothing */
+.chain-stage[hidden]{display:none!important}
+.chain-flow .chain-stage::before,.chain-flow .chain-stage::after{display:none}
+.chain-flow .chain-stage{margin-bottom:0}
+.cs-nav{display:flex; gap:12px; margin:16px 0 0; padding-top:12px; border-top:1px solid var(--line)}
+.cs-step{appearance:none; background:none; border:0; cursor:pointer; padding:4px 0;
+  font:500 12.5px var(--f); color:var(--accent); text-align:left; max-width:48%}
+.cs-step[data-dir="next"]{margin-left:auto; text-align:right}
+.cs-step:hover{text-decoration:underline}
+.cs-step:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+.chain-branch{margin-top:14px}
+@media (max-width:640px){
+  .vc-index{padding:14px 12px}
+  .vj-group{padding:11px 10px 12px}
+  .vj-jump li{flex:1 1 100%}
+  .vj-jump li:not(:last-child)::after{display:none}
+  .vj{flex-direction:row; align-items:center; gap:8px; padding:7px 9px}
+  .cs-step{max-width:none}
+  .cs-nav{flex-direction:column; gap:4px}
+  .cs-step[data-dir="next"]{margin-left:0; text-align:left}
 }

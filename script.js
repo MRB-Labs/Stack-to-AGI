@@ -348,12 +348,14 @@ function chainPane(n,col){
   const sid=(bi,si)=>`vc-${n}-${bi}-${si}`;
 
   const body=branches.map((b,bi)=>{
+    const step=(si,dir)=>{ const o=b.stages[si]; return o
+      ? `<button type="button" class="cs-step" data-go="${sid(bi,si)}" data-dir="${dir}">${dir==='prev'?'&larr; ':''}${_esc(o.t)}${dir==='next'?' &rarr;':''}</button>` : ''; };
     const stages=b.stages.map((st,si)=>`
-      <li id="${sid(bi,si)}" class="chain-stage" style="--stage:${col}">
+      <li id="${sid(bi,si)}" class="chain-stage" data-stage="${bi}-${si}" style="--stage:${col}"${bi||si?' hidden':''}>
         <div class="cs-head">
           <span class="cs-num">${si+1}</span>
           <div class="cs-title">
-            <span class="chain-step">Stage ${si+1}</span>
+            <span class="chain-step">Stage ${si+1} of ${b.stages.length}</span>
             <h5>${_esc(st.t)}</h5>
           </div>
           <span class="cs-count">${st.n.length} named ${st.n.length===1?'supplier':'suppliers'}</span>
@@ -363,6 +365,7 @@ function chainPane(n,col){
         <ul class="vs-rows">${st.n.map(x=>chainRow(x,n)).join('')}</ul>
         ${marketRow(`L${n}.${bi}.${si}`, st.n)}
         ${st.note?`<p class="chain-note">${_esc(st.note)}</p>`:''}
+        ${b.stages.length>1?`<div class="cs-nav">${step(si-1,'prev')}${step(si+1,'next')}</div>`:''}
       </li>`).join('');
     return `<section class="chain-branch${bi===0?' is-on':''}" data-branch="${bi}"${b.t?` aria-label="${_esc(b.t)}"`:''}>
       ${b.t?`<div class="cb-head" style="--stage:${col}">
@@ -378,13 +381,12 @@ function chainPane(n,col){
      chain meant scrolling past the others. */
   const index=branches.map((b,bi)=>`
     <div class="vj-group${bi===0?' is-on':''}" data-branch="${bi}">
-      ${b.t?`<button type="button" class="vj-gh" data-open="${bi}" aria-expanded="${bi===0}">
+      ${b.t?`<p class="vj-gh">
         <span class="vj-gn">${bi+1}</span><span class="vj-gt">${_esc(b.t)}</span>
         <span class="vj-gc">${b.stages.length} stages</span>
-        <span class="vj-gx" aria-hidden="true"></span>
-      </button>`:''}
+      </p>`:''}
       <ol class="vj-jump">${b.stages.map((st,si)=>
-        `<li><button type="button" class="vj${st.c?' is-choke':''}" data-jump="${sid(bi,si)}" data-branch="${bi}"`+
+        `<li><button type="button" class="vj${st.c?' is-choke':''}${bi||si?'':' is-sel'}" data-jump="${sid(bi,si)}"${bi||si?'':' aria-current="step"'}`+
         `${st.c?' title="Chokepoint stage — qualified in the stage itself"':''}>`+
         `<span class="vj-n">${si+1}</span><b>${_esc(st.t)}</b>`+
         `</button></li>`).join('')}</ol>
@@ -412,15 +414,15 @@ function chainPane(n,col){
     <section class="vc-index" id="vc-index-${n}" role="navigation" aria-label="Stages in this layer">
       <p class="vc-index-h">How the layer breaks down</p>
       <p class="vc-index-s">${multi
-        ? 'This layer runs '+branches.length+' chains in parallel. Within a chain, each stage depends principally on the one before it; between chains, nothing does. Select a chain to open its companies below, or any stage to go straight to it. Amber marks a chokepoint, qualified where it is marked.'
-        : 'Upstream to downstream. Each stage depends principally on the one before it &mdash; select any of them to go straight to it. Amber marks a chokepoint, qualified where it is marked.'}</p>
+        ? 'This layer runs '+branches.length+' chains in parallel, each read upstream to downstream. Select any stage to see who supplies it.'
+        : 'Upstream to downstream. Select any stage to see who supplies it.'}</p>
+      <div class="chain-key">
+        <span><i class="k-choke"></i>Chokepoint &mdash; open the stage for what is constrained, where, and for how long</span>
+        <span><i class="k-flow"></i>Principal dependency within a chain; chains run in parallel</span>
+        <span><i class="k-link"></i>Listed &mdash; opens on Stock Analysis</span>
+      </div>
       ${index}
     </section>
-    <div class="chain-key">
-      <span><i class="k-choke"></i>Chokepoint &mdash; open the stage for what is constrained, where, and for how long</span>
-      <span><i class="k-flow"></i>Principal dependency within a chain; chains run in parallel</span>
-      <span><i class="k-link"></i>Listed &mdash; opens on Stock Analysis</span>
-    </div>
     ${body}
     <p class="vc-top-wrap"><button type="button" class="vc-top">Back to the stage index &uarr;</button></p>
     ${proc}
@@ -1055,8 +1057,24 @@ function showChain(pane, bi){
   pane.querySelectorAll('.vj-group[data-branch]').forEach(g=>{
     const on=g.dataset.branch===String(bi);
     g.classList.toggle('is-on', on);
-    const h=g.querySelector('.vj-gh'); if(h) h.setAttribute('aria-expanded', String(on));
   });
+}
+
+/* One stage open at a time, under the map. The map stays where it is; the page
+   moves only if the opened stage starts out of sight (a "next" pressed at the
+   foot of a long stage, or a tap on a phone where the map fills the screen). */
+function selectStage(pane, id){
+  const target=document.getElementById(id);
+  if(!pane||!target||!target.dataset.stage) return;
+  showChain(pane, target.dataset.stage.split('-')[0]);
+  pane.querySelectorAll('.chain-stage[data-stage]').forEach(li=>{ li.hidden=li!==target; });
+  pane.querySelectorAll('.vj[data-jump]').forEach(b=>{
+    const on=b.dataset.jump===id;
+    b.classList.toggle('is-sel', on);
+    if(on) b.setAttribute('aria-current','step'); else b.removeAttribute('aria-current');
+  });
+  const top=target.getBoundingClientRect().top;
+  if(top<0 || top>innerHeight*0.7) target.scrollIntoView({block:'start'});
 }
 
 /* Stage jumps and back-to-index scroll their own pane rather than navigating.
@@ -1066,24 +1084,13 @@ function showChain(pane, bi){
 document.addEventListener('click',e=>{
   const top=e.target.closest('.vc-top');
   if(top){
-    const pane=top.closest('[data-mode-pane]');
-    if(pane) pane.scrollTop=0;   /* smoothness is CSS scroll-behavior */
+    /* to the map itself: on a phone the page scrolls, not the pane */
+    const idx=top.closest('[data-mode-pane]')?.querySelector('.vc-index');
+    if(idx) idx.scrollIntoView({block:'start'});
     return;
   }
-  /* Opening a chain: the index keeps every chain visible, the body shows the
-     one selected. A stage jump opens its own chain first, or it would scroll
-     to something still hidden. */
-  const open=e.target.closest('.vj-gh[data-open]');
-  if(open){ showChain(open.closest('[data-mode-pane]'), open.dataset.open); return; }
-
-  const jump=e.target.closest('.vj[data-jump]');
-  if(!jump) return;
-  const pane=jump.closest('[data-mode-pane]'), target=document.getElementById(jump.dataset.jump);
-  if(!pane||!target) return;
-  if(jump.dataset.branch) showChain(pane, jump.dataset.branch);
-  /* measured from rects: the pane is not the target's offsetParent */
-  const delta=target.getBoundingClientRect().top-pane.getBoundingClientRect().top;
-  pane.scrollTop=pane.scrollTop+delta-12;
+  const go=e.target.closest('.vj[data-jump], .cs-step[data-go]');
+  if(go) selectStage(go.closest('[data-mode-pane]'), go.dataset.jump||go.dataset.go);
 });
 
 function sel(i,focus){
