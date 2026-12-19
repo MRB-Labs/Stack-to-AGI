@@ -1292,6 +1292,11 @@ function syncMobileChapterSelect(panel,index){
 function selectProjectChapter(panel,index){
   panel.querySelectorAll('.chapter-tab').forEach((b,i)=>b.setAttribute('aria-selected',i===index?'true':'false'));
   panel.querySelectorAll('.project-chapter').forEach((c,i)=>{c.classList.toggle('on',i===index); if(i===index)c.scrollTop=0});
+  /* the page now scrolls as a whole: if the chapter box starts above the
+     screen, bring its tabs back into view so the new chapter opens at its top */
+  const box=panel.querySelector('.project-chapters');
+  const cnav=panel.querySelector('.project-chapter-nav');
+  if(box&&box.getBoundingClientRect().top<0) ((cnav&&cnav.offsetParent)?cnav:box).scrollIntoView({block:'start'});
   syncMobileChapterSelect(panel,index);
   fill();
 }
@@ -1672,49 +1677,134 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 
 /* ───────── Static diagrams built for this report ───────── */
 
-/* Capital flow: $37.9bn, with the facility line exploded onto its own scale */
+/* Capital flow: $37.9bn, with the facility line exploded onto its own scale.
+   Labels sit beside their own block (the middle column's on its left, where
+   only its own ribbon runs) and are pushed apart so none overlap. Pointing at
+   a block lights its path and says what it pays for, from SANKEY_GW. */
 (function(){
   const el=document.getElementById('cx-sankey'); if(!el) return;
-  const W=720,H=372,T=24,BH=300;
-  const mid=[{l:'Servers',v:21188,c:LC(4)},{l:'Facility',v:11433,c:LC(1)},
-             {l:'Network infrastructure',v:4925,c:LC(5)},{l:'Land and utility works',v:336,c:LC(10)}];
-  const sub=[{l:'Electrical infrastructure',v:4875},{l:'Cooling systems',v:2300},
-             {l:'Building shell and envelope',v:1425},{l:'Fire, security, controls',v:1150},
-             {l:'Design, PM, contingency',v:1113},{l:'Site works and roads',v:570}];
-  const tot=mid.reduce((s,d)=>s+d.v,0), k=BH/tot, gap=4;
-  const x0=6,x1=34,x2=252,x3=280,x4=470,x5=498;
-  let g='',y=T, nodes=[];
-  g+=`<rect x="${x0}" y="${T}" width="${x1-x0}" height="${BH}" rx="3" fill="var(--ink2)"/>`;
-  g+=`<text class="cs2" x="${x0}" y="${T-8}">Total upfront capital</text>`;
-  g+=`<text class="ct" x="${x0}" y="${T+BH+22}" style="font-size:16px">$37.9bn</text>`;
-  let ymid=T;
-  mid.forEach(d=>{
-    const h=d.v*k, ys=y, ym=ymid;
-    g+=`<path d="M${x1} ${ys} C${(x1+x2)/2} ${ys}, ${(x1+x2)/2} ${ym}, ${x2} ${ym} L${x2} ${ym+h} C${(x1+x2)/2} ${ym+h}, ${(x1+x2)/2} ${ys+h}, ${x1} ${ys+h} Z" fill="${d.c}" fill-opacity=".26"/>`;
-    g+=`<rect x="${x2}" y="${ym}" width="${x3-x2}" height="${h}" rx="3" fill="${d.c}"><title>${d.l}: $${(d.v/1000).toFixed(2)}bn</title></rect>`;
-    g+=`<text class="cs2" x="${x3+8}" y="${ym+h/2+1}">${d.l}</text>`+
-       `<text class="cs" x="${x3+8}" y="${ym+h/2+14}">$${(d.v/1000).toFixed(2)}bn · ${(d.v/tot*100).toFixed(1)}%</text>`;
-    if(d.l==='Facility') nodes.push([ym,h]);
-    y+=h; ymid+=h+gap;
-  });
-  const [fy,fh]=nodes[0], k2=BH/11433;
-  let sy=T;
+  const I=(typeof SANKEY_GW!=='undefined')?SANKEY_GW:{};
+  const W=760,H=392,T=34,BH=320;
+  const mid=[{k:'servers',l:'Servers',v:21188,c:LC(4)},{k:'facility',l:'Facility',v:11433,c:LC(5)},
+             {k:'network',l:'Network infrastructure',v:4925,c:LC(9)},{k:'land',l:'Land and utility works',v:336,c:LC(5)}];
+  const sub=[{k:'electrical',l:'Electrical infrastructure',v:4875,c:LC(1)},{k:'cooling',l:'Cooling systems',v:2300,c:LC(1)},
+             {k:'shell',l:'Building shell and envelope',v:1425,c:LC(5)},{k:'fire',l:'Fire, security, controls',v:1150,c:LC(5)},
+             {k:'design',l:'Design, PM, contingency',v:1113,c:LC(5)},{k:'site',l:'Site works and roads',v:570,c:LC(5)}];
+  const tot=mid.reduce((s,d)=>s+d.v,0), FAC=11433, gm=12, gs=8;
+  const k=(BH-gm*(mid.length-1))/tot, k2=(BH-gs*(sub.length-1))/FAC;
+  const xa=0,xb=14, xc=262,xd=276, xe=520,xf=534;
+  const bn=v=>'$'+(v/1000).toFixed(2)+'bn', f1=v=>v.toFixed(1);
+  const rib=(x0,a0,a1,x1,b0,b1)=>{const m=(x0+x1)/2;
+    return `M${x0} ${f1(a0)} C${m} ${f1(a0)}, ${m} ${f1(b0)}, ${x1} ${f1(b0)} L${x1} ${f1(b1)} C${m} ${f1(b1)}, ${m} ${f1(a1)}, ${x0} ${f1(a1)} Z`};
+  /* push label centres apart to a minimum gap, inside [lo,hi] */
+  const spread=(ys,gap,lo,hi)=>{const o=ys.slice();
+    for(let i=1;i<o.length;i++) o[i]=Math.max(o[i],o[i-1]+gap);
+    if(o[o.length-1]>hi){o[o.length-1]=hi; for(let i=o.length-2;i>=0;i--) o[i]=Math.min(o[i],o[i+1]-gap)}
+    return o.map(v=>Math.max(lo,v))};
+  const label=(x,y,anchor,name,val)=>`<text class="cs2 sk-t" x="${x}" y="${f1(y-2)}" text-anchor="${anchor}">${name}</text>`+
+    `<text class="cs sk-t" x="${x}" y="${f1(y+11)}" text-anchor="${anchor}">${val}</text>`;
+  const node=(key,name,inner)=>`<g class="sk-n" data-k="${key}" tabindex="0" role="button" aria-label="${name}">${inner}</g>`;
+
+  const tH=tot*k, tY=T+(BH-tH)/2;
+  let flows='', nodes='';
+  /* total → middle column */
+  let ya=tY, ym=T; const my=[];
+  mid.forEach(d=>{const h=d.v*k;
+    flows+=`<path class="sk-f" data-k="${d.k}" d="${rib(xb,ya,ya+h,xc,ym,ym+h)}" fill="${d.c}" fill-opacity=".26"/>`;
+    d.y=ym; d.h=h; my.push(ym+h/2); ya+=h; ym+=h+gm});
+  const ml=spread(my,30,T+8,T+BH);
+  mid.forEach((d,i)=>{
+    const lead=Math.abs(ml[i]-my[i])>4?`<path class="sk-lead" d="M${xc-4} ${f1(my[i])} L${xc-10} ${f1(ml[i])}"/>`:'';
+    nodes+=node(d.k,`${d.l}, ${bn(d.v)}`,`<rect x="${xc}" y="${f1(d.y)}" width="${xd-xc}" height="${f1(Math.max(d.h,2))}" rx="3" fill="${d.c}"/>`+
+      lead+label(xc-14,ml[i],'end',d.l,`${bn(d.v)} · ${(d.v/tot*100).toFixed(1)}%`))});
+  /* facility → its own scale */
+  const fac=mid[1]; let fa=fac.y, sy=T; const sly=[];
+  sub.forEach((d,i)=>{const h=d.v*k2, a=fac.h*d.v/FAC;
+    flows+=`<path class="sk-f" data-k="${d.k}" d="${rib(xd,fa,fa+a,xe,sy,sy+h)}" fill="${d.c}" fill-opacity=".22"/>`;
+    d.y=sy; d.h=h; sly.push(sy+h/2); fa+=a; sy+=h+gs});
+  const sl=spread(sly,30,T+8,T+BH);
   sub.forEach((d,i)=>{
-    const h=d.v*k2;
-    const a=fy+fh*(sub.slice(0,i).reduce((s,x)=>s+x.v,0)/11433), b=a+fh*(d.v/11433);
-    g+=`<path d="M${x3} ${a.toFixed(1)} C${(x3+x4)/2} ${a.toFixed(1)}, ${(x3+x4)/2} ${sy}, ${x4} ${sy} L${x4} ${(sy+h).toFixed(1)} C${(x3+x4)/2} ${(sy+h).toFixed(1)}, ${(x3+x4)/2} ${b.toFixed(1)}, ${x3} ${b.toFixed(1)} Z" fill="${LC(1)}" fill-opacity="${0.3-i*0.035}"/>`;
-    g+=`<rect x="${x4}" y="${sy}" width="${x5-x4}" height="${h.toFixed(1)}" rx="3" fill="${LC(1)}" fill-opacity="${0.95-i*0.11}"><title>${d.l}: $${(d.v/1000).toFixed(2)}bn</title></rect>`;
-    g+=`<text class="cs2" x="${x5+8}" y="${(sy+h/2+1).toFixed(1)}">${d.l}</text>`+
-       `<text class="cs" x="${x5+8}" y="${(sy+h/2+13).toFixed(1)}">$${(d.v/1000).toFixed(2)}bn</text>`;
-    sy+=h;
-  });
-  g+=`<text class="cs" x="${x4}" y="${T-8}">Facility, on its own scale</text>`;
+    const lead=Math.abs(sl[i]-sly[i])>4?`<path class="sk-lead" d="M${xf+4} ${f1(sly[i])} L${xf+10} ${f1(sl[i])}"/>`:'';
+    nodes+=node(d.k,`${d.l}, ${bn(d.v)}`,`<rect x="${xe}" y="${f1(d.y)}" width="${xf-xe}" height="${f1(d.h)}" rx="3" fill="${d.c}"/>`+
+      lead+label(xf+14,sl[i],'start',d.l,bn(d.v)))});
+  nodes+=node('total','Total upfront capital, $37.9bn',
+    `<rect x="${xa}" y="${f1(tY)}" width="${xb-xa}" height="${f1(tH)}" rx="3" fill="var(--ink2)"/>`+
+    `<text class="cs2" x="${xa}" y="${T-14}">Total upfront capital</text>`+
+    `<text class="ct" x="${xa}" y="${f1(tY+tH+24)}" style="font-size:16px">$37.9bn</text>`);
+  const g=flows+nodes+`<text class="cs" x="${xe}" y="${T-14}">Facility, on its own scale</text>`;
+
   el.innerHTML=`<h4>Where the $37.9 billion goes</h4>`+
     `<p class="cq">Follow the money once, then follow the facility line again at ten times magnification.</p>`+
-    CX.wrap(`0 0 ${W} ${H}`,g,'Capital flow from total upfront capital into servers, facility, network and land, with the facility line broken out into electrical, cooling, shell, controls, design and site works')+
+    CX.wrap(`0 0 ${W} ${H}`,g,'Capital flow from total upfront capital into servers, facility, network and land, with the facility line broken out into electrical, cooling, shell, controls, design and site works').replace('role="img"','role="group" class="sk"')+
+    `<div class="sk-info" aria-live="polite"><p class="sk-hint">${I.hint||''}</p></div>`+
     `<figcaption class="cnote">Servers are 56% of the cheque. Inside the building, electrical infrastructure is larger than cooling and shell combined — and the shell itself, the thing most commentary pictures, is 10–15% of the facility line and under 5% of the project. Facility sub-categories are midpoints of the disclosed ranges. Source: Epoch AI, May 2026.</figcaption>`;
+
+  const svg=el.querySelector('svg'), info=el.querySelector('.sk-info'), rest=info.innerHTML;
+  const all=[...mid,...sub], by=Object.fromEntries(all.map(d=>[d.k,d]));
+  const subK=sub.map(d=>d.k);
+  const rel=key=>key==='total'?null:key==='facility'?['total','facility',...subK]
+    :subK.includes(key)?['total','facility',key]:['total',key];
+  const layerName=n=>{const t=(typeof TAXONOMY!=='undefined')&&TAXONOMY.find(x=>x.n===n); return t?t.name:''};
+  let pinned=null;
+  function show(key){
+    const on=rel(key);
+    svg.classList.toggle('is-hl',!!on);
+    svg.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('on',!!on&&on.includes(e.dataset.k)));
+    const d=key==='total'?{l:'Total upfront capital',v:tot}:by[key], txt=I[key];
+    if(!d||!txt){info.innerHTML=rest; return}
+    const share=key==='total'?'':subK.includes(key)?` · ${(d.v/FAC*100).toFixed(1)}% ${I.ofFacility||''}`:` · ${(d.v/tot*100).toFixed(1)}% ${I.ofProject||''}`;
+    info.innerHTML=`<p class="sk-h"><b>${d.l}</b><span>${key==='total'?'$37.9bn':bn(d.v)}${share}</span></p>`+
+      `<p class="sk-p">${txt.t}</p>`+
+      `<a class="sk-go" href="stack.html#layer-${txt.l}" style="--c:var(--l${txt.l})"><i>${txt.l}</i>${layerName(txt.l)} →</a>`;
+  }
+  function clear(){ if(pinned){show(pinned);return}
+    svg.classList.remove('is-hl'); svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on')); info.innerHTML=rest}
+  svg.querySelectorAll('.sk-n').forEach(n=>{
+    const key=n.dataset.k;
+    n.addEventListener('pointerenter',()=>show(key));
+    n.addEventListener('pointerleave',clear);
+    n.addEventListener('focus',()=>show(key));
+    n.addEventListener('blur',clear);
+    n.addEventListener('click',()=>{pinned=pinned===key?null:key; pinned?show(key):clear()});
+    n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault(); n.click()}});
+  });
+  svg.querySelectorAll('.sk-f').forEach(f=>{
+    f.addEventListener('pointerenter',()=>show(f.dataset.k));
+    f.addEventListener('pointerleave',clear);
+  });
 })();
 
+
+/* Technology and physics: one block per layer, its governing law beside its
+   drawing, then its sublayers' technologies. All words come from TECH. */
+(function(){
+  const root=document.getElementById('tp-root'); if(!root||typeof TECH==='undefined') return;
+  const name=n=>{const t=TAXONOMY.find(x=>x.n===n); return t?t.name:''};
+  const jump=document.getElementById('tp-jump');
+  if(jump) jump.innerHTML=`<span class="tp-jump-k">${TECH.jump}</span>`+TECH.layers.map(L=>
+    `<a href="#tp-${L.n}" style="--c:var(--l${L.n})" title="${name(L.n)}"><i>${L.n}</i><span>${name(L.n)}</span></a>`).join('');
+  root.innerHTML=TECH.layers.map(L=>{
+    const art=(window.ISO&&ISO.layer)?ISO.layer(L.n):'';
+    const subs=L.subs.map((S,i)=>`<div class="tp-sub"><h3><span>${L.n}.${i+1}</span>${S.t}</h3>`+
+      S.items.map(it=>`<div class="tp-item"><h4>${it.h}</h4><p>${it.p}</p>`+
+        (it.eq?`<p class="tp-eq">${it.eq}</p>`:'')+`</div>`).join('')+`</div>`).join('');
+    return `<article class="tp-layer" id="tp-${L.n}" style="--c:var(--l${L.n})" aria-labelledby="tp-h-${L.n}">`+
+      `<div class="tp-head"><span class="tp-num">${L.n}</span><h2 id="tp-h-${L.n}">${name(L.n)}</h2>`+
+        `<a class="tp-open" href="stack.html#layer-${L.n}">${TECH.open} →</a></div>`+
+      `<div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
+        `<div><p class="tp-k">${TECH.law}</p><p class="tp-law-t">${L.law}</p>`+
+        (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
+      `<div class="tp-subs">${subs}</div>`+
+      `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details>`+
+    `</article>`}).join('');
+  /* light the jump chip of the layer in view */
+  if(jump&&'IntersectionObserver' in window){
+    const chips=[...jump.querySelectorAll('a')];
+    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
+      chips.forEach(c=>c.classList.toggle('on',c.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+    root.querySelectorAll('.tp-layer').forEach(a=>io.observe(a));
+  }
+})();
 
 (function(){
   const el=document.getElementById('cx-matrix'); if(!el) return;

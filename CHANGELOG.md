@@ -9,6 +9,20 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 10
 
+### Technology and physics
+
+- A new tab, "Technology & physics", between the infrastructure and
+  deployment: for each of the ten layers, the physical law that governs it and
+  the key technologies of every sublayer, from turbines and EUV lithography to
+  HBM, attention and harmonic drives, with the sources behind each.
+
+### Projects
+
+- The Projects page scrolls as a whole page instead of inside a fixed box.
+- The 1 GW data centre's capital flow is redrawn so no label sits on a flow,
+  and pointing at any block lights its path and says what it pays for, with a
+  link to its layer.
+
 ### Drawings
 
 - Each layer's "What this layer is" box carries an isometric line drawing of

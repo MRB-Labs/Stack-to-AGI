@@ -2844,6 +2844,157 @@ const CONC={
    what it actually means for an embodied system and what has to be true for
    the turn to complete.
    ══════════════════════════════════════════════════════════════════════════ */
+/* The Technology and physics page: the key technologies and the governing
+   physics of every layer, by sublayer, with the sources each draws on. From
+   Mark's blueprint (stack_to_agi_technology_physics_blueprint.md, kept outside
+   the deploy in NEW/). Equations are HTML; the page renders them as written. */
+const TECH={
+jump:'Go to a layer',
+law:'Governing physics',
+sources:'Key sources',
+open:'Open the layer',
+layers:[
+{n:1,law:'Conservation of energy and thermodynamics. An AI accelerator is fundamentally a machine that converts electrical potential energy into low-grade heat while performing irreversible bit erasures (Landauer’s principle).',eq:'η ≤ 1 − T<sub>C</sub> / T<sub>H</sub>',
+subs:[
+ {t:'Generation',items:[
+  {h:'Combined-cycle gas turbines (CCGT)',p:'Operates on the <b>Brayton cycle</b> (gas combustion expanding across a turbine) coupled with a <b>Rankine cycle</b> (exhaust heat boiling water to drive a steam turbine). Achieving &gt;60% thermal efficiency requires turbine inlet temperatures exceeding 1,600 °C — above the melting point of nickel superalloys — necessitating single-crystal cast blades with internal film-cooling channels.'},
+  {h:'Nuclear fission (LWR and SMRs)',p:'Splitting <sup>235</sup>U releases about 200 MeV per fission event via mass-energy conversion. Heat is transferred from fuel rods to a primary coolant loop to drive steam turbines. Its primary advantage for AI is a &gt;90% capacity factor (zero intermittency).',eq:'E = Δm c<sup>2</sup>'}]},
+ {t:'Transmission, substations and distribution gear',items:[
+  {h:'High-voltage AC/DC transmission',p:'Resistive line losses scale with the square of current. Stepping voltage up to 345–765 kV via <b>Faraday’s law of induction</b> cuts current proportionally, reducing resistive heat loss quadratically.',eq:'P<sub>loss</sub> = I<sup>2</sup>R · V<sub>p</sub>/V<sub>s</sub> = N<sub>p</sub>/N<sub>s</sub>'},
+  {h:'Step-down transformers and switchgear',p:'Grain-oriented electrical steel (GOES) cores minimise magnetic hysteresis and eddy-current losses as alternating magnetic flux transfers power from grid voltage down to 480 V / 415 V data-centre distribution, and finally to 48 V / 12 V DC (or emerging 800 V HVDC) at the server rack.'}]},
+ {t:'Thermal management',items:[
+  {h:'Heat rejection physics',p:'Heat transfer is governed by Fourier’s law (conduction) and Newton’s law of cooling. Air has a low volumetric heat capacity (about 1.2 kJ/m³·K), hitting a practical cooling wall around 30–50 kW per rack.',eq:'Q̇ = h A ΔT'},
+  {h:'Direct-to-chip liquid cooling and two-phase immersion',p:'Water has about 3,500× the volumetric heat capacity of air. Cold plates mounted directly on silicon dies circulate coolant to carry away &gt;1,000 W per package, while two-phase cooling uses the <b>latent heat of vaporisation</b> of dielectric fluids to maintain isothermal chip surfaces.'}]}],
+src:['U.S. Department of Energy (Lawrence Berkeley National Laboratory) — <i>United States Data Center Energy Usage Report</i>','International Energy Agency — <i>Electricity 2025</i> and <i>Energy and AI</i> special report','ASHRAE TC 9.9 — <i>Thermal Guidelines for Data Processing Environments</i>']},
+
+{n:2,law:'Solid-state chemistry, crystal lattice thermodynamics and electromagnetic band structure.',
+subs:[
+ {t:'Ore, brine, gas and by-product streams',items:[
+  {h:'High-purity quartz (HPQ)',p:'Silicon wafers and the crucibles used to grow them require SiO<sub>2</sub> with &gt;99.998% purity. Trace boron or phosphorus impurities alter semiconductor conductivity; trace alkali metals cause quartz crucibles to devitrify (crystallise and crack) at 1,450 °C.'},
+  {h:'By-product metals (gallium, germanium, indium)',p:'These elements do not exist in concentrated primary ores; they are recovered as trace fractions from bauxite (aluminium) and sphalerite (zinc) refining.'}]},
+ {t:'Refining, separation and transformation',items:[
+  {h:'Siemens process and Czochralski (Cz) growth',p:'Metallurgical-grade silicon (98%) is reacted with HCl to form trichlorosilane (SiHCl<sub>3</sub>), fractionally distilled to <b>11N purity</b> (99.999999999% — one impurity atom per 100 billion silicon atoms), and pulled into a defect-free monocrystalline ingot via a rotating seed crystal.'},
+  {h:'Rare-earth solvent extraction',p:'Lanthanides (neodymium and dysprosium for permanent magnets in robotics and turbines) have nearly identical outer electron shells, differing only in inner 4f orbitals. Separating them requires hundreds of sequential counter-current liquid-liquid extraction stages exploiting tiny differences in ionic radii (the lanthanide contraction).'}]}],
+src:['U.S. Geological Survey — <i>Mineral Commodity Summaries</i>','International Energy Agency — <i>Global Critical Minerals Outlook</i>','SEMI — <i>Silicon Wafer and Electronic Materials Standards</i>']},
+
+{n:3,law:'Quantum tunnelling, optical diffraction limits (the Rayleigh criterion), plasma physics and thermomechanical stress.',eq:'CD = k<sub>1</sub> λ / NA',
+subs:[
+ {t:'Design software (EDA) and IP',items:[
+  {h:'Electronic design automation (EDA)',p:'Translates register-transfer level (RTL) code into billions of physical polygons. Solves NP-hard placement and routing problems while running SPICE circuit simulations and optical proximity correction (OPC) — pre-distorting photomask shapes to compensate for light diffraction at the wafer.'}]},
+ {t:'Wafer fabrication equipment (WFE)',items:[
+  {h:'EUV lithography',p:'Resolution is governed by the <b>Rayleigh criterion</b>. To print features below 10 nm, EUV uses λ = 13.5 nm light generated by blasting 50,000 molten tin droplets per second with a high-power CO<sub>2</sub> laser to create plasma. Because 13.5 nm light is absorbed by air and glass, the entire chamber operates under vacuum and uses <b>Bragg reflectors</b> (alternating Mo/Si multilayers) instead of refractive lenses.',eq:'CD = k<sub>1</sub> λ / NA'},
+  {h:'Atomic layer deposition (ALD) and reactive ion etching (RIE)',p:'ALD deposits films one atomic monolayer at a time using self-limiting surface chemical reactions. RIE uses anisotropic plasma ions accelerated by an electric field to carve vertical trenches with aspect ratios exceeding 100:1.'}]},
+ {t:'Materials and chemicals',items:[
+  {h:'Photoresists and ultra-pure gases',p:'Chemically amplified photoresists undergo a photochemical solubility shift when struck by EUV photons. Shot noise (stochastic photon arrival) at 13.5 nm requires metal-oxide resists for higher photon absorption cross-sections.'}]},
+ {t:'Foundry (logic and memory fabrication)',items:[
+  {h:'Gate-all-around (GAA) nanosheet transistors',p:'As transistors shrank, electrons began quantum-tunnelling through the channel even in the “off” state. GAA wraps the gate completely around stacked horizontal silicon nanosheets, maximising electrostatic control over the channel.'},
+  {h:'Memory fabrication (DRAM and HBM)',p:'Each DRAM bit is a <b>1T1C cell</b> (one transistor and one microscopic capacitor). Storing charge reliably requires ultra-deep high-aspect-ratio trench or pillar capacitors using high-κ dielectrics (ZrO<sub>2</sub>/Al<sub>2</sub>O<sub>3</sub>) to prevent charge leakage.'}]},
+ {t:'Advanced packaging and test',items:[
+  {h:'CoWoS (chip-on-wafer-on-substrate)',p:'A lithography scanner’s maximum exposure field (the reticle limit) is about 858 mm² (26 × 33 mm). To surpass this and wire thousands of parallel data lines to HBM, CoWoS bonds known-good logic dies and HBM stacks onto a <b>silicon interposer</b> (CoWoS-S) or an organic redistribution layer with embedded local silicon bridges (CoWoS-L), using micro-bumps and <b>through-silicon vias (TSVs)</b>.'},
+  {h:'Thermomechanical physics',p:'Silicon (CTE ≈ 2.6 ppm/K) and organic substrates (CTE ≈ 15–17 ppm/K) expand at different rates when heated. Managing warpage and solder-joint fatigue across 3.3× to 5.5× reticle-sized packages is a primary yield bottleneck.'}]}],
+src:['ASML — <i>EUV lithography technical documentation</i>','TSMC — <i>3DFabric and CoWoS technology white papers</i>','IEEE — <i>International Roadmap for Devices and Systems (IRDS)</i>','SemiAnalysis — <i>advanced packaging and lithography deep dives</i>']},
+
+{n:4,law:'RC signal delay, capacitive switching energy and Shannon–Hartley channel capacity.',eq:'E = ½ C V<sup>2</sup>',
+subs:[
+ {t:'Accelerators (GPUs, TPUs, ASICs)',items:[
+  {h:'Systolic arrays and tensor cores',p:'Deep learning is dominated by general matrix multiplication (GEMM). Instead of fetching every operand from registers (the von Neumann bottleneck), systolic arrays pass weights and activations rhythmically across a 2D grid of multiply-accumulate (MAC) units.'},
+  {h:'Low-precision arithmetic (FP8 and FP4)',p:'Multiplier area and energy grow roughly with the square of operand width. Quantising from FP32 to FP8/FP4 shrinks silicon area and power per FLOP by an order of magnitude while preserving model convergence via per-block scaling factors.'}]},
+ {t:'Memory (HBM and SRAM)',items:[
+  {h:'The memory wall',p:'Moving a 64-bit word from off-chip DRAM consumes roughly 100–1,000× more energy than performing an FP8 multiply-add.'},
+  {h:'High-bandwidth memory (HBM)',p:'Stacks 8 to 16 thinned DRAM dies vertically using TSVs and hybrid bonding, creating a <b>1,024-bit (HBM3E) to 2,048-bit (HBM4)</b> wide bus per stack. Running wide buses at moderate clock speeds maximises bandwidth (TB/s) while keeping dynamic power manageable.',eq:'P ∝ C V<sup>2</sup> f'}]},
+ {t:'Networking (scale-up and scale-out)',items:[
+  {h:'Copper SerDes and silicon photonics',p:'At &gt;100 Gbps per lane, copper traces suffer severe skin-effect and dielectric attenuation, limiting reach to about 1–2 metres (ideal for intra-rack NVLink or UALink). Beyond the rack, <b>optical transceivers</b> modulate laser light (via Mach-Zehnder or ring modulators) through single-mode fibre, where attenuation is about 0.2 dB/km.'},
+  {h:'RDMA (InfiniBand and RoCEv2)',p:'Remote direct memory access bypasses the OS kernel and CPU, allowing one GPU to write directly into another GPU’s memory across the fabric with microsecond-level latency.'}]}],
+src:['NVIDIA — <i>Blackwell and Hopper architecture technical white papers</i>','JEDEC — <i>HBM3 and HBM4 standards</i>','Mark Horowitz — <i>Computing’s Energy Problem</i> (ISSCC)']},
+
+{n:5,law:'Queueing theory, distributed-systems consensus and facility-level thermodynamics (PUE).',eq:'PUE = total facility power / IT equipment power',
+subs:[
+ {t:'Physical buildings and power and cooling architecture',items:[
+  {h:'Power usage effectiveness (PUE)',p:'The ratio of everything the site draws to what reaches the IT equipment. Modern hyperscale AI facilities push PUE toward 1.05–1.15 using free-air economisers, adiabatic cooling and high-voltage DC busbars that eliminate redundant AC-DC conversion losses.',eq:'PUE = P<sub>facility</sub> / P<sub>IT</sub>'}]},
+ {t:'Hyperscale cloud, colocation and neoclouds',items:[
+  {h:'Cluster orchestration and fault tolerance',p:'At 100,000+ GPUs, hardware failures (HBM ECC errors, optical transceiver flaps) occur hourly. Technologies like <b>Slurm</b>, <b>Kubernetes with GPU operators</b> and <b>in-memory checkpointing</b> detect silent data corruption (SDC) and reroute collective communications (AllReduce) around dead nodes without stalling training.'}]},
+ {t:'Edge infrastructure',items:[
+  {h:'Thermal and latency envelopes',p:'Edge devices operate under strict SWaP (size, weight and power) constraints — typically 5 W to 100 W. They rely on unified memory architectures (LPDDR5X) and NPU quantisation to run inference locally when round-trip network latency to a cloud data centre is unacceptable.'}]}],
+src:['Meta Engineering — <i>Building Meta’s GenAI Infrastructure</i> (the Llama 3 cluster paper)','Uptime Institute — <i>Global Data Center Survey</i> and Tier Standards','Open Compute Project — <i>rack and power specifications</i>']},
+
+{n:6,law:'Information theory (Shannon entropy, Kolmogorov complexity) and the algorithmic scaling of search.',eq:'H = −Σ p log<sub>2</sub> p',
+subs:[
+ {t:'Ingestion, storage and cataloguing',items:[
+  {h:'Object storage and erasure coding',p:'Petabyte-scale training corpora are stored in distributed object stores using <b>Reed-Solomon erasure coding</b>, splitting data into k data chunks and m parity chunks so any m drives can fail without data loss — at a fraction of the storage overhead of 3× replication.'}]},
+ {t:'Cleaning, deduplication and provenance',items:[
+  {h:'MinHash and locality-sensitive hashing (LSH)',p:'Exact deduplication misses near-duplicates. MinHash approximates Jaccard similarity across trillions of tokens in linear time, preventing models from memorising repeated text and wasting compute.'},
+  {h:'Cryptographic provenance',p:'Content credentials (C2PA) use public-key cryptography and hash chains to bind metadata and licensing lineage to raw data assets.'}]},
+ {t:'Retrieval and vector infrastructure',items:[
+  {h:'Approximate nearest neighbour (ANN) search',p:'Searching exact cosine similarity across billions of high-dimensional embeddings is O(N). <b>HNSW (hierarchical navigable small world)</b> graphs create multi-layered skip-list networks that achieve O(log N) retrieval latency.'}]}],
+src:['Hugging Face — <i>FineWeb and FineWeb-Edu technical reports</i>','Malkov and Yashunin — <i>Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs</i>','C2PA (Coalition for Content Provenance and Authenticity) — <i>technical specification</i>']},
+
+{n:7,law:'High-dimensional non-convex optimisation, the statistical mechanics of loss landscapes and roofline hardware modelling.',eq:'softmax(QK<sup>T</sup> / √d<sub>k</sub>) V',
+subs:[
+ {t:'Frontier training',items:[
+  {h:'The transformer and self-attention',p:'Computes contextual relationships between every pair of tokens. Standard attention scales quadratically, O(N²), with sequence length; <b>FlashAttention</b> tiles the computation into on-chip SRAM to avoid HBM reads and writes, turning a memory-bound operation into a compute-bound one.',eq:'Attention(Q,K,V) = softmax(QK<sup>T</sup> / √d<sub>k</sub>) V'},
+  {h:'3D parallelism and scaling laws',p:'Training splits models across data, tensor and pipeline parallelism. <b>Chinchilla scaling laws</b> show that for a fixed compute budget C, loss scales as a power law in parameters N and tokens D, dictating the optimal compute allocation.'}]},
+ {t:'Post-training and reasoning',items:[
+  {h:'Reinforcement learning with verifiable rewards (RLVR) and RLHF',p:'Shifts models from next-token imitation to goal-directed search. Algorithms like <b>GRPO and PPO</b> optimise a policy to maximise reward signals (unit-test pass rates in code, or mathematical proofs) while KL-divergence penalties keep the model from drifting off its linguistic manifold.'}]},
+ {t:'Inference mechanics',items:[
+  {h:'Prefill and decode (the roofline model)',p:'<b>Prefill</b> processes the input prompt in parallel and is compute-bound. <b>Decode</b> generates one token at a time, reading the entire model weights from HBM for each token, and is strictly memory-bandwidth bound.'},
+  {h:'KV caching, PagedAttention and speculative decoding',p:'Caching key and value tensors avoids recomputing past tokens. <b>PagedAttention</b> eliminates GPU memory fragmentation the way OS virtual memory does. <b>Speculative decoding</b> uses a tiny draft model to propose several tokens that the large model verifies in a single parallel forward pass.'}]}],
+src:['Vaswani et al. — <i>Attention Is All You Need</i> (2017)','Dao et al. — <i>FlashAttention-2</i> and <i>FlashAttention-3</i>','Hoffmann et al. (DeepMind) — <i>Training Compute-Optimal Large Language Models</i>','Kwon et al. — <i>Efficient Memory Management for Large Language Model Serving with PagedAttention</i> (vLLM)']},
+
+{n:8,law:'Control theory (closed-loop feedback), formal verification and distributed state machines.',eq:'plan → act → observe → reflect',
+subs:[
+ {t:'Orchestration frameworks and agent runtimes',items:[
+  {h:'State-graph execution and sandboxing',p:'Agents operate as directed cyclic graphs (plan → act → observe → reflect). Because LLMs are probabilistic, safe execution requires <b>microVM sandboxes</b> (Firecracker, WebAssembly) that isolate code execution and tool calls from host kernels in milliseconds.'}]},
+ {t:'Memory, databases and observability',items:[
+  {h:'Hybrid retrieval and state persistence',p:'Combines dense vector search (semantic meaning) with sparse BM25 (exact keywords) and relational or graph databases to maintain long-horizon episodic memory.'},
+  {h:'Tracing and evals',p:'Treats prompts and tool calls as distributed traces, using deterministic assertions and LLM-as-a-judge rubrics to measure hallucination rates, latency and token cost per task.'}]},
+ {t:'Security and guardrails',items:[
+  {h:'Prompt injection defence',p:'Because LLMs process instructions and untrusted data in the same token stream (no hardware-level separation like the Harvard architecture), security relies on privilege separation, strict schema validation and human-in-the-loop approval gates for irreversible actions.'}]}],
+src:['Anthropic — <i>Building Effective Agents</i>','Yao et al. — <i>ReAct: Synergizing Reasoning and Acting in Language Models</i>','OWASP — <i>Top 10 for Large Language Model Applications</i>']},
+
+{n:9,law:'Maxwell’s equations, wave propagation, and the speed of light in glass against the speed of light in vacuum.',eq:'v = c / n ≈ 200,000 km/s',
+subs:[
+ {t:'Terrestrial and subsea optical networks',items:[
+  {h:'Dense wavelength-division multiplexing (DWDM)',p:'Multiplexes more than a hundred distinct laser wavelengths down a single hair-thin glass fibre. <b>Erbium-doped fibre amplifiers (EDFAs)</b> boost optical signals directly in the photonic domain about every 80 km, without converting back to electricity.'},
+  {h:'Hollow-core fibre',p:'Guides light through an air-filled core rather than solid silica, cutting latency by about 31% (approaching the vacuum speed of light) and reducing nonlinear dispersion.'}]},
+ {t:'Wireless and satellite (5G and LEO constellations)',items:[
+  {h:'Phased-array beamforming',p:'Uses constructive and destructive electromagnetic wave interference across hundreds of tiny antenna elements to steer radio beams electronically toward moving satellites or edge devices, without moving parts.'},
+  {h:'LEO free-space optical inter-satellite links',p:'Lasers in the vacuum of space carry data between satellites with no atmospheric scattering, and with lower latency than subsea fibre over transoceanic distances.'}]}],
+src:['TeleGeography — <i>Submarine Cable Map</i> and global bandwidth research','IEEE Communications Society — <i>DWDM and coherent optical transmission tutorials</i>','3GPP — <i>5G-Advanced and 6G technical specifications</i>']},
+
+{n:10,law:'Classical mechanics (Newton–Euler dynamics, torque and inertia), electromagnetism (the Lorentz force) and electrochemistry.',eq:'F = q (v × B)',
+subs:[
+ {t:'Actuators and reducers',items:[
+  {h:'Brushless DC (BLDC) motors',p:'Torque is generated by the <b>Lorentz force</b>. Motors naturally spin fast with low torque, whereas robots need slow, high-torque joints.',eq:'F = q (v × B)'},
+  {h:'Strain-wave (harmonic) and planetary gearboxes',p:'Convert high speed into high torque. Harmonic drives use an elliptical wave generator to flex a thin-walled steel cup inside a rigid outer ring, achieving gear ratios above 100:1 with near-zero backlash.'}]},
+ {t:'Sensors and perception',items:[
+  {h:'LiDAR, radar and event cameras',p:'LiDAR measures the time of flight of laser pulses to build millimetre-accurate 3D point clouds. <b>Tactile skins</b> use piezoresistive or capacitive arrays to measure shear and normal forces for dexterous manipulation.',eq:'Δt = 2d / c'}]},
+ {t:'Batteries and energy density',items:[
+  {h:'Lithium-ion electrochemistry',p:'Stores energy by intercalating Li<sup>+</sup> ions between a graphite or silicon anode and a metal-oxide cathode. Pack-level energy density (about 250–300 Wh/kg) is roughly 40× lower than gasoline, making battery mass the primary constraint on humanoid and drone runtime.'}]},
+ {t:'Real-time control and VLA models',items:[
+  {h:'Vision-language-action (VLA) models and sim-to-real',p:'High-level policies (running at 5–20 Hz) map camera feeds to action trajectories, while low-level <b>model predictive control (MPC)</b> or RL locomotion loops run at 500–1,000 Hz on the device to keep balance — so the machine never depends on layer 9 connectivity for its safety.'}]}],
+src:['Russ Tedrake (MIT) — <i>Underactuated Robotics</i> and <i>Robotic Manipulation</i>','Brohan et al. (Google DeepMind) — <i>RT-2: Vision-Language-Action Models</i>','<i>Nature Energy</i> — reviews of lithium-ion and solid-state battery energy density']}
+]};
+
+/* The 1 GW capital Sankey on the projects page: what each block pays for,
+   and the layer of the stack it belongs to. Figures stay in the chart. */
+const SANKEY_GW={
+hint:'Point at a block, or tab to it, to see what it pays for.',
+layer:'Layer',
+ofProject:'of the project',
+ofFacility:'of the facility line',
+total:{l:4,t:'Everything spent before the site serves its first token: the machines, the building around them, the network between them and the ground under them.'},
+servers:{l:4,t:'The accelerators and the boards, memory, power supplies and chassis around them. The biggest line by far, and the first to wear out: servers are replaced several times over the life of the building.'},
+facility:{l:5,t:'The building and everything that keeps the machines powered and cool. Broken out on the right, on its own scale.'},
+network:{l:9,t:'The switches, optics and cabling that join the accelerators into one machine. Fast links between racks are what let one training run span the whole site.'},
+land:{l:5,t:'Buying the site, and the grid connection and utility work that make it buildable. Small on the cheque, but the wait for a grid connection often sets the opening date.'},
+electrical:{l:1,t:'Substations, transformers, switchgear, backup generators, UPS and the busways that carry power to every rack. The largest part of the facility, and the part with the longest lead times.'},
+cooling:{l:1,t:'Chillers, heat rejection, coolant distribution units and the pipework that carries heat away from liquid-cooled racks.'},
+shell:{l:5,t:'Walls, roof, floors and structure: the part most pictures of a data centre show, and one of the smaller costs.'},
+fire:{l:5,t:'Fire detection and suppression, physical security, and the control systems that run the plant.'},
+design:{l:5,t:'Engineering design, project management, and the reserve held for what goes wrong during the build.'},
+site:{l:5,t:'Grading, roads, drainage and the groundwork done before construction starts.'}
+};
+
 /* The data centre drawing on the overview: what each layer is, as it appears
    on one campus. The drawing itself is geometry, in assets/iso.js. */
 const DCMAP={

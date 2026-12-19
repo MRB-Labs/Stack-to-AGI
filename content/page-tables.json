@@ -63,6 +63,11 @@
     "LAYER_ICONS",
     "ENVIRO"
   ],
+  "technology.html": [
+    "LAYERS",
+    "LAYER_ICONS",
+    "TECH"
+  ],
   "projects.html": [
     "LAYERS",
     "LAYER_ICONS",
@@ -75,6 +80,7 @@
     "MCAP",
     "MCAP_ASOF",
     "GW",
+    "SANKEY_GW",
     "SPACE",
     "HU"
   ],
