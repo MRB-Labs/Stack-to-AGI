@@ -2847,16 +2847,16 @@ const CONC={
 /* The data centre drawing on the overview: what each layer is, as it appears
    on one campus. The drawing itself is geometry, in assets/iso.js. */
 const DCMAP={
-1:'Pylons and the substation bring the grid in, generators stand by, and UPS cabinets and batteries hold the load. The air handlers and the cooling plant carry the heat out.',
-2:'Copper cable, steel and refined metal, delivered to the yard before anything is built.',
-3:'The chips themselves: accelerators and stacked memory on every server board, made in fabs far from here.',
+1:'A power station far off feeds the grid. Pylons and the substation bring it in, generators stand by, and UPS cabinets and batteries hold the load. The air handlers and the cooling plant carry the heat out.',
+2:'Mines far from the site, and the copper cable, steel and refined metal they become, delivered to the yard.',
+3:'A fab far from here, its tools tended by robots, and what it makes: the accelerators and stacked memory on every server board.',
 4:'Rows of racks full of servers, memory and switches, where the computing is done.',
 5:'The building: the shell, the floor and the halls, and the operator that sells the capacity.',
 6:'Storage cabinets and databases holding the training data and everything the models read.',
 7:'The model, trained and served on the racks below it.',
 8:'The agents and applications people use, running on the model.',
 9:'Fibre from the tower and the dish, through a vault to the network racks, and on to every row.',
-10:'Robots in the aisle and at the dock, and a drone over the yard: the machines the loop is for.'
+10:'A humanoid in the aisle, an arm, a car and a drone at the dock, and the arms inside the fab: the machines the loop is for.'
 };
 
 const LOOPWHY={

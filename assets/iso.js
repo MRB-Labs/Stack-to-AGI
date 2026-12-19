@@ -14,7 +14,8 @@ const CS=Math.cos(Math.PI/6), U=14;
 
 function kit(){
   let minX=1e9,minY=1e9,maxX=-1e9,maxY=-1e9;
-  const P=(x,y,z)=>{const p=[(x-y)*CS*U,(x+y)*.5*U-z*U];
+  let T=[0,0,1];
+  const P=(x,y,z)=>{x=T[0]+x*T[2]; y=T[1]+y*T[2]; z*=T[2]; const p=[(x-y)*CS*U,(x+y)*.5*U-z*U];
     if(p[0]<minX)minX=p[0]; if(p[0]>maxX)maxX=p[0]; if(p[1]<minY)minY=p[1]; if(p[1]>maxY)maxY=p[1]; return p;};
   const f=n=>n.toFixed(1);
   const pts=a=>a.map(p=>f(p[0])+' '+f(p[1])).join(' L');
@@ -25,14 +26,16 @@ function kit(){
   const D=Math.PI/180, FRONT0=-45*D, FRONT1=135*D;
   const k={
     plate(w,d,h){return k.box(0,0,-(h||.35),w,d,h||.35,'pl');},
+    /* draw what follows at (ox, oy), shrunk by s; at(0,0,1) puts it back */
+    at(ox,oy,s){T=[ox,oy,s||1]; return '';},
     box(x,y,z,w,d,h,c){const v=(i,j,m)=>P(x+i*w,y+j*d,z+m*h); c=c||'';
       return poly([v(1,0,0),v(1,1,0),v(1,1,1),v(1,0,1)],'s2 '+c)+
              poly([v(0,1,0),v(1,1,0),v(1,1,1),v(0,1,1)],'s1 '+c)+
              poly([v(0,0,1),v(1,0,1),v(1,1,1),v(0,1,1)],'t '+c);},
     /* a box whose top is inset on every side: an ingot, a stepped roof */
-    frustum(x,y,z,w,d,h,i){const b=(a,j)=>P(x+a*w,y+j*d,z), t=(a,j)=>P(x+i+a*(w-2*i),y+i+j*(d-2*i),z+h);
-      return poly([b(1,0),b(1,1),t(1,1),t(1,0)],'s2')+poly([b(0,1),b(1,1),t(1,1),t(0,1)],'s1')+
-             poly([t(0,0),t(1,0),t(1,1),t(0,1)],'t');},
+    frustum(x,y,z,w,d,h,i,c){const b=(a,j)=>P(x+a*w,y+j*d,z), t=(a,j)=>P(x+i+a*(w-2*i),y+i+j*(d-2*i),z+h); c=c?' '+c:'';
+      return poly([b(1,0),b(1,1),t(1,1),t(1,0)],'s2'+c)+poly([b(0,1),b(1,1),t(1,1),t(0,1)],'s1'+c)+
+             poly([t(0,0),t(1,0),t(1,1),t(0,1)],'t'+c);},
     /* a solid of revolution from [z, r] rings: drums, towers, discs */
     lathe(cx,cy,rings,c){const L=rings.map(q=>P(cx+q[1]*Math.cos(FRONT1),cy+q[1]*Math.sin(FRONT1),q[0])),
         R=rings.map(q=>P(cx+q[1]*Math.cos(FRONT0),cy+q[1]*Math.sin(FRONT0),q[0])),
@@ -74,6 +77,44 @@ function kit(){
   };
   return k;
 }
+
+/* ── machines: drawn once, placed anywhere, s scales them ─────────────── */
+/* A humanoid facing the viewer's left: far limbs first, then the body, then
+   the near arm. */
+function humanoid(k,x,y,z,s){s=s||1; const q=v=>v*s, T=(a,b,w)=>k.tube(a,b,w*U*s);
+  const at=(dx,dy,dz)=>[x+q(dx),y+q(dy),z+q(dz)];
+  return T(at(-.46,0,1.82),at(-.55,.12,1.42),.16)+T(at(-.55,.12,1.42),at(-.5,.38,1.16),.14)+
+    T(at(-.17,0,1.02),at(-.2,.04,.16),.2)+k.box(x-q(.33),y-q(.12),z,q(.27),q(.46),q(.14))+
+    T(at(.17,0,1.02),at(.2,.04,.16),.2)+k.box(x+q(.06),y-q(.12),z,q(.27),q(.46),q(.14))+
+    k.box(x-q(.3),y-q(.17),z+q(.92),q(.6),q(.34),q(.24))+
+    k.box(x-q(.37),y-q(.21),z+q(1.14),q(.74),q(.42),q(.76))+k.line([at(-.2,.21,1.62),at(.2,.21,1.62)],'l f')+
+    k.vcircle(x,y+q(.215),z+q(1.42),q(.1),'y','t')+
+    k.cyl(x,y,z+q(1.9),q(.08),q(.1))+k.box(x-q(.17),y-q(.16),z+q(2),q(.34),q(.32),q(.36))+
+    k.panel(x-q(.13),y+q(.16),z+q(2.12),q(.26),q(.12),'y','t')+
+    T(at(.46,0,1.82),at(.56,.14,1.42),.16)+T(at(.56,.14,1.42),at(.52,.42,1.14),.14)+
+    k.box(x+q(.44),y+q(.36),z+q(1.02),q(.16),q(.14),q(.14));}
+/* A quadcopter: far rotors, body and gimbal, near rotors. */
+function drone(k,x,y,z,s){s=s||1; const r=.95*s, rot=(dx,dy)=>k.line([[x,y,z+.18*s],[x+dx*r,y+dy*r,z+.18*s]])+
+    k.cyl(x+dx*r,y+dy*r,z+.1*s,.11*s,.2*s)+k.ellipse(x+dx*r,y+dy*r,z+.32*s,.52*s,'s1 glass')+k.ellipse(x+dx*r,y+dy*r,z+.32*s,.07*s,'t');
+  return rot(-.7,-.7)+rot(.7,-.7)+rot(-.7,.7)+
+    k.line([[x-.3*s,y,z-.05*s],[x-.3*s,y,z-.4*s]])+k.line([[x+.3*s,y,z-.05*s],[x+.3*s,y,z-.4*s]])+
+    k.line([[x-.3*s,y-.35*s,z-.4*s],[x-.3*s,y+.35*s,z-.4*s]])+k.line([[x+.3*s,y-.35*s,z-.4*s],[x+.3*s,y+.35*s,z-.4*s]])+
+    k.frustum(x-.38*s,y-.32*s,z,.76*s,.64*s,.28*s,.1*s)+k.cyl(x,y+.1*s,z-.22*s,.13*s,.22*s)+rot(.7,.7);}
+/* A low autonomous car along x, its near side facing the viewer's left:
+   a slab body, a glass canopy, a lidar puck, a light bar, two wheels. */
+function car(k,x,y,s){s=s||1; const q=v=>v*s, wh=dx=>k.vcircle(x+q(dx),y+q(1.52),q(.34),q(.34),'y','s2')+k.vcircle(x+q(dx),y+q(1.53),q(.34),q(.13),'y','t');
+  return k.frustum(x,y,q(.3),q(3.4),q(1.5),q(.48),q(.06))+
+    k.frustum(x+q(.85),y+q(.14),q(.78),q(1.9),q(1.22),q(.5),q(.24),'glass')+
+    k.line([[x+q(1.9),y+q(.2),q(.8)],[x+q(1.9),y+q(1.3),q(.8)]],'l f')+
+    k.cyl(x+q(1.85),y+q(.75),q(1.28),q(.18),q(.16))+
+    k.line([[x+q(3.38),y+q(.25),q(.62)],[x+q(3.38),y+q(1.25),q(.62)]])+k.line([[x+q(.3),y+q(1.5),q(.6)],[x+q(3.1),y+q(1.5),q(.6)]],'l f')+
+    wh(.75)+wh(2.65);}
+/* A six-axis arm on a round base, reaching towards +x. */
+function arm(k,x,y,z,s,reach){s=s||1; reach=reach||2; const q=v=>v*s;
+  return k.cyl(x,y,z,q(.75),q(.28))+k.cyl(x,y,z+q(.28),q(.5),q(.45))+k.vcircle(x,y+q(.3),z+q(.6),q(.2),'y','s2')+
+    k.tube([x,y,z+q(.6)],[x+q(.4),y,z+q(2.4)],.34*U*s)+k.vcircle(x+q(.4),y+q(.18),z+q(2.4),q(.17),'y','s2')+
+    k.tube([x+q(.4),y,z+q(2.4)],[x+q(reach),y,z+q(1.7)],.26*U*s)+
+    k.line([[x+q(reach),y,z+q(1.7)],[x+q(reach+.15),y-q(.15),z+q(1.25)]])+k.line([[x+q(reach),y,z+q(1.7)],[x+q(reach+.15),y+q(.18),z+q(1.25)]]);}
 
 /* ── the ten layer scenes ─────────────────────────────────────────────── */
 const LAYER={
@@ -146,17 +187,7 @@ const LAYER={
   (()=>{let s='';const x=7.8,y=5.6,h=3.4;[[-1,0],[1,0],[0,-1],[0,1]].forEach(q=>{s+=k.line([[x+q[0]*.45,y+q[1]*.45,0],[x,y,h]]);});
     [1,1.9,2.7].forEach(z=>{const r=.45*(1-z/h);s+=k.line([[x-r,y,z],[x,y+r,z],[x+r,y,z]]);});
     s+=k.box(x-.35,y-.12,h-.5,.18,.24,.5)+k.box(x+.17,y-.12,h-.5,.18,.24,.5);return s;})(),
-10:k=>k.plate(12,10)+
-  k.cyl(2.6,2.2,0,1.25,.5)+k.cyl(2.6,2.2,.5,.85,.7)+k.vcircle(2.6,2.2,1.55,.36,'y','s2')+
-  k.tube([2.6,2.2,1.6],[3.2,.6,4.6],.42*U)+k.vcircle(3.2,.6,4.6,.3,'y','s2')+k.tube([3.2,.6,4.6],[5.2,.8,3.0],.36*U)+
-  k.line([[5.2,.8,3.0],[5.4,.6,2.5]])+k.line([[5.2,.8,3.0],[5.5,1.1,2.5]])+
-  (()=>{const x=9.4,y=2.6,z=2.8,r=1.15;let o='';
-    [[-1,0],[0,-1]].forEach(q=>{o+=k.ellipse(x+q[0]*r*1.2,y+q[1]*r*1.2,z+.35,.62,'s1 glass');});
-    o+=k.line([[x-r*1.2,y,z+.3],[x+r*1.2,y,z+.3]])+k.line([[x,y-r*1.2,z+.3],[x,y+r*1.2,z+.3]]);
-    o+=k.box(x-.45,y-.45,z,.9,.9,.5)+k.cyl(x,y,z-.3,.25,.3);
-    [[1,0],[0,1]].forEach(q=>{o+=k.ellipse(x+q[0]*r*1.2,y+q[1]*r*1.2,z+.35,.62,'s1 glass');});return o;})()+
-  k.box(3,6,.3,3.8,1.6,.8)+k.box(3.4,6.1,1.1,1.8,1.3,.75)+k.cyl(4.3,6.75,1.85,.28,.25)+
-  k.vcircle(3.9,7.6,.3,.42,'y','s2')+k.vcircle(6.4,7.6,.3,.42,'y','s2')
+10:k=>k.plate(12,10)+arm(k,2.4,2.2,0,1.3,2.4)+drone(k,9.4,2.4,3.4,1.15)+humanoid(k,9.2,6,0,1.5)+car(k,2.2,6.4,1.25)
 };
 
 /* ── one symbol per chain, smaller and plainer ────────────────────────── */
@@ -166,7 +197,12 @@ const db=(k,x,y,h)=>k.lathe(x,y,[[0,.8],[h,.8]])+k.ellipse(x,y,h/2,.8,'l f');
 const SUB={
 1:[k=>k.plate(6,6)+k.pylon(3,3,4.4)+k.curve([3,1.9,3.2],[.6,.2,2.4],.4)+k.curve([3,4.1,3.2],[4.6,6,2.2],.4),
    k=>k.plate(6,6)+k.box(1.4,1.4,0,3,2.6,2)+[0,1,2].map(i=>k.cyl(2+i*.9,2.7,2,.16,.7)).join('')+[0,1,2,3,4].map(i=>k.panel(4.4,1.7+i*.45,.3,.25,1.4,'x','s2')).join(''),
-   k=>k.plate(6,6)+tower(k,1.7,3.9)+tower(k,4.1,1.6),
+   /* thermal: liquid cooling at the rack, a coolant unit, a cold plate on the GPU */
+   k=>k.plate(6,6)+k.box(.7,.7,0,1.3,1.3,3.2)+k.rowsY(.7,2,0,1.3,3.2,6)+
+     k.line([[2,1.1,2.9],[3.1,1.1,2.9],[3.1,1.1,1.5]],'flow')+k.line([[2,1.6,2.6],[3.6,1.6,2.6],[3.6,1.6,1.5]],'l')+
+     k.box(2.8,.8,0,1.4,1.3,1.5)+k.slotsY(2.95,2.1,.4,1.1,.7,3)+
+     k.box(1.7,3.4,0,3.4,2,.14)+k.box(2.7,3.9,.14,1.4,1.1,.12)+k.box(2.6,3.8,.26,1.6,1.3,.24)+
+     k.cyl(2.95,4.1,.5,.1,.5)+k.cyl(3.85,4.1,.5,.1,.5)+k.line([[2.95,4.1,1],[2.95,2.1,1.2]],'flow')+k.line([[3.85,4.1,1],[3.85,2.1,1.2]],'l'),
    k=>k.plate(6,6)+k.box(1,1.4,0,4,3.2,1.3)+[0,1,2].map(i=>[0,1].map(j=>k.cyl(1.8+i*1.2,2.2+j*1.5,1.3,.35,.35)).join('')).join('')],
 2:[k=>k.plate(6,6)+[[2.4,0],[1.85,-.45],[1.3,-.9],[.75,-1.35]].map((q,i)=>k.ellipse(3,3,q[1],q[0],i?'s1':'t')).join(''),
    k=>k.plate(6,6)+k.frustum(.8,1.4,0,1.6,.9,.7,.22)+k.frustum(1.4,2.8,0,1.6,.9,.7,.22)+k.frustum(1.1,2,.7,1.6,.9,.7,.22)+k.cyl(4.2,3.4,0,.7,1.4)+k.cyl(3.6,4.9,0,.7,1.4)],
@@ -174,7 +210,13 @@ const SUB={
      [[1.4,1.6,2.1,2.4],[1.4,4.4,2.1,3.6],[4.6,1.6,3.9,2.4],[4.6,4.4,3.9,3.6]].map(q=>k.line([[q[0],q[1],.3],[q[2],q[3],.3]],'l f')).join(''),
    k=>k.plate(6,6)+k.box(.8,1.4,0,3.4,2.6,2.6)+k.cyl(4.8,2.7,0,.7,1.8)+k.box(4.1,3.9,0,1.4,1.2,.6)+k.slotsY(1.1,4,.6,2.8,.9,3),
    k=>k.plate(6,6)+k.box(1,1.2,0,4,3,1.8)+k.box(1.5,1.6,1.8,3,2.2,.5)+k.slotsY(1.2,4.2,.4,3.6,1,5),
-   k=>k.plate(6,6)+k.box(1,1,0,4,4,.25)+k.box(1.5,1.5,.25,3,3,.25)+k.box(2,2,.5,2,2,.25)+k.box(2.4,2.4,.75,1.2,1.2,.6)],
+   /* what comes out: a die lifted from its wafer, and the packaged chip */
+   k=>k.plate(6,6)+k.ellipse(2.4,2.6,.02,2,'t')+
+     [-1.5,-.75,0,.75,1.5].map(o=>{const h=Math.sqrt(4-o*o);return k.line([[2.4+o,2.6-h,.02],[2.4+o,2.6+h,.02]],'l f')+k.line([[2.4-h,2.6+o,.02],[2.4+h,2.6+o,.02]],'l f');}).join('')+
+     k.box(2.4,1.85,.02,.75,.75,.02,'pl')+k.line([[2.78,2.22,.05],[2.78,2.22,1.6]],'d')+
+     k.box(2.4,1.85,1.6,.75,.75,.14)+
+     k.box(4.1,3.7,0,1.5,1.5,.16)+k.box(4.45,4.05,.16,.8,.8,.16)+
+     [0,1,2,3].map(i=>k.line([[4.25+i*.33,5.2,.02],[4.25+i*.33,5.5,.02]])).join('')],
 4:[k=>k.plate(6,6)+k.box(1.2,1.2,0,3.6,3.6,.25)+k.box(2,2,.25,2,2,.3)+[0,1,2,3,4].map(i=>k.line([[1.6+i*.7,4.8,0],[1.6+i*.7,5.3,0]])).join(''),
    k=>k.plate(6,6)+rack(k,1,2,3)+rack(k,2.1,2,3)+rack(k,3.2,2,3)+rack(k,4.3,2,3),
    k=>k.plate(7,6)+k.box(.8,.8,0,3,2.4,2.2)+k.slotsY(1,3.2,.5,2.6,.8,4)+
@@ -201,10 +243,12 @@ const SUB={
    k=>k.plate(6,6)+k.cyl(1.8,3.8,0,.35,.7)+k.vcircle(1.8,3.8,1.7,1,'x','s1')+k.curve([1.8,3.8,1.7],[4.4,1.4,4.4],-.9,'d')+
      k.panel(2.6,.2,4,1.3,.8,'x','s2 glass')+k.box(3.8,.6,3.9,1,1,1)+k.panel(4.8,.2,4,1.5,.8,'y','s1 glass')],
 10:[k=>k.plate(6,6)+k.cyl(3,3,0,1.6,.5)+k.cyl(3,3,.5,1.3,1.2)+k.cyl(3,3,1.7,.9,.6)+k.cyl(3,3,2.3,.35,.9),
-    k=>k.plate(6,6)+k.cyl(2,2.6,0,1,.45)+k.cyl(2,2.6,.45,.7,.55)+k.tube([2,2.6,1.4],[2.4,1.2,4],.36*U)+k.vcircle(2.4,1.2,4,.26,'y','s2')+
-      k.tube([2.4,1.2,4],[4.4,1.6,2.6],.3*U)+k.line([[4.4,1.6,2.6],[4.6,1.4,2.1]])+k.line([[4.4,1.6,2.6],[4.7,1.9,2.1]]),
-    k=>k.plate(7,6)+k.box(1.4,2.8,.35,4.4,1.8,.9)+k.box(1.9,2.9,1.25,2,1.5,.8)+k.cyl(2.9,3.65,2.05,.3,.3)+
-      k.vcircle(2.4,4.6,.35,.45,'y','s2')+k.vcircle(5,4.6,.35,.45,'y','s2')]
+    k=>k.plate(6,6)+arm(k,1.6,3,0,1.25,2.6),
+    /* inside the machine: the edge computer, an actuator, the humanoid they drive */
+    k=>k.plate(7,6)+k.box(.7,.8,0,2,1.4,.14)+k.box(1.2,1.1,.14,.9,.8,.18)+k.box(1.3,1.2,.32,.7,.6,.08)+
+      [0,1,2].map(i=>k.line([[.9+i*.5,2.2,.14],[.9+i*.5,2.45,.14]])).join('')+
+      k.cyl(1.4,4,0,.7,.4)+k.cyl(1.4,4,.4,.55,.9)+k.ellipse(1.4,4,.8,.55,'l f')+k.cyl(1.4,4,1.3,.18,.5)+
+      humanoid(k,5.1,3.6,0,1.8)]
 };
 
 const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
@@ -221,6 +265,29 @@ function campus(k){
   const rack=(x,y,z,h,n)=>k.box(x,y,z,.8,.9,h)+k.rowsY(x,y+.9,z,.8,h,n||4);
   const F=.15;                                   /* the hall's floor level */
   parts.push([-1,`<g class="dc-ground">${k.plate(44,34)}</g>`]);
+
+  /* Far off behind the campus, drawn at half size: the power station that
+     feeds the grid, the mine the metal comes from, and the fab that makes
+     the chips, run by its own robots. Dashed lines bring each one in. */
+  const far=(ox,oy,fn)=>{k.at(ox,oy,.5); const o=fn(); k.at(0,0,1); return o;};
+  parts.push([-90,`<g class="dc-ground">${far(-33,-3,()=>k.plate(16,14))}${far(-19,-17,()=>k.plate(16,14))}${far(-5,-31,()=>k.plate(16,14))}</g>`]);
+  put(1,-80,far(-33,-3,()=>k.lathe(3.6,3.4,[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]])+
+    k.lathe(8.6,2.8,[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]])+
+    k.box(12.6,2.4,0,.6,.6,5)+k.box(8.6,7.2,0,4.4,2.8,2.4)+k.slotsY(8.8,10,.6,4,1.2,5)+
+    k.lathe(4.6,9.8,[[0,1.9],[1.9,1.9],[2.6,1.7],[3.2,1.25],[3.55,.7],[3.7,.08]])+
+    k.box(12.4,11,0,1.5,1.3,1.1)+k.box(10.4,11.6,0,1.5,1.3,1.1)));
+  put(2,-79,far(-19,-17,()=>[[4.6,0],[3.7,-.6],[2.8,-1.2],[1.9,-1.8],[1,-2.4]].map((q,i)=>k.ellipse(6,6,q[1],q[0],i?'s1':'t')).join('')+
+    k.frustum(12.6,2,0,1.6,.9,.7,.22)+k.frustum(13.2,3.4,0,1.6,.9,.7,.22)+k.frustum(12.9,2.7,.7,1.6,.9,.7,.22)+
+    k.box(11.6,10.4,.5,2.8,1.6,.9)+k.box(13.7,10.5,.5,.9,1.4,1.3)+k.vcircle(12.2,12,.5,.45,'y','s2')+k.vcircle(14,12,.5,.45,'y','s2')));
+  put(3,-78,far(-5,-31,()=>k.box(1,1,0,14,12,.1,'pl')+k.panel(1,1,.1,14,3.4,'y','s1 back')+k.panel(1,1,.1,12,3.4,'x','s2 back')+
+    k.box(2.6,2.4,.1,5,2,1.7)+k.box(3.2,2.6,1.8,2.6,1.6,.7)+k.box(9.2,2.4,.1,2,1.8,2)+k.box(12,2.4,.1,2,1.8,2)+
+    k.line([[2,6.2,3.2],[14.4,6.2,3.2]])+k.box(6,5.9,2.3,.8,.6,.7)+k.line([[6.4,6.2,3],[6.4,6.2,3.2]])+
+    k.box(3,9.4,.1,2.6,1.6,1.3)+k.box(9.6,9.4,.1,2.6,1.6,1.3)+k.ellipse(13.2,10.4,.1,.9,'t')));
+  put(10,-77,far(-5,-31,()=>arm(k,7.6,6.6,.1,1.1,2)+arm(k,7,10.2,.1,1.1,1.8)));
+  put(1,-70,k.pylon(-14,1.2,3.6)+k.pylon(-5,1.6,3.6)+k.curve([-22.6,2.2,2],[-14,.1,3.1],.4,'l')+
+    k.curve([-14,.1,3.1],[-5,.5,3.1],.4,'l')+k.curve([-5,.5,3.1],[2.6,1.3,4],.4,'l'));
+  put(2,-69,k.line([[-11,-15,.02],[-5,-23,.02]],'d'));
+  put(3,-68,k.line([[4,-24,.02],[14,-.4,.02]],'d'));
 
   /* 5 · the building: a floor laid in tiles and a low cut wall round it */
   put(5,0,k.box(10,8,0,22,18,F,'pl')+
@@ -275,16 +342,12 @@ function campus(k){
   put(2,36,[0,.35,.7].map(z=>k.box(5.8,27.4,z,.5,4.4,.3)+k.box(6.6,27.4,z,.5,4.4,.3)).join(''));
   put(2,38.5,k.frustum(7.9,28,0,1.2,.7,.5,.16)+k.frustum(7.9,29,0,1.2,.7,.5,.16)+k.frustum(7.9,28.5,.5,1.2,.7,.5,.16));
 
-  /* 10 · a robot cart in the aisle, an arm at the dock, a drone over the yard */
-  put(10,46,k.box(19.4,23.4,F,1.6,1,.55)+k.vcircle(19.8,24.4,F+.1,.22,'y','s2')+k.vcircle(20.6,24.4,F+.1,.22,'y','s2')+
-    k.cyl(20.2,23.9,F+.55,.28,.3)+k.tube([20.2,23.9,F+.85],[20.6,23.6,F+1.9],.22*U)+k.tube([20.6,23.6,F+1.9],[21.4,23.7,F+1.5],.18*U));
-  put(10,62,k.box(35,27.6,0,5,4,.2)+k.box(38.2,28.6,.2,1.3,1.3,1));
-  put(10,64,k.cyl(36.4,29.8,.2,.75,.4)+k.cyl(36.4,29.8,.6,.45,.5)+k.tube([36.4,29.8,1.1],[36.8,28.9,3.1],.34*U)+
-    k.tube([36.8,28.9,3.1],[38.4,29,2.4],.28*U)+k.line([[38.4,29,2.4],[38.6,28.9,1.9]])+k.line([[38.4,29,2.4],[38.7,29.3,1.9]]));
-  put(10,1010,(()=>{const x=41.6,y=31.2,z=3,r=.9;let o='';
-    [[-1,0],[0,-1]].forEach(q=>{o+=k.ellipse(x+q[0]*r*1.2,y+q[1]*r*1.2,z+.3,.5,'s1 glass');});
-    o+=k.line([[x-r*1.2,y,z+.25],[x+r*1.2,y,z+.25]])+k.line([[x,y-r*1.2,z+.25],[x,y+r*1.2,z+.25]])+k.box(x-.35,y-.35,z,.7,.7,.4);
-    [[1,0],[0,1]].forEach(q=>{o+=k.ellipse(x+q[0]*r*1.2,y+q[1]*r*1.2,z+.3,.5,'s1 glass');});return o;})());
+  /* 10 · a humanoid in the aisle, an arm and a car at the dock, a drone over it */
+  put(10,46,humanoid(k,21,23.8,F,1.3));
+  put(10,62,k.box(34.6,27.4,0,6.6,5.4,.2)+k.box(38.6,28,.2,1.3,1.3,1));
+  put(10,64,arm(k,36.3,29.4,.2,1.1,2.3));
+  put(10,66,car(k,37.3,30.9,1.1));
+  put(10,1010,drone(k,40.2,28.2,3.8,1.1));
 
   /* in the air above the hall: 3 · a server tray lifted out of a rack,
      with its chips; 7 · the model the racks run; 8 · the agents on top */
@@ -302,8 +365,8 @@ function campus(k){
   put(8,1030,win(22.4,2.2,4.3,3,2.3)); put(8,1032,win(25,3.8,4.3,3,2.3)); put(8,1034,win(27.6,5.4,4.3,3,2.3));
 
   parts.sort((a,b)=>a[0]-b[0]);
-  const pins=[[1,4.8,8.1,2.4],[2,3.4,30.8,1.6],[3,18,10.6,6.3],[4,25,16.6,2.7],[5,12,26.2,.9],
-    [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,40.5,3,6.3],[10,36.8,28.9,3.3]];
+  const pins=[[1,-30.7,1.9,1.9],[2,-16,-14,.2],[3,-3.1,-29.2,1.7],[4,25,16.6,2.7],[5,12,26.2,.9],
+    [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,40.5,3,6.3],[10,21,23.8,2.9]];
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
 

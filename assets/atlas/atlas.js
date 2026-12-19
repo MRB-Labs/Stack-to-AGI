@@ -467,6 +467,9 @@
       </div>`;
   }
 
+  /* The overview's data centre drawing opens the same layer panel. */
+  window.AtlasPanel = { html: n => { const d = AtlasData.detail(n); return d ? panelHTML(d, {layer: n}) : ''; } };
+
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     if (selected) { e.stopPropagation(); closePanel(true); }

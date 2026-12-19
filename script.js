@@ -2004,27 +2004,51 @@ function lockPanelHeight(panel, states){
 
 /* The data centre on the overview: the drawing from assets/iso.js and a list
    of the ten layers beside it. Pointing at a layer in either lights its parts
-   and fades the rest; a click keeps it lit until the next click. */
+   and fades the rest; a click keeps it lit and opens the map's layer panel. */
 (function(){
   const map=document.getElementById('dcmap'), leg=document.getElementById('dcleg');
   if(!map||!leg||typeof ISO==='undefined'||!ISO.dc||typeof DCMAP==='undefined') return;
   map.innerHTML=ISO.dc();
   leg.innerHTML=TAXONOMY.map(t=>`<li><button type="button" class="dc-key" data-l="${t.n}" aria-pressed="false" style="--c:var(--l${t.n})">`+
     `<span class="dc-n" aria-hidden="true">${t.n}</span><span class="dc-txt"><b>${_esc(t.name)}</b><span>${DCMAP[t.n]}</span></span></button></li>`).join('');
-  const svg=map.querySelector('svg'); let pinned='';
+  const svg=map.querySelector('svg'); let pinned='', hideT=null;
+  /* The panel is the map's own, built by assets/atlas/atlas.js; it sits in an
+     .atlas wrapper so it takes the map's colours. No map, no panel: a click
+     then goes straight to the layer. */
+  const pop=document.createElement('div'); pop.className='atlas dc-pop';
+  pop.innerHTML='<div class="atlas-panel" role="dialog" aria-modal="false" aria-labelledby="dc-panel-title" hidden></div>';
+  map.appendChild(pop); const panel=pop.firstChild;
   const light=n=>{
     svg.classList.toggle('is-hl',!!n); leg.classList.toggle('is-hl',!!n);
     svg.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l===n));
     leg.querySelectorAll('.dc-key').forEach(b=>{const on=b.dataset.l===n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on&&n===pinned));});
   };
+  const close=focusBack=>{
+    const was=pinned; pinned=''; light('');
+    panel.classList.remove('is-open'); clearTimeout(hideT);
+    hideT=setTimeout(()=>{panel.hidden=true; panel.innerHTML='';},240);
+    if(focusBack&&was){const b=leg.querySelector(`.dc-key[data-l="${was}"]`); if(b) b.focus();}
+  };
+  const open=n=>{
+    const html=window.AtlasPanel&&AtlasPanel.html(+n);
+    if(!html){ location.href='stack.html#layer-'+n; return; }
+    clearTimeout(hideT); pinned=n; light(n);
+    panel.innerHTML=html.replace('id="atlas-panel-title"','id="dc-panel-title"');
+    panel.hidden=false; void panel.offsetWidth; panel.classList.add('is-open');
+    panel.querySelector('.pn-close').addEventListener('click',()=>close(true));
+  };
   const layerAt=e=>{const g=e.target.closest&&e.target.closest('[data-l]'); return g?g.dataset.l:'';};
   [svg,leg].forEach(el=>{
     el.addEventListener('mouseover',e=>{const n=layerAt(e); if(n) light(n);});
     el.addEventListener('mouseleave',()=>light(pinned));
-    el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned);});
+    el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; if(pinned===n) close(false); else open(n);});
   });
   leg.addEventListener('focusin',e=>{const n=layerAt(e); if(n) light(n);});
   leg.addEventListener('focusout',()=>light(pinned));
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pinned){ e.stopPropagation(); close(true); } });
+  document.addEventListener('pointerdown',e=>{
+    if(pinned&&!(e.target.closest&&e.target.closest('#dcmap [data-l], #dcleg, .dc-pop .atlas-panel'))) close(false);
+  });
 })();
 
 /* When the photographic globe loads, retire the drawn one beneath it. If the

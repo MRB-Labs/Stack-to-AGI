@@ -2798,3 +2798,12 @@ footer{
 #dcmap .dc-deck .glass{fill:color-mix(in srgb, var(--muted) 7%, transparent); stroke-dasharray:4 4; stroke-opacity:.7}
 #dcmap .dc-deck .d{stroke-opacity:.6}
 #dcmap .is-hl .dc-deck{opacity:.35}
+.iso .flow{stroke-width:2}
+/* the map's layer panel, opened over the data centre drawing */
+.dia-shell.is-dc .dia-chart{position:relative}
+.atlas.dc-pop{position:absolute; inset:0; z-index:5; background:none; border-radius:0; overflow:visible;
+  contain:none; pointer-events:none}
+@media (min-width:1081px){ .dc-pop .atlas-panel{width:min(460px,60%)} }
+/* on a phone the panel is the map's bottom sheet; it must sit over the menu bar */
+@media (max-width:1080px){ .atlas.dc-pop{z-index:70} }
+.dc-pop .atlas-panel.is-open{pointer-events:auto}

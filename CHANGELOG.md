@@ -21,7 +21,14 @@ step in `docs/RELEASE.md`.
   with every layer in its own colour: the grid, generators and cooling plant,
   the materials yard, the hall and its racks, storage, the network and its
   fibre, robots at the dock, and the chips, model and agents lifted above.
-  Pointing at a layer in the drawing or the list lights it and fades the rest.
+  Pointing at a layer in the drawing or the list lights it and fades the rest;
+  clicking one opens the same layer panel as the map, with a link to the layer.
+  Far behind the campus sit the power station, the mine and the fab, with
+  robots tending its tools, each joined to the site by its line.
+- Robots, drones and cars are redrawn: a humanoid, a quadcopter, a low
+  autonomous car and a six-axis arm. The "Thermal" chain now shows liquid
+  cooling at the rack and GPU, "What comes out" a die lifted from its wafer, and
+  "Inside the machine" a humanoid with its edge computer and an actuator.
 - The loop on the overview is redrawn as four coloured stages in a row with a
   line running back from the last to the first; on a phone it is a column.
 
