@@ -29,6 +29,25 @@ step in `docs/RELEASE.md`.
   Method and About pages as you scroll; it used to scroll away.
 - On laptop-width screens the top menu no longer hides "Overview" off its left
   edge.
+- On the infrastructure page the list of layers on the left stays in place
+  while the rest of the page scrolls; it used to scroll away.
+
+### Overview and infrastructure drawings
+
+- The data centre drawing on the overview is more compact: the power plants
+  sit along its left side and the mine and the fab right behind it, both drawn
+  larger and in more detail: a terraced pit with its trucks, shaft, smelter and
+  rail; a cleanroom with its scanner, overhead wafer rail and roof plant.
+- A road runs along the front of the campus with autonomous cars on it, and
+  the campus gains battery containers, fuel and water tanks and an office.
+- Clicking a layer in that drawing now just keeps it lit; it no longer opens
+  a panel, since the map above already does.
+- Every sub-layer card on the infrastructure page has a larger, more detailed
+  scene: the cooling loops from roof chillers to the racks, a battery pack
+  opened beside the robot it feeds, a mine to ingot, a board with its memory
+  stacks, a crane over a hall going up.
+- The two paragraphs under the infrastructure map, and the two under the loop,
+  are each one plainer paragraph.
 
 ### Projects
 

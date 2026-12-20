@@ -2269,9 +2269,11 @@ nav{
   body:has(#stack.main-view.on){
     height:auto;
     min-height:100%;
-    overflow-y:auto;
-    overflow-x:hidden;
+    /* visible, not auto/hidden: a body that is its own scroll box carries the
+       sticky rail away with it */
+    overflow:visible;
   }
+  body:has(#stack.main-view.on){overflow-x:clip}
   #stack.main-view{
     position:relative;
     inset:auto;
@@ -2772,7 +2774,7 @@ footer{
 @media (max-width:640px){
   .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
   .vc-card{padding:10px 10px 12px}
-  .vcv-ico{height:72px}
+  .vcv-ico{height:104px}
   .vt,.vt tbody,.vt tr,.vt td{display:block}
   .vt thead{display:none}
   .vt-row{display:grid!important; grid-template-columns:34px minmax(0,1fr); padding:10px 12px 10px 0}
@@ -2806,7 +2808,7 @@ footer{
   .tab-iso{order:-1; max-width:300px; margin:0 auto}
 }
 /* on a cover the drawing sits on the dark art, lit in a paler tint */
-.vcv-ico{position:relative; height:92px; margin-bottom:4px}
+.vcv-ico{position:relative; height:136px; margin-bottom:4px}
 .vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:var(--lc)}
 
 /* ── Inside a data centre (overview): the campus drawing and its key ───── */
@@ -2841,17 +2843,6 @@ footer{
 #dcmap .dc-deck .d{stroke-opacity:.6}
 #dcmap .is-hl .dc-deck{opacity:.35}
 .iso .flow{stroke-width:2}
-/* the map's layer panel, opened over the data centre drawing */
-.dia-shell.is-dc .dia-chart{position:relative}
-.atlas.dc-pop{position:absolute; inset:0; z-index:5; background:none; border-radius:0; overflow:visible;
-  contain:none; pointer-events:none}
-@media (min-width:1081px){ .dc-pop .atlas-panel{width:min(460px,60%)} }
-/* on a phone the panel is the map's bottom sheet; it must sit over the menu bar */
-@media (max-width:1080px){ .atlas.dc-pop{z-index:70} }
-.dc-pop .atlas-panel.is-open{pointer-events:auto}
-/* .atlas-panel sets display:flex, which beats the UA [hidden] rule: without
-   this the closed panel stays in the page as an empty, unnamed dialog */
-.dc-pop .atlas-panel[hidden]{display:none}
 
 /* ── Technology and physics ─────────────────────────────────────────────── */
 .tp-stack{grid-template-columns:282px minmax(0,1fr); gap:18px}

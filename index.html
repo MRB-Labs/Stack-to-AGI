@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=abfbb9aa">
+<link rel="stylesheet" href="style.css?v=f69b65d5">
 <link rel="stylesheet" href="assets/atlas/atlas.css?v=e7df52b0">
 </head>
 <body>
@@ -74,9 +74,7 @@
         <!-- The atlas builds itself into this mount from assets/atlas/*. The previous hand-drawn schematic is archived in
              diagrams/archive/. -->
         <div id="atlas" class="atlas is-loading"><p class="atlas-fallback">The infrastructure atlas needs JavaScript. The ten layers are summarised below.</p></div>
-        <p class="d-cap">Three things at once, which is why it is not drawn as a stack. On the left, the industrial supply base that everything is made of. In the middle and on the right, the two physical enclosures where AI actually runs: the data centre, and the machine at the edge. Layers 4, 7 and 8 appear inside both, because the same capability class runs at two scales — that repetition is deliberate. Layer 9 is the only path between them, and the physical world above is not a layer at all but the ground the whole structure stands on.</p>
-
-        <p class="d-cap">The two enclosures divide the work between them. The data centre runs the central learning loop — stored experience becomes curated datasets, datasets become training and evaluation, and evaluation becomes a validated update sent back out. The machine at the edge does none of that: it senses, decides and acts in real time. Layer 9 carries the traffic between them, which is exactly why safety-critical control must never depend on it. A robot that stops working when the link drops is not autonomous.</p>
+        <p class="d-cap">The map is not drawn as a stack because three things happen at once. On the left is the industrial supply base that everything is made of. In the middle and on the right are the two physical places where AI actually runs. The data centre does the learning: stored experience becomes curated datasets, datasets become training and evaluation, and evaluation becomes a validated update sent back out. The machine at the edge does none of that; it senses, decides and acts in real time. Layers 4, 7 and 8 appear in both, on purpose, because the same kind of capability runs at two scales. Layer 9 is the only link between the two, which is why safety-critical control must never depend on it: a robot that stops when the link drops is not autonomous. The physical world above is not a layer at all, but the ground the whole structure stands on.</p>
       </figure>
 
       <figure class="dia" style="margin:0">
@@ -106,9 +104,7 @@
         </div>
         <div class="dia-info" id="loopinfo" aria-live="polite"></div>
         </div>
-        <p class="d-cap"><b>Each turn generates data that could not have existed before that turn.</b> A model trained only on text learns what people have written about physics, not what physics does. Sensors close that gap by returning an error signal from reality itself — which is why a decade of fleet driving data cannot be bought, scraped or licensed by a competitor.</p>
-        
-        <p class="d-cap">The commercial consequence sits in the two corners nobody funds. Energy gates how fast the loop can turn; the actuator supply chain gates whether it can reach the physical world at all. Everything in between is where the capital has gone.</p>
+        <p class="d-cap"><b>Each turn of the loop produces data that could not have existed before it.</b> A model trained only on text learns what people have written about physics, not what physics does. Sensors close that gap by returning an error signal from reality itself, which is why a decade of fleet driving data cannot be bought, scraped or licensed by a competitor. The commercial catch sits at the two ends nobody funds: energy decides how fast the loop can turn, and the actuator supply chain decides whether it reaches the physical world at all. Everything in between is where the capital has gone.</p>
       </figure>
 
       <figure class="dia" id="dc-fig" style="margin:0">
@@ -147,12 +143,12 @@
 <!-- END no-script-summary -->
 </main>
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-index.js?v=b6bcd49e"></script>
+<script src="assets/content-index.js?v=2f7c2907"></script>
 <script src="assets/atlas/atlas-layout.js?v=fa468b57"></script>
 <script src="assets/atlas/atlas-geometry.js?v=b8a93ce7"></script>
 <script src="assets/atlas/atlas-data.js?v=6d7c9381"></script>
-<script src="assets/iso.js?v=7fc2e2a8"></script>
-<script src="script.js?v=8c3ec01a"></script>
-<script src="assets/atlas/atlas.js?v=ec4ad38e"></script>
+<script src="assets/iso.js?v=f138dc07"></script>
+<script src="script.js?v=e0d170ce"></script>
+<script src="assets/atlas/atlas.js?v=ea426845"></script>
 </body>
 </html>

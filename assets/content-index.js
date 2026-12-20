@@ -146,7 +146,7 @@ const DCMAP={
 7:'The model, trained and served on the racks below it.',
 8:'The agents and applications people use, running on the model.',
 9:'Fibre from the tower and the dish, through a vault to the network racks, and on to every row.',
-10:'A humanoid in the aisle, an arm, a car and a drone at the dock, and the arms inside the fab: the machines the loop is for.'
+10:'A humanoid in the aisle, an arm and a drone at the dock, cars on the road, and the arms inside the fab: the machines the loop is for.'
 };
 
 const LOOPWHY={
