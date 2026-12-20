@@ -29,7 +29,7 @@ SNAP = ROOT / 'content' / 'copy-snapshot.json'
 # the tables that carry prose rather than data, in either file
 TABLES = ['LAYERS','CHAIN','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
           'LAYER_ELEMENTS','MOATWHY','SOURCES','PSOURCES','CONC','PROC','MATS',
-          'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','DEPLOY','ENVIRO','EL_CODES','BREAKS',
+          'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','LAYER_SHORT','DEPLOY','ENVIRO','EL_CODES','BREAKS',
           'CDESC','DESIGN_MODEL','COMETA','LAYER_METRICS','METRIC_FRAME','ATLAS_CARDS','ATLAS_REGIONS_TEXT','ATLAS_WORLD_TEXT',
           'ATLAS_ROUTE_TEXT']
 PAGES = ['index.html','stack.html','technology.html','investor.html','markets.html','environment.html',

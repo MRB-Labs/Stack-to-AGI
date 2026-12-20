@@ -451,3 +451,19 @@
     left:auto; bottom:auto; width:24px !important; height:24px !important;
     min-height:0 !important; max-height:24px !important; transform:none !important; margin:0}
 }
+
+/* ── the ten layers as pills, drawn like the Technology page's row ─────── */
+.atlas-layers{position:relative; z-index:3; display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0}
+.al-pill{display:inline-flex; align-items:center; gap:8px; padding:5px 12px 5px 5px; border:1px solid var(--line, rgba(255,255,255,.1));
+  border-radius:999px; background:var(--surface, transparent); color:var(--ink2, var(--atlas-text)); cursor:pointer;
+  font:500 12.5px/1 var(--f,sans-serif); white-space:nowrap;
+  transition:border-color var(--atlas-motion-fast) var(--atlas-ease), background-color var(--atlas-motion-fast) var(--atlas-ease)}
+.al-pill i{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:600 11px var(--f,sans-serif);
+  font-style:normal; background:var(--c); color:var(--on-layer, #0b1220)}
+.al-pill:hover,.al-pill:focus-visible{border-color:var(--c)}
+.al-pill:focus-visible{outline:2px solid var(--c); outline-offset:2px}
+@media (max-width:760px){
+  .atlas-layers{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; padding:10px 12px 0}
+  .al-pill{min-width:0; font-size:11.5px}
+  .al-pill span{overflow:hidden; text-overflow:ellipsis}
+}

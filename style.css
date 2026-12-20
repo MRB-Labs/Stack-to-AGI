@@ -2901,3 +2901,9 @@ footer{
   .tp-open{display:none}
   .tp-subs{grid-template-columns:1fr}
 }
+
+/* The physical world's tables: a drawing beside each row's name */
+.wf-dat td.co-n{width:260px; min-width:260px; white-space:normal}
+.wf-art{float:left; width:96px; margin:-4px 14px 4px 0}
+.wf-art .iso{--iso-bg:var(--surface)}
+@media(max-width:760px){ .wf-dat td.co-n{width:160px; min-width:160px} .wf-art{float:none; display:block; width:84px; margin:0 0 6px} }

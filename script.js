@@ -562,9 +562,11 @@ function projectSourcePane(key){
    V9 — the physical world: context rather than an allocation
    ══════════════════════════════════════════════════════════════════════════ */
 function worldPane(){
-  const row=r=>`<tr>${r.map((c,i)=>`<td class="${i?'sm':'co-n'}">${c}</td>`).join('')}</tr>`;
-  const table=(h,rows,min=720)=>`<div class="tw"><table class="dat" style="min-width:${min}px">`+
-    `<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
+  /* figs: one drawing per row, from ISO.fig, set above the row's name in the layer's colour */
+  const art=(f,n)=>f&&window.ISO&&ISO.fig?`<span class="wf-art" aria-hidden="true" style="--c:var(--l${n})">${ISO.fig(f)}</span>`:'';
+  const row=(r,j,figs,n)=>`<tr>${r.map((c,i)=>`<td class="${i?'sm':'co-n'}">${i?'':art(figs&&figs[j],n)}${c}</td>`).join('')}</tr>`;
+  const table=(h,rows,min=720,figs,n)=>`<div class="tw"><table class="dat${figs?' wf-dat':''}" style="min-width:${min}px">`+
+    `<thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map((r,j)=>row(r,j,figs,n)).join('')}</tbody></table></div>`;
   return `
   <div class="overview-lede">
     <div>
@@ -583,7 +585,7 @@ function worldPane(){
     ['Wind','Rare earth magnets or electrically excited generators, towers, blades, grid connection','Variable electricity','Magnets, grid connection queues, and the same firmness problem'],
     ['Falling water','Dams, penstocks, turbines, decades of permitting','Firm and storable electricity','Geography. The good sites are largely taken'],
     ['Any of the above','Transformers, switchgear, transmission lines, substations, cooling','Electricity where and when it is needed','Grain-oriented electrical steel, copper and 128-week transformer lead times'],
-  ])}
+  ],720,['uranium','gas','sun','wind','water','grid'],1)}
   <p class="cap">The last row is the one most analysis skips. Generation is only half the problem; moving and conditioning the electricity is the half that is currently gating the build-out.</p>
 
   <h4 class="mini-h">Materials — from rock to a qualified input</h4>
@@ -595,7 +597,7 @@ function worldPane(){
     ['Iron ore','Steelmaking, hot and cold rolling, decarburisation anneal, days-long box anneal','Grain-oriented electrical steel for transformer cores','A metallurgical recipe accumulated over decades. One domestic US producer'],
     ['Nickel, cobalt, rhenium','Vacuum induction melting, single-crystal investment casting, coating','Turbine blades that survive above 1,000°C for years','Yield. Growing one continuous metal crystal with internal cooling channels'],
     ['Lithium brine or spodumene','Concentration, conversion, cathode manufacture, cell assembly','Storage for the grid and for the fleet','Refining and cathode production, both heavily concentrated in China'],
-  ])}
+  ],720,['copper','quartz','magnet','steel','alloy','lithium'],2)}
 
   <h4 class="mini-h">Moving and sensing in it — the part that was not designed</h4>
   <p>A data centre is a controlled environment built to a specification. A warehouse aisle, a construction site, a kitchen and a public road are not. This is the gap between a model that performs well on a benchmark and a machine that is useful on a Tuesday afternoon, and it is a physics and engineering problem rather than a scaling one.</p>
@@ -606,7 +608,7 @@ function worldPane(){
     ['Carrying its own energy','A humanoid carries about 2.3 kWh — a high-end electric bicycle — against 82 kWh in a car. Adding capacity adds mass, which adds torque demand, which eats the runtime the capacity was meant to buy','Architecture rather than chemistry: hot-swappable packs, autonomous docking, charging infrastructure as a deployed asset'],
     ['Wear','Reducers, bearings and actuators are consumables. Ten million machines with 45 actuators each implies a maintenance economy and a trade that do not yet exist','A trained technician base, spare-part logistics and honest duty-life data'],
     ['Being safe around people','An agent with credentials that can only write to a database is a data breach risk. An agent with credentials that can lift 25 kg is a physical safety risk','Standards, machine identity, per-action authorisation, and insurance markets that will price it'],
-  ])}
+  ],720,['perceive','touch','latency','carry','wear','safe'],10)}
 
   <h4 class="mini-h">The feedback that closes the loop</h4>
   <p>Text describes the world; it does not verify claims about it. A model trained only on text learns what people have written about physics, not what physics does. Sensors close that gap by returning an error signal from reality itself: actuators change the world, sensors observe the changed world, and the discrepancy between prediction and observation is the training signal. <b>Each turn generates data that could not have existed before that turn</b> — which is the structural difference between a flywheel and a pipeline, and the reason a decade of fleet driving data cannot be bought, scraped or licensed by a competitor.</p>

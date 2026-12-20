@@ -25,6 +25,11 @@ step in `docs/RELEASE.md`.
 
 ### Drawings
 
+- The physical world's three tables have a drawing on every row: the six
+  energy sources, the six materials (each shown as what it becomes), and the
+  six problems a machine meets outside the lab, from perception to safety.
+- The overview's infrastructure map has a row of the ten layers as coloured
+  pills with short names; pressing one opens that layer's panel.
 - Each layer's "What this layer is" box carries an isometric line drawing of
   the layer in its own colour, and every chain in the value chain cover flow
   has a small one of its own. They are drawn in code, not images.

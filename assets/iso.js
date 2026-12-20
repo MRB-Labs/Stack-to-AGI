@@ -53,6 +53,8 @@ function kit(){
     pyramid(x,y,w,h){const a=P(x+w/2,y+w/2,h),b=(i,j)=>P(x+i*w,y+j*w,0);
       return poly([b(1,0),b(1,1),a],'s2')+poly([b(0,1),b(1,1),a],'s1');},
     line(a,c){return line(a.map(q=>P(q[0],q[1],q[2])),c);},
+    /* any flat face from its corners: a tilted solar panel, a dam's water */
+    face(a,c){return poly(a.map(q=>P(q[0],q[1],q[2])),c||'t');},
     curve(a,b,sag,c){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-sag], A=P(...a),B=P(...b),M=P(...m);
       return `<path class="${c||'w'}" d="M${f(A[0])} ${f(A[1])} Q${f(M[0])} ${f(M[1])} ${f(B[0])} ${f(B[1])}"/>`;},
     /* horizontal slots on the lower-left face of a box: windows, rack units */
@@ -251,6 +253,56 @@ const SUB={
       humanoid(k,5.1,3.6,0,1.8)]
 };
 
+/* ── the physical world: one small scene per energy source, per material
+   and per hard problem a machine meets outside the lab. The materials reuse
+   the chain symbols above; what each becomes is already drawn there. ───── */
+const solarRow=(k,y)=>{let s=k.face([[.8,y,1.15],[5.2,y,1.15],[5.2,y+1,.4],[.8,y+1,.4]],'t');
+  [1.9,3,4.1].forEach(x=>{s+=k.line([[x,y,1.15],[x,y+1,.4]],'l f');});
+  [1.2,4.8].forEach(x=>{s+=k.line([[x,y+.9,.45],[x,y+.9,0]]);}); return s;};
+const turbine=(k,x,y,h)=>{const hub=[x+.42,y,h];let s=k.lathe(x,y,[[0,.2],[h,.09]])+k.box(x-.38,y-.17,h-.2,.8,.34,.36);
+  [90,210,330].forEach(a=>{const r=a*Math.PI/180;s+=k.tube(hub,[hub[0],y+Math.cos(r)*1.5,h+Math.sin(r)*1.5],2.6);});
+  return s+k.vcircle(hub[0]+.02,y,h,.13,'x','t');};
+const FIG={
+  uranium:k=>k.plate(6,6)+k.lathe(1.9,1.9,[[0,1.25],[1,1],[2,.8],[2.9,.8],[3.5,.92]])+
+    k.box(.6,4,0,2,1.3,1.1)+k.slotsY(.8,5.3,.3,1.6,.5,3)+
+    k.lathe(4.2,3.6,[[0,1.05],[1.1,1.05],[1.55,.92],[1.95,.66],[2.2,.32],[2.28,.04]]),
+  gas:k=>k.plate(6,6)+k.box(.9,.9,0,.55,.55,4.2)+k.box(1.6,1.3,0,3.4,2.2,1.8)+k.slotsY(1.8,3.5,.45,3,.75,4)+
+    k.line([[2.2,3.5,1.1],[2.2,4.4,.35]],'w')+k.line([[.3,4.4,.35],[5.7,4.4,.35]])+k.line([[.3,4.75,.35],[5.7,4.75,.35]])+
+    [1.2,3.2,5.2].map(x=>k.line([[x,4.6,.35],[x,4.6,0]])+k.box(x-.12,4.35,.2,.24,.5,.3)).join(''),
+  sun:k=>k.plate(6,6)+k.vcircle(.3,1,3,.6,'x','t')+
+    [0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;
+      return k.line([[.3,1+Math.cos(r)*.85,3+Math.sin(r)*.85],[.3,1+Math.cos(r)*1.2,3+Math.sin(r)*1.2]]);}).join('')+
+    solarRow(k,1.1)+solarRow(k,2.7)+solarRow(k,4.3),
+  wind:k=>k.plate(6,6)+turbine(k,1.4,4,3.4)+turbine(k,4.2,1.4,4.2),
+  water:k=>k.plate(6,6)+k.face([[.3,.3,1.9],[5.7,.3,1.9],[5.7,2.3,1.9],[.3,2.3,1.9]],'glass')+
+    [[.9,.8],[2.6,1.1],[4.1,.7],[1.6,1.6],[3.5,1.7]].map(q=>k.line([[q[0],q[1],1.9],[q[0]+.7,q[1],1.9]],'l f')).join('')+
+    k.frustum(.3,2.2,0,5.4,1.1,2.2,.35)+k.face([[2.4,3.3,.02],[3.6,3.3,.02],[3.6,2.75,2.2],[2.4,2.75,2.2]],'glass')+
+    k.box(1,3.9,0,1.3,1.1,.8)+k.box(3.9,3.9,0,1.3,1.1,.8)+
+    k.face([[2.3,3.3,.03],[3.7,3.3,.03],[3.9,5.8,.03],[2.1,5.8,.03]],'glass')+
+    [3.9,4.6,5.3].map(y=>k.line([[2.6,y,.04],[3.3,y,.04]],'l f')).join(''),
+  grid:k=>k.plate(6,6)+k.pylon(1.7,1.7,4.4)+k.box(2.8,3,0,2.2,1.6,1.3)+
+    [0,1,2].map(i=>k.cyl(3.3+i*.6,3.5,1.3,.14,.6)).join('')+[0,1,2,3].map(i=>k.panel(5,3.15+i*.38,.2,.22,1,'x','s2')).join('')+
+    k.curve([1.7,.6,3.2],[3.3,3.5,1.9],.5)+k.curve([1.7,2.8,3.2],[4.5,3.5,1.9],.4),
+  /* materials: what each becomes, from the chain symbols */
+  copper:k=>SUB[2][1](k), quartz:k=>SUB[3][3](k), magnet:k=>SUB[10][0](k),
+  steel:k=>SUB[1][1](k), alloy:k=>FIG.gas(k), lithium:k=>SUB[1][3](k),
+  /* moving and sensing in the world */
+  perceive:k=>k.plate(7,6)+car(k,.5,2.4,1.1)+
+    [[6.8,1.4],[6.8,3.3],[6.8,5.2]].map(q=>k.line([[2.54,3.23,1.45],[q[0],q[1],.05]],'d')).join('')+
+    k.frustum(5.6,3,0,.7,.7,.9,.28)+k.box(5.2,.6,0,.9,.9,.9),
+  touch:k=>k.plate(6,6)+k.box(3.3,2.3,0,1.6,1.4,.9)+k.cyl(4.1,3,.9,.26,.45)+arm(k,1.2,3,0,1.1,2.5)+
+    [[-.35,.25],[.32,.25]].map(q=>k.line([[4.1,3+q[0],1.15],[4.1,3+q[0]*1.6,1.15]],'flow')).join(''),
+  latency:k=>k.plate(6,6)+k.box(3.6,.5,0,.8,.9,2.6)+k.rowsY(3.6,1.4,0,.8,2.6,5)+k.box(4.5,.5,0,.8,.9,2.6)+k.rowsY(4.5,1.4,0,.8,2.6,5)+
+    k.curve([4,.9,2.7],[1.9,3.4,3.9],-1.3,'d')+humanoid(k,1.9,3.4,0,1.6)+
+    k.box(3,4.1,0,1.1,.9,.14)+k.box(3.25,4.3,.14,.6,.5,.14)+k.line([[3,4.5,.2],[2.4,3.9,1.6]],'flow'),
+  carry:k=>k.plate(6,6)+k.box(3.6,.9,0,1.3,1,2.4)+k.slotsY(3.75,1.9,1.2,1,.5,2)+k.box(3.9,1.9,.6,.6,.2,.3)+
+    humanoid(k,2,3,0,1.7)+k.box(3.4,3.9,0,1.7,1,.6)+[0,1,2,3].map(i=>k.cyl(3.7+i*.38,4.4,.6,.13,.12)).join('')+
+    k.curve([4.2,2.1,.75],[4.2,3.9,.45],.25,'w'),
+  wear:k=>k.plate(6,6)+k.cyl(2,2.2,0,1.1,.4)+k.cyl(2,2.2,.4,.85,1.1)+k.ellipse(2,2.2,.95,.85,'l f')+k.cyl(2,2.2,1.5,.6,.35)+k.cyl(2,2.2,1.85,.2,.6)+
+    k.box(3.2,3.4,0,2.2,1.6,.3)+[[3.7,3.9],[4.5,3.9],[3.7,4.5],[4.5,4.5]].map((q,i)=>i%2?k.cyl(q[0],q[1],.3,.26,.14)+k.ellipse(q[0],q[1],.44,.12,'l'):k.cyl(q[0],q[1],.3,.18,.4)).join(''),
+  safe:k=>k.plate(6,6)+k.ellipse(3,3,.02,2.3,'d')+k.box(3.8,1.2,0,.9,.9,.8)+k.line([[3.8,1.65,.8],[4.7,1.65,.8]],'l f')+humanoid(k,2.8,3.2,0,1.6)+
+    k.box(.4,5,0,.9,.25,.55)+k.box(4.7,5,0,.9,.25,.55)
+};
 const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
 
 /* ── the data centre campus, every layer in its place ─────────────────────
@@ -373,6 +425,7 @@ function campus(k){
 window.ISO={
   layer:n=>LAYER[n]?draw(LAYER[n]):'',
   sub:(n,bi)=>SUB[n]&&SUB[n][bi]?draw(SUB[n][bi]):'',
+  fig:key=>FIG[key]?draw(FIG[key]):'',
   dc:()=>{const k=kit(); const body=campus(k); return k.svg(body,'',16).replace('class="iso"','class="iso dc-svg"');}
 };
 })();

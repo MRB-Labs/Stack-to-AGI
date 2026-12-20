@@ -2977,6 +2977,11 @@ src:['Russ Tedrake (MIT) — <i>Underactuated Robotics</i> and <i>Robotic Manipu
 
 /* The 1 GW capital Sankey on the projects page: what each block pays for,
    and the layer of the stack it belongs to. Figures stay in the chart. */
+/* Short layer names for the overview map's layer row, where the full names
+   would not fit on one line. */
+const LAYER_SHORT={label:'Open a layer',n:{1:'Energy',2:'Materials',3:'Semiconductors',4:'Compute',5:'Data centres',
+  6:'Data',7:'Models',8:'Agents',9:'Connectivity',10:'Embodied AI'}};
+
 const SANKEY_GW={
 hint:'Point at a block, or tab to it, to see what it pays for.',
 layer:'Layer',

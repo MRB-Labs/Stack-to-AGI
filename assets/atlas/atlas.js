@@ -258,10 +258,22 @@
         <ul class="atlas-results" id="atlas-results" role="listbox"></ul>
       </div>
     </div>
+    ${layerRow()}
     <div class="atlas-filters" role="group" aria-label="Filter by flow">
       <button type="button" class="fl-btn fl-all" data-filter="all" aria-pressed="true">All flows</button>
       ${fl}
     </div>`;
+  }
+
+  /* The ten layers as pills, each opening its main card's panel. The words
+     come from LAYER_SHORT in content.js. */
+  function layerRow() {
+    if (typeof LAYER_SHORT === 'undefined') return '';
+    const main = n => ATLAS_NODES.find(x => x.layer === n && !x.sub) || ATLAS_NODES.find(x => x.layer === n);
+    return `<div class="atlas-layers" role="group" aria-label="${esc(LAYER_SHORT.label)}">` +
+      Object.entries(LAYER_SHORT.n).map(([n, t]) => main(+n) ?
+        `<button type="button" class="al-pill" data-open="${main(+n).id}" style="--c:var(--atlas-l${n})">` +
+        `<i>${n}</i><span>${esc(t)}</span></button>` : '').join('') + `</div>`;
   }
 
   function esc(s) {
@@ -377,6 +389,12 @@
     restorePaint();
   }));
 
+  host.querySelectorAll('[data-open]').forEach(b => {
+    b.addEventListener('mouseenter', () => paint(b.dataset.open));
+    b.addEventListener('mouseleave', hoverOff);
+    b.addEventListener('click', () => { searchSelection = []; select(b.dataset.open); });
+  });
+
   /* ── the detail panel ──────────────────────────────────────────────────── */
   function select(id) {
     clearTimeout(hideTimer);   // a close a moment ago must not empty this panel
@@ -422,7 +440,7 @@
     if ((!selected && !searchSelection.length) || !downAt) return;
     const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
     const onChrome = t => t instanceof Element &&
-      t.closest('.nd, .pw-node, .atlas-panel, .atlas-top, .atlas-search, .atlas-filters, .atlas-controls');
+      t.closest('.nd, .pw-node, .atlas-panel, .atlas-top, .atlas-search, .atlas-layers, .atlas-filters, .atlas-controls');
     if (moved < 5 && !onChrome(downAt[2]) && !onChrome(e.target)) {
       if (selected) closePanel(false);
       else clearSearch();
