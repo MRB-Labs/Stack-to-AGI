@@ -79,6 +79,7 @@ jobs:
   # three rounds of review because nobody looked in WebKit.
   browsers:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -86,6 +87,9 @@ jobs:
           python-version: '3.12'
 
       - name: Install Playwright with Chromium, Firefox and WebKit
+        # normally about a minute; on 20 December 2026 this hung for over 15
+        # minutes with no limit, holding the deploy. Fail fast, then re-run.
+        timeout-minutes: 15
         run: |
           pip install playwright==1.47.0 axe-playwright-python==0.1.4
           python -m playwright install --with-deps chromium firefox webkit
