@@ -64,8 +64,8 @@ footer = (ROOT / 'content' / 'footer.html').read_text().strip()
 footer = footer.replace('{revision}', revision).replace('{updated}', updated_date())
 FOOTER_HTML = '<footer><div class="wrap">%s</div></footer>' % footer
 
-# The four workspace pages (index, stack, investor, projects) are fixed-viewport
-# app shells and carry no footer by design; only the document pages do.
+# Every reader-facing page carries the footer; the local atlas editor has none.
+# A page opts in with an empty <footer></footer>, which is filled here.
 pages = feet = nofoot = 0
 for f in sorted(glob.glob('*.html')):
     t = o = open(f).read()
@@ -81,5 +81,5 @@ for f in sorted(glob.glob('*.html')):
         open(f, 'w').write(t); pages += 1
 
 print('stamped %d page(s): %s' % (pages, ', '.join('%s?v=%s' % (k, v) for k, v in ver.items())))
-print('footer: revision %s, updated %s — %d page(s) rewritten, %d app shells have none by design'
+print('footer: revision %s, updated %s — %d page(s) rewritten, %d page(s) without one (the local editor)'
       % (revision, updated_date(), feet, nofoot))

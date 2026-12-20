@@ -10,7 +10,8 @@
     "ATLAS_REGIONS_TEXT",
     "ATLAS_WORLD_TEXT",
     "ATLAS_ROUTE_TEXT",
-    "LAYER_SHORT"
+    "LAYER_SHORT",
+    "DCHINT"
   ],
   "stack.html": [
     "LAYERS",

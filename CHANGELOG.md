@@ -34,6 +34,12 @@ step in `docs/RELEASE.md`.
 
 ### Overview and infrastructure drawings
 
+- The footer, with About, Disclaimer and Privacy, now closes every page,
+  including the overview, the infrastructure, Investor space and Projects.
+- The panels beside the chokepoint chart and under the campus drawing keep
+  one height, sized to their longest text, so they no longer jump. Below 1200
+  pixels the campus list moves under the drawing.
+- The Chokepoint and moat tab has its own icon: a tower over its moat.
 - New wording under the AI infrastructure map, which now names its three
   columns one by one, and under the loop.
 - The list beside the overview drawing shows layer names only and fills the

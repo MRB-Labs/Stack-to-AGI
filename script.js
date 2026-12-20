@@ -631,8 +631,8 @@ function layerIcon(n,cls,tone){
   return `<svg class="licon ${cls||''}" viewBox="0 0 44 44" aria-hidden="true" style="stroke:var(--l${tone==null?n:tone})">`+
     `<defs><clipPath id="${id}"><circle cx="22" cy="22" r="13.6"/></clipPath></defs>${body}</svg>`;
 }
-function pickerLayerIcon(n){
-  return layerIcon(n,'mp-svg')
+function pickerLayerIcon(n,tone){
+  return layerIcon(n,'mp-svg',tone)
     .replace(/<defs>[\s\S]*?<\/defs>/,'')
     .replace(/\sclip-path="url\([^"]+\)"/g,'');
 }
@@ -945,7 +945,7 @@ function addMobileLayerSelect(rail){
     value:String(i),
     label:(tab.textContent||'').trim().replace(/\s+/g,' '),
     color:i>0&&LAYERS[i-1]?C[LAYERS[i-1].n]:'var(--accent)',
-    icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):pickerLayerIcon(0),
+    icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):(i===0&&IS_INVESTOR?pickerLayerIcon('moat',0):pickerLayerIcon(0)),
   }));
   const picker=mobilePicker('Choose layer','Choose layer','mobile-layer-select',options);
   picker.querySelectorAll('.mp-option').forEach(button=>button.onclick=()=>{
@@ -967,7 +967,7 @@ if(rail&&panels){
   b.className='tab world-tab'; b.setAttribute('role','tab'); b.id='tb'+i;
   b.setAttribute('aria-controls','pn'+i); b.setAttribute('aria-selected','false');
   b.innerHTML = IS_INVESTOR
-    ? `${layerIcon(0,'rail-icon')}<span class="t">${CXINTRO.tab}</span>`
+    ? `${layerIcon('moat','rail-icon',0)}<span class="t">${CXINTRO.tab}</span>`
     : `${layerIcon(0,'rail-icon')}<span class="t">The physical world</span>`;
   b.onclick=()=>sel(i);
   b.onkeydown=e=>{
@@ -979,7 +979,7 @@ if(rail&&panels){
   p.setAttribute('aria-labelledby','tb'+i); p.hidden=true;
   p.innerHTML = IS_INVESTOR ? `<div class="card" style="border-top-color:${col}">
     <div class="layer-head">
-      <div class="layer-head-main">${layerIcon(0,'head-icon')}<div><div class="layer-index">${CXINTRO.index}</div>
+      <div class="layer-head-main">${layerIcon('moat','head-icon',0)}<div><div class="layer-index">${CXINTRO.index}</div>
       <div class="layer-headline"><h3>${CXINTRO.tab}</h3><span class="chip">${CXINTRO.chip}</span></div></div></div>
     </div>
     <div class="layer-body world-body" tabindex="0"><div class="layer-pane on">${CXINTRO.body.map(x=>`<p class="cx-intro">${x}</p>`).join('')}
@@ -1905,10 +1905,14 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       `<p class="mx-why"><b>Why the moat sits there.</b> ${d.m}</p>`+
       `<p class="mx-why"><b>Why the chokepoint sits there.</b> ${d.c}</p>`+
       `<p class="mx-watch" style="border-left-color:var(--l${n})">${d.w}</p>`;};
+  /* every card is in the panel at once, stacked in one grid cell and only one
+     visible, so the panel is as tall as the longest and never jumps */
+  info.innerHTML=[0,...Object.keys(MOATWHY).map(Number)].map(n=>`<div class="mx-card${n?'':' on'}" data-k="${n}">${n?card(n):REST}</div>`).join('');
+  const pick=n=>info.querySelectorAll('.mx-card').forEach(c=>c.classList.toggle('on',+c.dataset.k===n));
   let pinned=null;
-  const show=n=>{info.innerHTML=card(n); svg.classList.add('mx-hl'); svg.style.setProperty('--mxc',`var(--l${n})`);
+  const show=n=>{pick(n); svg.classList.add('mx-hl'); svg.style.setProperty('--mxc',`var(--l${n})`);
     svg.querySelectorAll('.mx-pt').forEach(p=>p.classList.toggle('on',+p.dataset.layer===n));};
-  const clear=()=>{if(pinned!==null)return; info.innerHTML=REST; svg.classList.remove('mx-hl');
+  const clear=()=>{if(pinned!==null)return; pick(0); svg.classList.remove('mx-hl');
     svg.querySelectorAll('.mx-pt').forEach(p=>p.classList.remove('on'));};
   svg.querySelectorAll('.mx-pt').forEach(p=>{
     const n=+p.dataset.layer;
@@ -2151,14 +2155,18 @@ function lockPanelHeight(panel, states){
   map.innerHTML=ISO.dc();
   leg.innerHTML=TAXONOMY.map(t=>`<li><button type="button" class="dc-key" data-l="${t.n}" aria-pressed="false" style="--c:var(--l${t.n})">`+
     `<span class="dc-n" aria-hidden="true">${t.n}</span><span class="dc-txt"><b>${_esc(t.name)}</b></span></button></li>`).join('');
+  /* the box under the drawing holds every description at once, stacked in one
+     grid cell with one visible, so it keeps the height of the longest */
+  info.hidden=false;
+  info.innerHTML=`<span class="dc-desc on" data-k="">${DCHINT}</span>`+TAXONOMY.map(t=>
+    `<span class="dc-desc" data-k="${t.n}" style="--c:var(--l${t.n})"><b>${t.n} · ${_esc(t.name)}</b> ${DCMAP[t.n]}</span>`).join('');
   const svg=map.querySelector('svg'); let pinned='';
   const light=n=>{
     svg.classList.toggle('is-hl',!!n); leg.classList.toggle('is-hl',!!n);
     svg.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l===n));
     leg.querySelectorAll('.dc-key').forEach(b=>{const on=b.dataset.l===n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});
-    const t=n&&TAXONOMY.find(x=>String(x.n)===n);
-    info.hidden=!t; info.style.setProperty('--c',t?`var(--l${t.n})`:'');
-    info.innerHTML=t?`<b>${t.n} · ${_esc(t.name)}</b> ${DCMAP[t.n]}`:'';
+    info.classList.toggle('is-on',!!n); info.style.setProperty('--c',n?`var(--l${n})`:'');
+    info.querySelectorAll('.dc-desc').forEach(d=>d.classList.toggle('on',d.dataset.k===n));
   };
   const layerAt=e=>{const g=e.target.closest&&e.target.closest('[data-l]'); return g?g.dataset.l:'';};
   [svg,leg].forEach(el=>el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned);}));
