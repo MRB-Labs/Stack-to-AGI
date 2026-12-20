@@ -53,6 +53,9 @@ header{padding:calc(var(--nav-h) + 72px) 0 56px; border-bottom:1px solid var(--l
 .dia .atlas svg{width:auto; height:auto}
 .dia .d-cap{font-size:13.5px; color:var(--muted); margin-top:18px; line-height:1.6}
 .dia .d-cap b{color:var(--ink2); font-weight:500}
+.dia .d-cap p{margin:0}
+.dia .d-cap-list{padding-left:18px; margin:6px 0}
+.dia .d-cap-list li{margin:2px 0}
 .ln{fill:none; stroke:#C9C2B5; stroke-width:1.4}
 .ln-a{fill:none; stroke:#0E6B60; stroke-width:1.7}
 .bt{fill:#23201B; font:600 15px 'Inter',system-ui,sans-serif; letter-spacing:0}

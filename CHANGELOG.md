@@ -34,6 +34,8 @@ step in `docs/RELEASE.md`.
 
 ### Overview and infrastructure drawings
 
+- New wording under the AI infrastructure map, which now names its three
+  columns one by one, and under the loop.
 - The list beside the overview drawing shows layer names only and fills the
   drawing's height; a layer's description appears under the drawing when it is
   clicked.
