@@ -1792,7 +1792,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     const subs=L.subs.map((S,j)=>`<div class="tp-sub"><h3><span>${L.n}.${j+1}</span>${S.t}</h3>`+
       S.items.map(it=>`<div class="tp-item"><h4>${it.h}</h4><p>${it.p}</p>`+
         (it.eq?`<p class="tp-eq">${it.eq}</p>`:'')+`</div>`).join('')+`</div>`).join('');
-    return `<article class="panel tp-panel${i?'':' on'}" id="tp-${L.n}" role="tabpanel" aria-labelledby="tpt-${L.n}"${i?' hidden':''} style="--c:var(--l${L.n})">`+
+    return `<div class="panel tp-panel${i?'':' on'}" id="tp-${L.n}" role="tabpanel" aria-labelledby="tpt-${L.n}"${i?' hidden':''} style="--c:var(--l${L.n})">`+
       `<div class="card tp-card"><div class="layer-head"><div class="layer-head-main">${layerIcon(L.n,'head-icon')}`+
         `<div><div class="layer-index">Layer ${L.n}</div><div class="layer-headline"><h2 id="tp-h-${L.n}">${name(L.n)}</h2></div></div></div>`+
         `<a class="tp-open" href="stack.html#layer-${L.n}">${TECH.open} →</a></div>`+
@@ -1801,7 +1801,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
         (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
       `<div class="tp-subs">${subs}</div>`+
       `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`+
-    `</div></article>`}).join('');
+    `</div></div>`}).join('');
   const tabs=[...rail.querySelectorAll('.tab')], panes=[...root.querySelectorAll('.tp-panel')];
   const show=(i,focus)=>{
     tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i)); t.tabIndex=j===i?0:-1});
