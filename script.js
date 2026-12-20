@@ -2111,9 +2111,9 @@ function lockPanelHeight(panel, states){
 })();
 
 /* The data centre on the overview: the drawing from assets/iso.js and a list
-   of the ten layers beside it. Pointing at a layer in either lights its parts
-   and fades the rest; a click keeps it lit until the next click. No panel:
-   the map above already opens each layer. */
+   of the ten layers beside it. A layer is a toggle: a click on it, in either,
+   lights its parts and fades the rest, a second click clears it. No hover
+   lighting, or the layer stays lit under the pointer after it is released. */
 (function(){
   const map=document.getElementById('dcmap'), leg=document.getElementById('dcleg');
   if(!map||!leg||typeof ISO==='undefined'||!ISO.dc||typeof DCMAP==='undefined') return;
@@ -2124,16 +2124,10 @@ function lockPanelHeight(panel, states){
   const light=n=>{
     svg.classList.toggle('is-hl',!!n); leg.classList.toggle('is-hl',!!n);
     svg.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l===n));
-    leg.querySelectorAll('.dc-key').forEach(b=>{const on=b.dataset.l===n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on&&n===pinned));});
+    leg.querySelectorAll('.dc-key').forEach(b=>{const on=b.dataset.l===n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});
   };
   const layerAt=e=>{const g=e.target.closest&&e.target.closest('[data-l]'); return g?g.dataset.l:'';};
-  [svg,leg].forEach(el=>{
-    el.addEventListener('mouseover',e=>{const n=layerAt(e); if(n) light(n);});
-    el.addEventListener('mouseleave',()=>light(pinned));
-    el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned||n);});
-  });
-  leg.addEventListener('focusin',e=>{const n=layerAt(e); if(n) light(n);});
-  leg.addEventListener('focusout',()=>light(pinned));
+  [svg,leg].forEach(el=>el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned);}));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pinned){ pinned=''; light(''); } });
   document.addEventListener('pointerdown',e=>{
     if(pinned&&!(e.target.closest&&e.target.closest('#dcmap [data-l], #dcleg'))){ pinned=''; light(''); }

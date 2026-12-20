@@ -34,6 +34,14 @@ step in `docs/RELEASE.md`.
 
 ### Overview and infrastructure drawings
 
+- The layers beside the overview drawing work like toggles: a click lights a
+  layer, a second click clears it. Pointing at a layer no longer lights it.
+- In the drawing, the road sits further from the site, lined with trees, and
+  the stub up to the dock is gone. The cars are sleeker, the dock is a drone pad
+  with no arm beside it, and the operator's office has moved in front of the hall
+  where it is no longer hidden by the chillers. The solar, wind and nuclear plants are
+  larger, with more panels, more turbines, a switchyard and fences, and the site has a
+  fence of its own.
 - The overview drawing is larger. The road now runs the full width of the frame,
   just in front of the site, with street lights and more cars. The outdoor chillers
   show their coils and fans, the generators carry radiators, and the transformers have cooling fins.

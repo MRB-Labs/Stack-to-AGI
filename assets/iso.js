@@ -112,14 +112,18 @@ function drone(k,x,y,z,s){s=s||1; const r=.95*s, rot=(dx,dy)=>k.line([[x,y,z+.18
     k.line([[x-.3*s,y-.35*s,z-.4*s],[x-.3*s,y+.35*s,z-.4*s]])+k.line([[x+.3*s,y-.35*s,z-.4*s],[x+.3*s,y+.35*s,z-.4*s]])+
     k.frustum(x-.38*s,y-.32*s,z,.76*s,.64*s,.28*s,.1*s)+k.cyl(x,y+.1*s,z-.22*s,.13*s,.22*s)+rot(.7,.7);}
 /* A low autonomous car along x, its near side facing the viewer's left:
-   a slab body, a glass canopy, a lidar puck, a light bar, two wheels. */
-function car(k,x,y,s){s=s||1; const q=v=>v*s, wh=dx=>k.vcircle(x+q(dx),y+q(1.52),q(.34),q(.34),'y','s2')+k.vcircle(x+q(dx),y+q(1.53),q(.34),q(.13),'y','t');
-  return k.frustum(x,y,q(.3),q(3.4),q(1.5),q(.48),q(.06))+
-    k.frustum(x+q(.85),y+q(.14),q(.78),q(1.9),q(1.22),q(.5),q(.24),'glass')+
-    k.line([[x+q(1.9),y+q(.2),q(.8)],[x+q(1.9),y+q(1.3),q(.8)]],'l f')+
-    k.cyl(x+q(1.85),y+q(.75),q(1.28),q(.18),q(.16))+
-    k.line([[x+q(3.38),y+q(.25),q(.62)],[x+q(3.38),y+q(1.25),q(.62)]])+k.line([[x+q(.3),y+q(1.5),q(.6)],[x+q(3.1),y+q(1.5),q(.6)]],'l f')+
-    wh(.75)+wh(2.65);}
+   a wedge body, one sweep of glass from nose to tail, a lidar dome, light
+   bars front and back, and wheels half hidden under the body. */
+function car(k,x,y,s){s=s||1; const q=v=>v*s, X=v=>x+q(v), Y=v=>y+q(v), Z=v=>q(v);
+  const wh=dx=>k.vcircle(X(dx),Y(1.5),Z(.3),Z(.3),'y','s2')+k.vcircle(X(dx),Y(1.51),Z(.3),Z(.12),'y','t');
+  return wh(.8)+wh(2.75)+k.frustum(x,y,Z(.28),q(3.6),q(1.5),Z(.36),q(.05))+
+    k.face([[X(.35),Y(.12),Z(.64)],[X(3.45),Y(.12),Z(.64)],[X(3.45),Y(1.38),Z(.64)],[X(.35),Y(1.38),Z(.64)]],'t')+
+    k.face([[X(.5),Y(1.3),Z(.64)],[X(3.2),Y(1.3),Z(.64)],[X(2.3),Y(1.2),Z(1.06)],[X(1.15),Y(1.2),Z(1.06)]],'s1 glass')+
+    k.face([[X(3.2),Y(.2),Z(.64)],[X(3.2),Y(1.3),Z(.64)],[X(2.3),Y(1.2),Z(1.06)],[X(2.3),Y(.3),Z(1.06)]],'s2 glass')+
+    k.face([[X(1.15),Y(.3),Z(1.06)],[X(2.3),Y(.3),Z(1.06)],[X(2.3),Y(1.2),Z(1.06)],[X(1.15),Y(1.2),Z(1.06)]],'t glass')+
+    k.cyl(X(1.72),Y(.75),Z(1.06),Z(.17),Z(.12))+k.ellipse(X(1.72),Y(.75),Z(1.18),Z(.17),'s2')+
+    k.line([[X(3.6),Y(.15),Z(.5)],[X(3.6),Y(1.35),Z(.5)]],'w')+k.line([[X(0),Y(.15),Z(.5)],[X(0),Y(1.35),Z(.5)]],'w')+
+    k.line([[X(.2),Y(1.5),Z(.5)],[X(3.4),Y(1.5),Z(.5)]],'l f');}
 /* A six-axis arm on a round base, reaching towards +x. */
 function arm(k,x,y,z,s,reach){s=s||1; reach=reach||2; const q=v=>v*s;
   return k.cyl(x,y,z,q(.75),q(.28))+k.cyl(x,y,z+q(.28),q(.5),q(.45))+k.vcircle(x,y+q(.3),z+q(.6),q(.2),'y','s2')+
@@ -723,19 +727,32 @@ function campus(k){
      the grid along the left side, the mine and the fab right behind the
      campus. Lines bring each one in. */
   const far=(ox,oy,s,fn)=>{k.at(ox,oy,s); const o=fn(); k.at(0,0,1); return o;};
-  const W=[-17,6],N=[-17,14],S=[-17,22],M=[-4,-23],B=[18,-23];
-  parts.push([-90,`<g class="dc-ground">${[W,N,S].map(o=>far(o[0],o[1],.5,()=>k.plate(16,14))).join('')}${far(M[0],M[1],.75,()=>k.plate(16,14))}${far(B[0],B[1],.75,()=>k.plate(16,14))}</g>`]);
+  const W=[-16,3.5],N=[-16,12.8],S=[-16,22.1],M=[-4,-23],B=[18,-23], E=.6, g=(o,x,y,z)=>[o[0]+x*E,o[1]+y*E,z*E];
+  parts.push([-90,`<g class="dc-ground">${[W,N,S].map(o=>far(o[0],o[1],E,()=>k.plate(16,14))).join('')}${far(M[0],M[1],.75,()=>k.plate(16,14))}${far(B[0],B[1],.75,()=>k.plate(16,14))}</g>`]);
   /* Nuclear is one way to feed the grid, not the only one: a wind farm behind
      it and a solar field with battery containers in front, on the same line. */
-  put(1,-82,far(W[0],W[1],.5,()=>turbine(k,12,2.6,6.4,2.6)+turbine(k,7.6,6.2,6,2.6)+turbine(k,3.2,9.8,5.6,2.6)+
-    k.box(12.6,8.4,0,1.6,1.4,1.1)+k.slotsY(12.7,9.8,.3,1.4,.4,3)));
-  put(1,-80,far(N[0],N[1],.5,()=>k.lathe(3.6,3.4,[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]])+
-    k.lathe(8.6,2.8,[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]])+
-    k.box(12.6,2.4,0,.6,.6,5)+k.box(8.6,7.2,0,4.4,2.8,2.4)+k.slotsY(8.8,10,.6,4,1.2,5)+
-    k.lathe(4.6,9.8,[[0,1.9],[1.9,1.9],[2.6,1.7],[3.2,1.25],[3.55,.7],[3.7,.08]])+
-    k.box(12.4,11,0,1.5,1.3,1.1)+k.box(10.4,11.6,0,1.5,1.3,1.1)));
-  put(1,-79.6,far(S[0],S[1],.5,()=>[1,3.2,5.4,7.6].map(y=>solarRow(k,y)+solarRow(k,y,4.8)).join('')+
-    [0,1,2].map(i=>k.box(1.2+i*3.4,10.2,0,2.8,1.4,1.3)+k.slotsY(1.4+i*3.4,11.6,.35,2.4,.6,4)).join('')));
+  const fence=(w,d)=>k.line([[.3,.3,.45],[w-.3,.3,.45],[w-.3,d-.3,.45],[.3,d-.3,.45],[.3,.3,.45]],'l f')+
+    [...Array(Math.round(w/2))].map((_,i)=>k.line([[.3+i*2,d-.3,0],[.3+i*2,d-.3,.45]],'l f')).join('');
+  /* wind: five turbines on their pads, cables buried to a collector substation */
+  put(1,-82,far(W[0],W[1],E,()=>{const T=[[13.6,1.6],[8.6,1.6],[3.6,1.6],[11.2,6.8],[6.2,6.8]];
+    let o=T.map(q=>k.line([[q[0],q[1],.02],[12.6,10.6,.02]],'d')).join('')+k.line([[1,12.6,.02],[15,12.6,.02]],'l f');
+    o+=T.map(q=>k.box(q[0]-.5,q[1]-.5,0,1,1,.12)+turbine(k,q[0],q[1],6.2,2.5)).join('');
+    return o+k.box(11.6,10.6,0,2.4,1.6,1)+k.slotsY(11.8,12.2,.25,2,.5,4)+xfmr(k,14.2,10.8,.7)+fence(16,14);}));
+  /* nuclear: two cooling towers, the containment dome, the turbine hall, the switchyard */
+  put(1,-80,far(N[0],N[1],E,()=>{const ct=[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]];
+    let o=k.lathe(3.4,3.4,ct)+k.arc(3.4,3.4,.6,2.05)+k.lathe(8.4,2.8,ct)+k.arc(8.4,2.8,.6,2.05);
+    o+=k.box(12.4,2,0,.7,.7,5.6)+k.box(12.3,1.9,5,.9,.9,.2);
+    o+=k.box(8.2,6.6,0,4.6,3,2.4)+k.frustum(8.4,6.8,2.4,4.2,2.6,.35,.3)+k.slotsY(8.4,9.6,.6,4.2,1.2,6)+k.slotsY(8.4,9.6,1.6,4.2,.4,6);
+    o+=k.lathe(4.4,9.8,[[0,1.9],[1.9,1.9],[2.6,1.7],[3.2,1.25],[3.55,.7],[3.7,.08]])+k.arc(4.4,9.8,.7,1.9)+k.arc(4.4,9.8,1.4,1.9);
+    o+=k.box(6.6,10.6,0,1.4,1.6,1.4)+k.line([[6.3,10.6,1.2],[6.6,11,1.2]],'l f');
+    o+=xfmr(k,9.6,10.8,.8)+xfmr(k,11.4,10.8,.8)+k.pylon(14,11.4,3.2);
+    return o+fence(16,14);}));
+  /* solar: six rows of panels in three blocks, inverters between them, batteries and a substation */
+  put(1,-79.6,far(S[0],S[1],E,()=>{let o='';
+    [.6,2.2,3.8,5.4,7,8.6].forEach(y=>{o+=solarRow(k,y)+solarRow(k,y,4.8)+solarRow(k,y,9.6);});
+    [3,7.8].forEach(x=>{o+=k.box(x+2.2,10,0,.8,.6,.6);});
+    o+=[0,1,2].map(i=>k.box(1+i*3,10.4,0,2.7,1.4,1.3)+k.slotsY(1.2+i*3,11.8,.35,2.3,.6,4)).join('');
+    return o+xfmr(k,11.6,10.6,1)+k.box(13.8,10.6,0,1.2,1.2,1.4)+fence(16,14);}));
   /* 2 · the mine: a terraced pit with its haul ramp, trucks and a shovel,
      the headframe of the shaft, the concentrator fed by a conveyor, the
      smelter and its stacks, ore piles and cathode bundles waiting for rail */
@@ -780,19 +797,23 @@ function campus(k){
   put(10,-77,far(B[0],B[1],.75,()=>arm(k,7.6,6.6,.1,1.1,2)+arm(k,7,10.2,.1,1.1,1.8)));
   /* 1 · the lines in: each source to a collecting pylon, then over one more to the site */
   put(1,-70,k.pylon(-5,15,3.6)+k.pylon(-1.6,8.5,3.6)+
-    k.curve([-10.1,10.5,.55],[-5,13.9,2.24],.3,'l')+k.curve([-10.5,18.3,1.2],[-5,16.1,2.24],.3,'l')+k.curve([-11.5,27.5,.65],[-5,16.1,2.24],.4,'l')+
+    k.curve(g(W,15,11.4,1.4),[-5,13.9,2.24],.3,'l')+k.curve(g(N,14,11.4,3),[-5,16.1,2.24],.3,'l')+k.curve(g(S,12.4,11.2,1.6),[-5,16.1,2.24],.4,'l')+
     k.curve([-5,14.15,2.89],[-1.6,9.6,2.89],.3,'l')+k.curve([-1.6,7.4,2.89],[2.6,3.5,3.7],.3,'l'));
   put(2,-69,k.line([[2,-12.4,.02],[5,-.3,.02]],'d'));
   put(3,-68,k.line([[24,-12.4,.02],[24,-.3,.02]],'d'));
 
   /* the road along the front, part of the ground rather than a layer, and the
      drive up to the dock; the autonomous cars on it are layer 10 */
-  parts.push([-.5,k.free(()=>`<g class="dc-ground dc-road">${k.box(-70,34.6,-.35,160,4.5,.35)}${k.box(36.4,32.6,-.35,3.2,2,.35)}`+
-    `${k.line([[-70,36.85,.01],[90,36.85,.01]],'d')}${k.line([[-70,34.95,.01],[36.2,34.95,.01]],'l f')}${k.line([[39.8,34.95,.01],[90,34.95,.01]],'l f')}`+
-    `${k.line([[-70,38.75,.01],[90,38.75,.01]],'l f')}</g>`)]);
+  parts.push([-.5,k.free(()=>`<g class="dc-ground dc-road">${k.box(-70,38,-.35,160,4.5,.35)}`+
+    `${k.line([[-70,40.25,.01],[90,40.25,.01]],'d')}${k.line([[-70,38.35,.01],[90,38.35,.01]],'l f')}`+
+    `${k.line([[-70,42.15,.01],[90,42.15,.01]],'l f')}</g>`)]);
   /* street lights along the verge, part of the ground like the road */
-  for(let x=-42;x<=74;x+=9) parts.push([x+34,k.free(()=>`<g class="dc-ground">${k.line([[x,34.3,0],[x,34.3,2.6],[x,35.1,2.75]])}${k.box(x-.15,34.95,2.6,.3,.5,.12)}</g>`)]);
-  [[-11,34.9],[1,37.1],[12,34.9],[23,37.1],[31,34.9],[41,37.1]].forEach((q,i)=>put(10,90+i,k.free(()=>car(k,q[0],q[1],1.1))));
+  for(let x=-42;x<=74;x+=9) parts.push([x+37,k.free(()=>`<g class="dc-ground">${k.line([[x,37.6,0],[x,37.6,2.6],[x,38.4,2.75]])}${k.box(x-.15,38.25,2.6,.3,.5,.12)}</g>`)]);
+  for(let x=-37.5;x<=70;x+=4.5) parts.push([x+36,k.free(()=>`<g class="dc-ground">${k.cyl(x,36.2,0,.08,.5)}${k.lathe(x,36.2,[[.5,.55],[1.2,.4],[1.9,.05]])}</g>`)]);
+  /* the site's fence: posts along the two near sides, a rail round all four */
+  parts.push([-.8,`<g class="dc-ground">${k.line([[0,34,.5],[0,0,.5],[44,0,.5]],'l f')}</g>`]);
+  parts.push([78.5,`<g class="dc-ground">${k.line([[0,34,.5],[44,34,.5],[44,0,.5]],'l f')}${[...Array(22)].map((_,i)=>k.line([[i*2,34,0],[i*2,34,.5]],'l f')).join('')}${[...Array(17)].map((_,i)=>k.line([[44,i*2,0],[44,i*2,.5]],'l f')).join('')}</g>`]);
+  [[-12,38.3],[-1,40.5],[9,38.3],[20,40.5],[30,38.3],[39,40.5]].forEach((q,i)=>put(10,90+i,k.free(()=>car(k,q[0],q[1],1.1))));
 
   /* 1 · more of the plant: battery containers by the substation, diesel for
      the generators, water stored for the cooling plant */
@@ -800,8 +821,9 @@ function campus(k){
   put(1,26.2,k.cyl(7.6,17.4,0,.7,1)+k.ellipse(7.6,17.4,.5,.7,'l f')+k.cyl(7.6,19.3,0,.7,1)+k.ellipse(7.6,19.3,.5,.7,'l f'));
   put(1,57.5,k.cyl(42.4,13.4,0,.9,2.4)+k.ellipse(42.4,13.4,1.2,.9,'l f')+k.cyl(42.4,16.4,0,.9,2.4)+k.ellipse(42.4,16.4,1.2,.9,'l f'));
   /* 5 · the operator's offices beside the dock */
-  put(5,60.5,k.box(34.6,22.6,0,4.8,3.4,2.4)+k.slotsY(34.8,26,.4,4.4,.6,6)+k.slotsY(34.8,26,1.4,4.4,.6,6)+
-    k.box(35.2,23,2.4,1.4,1.2,.5));
+  put(5,59,k.box(14,28.2,0,7,3.6,2.6)+k.slotsY(14.2,31.8,.35,6.6,.7,9,'glass')+k.slotsY(14.2,31.8,1.45,6.6,.7,9,'glass')+
+    k.box(14.6,28.6,2.6,1.6,1.4,.45)+k.box(17.2,28.6,2.6,1,1,.3)+[0,1,2,3].map(i=>k.line([[21,28.6+i*.8,.4],[21,28.6+i*.8,2.2]],'l f')).join('')+
+    k.line([[22.6,29.6,.02],[27.2,29.6,.02],[27.2,32.2,.02],[22.6,32.2,.02]],'l f')+[0,1,2,3].map(i=>k.line([[22.8+i*1.15,29.7,.05],[22.8+i*1.15,32.1,.05]],'l f')).join(''));
 
   /* 5 · the building: a floor laid in tiles and a low cut wall round it */
   put(5,0,k.box(10,8,0,22,18,F,'pl')+
@@ -870,9 +892,9 @@ function campus(k){
 
   /* 10 · a humanoid in the aisle, an arm and a car at the dock, a drone over it */
   put(10,46,humanoid(k,21,23.8,F,1.3));
-  put(10,62,k.box(34.6,27.4,0,6.6,5.4,.2)+k.box(38.6,28,.2,1.3,1.3,1));
-  put(10,64,arm(k,36.3,29.4,.2,1.1,2.3));
-  put(10,1010,drone(k,40.2,28.2,3.8,1.1));
+  put(10,62,k.box(35.4,27.8,0,4,4,.14)+k.ellipse(37.4,29.8,.15,1.4,'l f')+k.line([[36.9,29.2,.15],[36.9,30.4,.15]],'l f')+
+    k.line([[37.9,29.2,.15],[37.9,30.4,.15]],'l f')+k.line([[36.9,29.8,.15],[37.9,29.8,.15]],'l f'));
+  put(10,1010,drone(k,37.6,29.6,3.2,1.1));
 
   /* in the air above the hall: 3 · a server tray lifted out of a rack,
      with its chips; 7 · the model the racks run; 8 · the agents on top */
@@ -890,7 +912,7 @@ function campus(k){
   put(8,1030,win(22.4,2.2,4.3,3,2.3)); put(8,1032,win(25,3.8,4.3,3,2.3)); put(8,1034,win(27.6,5.4,4.3,3,2.3));
 
   parts.sort((a,b)=>a[0]-b[0]);
-  const pins=[[1,-15.2,15.7,2.9],[2,.2,-18.65,.2],[3,23.25,-20.75,3.6],[4,25,16.6,2.7],[5,12,26.2,.9],
+  const pins=[[1,-13.2,18.7,2.3],[2,.2,-18.65,.2],[3,23.25,-20.75,3.6],[4,25,16.6,2.7],[5,12,26.2,.9],
     [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,40.5,3,6.3],[10,21,23.8,2.9]];
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
