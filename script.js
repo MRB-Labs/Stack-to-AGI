@@ -1777,35 +1777,48 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 })();
 
 
-/* Technology and physics: one block per layer, its governing law beside its
-   drawing, then its sublayers' technologies. All words come from TECH. */
+/* Technology and physics, laid out like the infrastructure page: the ten
+   layers in a rail, one layer's card at a time. Each card puts the layer's
+   governing law beside its drawing, then its sublayers' technologies. All
+   words come from TECH. Deep links are #tp-n. */
 (function(){
-  const root=document.getElementById('tp-root'); if(!root||typeof TECH==='undefined') return;
+  const root=document.getElementById('tp-root'), rail=document.getElementById('tp-rail');
+  if(!root||!rail||typeof TECH==='undefined') return;
   const name=n=>{const t=TAXONOMY.find(x=>x.n===n); return t?t.name:''};
-  const jump=document.getElementById('tp-jump');
-  if(jump) jump.innerHTML=`<span class="tp-jump-k">${TECH.jump}</span>`+TECH.layers.map(L=>
-    `<a href="#tp-${L.n}" style="--c:var(--l${L.n})" title="${name(L.n)}"><i>${L.n}</i><span>${name(L.n)}</span></a>`).join('');
-  root.innerHTML=TECH.layers.map(L=>{
+  rail.innerHTML=TECH.layers.map((L,i)=>`<button type="button" class="tab" role="tab" id="tpt-${L.n}" aria-controls="tp-${L.n}"`+
+    ` aria-selected="${i===0}"${i?' tabindex="-1"':''} style="--c:var(--l${L.n})">${layerIcon(L.n,'rail-icon')}<span class="t">${L.n}. ${name(L.n)}</span></button>`).join('');
+  root.innerHTML=TECH.layers.map((L,i)=>{
     const art=(window.ISO&&ISO.layer)?ISO.layer(L.n):'';
-    const subs=L.subs.map((S,i)=>`<div class="tp-sub"><h3><span>${L.n}.${i+1}</span>${S.t}</h3>`+
+    const subs=L.subs.map((S,j)=>`<div class="tp-sub"><h3><span>${L.n}.${j+1}</span>${S.t}</h3>`+
       S.items.map(it=>`<div class="tp-item"><h4>${it.h}</h4><p>${it.p}</p>`+
         (it.eq?`<p class="tp-eq">${it.eq}</p>`:'')+`</div>`).join('')+`</div>`).join('');
-    return `<article class="tp-layer" id="tp-${L.n}" style="--c:var(--l${L.n})" aria-labelledby="tp-h-${L.n}">`+
-      `<div class="tp-head"><span class="tp-num">${L.n}</span><h2 id="tp-h-${L.n}">${name(L.n)}</h2>`+
+    return `<article class="panel tp-panel${i?'':' on'}" id="tp-${L.n}" role="tabpanel" aria-labelledby="tpt-${L.n}"${i?' hidden':''} style="--c:var(--l${L.n})">`+
+      `<div class="card tp-card"><div class="layer-head"><div class="layer-head-main">${layerIcon(L.n,'head-icon')}`+
+        `<div><div class="layer-index">Layer ${L.n}</div><div class="layer-headline"><h2 id="tp-h-${L.n}">${name(L.n)}</h2></div></div></div>`+
         `<a class="tp-open" href="stack.html#layer-${L.n}">${TECH.open} →</a></div>`+
-      `<div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
+      `<div class="layer-pane on"><div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
         `<div><p class="tp-k">${TECH.law}</p><p class="tp-law-t">${L.law}</p>`+
         (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
       `<div class="tp-subs">${subs}</div>`+
-      `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details>`+
-    `</article>`}).join('');
-  /* light the jump chip of the layer in view */
-  if(jump&&'IntersectionObserver' in window){
-    const chips=[...jump.querySelectorAll('a')];
-    const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return;
-      chips.forEach(c=>c.classList.toggle('on',c.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
-    root.querySelectorAll('.tp-layer').forEach(a=>io.observe(a));
-  }
+      `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`+
+    `</div></article>`}).join('');
+  const tabs=[...rail.querySelectorAll('.tab')], panes=[...root.querySelectorAll('.tp-panel')];
+  const show=(i,focus)=>{
+    tabs.forEach((t,j)=>{t.setAttribute('aria-selected',String(j===i)); t.tabIndex=j===i?0:-1});
+    panes.forEach((p,j)=>{p.classList.toggle('on',j===i); p.hidden=j!==i});
+    if(focus) tabs[i].focus();
+  };
+  const fromHash=()=>{const m=/^#tp-(\d+)$/.exec(location.hash); const i=m?TECH.layers.findIndex(L=>L.n===+m[1]):-1; return i};
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>{ show(i); history.replaceState(null,'','#tp-'+TECH.layers[i].n);
+      if(root.getBoundingClientRect().top<0) root.scrollIntoView({block:'start'}); });
+    t.addEventListener('keydown',e=>{
+      const k=['ArrowDown','ArrowRight'].includes(e.key)?1:['ArrowUp','ArrowLeft'].includes(e.key)?-1:0;
+      if(k){e.preventDefault(); const n=(i+k+tabs.length)%tabs.length; tabs[n].click(); tabs[n].focus();}
+    });
+  });
+  const apply=()=>{const i=fromHash(); if(i>=0) show(i)};
+  window.addEventListener('hashchange',apply); apply();
 })();
 
 (function(){

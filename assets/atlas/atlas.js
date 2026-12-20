@@ -1,7 +1,7 @@
 /* ══════════════════════════════════════════════════════════════════════════
    ATLAS — THE COMPONENT
    Builds the map from ATLAS_REGIONS / ATLAS_NODES / ATLAS_ROUTES, and wires
-   hover, focus, selection, filtering, search, pan, zoom and the detail panel.
+   hover, focus, selection, search, pan, zoom and the detail panel.
    Content comes through AtlasData; geometry through AtlasGeom. Nothing here
    contains prose, and nothing here decides where a card sits.
    ══════════════════════════════════════════════════════════════════════════ */
@@ -236,18 +236,6 @@
 
 
   function toolbar() {
-    /* The swatch shows the dash pattern *and* the colour of the layer the flow
-       stands for — energy is layer 1's amber, control layer 9's — so the legend
-       reads in the same colours as the map. The dash is what tells two flows
-       apart when they leave the same card. */
-    const swatch = d => `<span class="fl-dash" style="background:${d
-      ? `repeating-linear-gradient(90deg,var(--fl-c) 0 ${d.split(' ')[0]}px,transparent 0 ${
-          (+d.split(' ')[0]) + (+d.split(' ')[1])}px)`
-      : 'var(--fl-c)'}"></span>`;
-    const fl = Object.entries(ATLAS_FLOWS).map(([k, f]) =>
-      `<button type="button" class="fl-btn" data-filter="${k}" aria-pressed="false"
-               style="--fl-c:var(--atlas-l${f.layer})">
-         ${swatch(f.dash)}${esc(f.label)}</button>`).join('');
     return `<div class="atlas-top">
       <div class="atlas-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/>
@@ -258,11 +246,7 @@
         <ul class="atlas-results" id="atlas-results" role="listbox"></ul>
       </div>
     </div>
-    ${layerRow()}
-    <div class="atlas-filters" role="group" aria-label="Filter by flow">
-      <button type="button" class="fl-btn fl-all" data-filter="all" aria-pressed="true">All flows</button>
-      ${fl}
-    </div>`;
+    ${layerRow()}`;
   }
 
   /* The ten layers as pills, each opening its main card's panel. The words
@@ -288,7 +272,7 @@
   const routeEls = [...host.querySelectorAll('.rt-g')];
   const allTargets = () => [...host.querySelectorAll('.nd')]
     .concat(worldEl ? [worldEl] : []);
-  let selected = null, searchSelection = [], activeFilter = 'all', hideTimer = null;
+  let selected = null, searchSelection = [], hideTimer = null;
 
   const touches = (r, id) => r.dataset.from === id || r.dataset.to === id ||
     (r.dataset.ends || '').split(' ').includes(id);
@@ -316,7 +300,6 @@
       .forEach(id => selfIds(id).forEach(x => self.add(x)));
     const lit = new Set(), near = new Set(self);
     routeEls.forEach(r => {
-      if (activeFilter !== 'all' && r.dataset.flow !== activeFilter) return;
       const end = [...self].find(s => touches(r, s));
       if (!end) return;
       lit.add(r);
@@ -336,18 +319,9 @@
   function paint(id) {
     const ids = Array.isArray(id) ? id : (id ? [id] : []);
     const {lit, near} = ids.length ? lightFor(ids) : {lit:new Set(), near:new Set()};
-    const filtering = activeFilter !== 'all' || ids.length > 0;
-    host.classList.toggle('is-filtered', filtering);
-    routeEls.forEach(r => {
-      const byFilter = activeFilter !== 'all' && r.dataset.flow === activeFilter;
-      r.querySelector('.rt').classList.toggle('is-lit', lit.has(r) || (!ids.length && byFilter));
-    });
-    allTargets().forEach(el => {
-      const nid = el.dataset.node;
-      const onFilter = activeFilter !== 'all' &&
-        routeEls.some(r => r.dataset.flow === activeFilter && touches(r, nid));
-      el.classList.toggle('is-lit', ids.length ? near.has(nid) : onFilter);
-    });
+    host.classList.toggle('is-filtered', ids.length > 0);
+    routeEls.forEach(r => r.querySelector('.rt').classList.toggle('is-lit', lit.has(r)));
+    allTargets().forEach(el => el.classList.toggle('is-lit', near.has(el.dataset.node)));
     runDots();
   }
 
@@ -377,17 +351,6 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select('world'); }
     });
   });
-
-  /* ── filters ───────────────────────────────────────────────────────────── */
-  host.querySelectorAll('[data-filter]').forEach(b => b.addEventListener('click', () => {
-    /* A pressed filter unpresses: clicking the flow you are already on puts
-       the whole map back, so the chips work as switches rather than a
-       one-way choice you have to undo through "All flows". */
-    activeFilter = (activeFilter === b.dataset.filter) ? 'all' : b.dataset.filter;
-    host.querySelectorAll('[data-filter]').forEach(o =>
-      o.setAttribute('aria-pressed', String(o.dataset.filter === activeFilter)));
-    restorePaint();
-  }));
 
   host.querySelectorAll('[data-open]').forEach(b => {
     b.addEventListener('mouseenter', () => paint(b.dataset.open));
@@ -440,7 +403,7 @@
     if ((!selected && !searchSelection.length) || !downAt) return;
     const moved = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]);
     const onChrome = t => t instanceof Element &&
-      t.closest('.nd, .pw-node, .atlas-panel, .atlas-top, .atlas-search, .atlas-layers, .atlas-filters, .atlas-controls');
+      t.closest('.nd, .pw-node, .atlas-panel, .atlas-top, .atlas-search, .atlas-layers, .atlas-controls');
     if (moved < 5 && !onChrome(downAt[2]) && !onChrome(e.target)) {
       if (selected) closePanel(false);
       else clearSearch();

@@ -2848,24 +2848,19 @@ footer{
 .dc-pop .atlas-panel[hidden]{display:none}
 
 /* ── Technology and physics ─────────────────────────────────────────────── */
-.tp-jump{position:sticky; top:var(--nav-h); z-index:20; display:flex; flex-wrap:wrap; align-items:center; gap:6px;
-  margin:0 0 22px; padding:10px 0; background:var(--bg)}
-.tp-jump-k{font-size:12px; color:var(--muted); margin-right:4px}
-.tp-jump a{display:inline-flex; align-items:center; gap:7px; padding:5px 10px 5px 5px; border:1px solid var(--line);
-  border-radius:999px; text-decoration:none; color:var(--ink2); font-size:12px; background:var(--surface);
-  transition:border-color .15s ease, background-color .15s ease}
-.tp-jump a i{width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font:600 11px var(--f);
-  font-style:normal; background:var(--c); color:var(--on-layer)}
-.tp-jump a span{max-width:0; overflow:hidden; white-space:nowrap; transition:max-width .2s ease}
-.tp-jump a:hover span,.tp-jump a:focus-visible span,.tp-jump a.on span{max-width:260px}
-.tp-jump a:hover,.tp-jump a.on{border-color:var(--c)}
-.tp-layer{scroll-margin-top:calc(var(--nav-h) + 70px); margin:0 0 26px; padding:22px 24px 18px;
-  border:1px solid var(--line); border-top:3px solid var(--c); border-radius:var(--r,14px); background:var(--surface)}
-.tp-head{display:flex; align-items:center; gap:12px; margin:0 0 16px}
-.tp-num{flex:none; width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
-  font:600 15px var(--f); background:var(--c); color:var(--on-layer)}
-.tp-head h2{margin:0; font-size:21px; font-weight:600; letter-spacing:-.01em}
-.tp-open{margin-left:auto; font-size:12.5px; color:var(--muted); text-decoration:none; white-space:nowrap}
+.tp-stack{grid-template-columns:282px minmax(0,1fr); gap:18px}
+.tp-rail{position:sticky; top:calc(var(--nav-h) + 18px); max-height:calc(100vh - var(--nav-h) - 36px); overflow-y:auto;
+  padding:8px; border:1px solid var(--line); border-radius:16px; background:var(--surface)}
+.tp-rail .tab{margin:0; border:1px solid transparent; border-left:4px solid transparent; border-radius:8px;
+  padding:13px 12px; min-height:52px; color:var(--ink2)}
+.tp-rail .tab+.tab{margin-top:2px}
+.tp-rail .tab:hover{background:color-mix(in srgb,var(--surface3) 55%,transparent); color:var(--ink)}
+.tp-rail .tab[aria-selected="true"]{background:var(--surface3); border-color:var(--chrome-line); border-left-color:var(--c); color:var(--ink)}
+.tp-card{padding:0; border-radius:16px; border-color:var(--chrome-line); border-top:3px solid var(--c)}
+.tp-card .layer-head h2{margin:0; font-size:clamp(22px,2vw,30px); letter-spacing:-.02em}
+#tp-root{scroll-margin-top:calc(var(--nav-h) + 18px)}
+.tp-card .layer-pane{position:static; inset:auto; overflow:visible}
+.tp-open{flex:none; font-size:12.5px; color:var(--muted); text-decoration:none; white-space:nowrap}
 .tp-open:hover{color:var(--ink); text-decoration:underline}
 .tp-law{display:grid; grid-template-columns:190px minmax(0,1fr); gap:22px; align-items:center;
   padding:16px 18px; margin:0 0 18px; border-radius:12px;
@@ -2893,13 +2888,18 @@ footer{
 .tp-src summary:hover{color:var(--ink)}
 .tp-src ul{margin:4px 0 0; padding-left:18px; line-height:1.7}
 @media(max-width:760px){
-  .tp-jump{position:static}
-  .tp-jump a span{display:none}
-  .tp-layer{padding:16px 14px 12px}
   .tp-law{grid-template-columns:1fr; gap:10px}
   .tp-art{max-width:200px}
   .tp-open{display:none}
   .tp-subs{grid-template-columns:1fr}
+}
+
+@media(max-width:900px){
+  .tp-stack{grid-template-columns:minmax(0,1fr); gap:14px}
+  .tp-rail{position:static; max-height:none; flex-direction:row; overflow-x:auto; min-width:0}
+  .tp-rail .tab{white-space:nowrap; min-height:44px; border-left:1px solid transparent; border-bottom:3px solid transparent}
+  .tp-rail .tab+.tab{margin:0 0 0 2px}
+  .tp-rail .tab[aria-selected="true"]{border-left-color:var(--chrome-line); border-bottom-color:var(--c)}
 }
 
 /* The physical world's tables: a drawing beside each row's name */

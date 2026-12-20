@@ -256,11 +256,11 @@ const SUB={
 /* ── the physical world: one small scene per energy source, per material
    and per hard problem a machine meets outside the lab. The materials reuse
    the chain symbols above; what each becomes is already drawn there. ───── */
-const solarRow=(k,y)=>{let s=k.face([[.8,y,1.15],[5.2,y,1.15],[5.2,y+1,.4],[.8,y+1,.4]],'t');
-  [1.9,3,4.1].forEach(x=>{s+=k.line([[x,y,1.15],[x,y+1,.4]],'l f');});
-  [1.2,4.8].forEach(x=>{s+=k.line([[x,y+.9,.45],[x,y+.9,0]]);}); return s;};
-const turbine=(k,x,y,h)=>{const hub=[x+.42,y,h];let s=k.lathe(x,y,[[0,.2],[h,.09]])+k.box(x-.38,y-.17,h-.2,.8,.34,.36);
-  [90,210,330].forEach(a=>{const r=a*Math.PI/180;s+=k.tube(hub,[hub[0],y+Math.cos(r)*1.5,h+Math.sin(r)*1.5],2.6);});
+const solarRow=(k,y,dx)=>{dx=dx||0; let s=k.face([[.8+dx,y,1.15],[5.2+dx,y,1.15],[5.2+dx,y+1,.4],[.8+dx,y+1,.4]],'t');
+  [1.9,3,4.1].forEach(x=>{s+=k.line([[x+dx,y,1.15],[x+dx,y+1,.4]],'l f');});
+  [1.2,4.8].forEach(x=>{s+=k.line([[x+dx,y+.9,.45],[x+dx,y+.9,0]]);}); return s;};
+const turbine=(k,x,y,h,b)=>{b=b||1.5; const hub=[x+.42,y,h];let s=k.lathe(x,y,[[0,.2],[h,.09]])+k.box(x-.38,y-.17,h-.2,.8,.34,.36);
+  [90,210,330].forEach(a=>{const r=a*Math.PI/180;s+=k.tube(hub,[hub[0],y+Math.cos(r)*b,h+Math.sin(r)*b],2.6);});
   return s+k.vcircle(hub[0]+.02,y,h,.13,'x','t');};
 const FIG={
   uranium:k=>k.plate(6,6)+k.lathe(1.9,1.9,[[0,1.25],[1,1],[2,.8],[2.9,.8],[3.5,.92]])+
@@ -322,12 +322,17 @@ function campus(k){
      feeds the grid, the mine the metal comes from, and the fab that makes
      the chips, run by its own robots. Dashed lines bring each one in. */
   const far=(ox,oy,fn)=>{k.at(ox,oy,.5); const o=fn(); k.at(0,0,1); return o;};
-  parts.push([-90,`<g class="dc-ground">${far(-33,-3,()=>k.plate(16,14))}${far(-19,-17,()=>k.plate(16,14))}${far(-5,-31,()=>k.plate(16,14))}</g>`]);
+  parts.push([-90,`<g class="dc-ground">${far(-31,-14,()=>k.plate(16,14))}${far(-35,7,()=>k.plate(16,14))}${far(-33,-3,()=>k.plate(16,14))}${far(-19,-17,()=>k.plate(16,14))}${far(-5,-31,()=>k.plate(16,14))}</g>`]);
   put(1,-80,far(-33,-3,()=>k.lathe(3.6,3.4,[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]])+
     k.lathe(8.6,2.8,[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]])+
     k.box(12.6,2.4,0,.6,.6,5)+k.box(8.6,7.2,0,4.4,2.8,2.4)+k.slotsY(8.8,10,.6,4,1.2,5)+
     k.lathe(4.6,9.8,[[0,1.9],[1.9,1.9],[2.6,1.7],[3.2,1.25],[3.55,.7],[3.7,.08]])+
     k.box(12.4,11,0,1.5,1.3,1.1)+k.box(10.4,11.6,0,1.5,1.3,1.1)));
+  /* Nuclear is one way to feed the grid, not the only one: a wind farm behind
+     it and a solar field with battery containers in front, on the same line. */
+  put(1,-82,far(-31,-14,()=>turbine(k,12,2.6,6.4,2.6)+turbine(k,7.6,6.2,6,2.6)+turbine(k,3.2,9.8,5.6,2.6)));
+  put(1,-79.6,far(-35,7,()=>[1,3.2,5.4,7.6].map(y=>solarRow(k,y)+solarRow(k,y,4.8)).join('')+
+    [0,1,2].map(i=>k.box(1.2+i*3.4,10.2,0,2.8,1.4,1.3)+k.slotsY(1.4+i*3.4,11.6,.35,2.4,.6,4)).join('')));
   put(2,-79,far(-19,-17,()=>[[4.6,0],[3.7,-.6],[2.8,-1.2],[1.9,-1.8],[1,-2.4]].map((q,i)=>k.ellipse(6,6,q[1],q[0],i?'s1':'t')).join('')+
     k.frustum(12.6,2,0,1.6,.9,.7,.22)+k.frustum(13.2,3.4,0,1.6,.9,.7,.22)+k.frustum(12.9,2.7,.7,1.6,.9,.7,.22)+
     k.box(11.6,10.4,.5,2.8,1.6,.9)+k.box(13.7,10.5,.5,.9,1.4,1.3)+k.vcircle(12.2,12,.5,.45,'y','s2')+k.vcircle(14,12,.5,.45,'y','s2')));
@@ -337,6 +342,7 @@ function campus(k){
     k.box(3,9.4,.1,2.6,1.6,1.3)+k.box(9.6,9.4,.1,2.6,1.6,1.3)+k.ellipse(13.2,10.4,.1,.9,'t')));
   put(10,-77,far(-5,-31,()=>arm(k,7.6,6.6,.1,1.1,2)+arm(k,7,10.2,.1,1.1,1.8)));
   put(1,-70,k.pylon(-14,1.2,3.6)+k.pylon(-5,1.6,3.6)+k.curve([-22.6,2.2,2],[-14,.1,3.1],.4,'l')+
+    k.curve([-24.5,-9.5,1.2],[-14,.1,3.1],.5,'l')+k.curve([-27,14,.7],[-14,2.3,3.1],.5,'l')+
     k.curve([-14,.1,3.1],[-5,.5,3.1],.4,'l')+k.curve([-5,.5,3.1],[2.6,1.3,4],.4,'l'));
   put(2,-69,k.line([[-11,-15,.02],[-5,-23,.02]],'d'));
   put(3,-68,k.line([[4,-24,.02],[14,-.4,.02]],'d'));

@@ -15,6 +15,8 @@ step in `docs/RELEASE.md`.
   deployment: for each of the ten layers, the physical law that governs it and
   the key technologies of every sublayer, from turbines and EUV lithography to
   HBM, attention and harmonic drives, with the sources behind each.
+  It is laid out like the infrastructure page: the ten layers in a list on
+  the left, one layer at a time on the right.
 
 ### Projects
 
@@ -29,7 +31,11 @@ step in `docs/RELEASE.md`.
   energy sources, the six materials (each shown as what it becomes), and the
   six problems a machine meets outside the lab, from perception to safety.
 - The overview's infrastructure map has a row of the ten layers as coloured
-  pills with short names; pressing one opens that layer's panel.
+  pills with short names; pressing one opens that layer's panel. The row of
+  flow filters it replaces is gone.
+- In "Inside a data centre", a wind farm and a solar field with battery
+  containers stand beside the nuclear plant, on the same line to the site:
+  nuclear is one way to feed the grid, not the only one.
 - Each layer's "What this layer is" box carries an isometric line drawing of
   the layer in its own colour, and every chain in the value chain cover flow
   has a small one of its own. They are drawn in code, not images.

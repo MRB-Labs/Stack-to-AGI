@@ -291,7 +291,7 @@
 
 .atlas.is-editing .atlas-panel,
 .atlas.is-editing .atlas-search,
-.atlas.is-editing .atlas-filters{
+.atlas.is-editing .atlas-layers{
   display:none;
 }
 
