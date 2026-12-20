@@ -28,6 +28,8 @@ function kit(){
     plate(w,d,h){return k.box(0,0,-(h||.35),w,d,h||.35,'pl');},
     /* draw what follows at (ox, oy), shrunk by s; at(0,0,1) puts it back */
     at(ox,oy,s){T=[ox,oy,s||1]; return '';},
+    /* draw without widening the frame: what runs past it is cropped */
+    free(fn){const b=[minX,minY,maxX,maxY], o=fn(); [minX,minY,maxX,maxY]=b; return o;},
     box(x,y,z,w,d,h,c){const v=(i,j,m)=>P(x+i*w,y+j*d,z+m*h); c=c||'';
       return poly([v(1,0,0),v(1,1,0),v(1,1,1),v(1,0,1)],'s2 '+c)+
              poly([v(0,1,0),v(1,1,0),v(1,1,1),v(0,1,1)],'s1 '+c)+
@@ -785,8 +787,12 @@ function campus(k){
 
   /* the road along the front, part of the ground rather than a layer, and the
      drive up to the dock; the autonomous cars on it are layer 10 */
-  parts.push([-.5,`<g class="dc-ground dc-road">${k.box(-8,36.5,-.35,54,4.5,.35)}${k.box(36.4,34,-.35,3.2,2.5,.35)}${k.line([[-7.6,38.75,.01],[45.6,38.75,.01]],'d')}</g>`]);
-  [[-4,39],[8,36.8],[19,39],[29,36.8]].forEach((q,i)=>put(10,90+i,car(k,q[0],q[1],1.1)));
+  parts.push([-.5,k.free(()=>`<g class="dc-ground dc-road">${k.box(-70,34.6,-.35,160,4.5,.35)}${k.box(36.4,32.6,-.35,3.2,2,.35)}`+
+    `${k.line([[-70,36.85,.01],[90,36.85,.01]],'d')}${k.line([[-70,34.95,.01],[36.2,34.95,.01]],'l f')}${k.line([[39.8,34.95,.01],[90,34.95,.01]],'l f')}`+
+    `${k.line([[-70,38.75,.01],[90,38.75,.01]],'l f')}</g>`)]);
+  /* street lights along the verge, part of the ground like the road */
+  for(let x=-42;x<=74;x+=9) parts.push([x+34,k.free(()=>`<g class="dc-ground">${k.line([[x,34.3,0],[x,34.3,2.6],[x,35.1,2.75]])}${k.box(x-.15,34.95,2.6,.3,.5,.12)}</g>`)]);
+  [[-11,34.9],[1,37.1],[12,34.9],[23,37.1],[31,34.9],[41,37.1]].forEach((q,i)=>put(10,90+i,k.free(()=>car(k,q[0],q[1],1.1))));
 
   /* 1 · more of the plant: battery containers by the substation, diesel for
      the generators, water stored for the cooling plant */
@@ -807,9 +813,10 @@ function campus(k){
   put(1,5,k.pylon(2.6,2.4,5.6)); put(1,10,k.pylon(7.6,2.2,5.6));
   put(1,11,k.curve([2.6,1.3,4],[2.2,7.2,1.5],.3,'l')+k.curve([7.6,1.1,4],[4.6,7.2,1.5],.3,'l'));
   [[1.6,7.4],[4.0,7.4],[6.4,7.4]].forEach((q,i)=>put(1,q[0]+q[1]+1.5,
-    k.box(q[0],q[1],0,1.7,1.5,1.3)+k.cyl(q[0]+.45,q[1]+.4,1.3,.14,.45)+k.cyl(q[0]+.85,q[1]+.75,1.3,.14,.45)+k.cyl(q[0]+1.25,q[1]+1.1,1.3,.14,.45)));
+    k.box(q[0],q[1],0,1.7,1.5,1.3)+[0,1,2,3].map(i=>k.panel(q[0]+1.7,q[1]+.2+i*.32,.2,.22,.9,'x','s2')).join('')+k.cyl(q[0]+.45,q[1]+.4,1.3,.14,.45)+k.cyl(q[0]+.85,q[1]+.75,1.3,.14,.45)+k.cyl(q[0]+1.25,q[1]+1.1,1.3,.14,.45)));
   /* backup generators, each a container with its exhaust stack */
-  [13,16.6,20.2].forEach(y=>put(1,y+6.5,k.box(1.4,y,0,4.6,2.3,1.8)+k.slotsY(1.6,y+2.3,.35,4.2,1,6)+k.cyl(4.9,y+.6,1.8,.22,.8)));
+  [13,16.6,20.2].forEach(y=>put(1,y+6.5,k.box(1.4,y,0,4.6,2.3,1.8)+k.slotsY(1.6,y+2.3,.35,4.2,1,6)+k.cyl(4.9,y+.6,1.8,.22,.8)+
+    k.box(1.7,y+.3,1.8,2,1.7,.22)+[0,1].map(j=>k.ellipse(2.2+j*1,y+1.15,2.03,.4,'s1')+k.ellipse(2.2+j*1,y+1.15,2.03,.1,'t')).join('')));
   /* feeds into the hall, drawn heavy on the ground */
   put(1,19,k.line([[8.1,8.2,.05],[9.5,8.2,.05],[9.5,10.7,.05],[11,10.7,.05]],'flow')+
            k.line([[6,14.2,.05],[9.5,14.2,.05],[9.5,13,.05],[11,13,.05]],'flow')+
@@ -834,7 +841,18 @@ function campus(k){
 
   /* 1 · air handlers on the far wall, the cooling plant outside it, the pipes between */
   [11.8,15.8,19.8].forEach(y=>put(1,31.4+y+1.8,k.box(30.4,y,F,1,1.8,2)+k.rowsY(30.4,y+1.8,F,1,2,5)));
-  [10,14.4,18.8].forEach(y=>put(1,40.5+y+2.6,k.box(34.6,y,0,5.6,2.6,1.2)+[0,1,2].map(j=>k.ellipse(35.7+j*1.7,y+1.3,1.2,.62,'s1')+k.ellipse(35.7+j*1.7,y+1.3,1.2,.18,'t')).join('')));
+  const chiller=(x,y)=>{let o=k.box(x,y,0,5.6,2.6,.22)+k.box(x+.15,y+.15,.22,5.3,2.3,1.15);
+    for(let i=0;i<=24;i++) o+=k.line([[x+.4+i*.2,y+2.45,.34],[x+.4+i*.2,y+2.45,1.26]],'l f');
+    o+=k.box(x+5.45,y+.45,.3,.3,1.1,.85)+k.line([[x+5.75,y+.65,.95],[x+5.75,y+1.35,.95]],'l f');
+    [0,1,2].forEach(j=>{const cx=x+1+j*1.8, cy=y+1.3, z=1.67, p=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t),z];
+      o+=k.cyl(cx,cy,1.37,.74,.3);
+      for(let b=0;b<5;b++){const a=b*1.2566+.3; o+=k.face([p(.13,a-.45),p(.64,a-.2),p(.64,a+.24),p(.13,a+.35)],'s1');}
+      o+=k.ellipse(cx,cy,z+.01,.14,'s2')+k.ellipse(cx,cy,z+.06,.68,'l f')+k.ellipse(cx,cy,z+.06,.42,'l f')+
+        k.line([p(-.68,0),p(.68,0)].map(q=>[q[0],q[1],z+.06]),'l f')+k.line([[cx,cy-.68,z+.06],[cx,cy+.68,z+.06]],'l f');});
+    return o;};
+  [10,14.4,18.8].forEach(y=>put(1,40.5+y+2.6,chiller(34.6,y)));
+  /* the chilled-water pumps on the loop */
+  [11.3,15.7,20.1].forEach(y=>put(1,33.4+y+.4,k.cyl(33.4,y,0,.32,.42)+k.box(33.05,y-.2,.42,.7,.4,.3)));
   put(1,46,[11.3,15.7,20.1].map(y=>k.line([[34.6,y,.55],[32.3,y,.55],[31.4,y+1.2,.55]],'flow')).join(''));
 
   /* 6 · storage cabinets and the databases on them */

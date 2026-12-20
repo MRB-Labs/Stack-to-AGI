@@ -2812,10 +2812,11 @@ footer{
 .vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:var(--lc)}
 
 /* ── Inside a data centre (overview): the campus drawing and its key ───── */
-.dia-shell.is-dc{grid-template-columns:minmax(0,1fr) minmax(260px,320px); gap:16px; align-items:start}
-.dia-shell.is-dc .dia-chart{border:1px solid var(--chrome-line); border-radius:16px; padding:12px;
+.dia-shell.is-dc{grid-template-columns:minmax(0,1fr) minmax(240px,280px); gap:16px; align-items:start}
+/* no padding and clipped: the road runs out to the panel's own edge */
+.dia-shell.is-dc .dia-chart{border:1px solid var(--chrome-line); border-radius:16px; padding:0; overflow:hidden;
   background:var(--surface); box-shadow:var(--shadow-sm)}
-#dcmap .dc-svg{--iso-bg:var(--surface)}
+#dcmap .dc-svg{--iso-bg:var(--surface); overflow:hidden}
 #dcmap .dc-ground{--c:var(--muted)}
 #dcmap .dc-ground path{stroke-opacity:.5}
 #dcmap .iso .flow{stroke-width:2.6}

@@ -34,6 +34,9 @@ step in `docs/RELEASE.md`.
 
 ### Overview and infrastructure drawings
 
+- The overview drawing is larger. The road now runs the full width of the frame,
+  just in front of the site, with street lights and more cars. The outdoor chillers
+  show their coils and fans, the generators carry radiators, and the transformers have cooling fins.
 - On Technology & physics, each sublayer is now a full-width band, with its
   technologies side by side inside it, instead of a column.
 - The data centre drawing on the overview is more compact: the power plants
