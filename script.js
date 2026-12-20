@@ -967,7 +967,7 @@ if(rail&&panels){
   b.className='tab world-tab'; b.setAttribute('role','tab'); b.id='tb'+i;
   b.setAttribute('aria-controls','pn'+i); b.setAttribute('aria-selected','false');
   b.innerHTML = IS_INVESTOR
-    ? `${layerIcon(0,'rail-icon')}<span class="t">How this breaks</span>`
+    ? `${layerIcon(0,'rail-icon')}<span class="t">${CXINTRO.tab}</span>`
     : `${layerIcon(0,'rail-icon')}<span class="t">The physical world</span>`;
   b.onclick=()=>sel(i);
   b.onkeydown=e=>{
@@ -979,10 +979,11 @@ if(rail&&panels){
   p.setAttribute('aria-labelledby','tb'+i); p.hidden=true;
   p.innerHTML = IS_INVESTOR ? `<div class="card" style="border-top-color:${col}">
     <div class="layer-head">
-      <div class="layer-head-main">${layerIcon(0,'head-icon')}<div><div class="layer-index">Before the layer cases</div>
-      <div class="layer-headline"><h3>How this breaks</h3><span class="chip warn">Attack it first</span></div></div></div>
+      <div class="layer-head-main">${layerIcon(0,'head-icon')}<div><div class="layer-index">${CXINTRO.index}</div>
+      <div class="layer-headline"><h3>${CXINTRO.tab}</h3><span class="chip">${CXINTRO.chip}</span></div></div></div>
     </div>
-    <div class="layer-body world-body" tabindex="0"><div class="layer-pane on">${breaksPane()}</div></div>
+    <div class="layer-body world-body" tabindex="0"><div class="layer-pane on">${CXINTRO.body.map(x=>`<p class="cx-intro">${x}</p>`).join('')}
+      <figure class="dia" id="cx-matrix"></figure></div></div>
   </div>` : `<div class="card" style="border-top-color:${col}">
     <div class="layer-head">
       <div class="layer-head-main">${layerIcon(0,'head-icon')}<div><div class="layer-index">Not a layer · the ground the stack stands on</div>
@@ -1041,6 +1042,31 @@ LAYERS.forEach((L,i0)=>{
     };
   });
 });
+/* The investor page closes the rail with the case against the thesis, read
+   once the layer cases are in hand. */
+if(IS_INVESTOR){
+  const i=LAYERS.length+1, col='var(--flag)';
+  const b=document.createElement('button');
+  b.className='tab world-tab'; b.setAttribute('role','tab'); b.id='tb'+i;
+  b.setAttribute('aria-controls','pn'+i); b.setAttribute('aria-selected','false');
+  b.innerHTML=`${layerIcon(0,'rail-icon')}<span class="t">How this breaks</span>`;
+  b.onclick=()=>sel(i);
+  b.onkeydown=e=>{
+    if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel(i-1,1)}
+    if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel(0,1)}};
+  rail.appendChild(b);
+  const p=document.createElement('div');
+  p.className='panel world-panel'; p.id='pn'+i; p.setAttribute('role','tabpanel');
+  p.setAttribute('aria-labelledby','tb'+i); p.hidden=true;
+  p.innerHTML=`<div class="card" style="border-top-color:${col}">
+    <div class="layer-head">
+      <div class="layer-head-main">${layerIcon(0,'head-icon')}<div><div class="layer-index">After the layer cases</div>
+      <div class="layer-headline"><h3>How this breaks</h3><span class="chip warn">Attack the thesis</span></div></div></div>
+    </div>
+    <div class="layer-body world-body" tabindex="0"><div class="layer-pane on">${breaksPane()}</div></div>
+  </div>`;
+  panels.appendChild(p);
+}
 addMobileLayerSelect(rail);
 
 /* The tab a reader is on carries across layers: switching from Energy to
@@ -1322,7 +1348,10 @@ window.addEventListener('resize',fill); fill();
 (function(){
   const tabs=[...document.querySelectorAll('#rail .tab')];
   if(!tabs.length) return;
+  /* the investor page's closing tab is not a layer: it has an address of its own */
+  const END=tabs.length>LAYERS.length+1?tabs.length-1:-1;
   const indexFromHash=()=>{
+    if(location.hash==='#breaks') return END;
     const m=/^#layer-(\d+)$/.exec(location.hash);
     if(!m) return -1;
     if(+m[1]===0) return 0;                       // the physical world leads the rail
@@ -1336,9 +1365,9 @@ window.addEventListener('resize',fill); fill();
     tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});
   };
   tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
-    history.replaceState(null,'','#layer-'+(i===0?0:LAYERS[i-1].n));
+    history.replaceState(null,'',i===END?'#breaks':'#layer-'+(i===0?0:LAYERS[i-1].n));
   }));
-  window.addEventListener('hashchange',()=>{ if(/^#layer-\d+$/.test(location.hash)) apply(); });
+  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+|breaks)$/.test(location.hash)) apply(); });
   apply();
 })();
 
@@ -2111,20 +2140,25 @@ function lockPanelHeight(panel, states){
 })();
 
 /* The data centre on the overview: the drawing from assets/iso.js and a list
-   of the ten layers beside it. A layer is a toggle: a click on it, in either,
-   lights its parts and fades the rest, a second click clears it. No hover
-   lighting, or the layer stays lit under the pointer after it is released. */
+   of the ten layers beside it, names only so the list fits the drawing's
+   height. A layer is a toggle: a click on it, in either, lights its parts,
+   fades the rest and shows its description under the drawing; a second click
+   clears it. No hover lighting, or the layer stays lit under the pointer after
+   it is released. */
 (function(){
-  const map=document.getElementById('dcmap'), leg=document.getElementById('dcleg');
-  if(!map||!leg||typeof ISO==='undefined'||!ISO.dc||typeof DCMAP==='undefined') return;
+  const map=document.getElementById('dcmap'), leg=document.getElementById('dcleg'), info=document.getElementById('dcinfo');
+  if(!map||!leg||!info||typeof ISO==='undefined'||!ISO.dc||typeof DCMAP==='undefined') return;
   map.innerHTML=ISO.dc();
   leg.innerHTML=TAXONOMY.map(t=>`<li><button type="button" class="dc-key" data-l="${t.n}" aria-pressed="false" style="--c:var(--l${t.n})">`+
-    `<span class="dc-n" aria-hidden="true">${t.n}</span><span class="dc-txt"><b>${_esc(t.name)}</b><span>${DCMAP[t.n]}</span></span></button></li>`).join('');
+    `<span class="dc-n" aria-hidden="true">${t.n}</span><span class="dc-txt"><b>${_esc(t.name)}</b></span></button></li>`).join('');
   const svg=map.querySelector('svg'); let pinned='';
   const light=n=>{
     svg.classList.toggle('is-hl',!!n); leg.classList.toggle('is-hl',!!n);
     svg.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l===n));
     leg.querySelectorAll('.dc-key').forEach(b=>{const on=b.dataset.l===n; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});
+    const t=n&&TAXONOMY.find(x=>String(x.n)===n);
+    info.hidden=!t; info.style.setProperty('--c',t?`var(--l${t.n})`:'');
+    info.innerHTML=t?`<b>${t.n} · ${_esc(t.name)}</b> ${DCMAP[t.n]}`:'';
   };
   const layerAt=e=>{const g=e.target.closest&&e.target.closest('[data-l]'); return g?g.dataset.l:'';};
   [svg,leg].forEach(el=>el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned);}));

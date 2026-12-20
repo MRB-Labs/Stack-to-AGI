@@ -868,12 +868,10 @@ a.chain-node.is-link:hover .chip-tick{color:var(--accent)}
 #overview .dia:nth-child(2) p{font-size:15px; line-height:1.65}
 #overview .dia:nth-child(2) h3{font-size:21px}
 #overview .dia .d-cap{font-size:14px; line-height:1.62}
-#overview #cx-matrix{padding:20px 24px 22px; background:var(--surface); border:1px solid var(--line);
-  border-radius:var(--r-lg); margin:0}
-#overview #cx-matrix h4{font-size:21px; letter-spacing:-.018em; margin-bottom:6px}
-#overview #cx-matrix .cq{font-size:15px; line-height:1.6; margin-bottom:16px}
-#overview #cx-matrix figcaption{font-size:14px; line-height:1.62}
-#overview #cx-matrix svg{max-width:560px; margin:0 auto}
+#cx-matrix h4{font-size:21px; letter-spacing:-.018em; margin-bottom:6px}
+#cx-matrix .cq{font-size:15px; line-height:1.6; margin-bottom:16px}
+#cx-matrix figcaption{font-size:14px; line-height:1.62}
+#cx-matrix svg{max-width:560px; margin:0 auto}
 @media(max-width:960px){#overview .dia-grid{grid-template-columns:1fr}}
 
 /* the physical world sits apart from the numbered layers in the rail */
@@ -1246,7 +1244,6 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
 /* ──────────────────────────────────────────────────────────────────────────
    CHOKEPOINT AND MOAT — the scatter explains itself on hover
    ────────────────────────────────────────────────────────────────────────── */
-#overview #cx-matrix{grid-column:1 / -1}
 /* superseded by .dia-shell */
 .mx-pt{cursor:pointer}
 .mx-pt .mx-dot{transition:r .16s var(--ease), opacity .16s var(--ease)}
@@ -2166,7 +2163,7 @@ nav{
 .landing-rail .lede{font-size:17px; max-width:70ch; color:var(--ink2); margin-top:2px}
 
 #overview .dia-grid{gap:22px}
-#overview .dia,#overview #cx-matrix,.card,.project-chapters,#stack .rail,.tw,.cw,.figwrap,
+#overview .dia,.card,.project-chapters,#stack .rail,.tw,.cw,.figwrap,
 .block,.verdict,.material-hero,.risk-scorecard,.risk-item,.env-bd,.env-fc,
 .env-layer,.env-open li,.mkt,.mtr-primary,.mtr-worked,.mfr{
   border-color:var(--chrome-line);
@@ -2177,46 +2174,46 @@ nav{
   padding:18px 20px 20px; box-shadow:var(--shadow-lg);
   background:var(--surface);
 }
-#overview .dia h3,#overview #cx-matrix h4{
+#overview .dia h3,#cx-matrix h4{
   font-size:22px; letter-spacing:-0.025em; color:var(--ink);
 }
-#overview .dia .d-sub,#overview .dia .d-cap,#overview #cx-matrix .cq,
-#overview #cx-matrix figcaption{color:var(--ink2)}
+#overview .dia .d-sub,#overview .dia .d-cap,#cx-matrix .cq,
+#cx-matrix figcaption{color:var(--ink2)}
 #overview .dia .d-cap{
   background:color-mix(in srgb,var(--surface2) 58%,transparent);
   border:1px solid color-mix(in srgb,var(--line) 72%,transparent);
   border-radius:12px; padding:12px 14px; margin-top:12px;
 }
-#overview #cx-matrix{
-  padding:20px 22px 22px;
-  background:var(--surface);
-}
-#overview #cx-matrix .dia-shell{
+/* the chart sits inside the investor page's first card: no box of its own */
+#cx-matrix{margin:18px 0 0; padding:0; border:0; background:none}
+.cx-intro{font-size:15px; line-height:1.65; color:var(--ink2); margin:0 0 10px; max-width:80ch}
+.cx-intro b{color:var(--ink)}
+#cx-matrix .dia-shell{
   grid-template-columns:minmax(360px,1.08fr) minmax(320px,.92fr);
   gap:22px; align-items:stretch;
 }
-#overview #cx-matrix .dia-chart{
+#cx-matrix .dia-chart{
   border:1px solid var(--chrome-line); border-radius:16px; padding:14px;
   background:var(--surface);
 }
-#overview #cx-matrix svg .gr{stroke:color-mix(in srgb,var(--line2) 42%,transparent)}
-#overview #cx-matrix .mx-dot{
+#cx-matrix svg .gr{stroke:color-mix(in srgb,var(--line2) 42%,transparent)}
+#cx-matrix .mx-dot{
   stroke:color-mix(in srgb,var(--surface) 82%,transparent); stroke-width:2;
 }
-#overview #cx-matrix .mx-pt.on .mx-dot{
+#cx-matrix .mx-pt.on .mx-dot{
   stroke:var(--ink);
 }
-#overview #cx-matrix .dia-info{
+#cx-matrix .dia-info{
   border-color:var(--chrome-line); border-radius:16px;
   background:var(--surface);
   box-shadow:var(--shadow-sm);
 }
-#overview #cx-matrix .mx-scores span{
+#cx-matrix .mx-scores span{
   border-color:var(--chrome-line);
   background:color-mix(in srgb,var(--surface2) 72%,transparent);
   border-radius:6px;
 }
-#overview #cx-matrix .mx-watch{
+#cx-matrix .mx-watch{
   border-radius:0 12px 12px 0;
   background:color-mix(in srgb,var(--surface2) 58%,transparent);
   padding:10px 12px;
@@ -2451,7 +2448,7 @@ footer{
   .main-view{inset:116px 0 0; padding:14px 0}
   .landing-rail{padding:20px; border-radius:16px}
   #overview .dia{padding:16px}
-  #overview #cx-matrix .dia-shell{grid-template-columns:1fr}
+  #cx-matrix .dia-shell{grid-template-columns:1fr}
   #stack .stack{grid-template-columns:1fr}
   #stack .rail{border-radius:14px}
   #stack .tab{min-height:46px}
@@ -2531,13 +2528,13 @@ footer{
     display:flex; flex-direction:column; height:auto;
     gap:14px; margin:0; padding:0; border:0;
   }
-  #overview .dia,#overview #cx-matrix,.card,.project-chapters,#stack .rail,
+  #overview .dia,.card,.project-chapters,#stack .rail,
   .tw,.cw,.figwrap,.block,.verdict,.material-hero,.risk-scorecard,.env-bd,
   .env-fc,.env-layer,.mkt,.mtr-primary,.mtr-worked,.mfr{
     border-radius:14px;
   }
   #overview .dia:first-child,#overview .dia{padding:14px}
-  #overview .dia h3,#overview #cx-matrix h4{font-size:19px}
+  #overview .dia h3,#cx-matrix h4{font-size:19px}
   #overview .dia .d-sub{font-size:13.5px}
   #overview .dia .d-cap{
     font-size:12.8px; line-height:1.55; padding:11px 12px;
@@ -2547,9 +2544,8 @@ footer{
     display:none;
   }
 
-  #overview #cx-matrix{padding:14px}
-  #overview #cx-matrix .dia-shell{grid-template-columns:1fr; gap:12px}
-  #overview #cx-matrix .dia-chart{padding:10px; overflow-x:auto}
+  #cx-matrix .dia-shell{grid-template-columns:1fr; gap:12px}
+  #cx-matrix .dia-chart{padding:10px; overflow-x:auto}
 
   #stack>.wrap,#projects>.wrap{display:block}
   #stack .sec-head,#projects>.wrap>.sec-head,body.doc .sec-head{
@@ -2812,7 +2808,7 @@ footer{
 .vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:var(--lc)}
 
 /* ── Inside a data centre (overview): the campus drawing and its key ───── */
-.dia-shell.is-dc{grid-template-columns:minmax(0,1fr) minmax(240px,280px); gap:16px; align-items:start}
+.dia-shell.is-dc{grid-template-columns:minmax(0,1fr) minmax(220px,260px); gap:16px; align-items:stretch}
 /* no padding and clipped: the road runs out to the panel's own edge */
 .dia-shell.is-dc .dia-chart{border:1px solid var(--chrome-line); border-radius:16px; padding:0; overflow:hidden;
   background:var(--surface); box-shadow:var(--shadow-sm)}
@@ -2825,18 +2821,22 @@ footer{
 .dc-pin .pin-l{stroke-width:1}
 .dc-pin circle{fill:var(--c); stroke:var(--surface); stroke-width:2}
 .dc-pin text{fill:var(--surface); font:600 11px var(--f); text-anchor:middle}
-.dc-legend{list-style:none; margin:0; padding:0; display:grid; gap:2px}
-.dc-key{display:grid; grid-template-columns:22px minmax(0,1fr); gap:10px; width:100%; padding:8px 10px;
+/* the ten names share the drawing's height; a description shows below on click */
+.dc-legend{list-style:none; margin:0; padding:0; display:grid; grid-auto-rows:1fr; gap:4px}
+.dc-legend li{display:flex}
+.dc-info{margin:12px 0 0; padding:12px 14px; border:1px solid var(--c); border-radius:12px; font-size:14px; line-height:1.6; color:var(--ink2);
+  background:color-mix(in srgb, var(--c) 6%, transparent)}
+.dc-info b{color:var(--ink); font-weight:600; margin-right:4px}
+.dc-key{display:grid; grid-template-columns:22px minmax(0,1fr); align-items:center; gap:10px; width:100%; padding:8px 10px;
   text-align:left; font:inherit; color:var(--ink); background:none; border:1px solid transparent; border-radius:10px;
   cursor:pointer; transition:opacity .16s var(--ease), background-color .16s var(--ease), border-color .16s var(--ease)}
 .dc-key:focus-visible{outline:2px solid var(--accent); outline-offset:1px}
 .dc-n{width:22px; height:22px; border-radius:50%; display:grid; place-items:center; background:var(--c);
   color:var(--surface); font:600 11.5px var(--f)}
 .dc-txt b{display:block; font-size:13.5px; font-weight:600; line-height:1.3; margin-top:2px}
-.dc-txt span{display:block; font-size:12px; line-height:1.45; color:var(--ink2); margin-top:2px}
 .dc-key.on{border-color:var(--c); background:color-mix(in srgb, var(--c) 8%, transparent)}
 .dc-legend.is-hl .dc-key:not(.on){opacity:.45}
-@media (max-width:1000px){ .dia-shell.is-dc{grid-template-columns:1fr} }
+@media (max-width:1000px){ .dia-shell.is-dc{grid-template-columns:1fr} .dc-legend{grid-auto-rows:auto} }
 @media (min-width:640px) and (max-width:1000px){ .dc-legend{grid-template-columns:1fr 1fr} }
 @media (prefers-reduced-motion:reduce){ #dcmap [data-l],.dc-key{transition:none} }
 #dcmap .dc-deck{--c:var(--muted)}

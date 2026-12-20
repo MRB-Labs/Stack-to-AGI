@@ -22,7 +22,12 @@ REQUIRED_ATLAS = [
     '.atlas-world', '.pw-earth', '.atlas-panel', '@media (max-width:1080px)',
 ]
 REQUIRED_INDEX = [
-    'id="atlas"', 'id="loopsvg"', 'id="cx-matrix"',
+    'id="atlas"', 'id="loopsvg"', 'id="dcmap"', 'id="dcinfo"',
+]
+# The chokepoint chart moved to the investor page, where script.js builds its
+# mount inside the first tab.
+REQUIRED_SCRIPT = [
+    'id="cx-matrix"',
 ]
 REQUIRED_ATLAS_JS = [
     'href="assets/atlas/earth.webp"', 'class="pw-earth"',
@@ -38,6 +43,7 @@ def main():
     bad += missing('style.css', STYLE, REQUIRED_STYLE)
     bad += missing('assets/atlas/atlas.css', ATLAS, REQUIRED_ATLAS)
     bad += missing('index.html', INDEX, REQUIRED_INDEX)
+    bad += missing('script.js', (ROOT / 'script.js').read_text(encoding='utf-8'), REQUIRED_SCRIPT)
     atlas_js = (ROOT / 'assets' / 'atlas' / 'atlas.js').read_text(encoding='utf-8')
     bad += missing('assets/atlas/atlas.js', atlas_js, REQUIRED_ATLAS_JS)
 

@@ -34,6 +34,12 @@ step in `docs/RELEASE.md`.
 
 ### Overview and infrastructure drawings
 
+- The list beside the overview drawing shows layer names only and fills the
+  drawing's height; a layer's description appears under the drawing when it is
+  clicked.
+- The chokepoint and moat chart has moved from the overview to Investor space,
+  where it is now the first tab, with a short explanation of both terms. How
+  this breaks is now the last tab, after the ten layers, at investor.html#breaks.
 - The layers beside the overview drawing work like toggles: a click lights a
   layer, a second click clears it. Pointing at a layer no longer lights it.
 - In the drawing, the road sits further from the site, lined with trees, and

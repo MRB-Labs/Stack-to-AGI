@@ -4,7 +4,6 @@
   "index.html": [
     "LAYERS",
     "LAYER_ICONS",
-    "MOATWHY",
     "LOOPWHY",
     "DCMAP",
     "ATLAS_CARDS",
@@ -52,7 +51,8 @@
     "LAYER_RISKS",
     "COMETA",
     "CDESC",
-    "MOATWHY"
+    "MOATWHY",
+    "CXINTRO"
   ],
   "markets.html": [
     "LAYERS",
