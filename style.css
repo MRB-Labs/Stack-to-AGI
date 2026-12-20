@@ -894,7 +894,10 @@ a.chain-node.is-link:hover .chip-tick{color:var(--accent)}
    rather than sitting in a fixed viewport workspace (materials, risks,
    method). The .doc class is set on <html> and <body> of those pages.
    ────────────────────────────────────────────────────────────────────────── */
-html.doc,body.doc{height:auto; overflow:auto}
+/* visible, not auto: a body that is its own scroll box never scrolls, and
+   every sticky element inside it (the nav, the layer rail) scrolls away */
+html.doc,body.doc{height:auto; overflow:visible}
+body.doc{overflow-x:clip}
 body.doc nav{position:sticky; top:0; z-index:60}
 body.doc section{display:block; padding:34px 0 56px; border-bottom:1px solid var(--line)}
 body.doc section>.wrap{max-width:1280px; padding:0 30px; height:auto}
@@ -2127,7 +2130,7 @@ nav{
 }
 .brand i{width:8px; height:8px; background:var(--accent); box-shadow:none}
 .navlinks{
-  flex:1; justify-content:center; gap:4px; padding:5px;
+  flex:1; gap:4px; padding:5px;
   border-color:var(--chrome-line); border-radius:12px;
   background:var(--surface);
 }
@@ -2135,6 +2138,9 @@ nav{
   border-radius:8px; padding:8px 14px; font-size:13px; font-weight:500;
   letter-spacing:0; color:var(--ink2);
 }
+/* centred by auto margins, not justify-content: a centred row that overflows
+   pushes its first links past the left edge, where no scroll reaches them */
+@media(min-width:761px){.navlinks>:first-child{margin-left:auto}.navlinks>:last-child{margin-right:auto}}
 .navlinks a:hover,.navlinks button:hover{background:var(--surface2); color:var(--ink)}
 .navlinks a[aria-current="page"],.navlinks button[aria-selected="true"]{
   color:var(--ink); background:var(--surface3);
@@ -2880,6 +2886,8 @@ footer{
 .tp-sub h3{display:flex; align-items:baseline; gap:8px; margin:0 0 8px; font-size:14px; font-weight:600; color:var(--ink)}
 .tp-sub h3 span{font:500 12px var(--f); color:var(--c); font-variant-numeric:tabular-nums}
 .tp-item{padding:12px 14px; margin:0 0 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
+.tp-item:has(.tp-fig){display:grid; grid-template-columns:132px minmax(0,1fr); gap:16px; align-items:start}
+.tp-fig{--iso-bg:var(--surface2); padding-top:2px}
 .tp-item h4{margin:0 0 5px; font-size:13.5px; font-weight:600; color:var(--ink)}
 .tp-item p{margin:0; font-size:13px; line-height:1.6; color:var(--ink2)}
 .tp-item p.tp-eq{margin-top:9px; font-size:12.5px}
@@ -2892,6 +2900,7 @@ footer{
   .tp-art{max-width:200px}
   .tp-open{display:none}
   .tp-subs{grid-template-columns:1fr}
+  .tp-item:has(.tp-fig){grid-template-columns:96px minmax(0,1fr); gap:12px}
 }
 
 @media(max-width:900px){

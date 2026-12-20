@@ -1789,9 +1789,12 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     ` aria-selected="${i===0}"${i?' tabindex="-1"':''} style="--c:var(--l${L.n})">${layerIcon(L.n,'rail-icon')}<span class="t">${L.n}. ${name(L.n)}</span></button>`).join('');
   root.innerHTML=TECH.layers.map((L,i)=>{
     const art=(window.ISO&&ISO.layer)?ISO.layer(L.n):'';
+    let fi=0; /* the figures run on through the sublayers, in TECH's order */
     const subs=L.subs.map((S,j)=>`<div class="tp-sub"><h3><span>${L.n}.${j+1}</span>${S.t}</h3>`+
-      S.items.map(it=>`<div class="tp-item"><h4>${it.h}</h4><p>${it.p}</p>`+
-        (it.eq?`<p class="tp-eq">${it.eq}</p>`:'')+`</div>`).join('')+`</div>`).join('');
+      S.items.map(it=>{const fig=window.ISO&&ISO.tech?ISO.tech(L.n,fi++):'';
+        return `<div class="tp-item">${fig?`<div class="tp-fig" aria-hidden="true">${fig}</div>`:''}<div><h4>${it.h}</h4><p>${it.p}</p>`+
+        /* an equation already shown as the layer's law is not repeated under the item */
+        (it.eq&&it.eq!==L.eq?`<p class="tp-eq">${it.eq}</p>`:'')+`</div></div>`}).join('')+`</div>`).join('');
     return `<div class="panel tp-panel${i?'':' on'}" id="tp-${L.n}" role="tabpanel" aria-labelledby="tpt-${L.n}"${i?' hidden':''} style="--c:var(--l${L.n})">`+
       `<div class="card tp-card"><div class="layer-head"><div class="layer-head-main">${layerIcon(L.n,'head-icon')}`+
         `<div><div class="layer-index">Layer ${L.n}</div><div class="layer-headline"><h2 id="tp-h-${L.n}">${name(L.n)}</h2></div></div></div>`+

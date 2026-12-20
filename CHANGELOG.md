@@ -17,6 +17,18 @@ step in `docs/RELEASE.md`.
   HBM, attention and harmonic drives, with the sources behind each.
   It is laid out like the infrastructure page: the ten layers in a list on
   the left, one layer at a time on the right.
+- Every technology on it has a drawing of what it does or the limit it meets:
+  a nucleus splitting, a transformer's turns, trenches etched a hundred times
+  deeper than wide, memory dies stacked on a chip, a model cut three ways, a
+  failed server routed around, a motor's coils round its rotor.
+- The list of layers stays in view while you read down a long layer.
+
+### Fixes
+
+- The top menu stays at the top of the Technology, Deployment, Environment,
+  Method and About pages as you scroll; it used to scroll away.
+- On laptop-width screens the top menu no longer hides "Overview" off its left
+  edge.
 
 ### Projects
 

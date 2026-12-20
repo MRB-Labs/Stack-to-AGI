@@ -55,6 +55,13 @@ function kit(){
     line(a,c){return line(a.map(q=>P(q[0],q[1],q[2])),c);},
     /* any flat face from its corners: a tilted solar panel, a dam's water */
     face(a,c){return poly(a.map(q=>P(q[0],q[1],q[2])),c||'t');},
+    /* a sphere: a circle wherever it stands; a path, so it takes the classes */
+    ball(x,y,z,r,c){const p=P(x,y,z); P(x+r*.6,y-r*.6,z); P(x-r*.6,y+r*.6,z); P(x,y,z+r); P(x,y,z-r); const R=r*U*T[2];
+      return `<path class="${c||'t'}" d="M${f(p[0]-R)} ${f(p[1])} a${f(R)} ${f(R)} 0 1 0 ${f(2*R)} 0 a${f(R)} ${f(R)} 0 1 0 ${f(-2*R)} 0"/>`;},
+    /* the near half of a flat ring: a coil turn, a hoop round a column */
+    arc(cx,cy,z,r,c){return line(ring(cx,cy,z,r,FRONT0,FRONT1),c||'l f');},
+    /* a flat oval: a flexed gear, an elliptical cam */
+    oval(cx,cy,z,rx,ry,c){const o=[];for(let i=0;i<=32;i++){const t=i/32*2*Math.PI; o.push(P(cx+rx*Math.cos(t),cy+ry*Math.sin(t),z));} return poly(o,c||'t');},
     curve(a,b,sag,c){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-sag], A=P(...a),B=P(...b),M=P(...m);
       return `<path class="${c||'w'}" d="M${f(A[0])} ${f(A[1])} Q${f(M[0])} ${f(M[1])} ${f(B[0])} ${f(B[1])}"/>`;},
     /* horizontal slots on the lower-left face of a box: windows, rack units */
@@ -303,6 +310,227 @@ const FIG={
   safe:k=>k.plate(6,6)+k.ellipse(3,3,.02,2.3,'d')+k.box(3.8,1.2,0,.9,.9,.8)+k.line([[3.8,1.65,.8],[4.7,1.65,.8]],'l f')+humanoid(k,2.8,3.2,0,1.6)+
     k.box(.4,5,0,.9,.25,.55)+k.box(4.7,5,0,.9,.25,.55)
 };
+/* ── technology and physics: one figure per technology, in the order TECH
+   lists them, layer by layer (sublayers run on). Each shows the mechanism
+   or the physical limit the text names, not the industry around it. ───── */
+/* a machine on a horizontal shaft along x, from rings of the given radii:
+   a turbine's stages, a fibre's run */
+const shaft=(k,x0,x1,y,z,R,c)=>R.map((r,i)=>k.vcircle(x0+(x1-x0)*i/(R.length-1),y,z,r,'x',c||'s1')).join('');
+/* a quartz crystal: a six-sided prism with a pointed tip, near faces last */
+const crystal=(k,x,y,z,r,h,tip)=>{const V=[0,1,2,3,4,5].map(i=>{const a=(i*60+30)*Math.PI/180;return [x+r*Math.cos(a),y+r*Math.sin(a)];});
+  const F=[0,1,2,3,4,5].map(i=>{const m=(i*60+60)*Math.PI/180;return {i,v:Math.cos(m)+Math.sin(m),c:Math.cos(m)>Math.sin(m)?'s2':'s1'};}).sort((a,b)=>a.v-b.v);
+  let s='';F.forEach(q=>{const a=V[q.i],b=V[(q.i+1)%6]; if(q.v>0) s+=k.face([[a[0],a[1],z],[b[0],b[1],z],[b[0],b[1],z+h],[a[0],a[1],z+h]],q.c);});
+  F.forEach(q=>{const a=V[q.i],b=V[(q.i+1)%6]; s+=k.face([[a[0],a[1],z+h],[b[0],b[1],z+h],[x,y,z+h+tip]],q.v>0?'t':'s1');}); return s;};
+const sheets=(k,x,y,n)=>{let s='';for(let i=0;i<n;i++) s+=k.box(x,y,i*.14,1,1.3,.08); return s;};
+const chip=(k,x,y,w,d)=>k.box(x,y,0,w,d,.16)+k.box(x+w*.25,y+d*.25,.16,w*.5,d*.5,.16);
+const sat=(k,x,y,z)=>k.box(x,y,z,.7,.7,.7)+k.box(x+.15,y-1.2,z+.3,.4,1.2,.05)+k.box(x+.15,y+.7,z+.3,.4,1.2,.05);
+const TECHFIG={
+1:[/* combined cycle: the gas turbine's stages, its exhaust boiling water, the steam turbine */
+   k=>k.plate(7,5.6)+k.box(.7,1.2,0,2.9,.8,.7)+shaft(k,.5,3.6,1.6,1.5,[.62,.74,.66,.54,.46,.42,.44,.52,.66,.82,.94])+
+     k.line([[3.7,1.6,1.5],[4.1,1.6,1.5]],'flow')+k.box(4.1,.7,0,1.8,1.9,2.6)+k.slotsY(4.25,2.6,.4,1.5,1.3,3)+k.cyl(5.3,1.3,2.6,.32,1.7)+
+     k.curve([4.9,2.6,2],[2.6,3.9,1.9],-.5,'flow')+k.box(1.5,3.5,0,2.2,.8,.55)+shaft(k,1.4,3.5,3.9,1.2,[.42,.5,.58,.66,.74])+
+     k.box(4,3.3,0,1.4,1.2,1.5),
+   /* fission: a neutron splits a uranium nucleus into two fragments and three more neutrons */
+   k=>k.plate(6,6)+
+     k.line([[.6,4.4,1.6],[2.3,3.1,1.9]],'d')+k.ball(.6,4.4,1.6,.16,'s2')+
+     k.line([[2.6,2.8,2],[4.4,1.4,3.2]],'d')+k.line([[2.6,2.8,2],[4.6,3.8,1.2]],'d')+
+     [[3.6,.8,2],[4.8,2.6,2.4],[3.4,4.8,2.6]].map(q=>k.line([[2.6,2.8,2],q],'d')+k.ball(...q,.15,'s2')).join('')+
+     k.ball(2.6,2.8,2,.8,'t')+k.ball(4.4,1.4,3.2,.52,'t')+k.ball(4.6,3.8,1.2,.56,'t'),
+   /* a step-up transformer: few turns in, many turns out, so the same power rides a smaller current */
+   k=>k.plate(7.4,5.4)+k.box(.9,1.6,0,2.4,.45,.45)+k.box(.9,1.6,.45,.45,.45,2.1)+k.box(2.85,1.6,.45,.45,.45,2.1)+k.box(.9,1.6,2.55,2.4,.45,.45)+
+     k.cyl(1.12,1.82,.7,.48,1.6)+[0,1,2].map(i=>k.arc(1.12,1.82,1+i*.5,.48)).join('')+
+     k.cyl(3.08,1.82,.7,.48,1.6)+[0,1,2,3,4,5,6,7,8].map(i=>k.arc(3.08,1.82,.82+i*.17,.48)).join('')+
+     k.curve([3.5,1.9,2.1],[5.6,2.7,3.6],.2,'w')+k.pylon(5.6,3.2,4.4)+k.curve([5.6,4.3,3.2],[7.2,5.2,2.2],.4)+k.curve([5.6,2.1,3.2],[7.2,3,2.4],.4),
+   /* grid voltage stepped down: the substation transformer, the switchgear, the rack's busbar */
+   k=>k.plate(7.6,5)+k.box(.6,.8,0,2.2,1.8,1.6)+[0,1,2].map(i=>k.cyl(1.1+i*.6,1.5,1.6,.14,.6)).join('')+
+     [0,1,2,3].map(i=>k.panel(2.8,1.05+i*.4,.2,.22,1.2,'x','s2')).join('')+
+     k.curve([2.2,2.6,1],[3.4,2.2,1.2],.3,'w')+[0,1,2].map(i=>k.box(3.3+i*.75,1.2,0,.66,1.2,1.7)+k.slotsY(3.35+i*.75,2.4,.9,.56,.5,1)).join('')+
+     k.curve([5.2,2.2,1],[6.1,2.2,2.2],.3,'w')+k.box(5.9,1.7,0,.9,1,2.6)+k.rowsY(5.9,2.7,0,.9,2.6,6)+k.line([[6.85,1.7,2.4],[6.85,2.7,2.4]],'flow'),
+   /* air cooling: a heat sink's fins on the chip, cool air in, warm air rising out */
+   k=>k.plate(6,6)+k.box(.9,1.5,0,4.2,3.2,.14)+k.box(2,2.3,.14,1.8,1.6,.2)+k.box(1.85,2.15,.34,2.1,1.9,.14)+
+     [0,1,2,3,4,5,6,7].map(i=>k.line([[.2,2.35+i*.24,1.1],[1.75,2.35+i*.24,1.1]],i%3?'d':'flow')).join('')+
+     [0,1,2,3,4,5,6,7].map(i=>k.box(1.9,2.2+i*.24,.48,2,.06,1.2)).join('')+
+     [2.6,3.3,4].map((y,i)=>k.curve([4.1,y,1.2],[5.4,y-.4,2.6+i*.2],-.3,'d')).join(''),
+   /* liquid: servers standing in a tank of boiling fluid, and a cold plate piped onto a chip */
+   k=>k.plate(7.4,6)+k.panel(.6,.8,0,3,2.4,'y','s1 back')+k.panel(.6,.8,0,2.4,2.4,'x','s2 back')+
+     [0,1,2,3,4].map(i=>k.panel(1+i*.5,1.1,.15,1.8,1.9,'x','s2')).join('')+
+     [[1.3,2,2.3],[1.8,1.6,2.5],[2.3,2.4,2.2],[2.8,1.8,2.6],[3.2,2.5,2.35]].map(q=>k.ball(...q,.07,'l')).join('')+
+     k.face([[.6,.8,2.1],[3.6,.8,2.1],[3.6,3.2,2.1],[.6,3.2,2.1]],'glass')+
+     k.panel(.6,3.2,0,3,2.4,'y','glass')+k.panel(3.6,.8,0,2.4,2.4,'x','glass')+
+     k.box(4.4,3.5,0,2.4,2,.12)+k.box(5,4,.12,1.2,1,.16)+k.box(4.9,3.9,.28,1.4,1.2,.22)+
+     k.cyl(5.3,4.5,.5,.1,.8)+k.cyl(5.9,4.5,.5,.1,.8)+k.line([[5.3,4.5,1.3],[5.3,2.6,1.6]],'flow')+k.line([[5.9,4.5,1.3],[5.9,2.8,1.6]],'l')],
+2:[/* high-purity quartz, and the crucible it becomes */
+   k=>k.plate(6,6)+crystal(k,2,2,0,.5,1.8,.7)+crystal(k,1.4,3,0,.36,1.1,.45)+crystal(k,3,1.5,0,.4,1.3,.5)+
+     k.lathe(3.9,4,[[0,.8],[.3,1],[1.3,1.2]])+k.ellipse(3.9,4,1.3,1.02,'pl'),
+   /* by-product metals: a mountain of ore through the refinery for a speck of gallium */
+   k=>k.plate(7,6)+k.lathe(2,2,[[0,1.9],[.6,1.55],[1.3,1],[1.9,.45],[2.1,.06]])+
+     k.line([[3.4,2.6,.2],[4.2,2.6,.9]],'w')+k.cyl(4.9,2.2,0,.75,1.8)+k.cyl(4.6,3.9,0,.6,1.4)+
+     k.curve([4.9,3,.6],[5.6,5,.2],.2,'d')+k.box(5.5,4.9,0,.36,.24,.18),
+   /* Siemens and Czochralski: the distillation column, then a crystal pulled slowly out of the melt */
+   k=>k.plate(6,6)+k.cyl(1.2,3.8,0,.5,4)+[1,2,3].map(i=>k.arc(1.2,3.8,i,.5)).join('')+k.curve([1.6,3.4,2.8],[3.2,1.6,1.2],-.6,'flow')+
+     k.lathe(3.9,2.4,[[0,.9],[.9,1.12]])+k.ellipse(3.9,2.4,.8,1,'glass')+
+     k.lathe(3.9,2.4,[[.8,.12],[1.1,.55],[1.3,.66],[3,.66],[3.3,.32],[3.45,.06]])+k.line([[3.9,2.4,3.45],[3.9,2.4,5]]),
+   /* rare-earth separation: a long cascade of identical mixer-settlers, each moving the split a little */
+   k=>k.plate(8.4,4)+[0,1,2,3,4,5,6].map(i=>k.box(.4+i*1.1,1.2,0,.9,1.6,.9)+k.cyl(.85+i*1.1,1.6,.9,.08,.4)+
+     (i<6?k.curve([.85+i*1.1,2.4,.9],[1.95+i*1.1,2.4,.9],-.25,'flow'):'')).join('')],
+3:[/* design software: blocks placed on a die and wired, polygon by polygon */
+   k=>k.plate(6,6)+k.box(.8,.8,0,4.4,4.4,.2)+
+     [[1.1,1.1,1.3,1.2],[2.7,1.1,2.1,.9],[1.1,2.6,1,1.5],[2.4,2.3,1.2,1.2],[3.9,2.3,1,2.2],[1.1,4.4,2.4,.4],[2.4,3.8,1.2,.4]].map(q=>k.box(q[0],q[1],.2,q[2],q[3],.12)).join('')+
+     [[[2.4,1.7],[2.7,1.7]],[[2.1,3.2],[2.4,3.2]],[[3.6,2.9],[3.9,2.9]],[[3,3.5],[3,3.8]],[[1.6,4.1],[1.6,4.4]],[[4.4,1.4],[4.4,2.3]],[[3.6,4],[3.9,4]]].map(q=>k.line([[q[0][0],q[0][1],.33],[q[1][0],q[1][1],.33]],'flow')).join(''),
+   /* EUV: a laser vaporises falling tin, the collector gathers the light, mirrors carry it to the wafer */
+   k=>k.plate(7,6)+k.panel(.4,.4,0,6.2,4.6,'y','s1 back')+k.panel(.4,.4,0,5.2,4.6,'x','s2 back')+
+     k.vcircle(1.1,2.4,2.2,1,'x','glass')+k.line([[2.2,2.4,4.2],[2.2,2.4,2.3]],'d')+[3.9,3.4,2.9].map(z=>k.ball(2.2,2.4,z,.07,'t')).join('')+
+     k.box(.6,4.6,0,1.4,.8,.8)+k.line([[1.3,4.6,.6],[2.2,2.4,2.2]],'flow')+k.ball(2.2,2.4,2.2,.22,'t')+
+     k.line([[2.2,2.4,2.2],[4.8,1.3,3.6],[3.6,3.6,3.4],[5,4.6,.4]],'flow')+
+     k.box(4.4,.9,3.5,.8,.8,.12)+k.box(3.2,3.2,3.3,.8,.8,.12)+k.box(4.2,3.8,0,1.6,1.6,.3)+k.ellipse(5,4.6,.32,.7,'t'),
+   /* etch and deposition: trenches a hundred times deeper than wide, ions driven straight down */
+   k=>k.plate(6,5)+k.box(.8,1.2,0,4.4,2.4,1.8)+
+     [0,1,2,3,4].map(i=>{const x=1.3+i*.75;return k.face([[x,1.2,1.8],[x+.2,1.2,1.8],[x+.2,3.6,1.8],[x,3.6,1.8]],'pl')+
+       k.face([[x,3.6,1.8],[x+.2,3.6,1.8],[x+.2,3.6,.25],[x,3.6,.25]],'pl')+k.line([[x+.1,2.4,3.6],[x+.1,2.4,2]],'d')+k.ball(x+.1,2.4,3.7,.08,'t');}).join(''),
+   /* photoresist: through the mask, photons land a few at a time, unevenly */
+   k=>k.plate(6,6)+k.box(.8,.8,0,4.4,4.4,.2)+k.box(.8,.8,.2,4.4,4.4,.1,'glass')+
+     [[1.6,2],[3,2],[2.3,3.4],[3.7,3.4]].map(q=>k.box(q[0],q[1],.3,.6,.6,.04)).join('')+
+     [[1.8,2.2],[2,2.4],[3.3,2.1],[2.5,3.6],[2.6,3.7],[3.9,3.5],[4.1,3.8]].map(q=>k.line([[q[0],q[1],3],[q[0],q[1],.4]],'d')+k.ball(q[0],q[1],1.4+((q[0]*7+q[1]*3)%1.2),.07,'t')).join('')+
+     k.face([[.8,.8,3],[5.2,.8,3],[5.2,5.2,3],[.8,5.2,3]],'glass')+
+     [[1.6,2],[3,2],[2.3,3.4],[3.7,3.4]].map(q=>k.face([[q[0],q[1],3],[q[0]+.6,q[1],3],[q[0]+.6,q[1]+.6,3],[q[0],q[1]+.6,3]],'pl')).join(''),
+   /* gate-all-around: stacked silicon sheets, the gate wrapped round all four sides of each */
+   k=>k.plate(6,5)+k.box(.5,1.3,0,1,2.4,2.1)+[.5,1.05,1.6].map(z=>k.box(1.5,1.9,z,3,1.2,.16)).join('')+
+     k.box(2.5,1.5,.2,1,2,1.9,'glass')+k.box(4.5,1.3,0,1,2.4,2.1),
+   /* DRAM: a transistor and a tall, thin capacitor per bit, packed in an array */
+   k=>k.plate(6,6)+k.box(.6,.6,0,4.8,4.8,.25)+
+     [0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j])).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(q=>{const x=1.4+q[0]*1.3,y=1.4+q[1]*1.3;
+       return k.box(x+.25,y-.45,.25,.4,.3,.25)+k.cyl(x,y,.25,.24,3)+k.ellipse(x,y,3.25,.1,'pl');}).join(''),
+   /* CoWoS: the logic die and its memory stacks side by side on one silicon interposer */
+   k=>k.plate(7,6)+k.box(.5,.5,0,6,5,.25)+k.box(.9,.9,.25,5.2,4.2,.16)+
+     [[1.2,1.3],[4.9,1.3]].map(q=>[0,1,2,3,4,5].map(i=>k.box(q[0],q[1],.41+i*.14,.9,1.1,.1)).join('')).join('')+
+     k.box(2.5,1.4,.41,2,3.2,.3)+
+     [[1.2,3.2],[4.9,3.2]].map(q=>[0,1,2,3,4,5].map(i=>k.box(q[0],q[1],.41+i*.14,.9,1.1,.1)).join('')).join(''),
+   /* warpage: heated, the substrate grows far more than the silicon on it */
+   k=>k.plate(6,5)+k.box(1,1.2,0,4,2.6,.3)+k.box(2,1.9,.3,2,1.2,.3)+
+     k.line([[1,3.8,-.05],[5,3.8,-.05]],'d')+k.curve([.4,3.8,.5],[5.6,3.8,.5],-.7,'d')+
+     k.line([[5,2.5,.15],[5.8,2.5,.15]],'flow')+k.line([[1,2.5,.15],[.2,2.5,.15]],'flow')+
+     k.line([[4,2.5,.6],[4.3,2.5,.6]],'flow')+k.line([[2,2.5,.6],[1.7,2.5,.6]],'flow')],
+4:[/* a systolic array: operands pulse across a grid of multiply-accumulate cells */
+   k=>k.plate(6,6)+[0,1,2,3].map(i=>k.line([[.2,1.35+i*1.05,.2],[4.9,1.35+i*1.05,.2]],'flow')+k.line([[1.35+i*1.05,.2,.2],[1.35+i*1.05,4.9,.2]],'flow')).join('')+
+     [0,1,2,3].flatMap(i=>[0,1,2,3].map(j=>[i,j])).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(q=>k.box(1+q[0]*1.05,1+q[1]*1.05,0,.7,.7,.4)).join(''),
+   /* precision: halve the bits and the multiplier shrinks to a quarter */
+   k=>k.plate(7.6,4)+[[.4,2.8,8],[3.8,1.4,4],[5.9,.7,2]].map(q=>{let s=k.box(q[0],.6,0,q[1],q[1],.3);
+     for(let i=1;i<q[2];i++){const o=q[1]*i/q[2]; s+=k.line([[q[0]+o,.6,.3],[q[0]+o,.6+q[1],.3]],'l f')+k.line([[q[0],.6+o,.3],[q[0]+q[1],.6+o,.3]],'l f');} return s;}).join(''),
+   /* the memory wall: the arithmetic sits on the chip, the data a long way off */
+   k=>k.plate(8.4,4)+chip(k,.6,1.2,1.6,1.6)+k.box(1.2,1.8,.32,.3,.3,.14)+
+     k.line([[2.2,2,.2],[6.2,2,.2]],'flow')+[3,3.9,4.8,5.6].map(x=>k.ball(x,2,.4,.1,'t')).join('')+
+     [0,1,2].map(i=>k.box(6.4+i*.55,.9,0,.18,2.4,1.3)).join(''),
+   /* HBM: memory dies stacked like floors, wired straight through by vias */
+   k=>k.plate(6,6)+k.box(1.2,1.2,0,3.6,3.6,.22)+[0,1,2,3,4,5,6,7,8,9].map(i=>k.box(1.6,1.6,.22+i*.24,2.8,2.8,.18)).join('')+
+     [2,2.5,3,3.5,4].map(x=>k.line([[x,4.4,.22],[x,4.4,2.6]],'l f')).join('')+[2,2.5,3,3.5,4].map(y=>k.line([[4.4,y,.22],[4.4,y,2.6]],'l f')).join(''),
+   /* copper inside the rack, light between racks */
+   k=>k.plate(8.4,5)+[.5,1.5].map(x=>k.box(x,.8,0,.8,.8,3)+k.rowsY(x,1.6,0,.8,3,5)).join('')+k.curve([1.1,1.6,.6],[1.7,1.6,.6],-.2,'w')+
+     k.curve([1.9,1.2,3],[6.9,3.6,3],-1.4,'flow')+k.box(6.5,3.2,0,.8,.8,3)+k.rowsY(6.5,4,0,.8,3,5),
+   /* RDMA: one accelerator writes straight into another's memory; the processors are left out */
+   k=>k.plate(7.4,6)+k.box(.6,.8,0,2.6,2,.14)+k.box(.9,1.2,.14,.8,.8,.5,'back d')+k.box(2,1.1,.14,1,1.2,.3)+
+     k.box(3.8,3.4,0,2.6,2,.14)+k.box(4.1,3.8,.14,.8,.8,.5,'back d')+k.box(5.2,3.7,.14,1,1.2,.3)+
+     k.curve([2.5,1.7,.44],[5.7,4.3,.44],-1.8,'flow')],
+5:[/* PUE: almost all the power goes to the computers; the rest cools them */
+   k=>k.plate(7.4,5.4)+k.tube([.2,2.6,.25],[2,2.6,.25],12)+k.tube([2,2.6,.25],[3.3,2.6,.25],11)+k.tube([2,2.6,.25],[2,4.2,.25],2.5)+
+     k.box(1.4,4.2,0,1.2,1,.9)+k.ellipse(2,4.7,.9,.36,'s1')+
+     [0,1,2].map(i=>k.box(3.4+i*1.1,1.4,0,.8,.8,2.2)+k.rowsY(3.4+i*1.1,2.2,0,.8,2.2,4)+k.box(3.4+i*1.1,2.9,0,.8,.8,2.2)+k.rowsY(3.4+i*1.1,3.7,0,.8,2.2,4)).join(''),
+   /* fault tolerance: a node fails, and the traffic is routed round it */
+   k=>k.plate(6,6)+[0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j])).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(q=>{const x=1+q[0]*1.5,y=1+q[1]*1.5,dead=q[0]===1&&q[1]===1;
+       return k.box(x,y,0,.8,.8,.8,dead?'back d':'')+(dead?'':k.rowsY(x,y+.8,0,.8,.8,2));}).join('')+
+     k.line([[1.4,2.9,.8],[4.4,2.9,.8]],'d')+k.line([[1.4,2.9,.8],[1.4,4.4,.8],[2.9,4.4,.8],[4.4,4.4,.8],[4.4,2.9,.8]],'flow'),
+   /* the edge: a small box next to the user, the data centre far over the horizon */
+   k=>k.plate(7.4,5.4)+k.at(.6,.4,.42)+k.box(.4,.4,0,5,3.4,2.4)+k.slotsY(.7,3.8,.6,4.4,1.1,6)+k.at(0,0,1)+
+     k.curve([2.3,1.1,1],[5.3,3.6,1.8],-1.2,'d')+k.box(4.8,3.2,0,1,.8,1.5)+k.slotsY(4.9,4,.4,.8,.5,2)+k.line([[5.3,3.6,1.5],[5.3,3.6,2.2]])+
+     k.box(3.2,4.2,0,.5,.8,.06)],
+6:[/* erasure coding: data split over drives with parity beside it; any one may fail */
+   k=>k.plate(8.4,4)+[0,1,2,3,4,5].map(i=>{const x=.5+i*1.25,c=i===2?'back d':i>3?'glass':'';
+     return k.box(x,1.2,0,.9,1.6,1.4,c)+(i===2?'':k.slotsY(x+.1,2.8,.3,.7,.3,2));}).join('')+
+     k.line([[.5,2,1.45],[7.6,2,1.45]],'l f'),
+   /* MinHash: near-duplicate documents hash into the same bucket */
+   k=>k.plate(7,6)+[.6,2.3,4,5.7].map((x,i)=>sheets(k,x-.5,.6,3)).join('')+
+     [[.6,1.4],[2.3,3.5],[4,3.5],[5.7,5.6]].map((q,i)=>k.line([[q[0],1.9,.3],[q[1],4.4,.4]],i===1||i===2?'flow':'w')).join('')+
+     [1.4,3.5,5.6].map(x=>k.cyl(x,4.6,0,.55,.8)+k.ellipse(x,4.6,.8,.4,'pl')).join(''),
+   /* provenance: each record sealed and chained to the one before */
+   k=>k.plate(8.4,4)+[0,1,2,3].map(i=>{const x=.5+i*2;
+     return (i?k.line([[x-.8,1.8,.5],[x,1.8,.5]],'flow'):'')+k.box(x,1.2,0,1.2,1.2,1)+k.cyl(x+.6,1.8,1,.3,.1);}).join(''),
+   /* HNSW: a few long links on the top layer, more and shorter ones below */
+   k=>k.plate(6,6)+[[0,[[1.2,1.4],[2.4,1],[1.6,2.6],[3,2.2],[2.6,3.6],[4,3],[1.4,4],[3.6,4.4],[4.6,1.6],[4.4,4.6]]],
+       [1.5,[[1.4,1.6],[3,2.2],[2.6,3.6],[4.2,3.2],[1.6,4.2]]],[3,[[1.6,1.8],[3.8,3.4]]]].map(L=>{const z=L[0],N=L[1];
+       let s=k.face([[.6,.6,z],[5.2,.6,z],[5.2,5.2,z],[.6,5.2,z]],'glass');
+       N.forEach((a,i)=>N.slice(i+1).forEach(b=>{if(Math.hypot(a[0]-b[0],a[1]-b[1])<2.4) s+=k.line([[a[0],a[1],z],[b[0],b[1],z]],'w');}));
+       return s+N.map(a=>k.ball(a[0],a[1],z,.13,'t')).join('');}).join('')+
+     k.line([[3.8,3.4,3],[4.2,3.2,1.5],[4,3,0]],'flow')],
+7:[/* attention: every token looks at every other one */
+   k=>k.plate(8.4,4)+[0,1,2,3,4,5].map(i=>k.box(.5+i*1.25,1.6,0,.8,.8,.8)).join('')+
+     [0,1,3,4,5].map(i=>k.curve([3.4,2,.8],[.9+i*1.25,2,.8],-Math.abs(i-2)*.45,i===3?'w':'flow')).join(''),
+   /* 3D parallelism: one model cut three ways, by data, by tensor and by pipeline stage */
+   k=>k.plate(6,6)+[0,1,2].map(z=>[0,1,2].flatMap(i=>[0,1,2].map(j=>[i,j])).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(q=>
+     k.box(1.2+q[0]*1.15,1.2+q[1]*1.15,z*1.15,1,1,1)).join('')).join(''),
+   /* RL with verifiable rewards: the model answers, a checker scores it, the score trains the model */
+   k=>k.plate(7.4,6)+k.box(.8,1,0,1.6,1.6,1.5)+k.line([[1.2,2.6,1],[2,2.6,1]],'l f')+k.line([[1.2,2.6,.6],[2,2.6,.6]],'l f')+
+     k.line([[2.4,1.8,.8],[4.4,1.8,.8]],'flow')+[3,3.6].map(x=>k.box(x,1.6,0,.4,.4,.4)).join('')+
+     k.box(4.6,1.2,0,1.4,1.4,1)+k.line([[4.9,1.9,1],[5.2,2.3,1],[5.8,1.5,1]],'l')+
+     k.line([[5.3,2.6,.05],[5.3,3.9,.05],[1.6,3.9,.05],[1.6,2.6,.05]],'flow'),
+   /* prefill reads the whole prompt at once; decode reads every weight for each new token */
+   k=>k.plate(8.4,5)+[0,1,2,3,4].map(i=>k.box(.5,.8+i*.7,0,.5,.5,.5)+k.line([[1,1.05+i*.7,.25],[3.2,2.4,.25]],'flow')).join('')+
+     chip(k,3.2,1.6,1.6,1.6)+k.box(6,1.2,0,1.2,1.2,3)+[1,2,3,4,5].map(i=>k.line([[6,2.4,i*.5],[7.2,2.4,i*.5]],'l f')).join('')+
+     k.tube([6,1.8,.2],[4.8,2.2,.2],9)+k.line([[4,3.2,.2],[4,4.2,.2]],'d')+k.box(3.8,4.2,0,.4,.4,.4),
+   /* the KV cache in pages: blocks of memory handed out wherever there is room */
+   k=>k.plate(8.4,5)+[0,1,2,3].flatMap(i=>[0,1,2,3].map(j=>[i,j])).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(q=>{
+       const full=[1,0,1,1,0,1,1,0,0,1,1,0,1,0,1,1][q[0]*4+q[1]];return k.box(.6+q[0]*.95,.6+q[1]*.95,0,.75,.75,full?.45:.08,full?'':'back');}).join('')+
+     k.box(5.2,.9,0,.8,.8,.7)+[0,1,2].map(i=>k.box(5.4,2+i*.5,0,.3,.3,.3)).join('')+k.box(6.2,2.8,0,1.6,1.6,1.6)],
+8:[/* an agent's loop: plan, act, observe, reflect; the acting step runs inside a sandbox */
+   k=>k.plate(6,6)+[[3,1.4],[1.4,3],[4.6,3],[3,4.6]].map(q=>k.cyl(q[0],q[1],0,.45,.5)).join('')+
+     [[[3,1.4],[4.6,3]],[[4.6,3],[3,4.6]],[[3,4.6],[1.4,3]],[[1.4,3],[3,1.4]]].map(p=>k.curve([p[0][0],p[0][1],.5],[p[1][0],p[1][1],.5],-.5,'flow')).join('')+
+     k.box(3.8,2.2,0,1.6,1.6,1.3,'glass'),
+   /* hybrid retrieval: vectors, keywords and a graph answer the same question */
+   k=>k.plate(7,6)+db(k,1.4,1.4,1.6)+[0,1,2].map(i=>k.box(4,.8,i*.12,1.6,1.2,.08)).join('')+
+     [[1.4,3.8],[2.6,4.6],[1.2,5]].map((a,i,A)=>k.line([[a[0],a[1],.15],[A[(i+1)%3][0],A[(i+1)%3][1],.15]],'w')).join('')+
+     [[1.4,3.8],[2.6,4.6],[1.2,5]].map(a=>k.ball(a[0],a[1],.2,.15,'t')).join('')+
+     k.line([[2.2,1.8,.4],[4.6,4,.3]],'flow')+k.line([[4.8,2,.3],[4.8,3.6,.3]],'flow')+k.line([[2.6,4.6,.2],[4.2,4.6,.2]],'flow')+k.box(4.3,3.8,0,1.2,1.2,.8),
+   /* a trace: every model call and tool call is a span on one timeline */
+   k=>k.plate(7.4,6)+k.line([[.6,.6,0],[.6,5.6,0]],'l f')+
+     [[.6,5.6],[.9,2],[3,1.8],[3.2,1],[4.9,1.4],[1.1,.8]].map((q,i)=>k.box(q[0],.8+i*.78,0,q[1],.42,.22,i?'':'s1')).join(''),
+   /* prompt injection: trusted and untrusted text reach the model in one stream; a gate stands before any action */
+   k=>k.plate(8.4,5)+k.box(.5,.8,0,.9,.9,.9)+k.box(.5,3.2,0,.9,.9,.9,'back d')+
+     k.line([[1.4,1.25,.45],[3.3,2.4,.45]],'flow')+k.line([[1.4,3.65,.45],[3.3,2.9,.45]],'d')+
+     k.box(3.3,2,0,1.4,1.4,1.2)+k.line([[4.7,2.7,.45],[5.8,2.7,.45]],'flow')+
+     k.box(5.9,2,0,.2,.2,1.2)+k.box(5.9,3.2,0,.2,.2,1.2)+k.box(5.95,2.05,.9,.1,1.35,.14)+k.line([[6.1,2.7,.45],[6.9,2.7,.45]],'d')+k.box(7,2.3,0,.8,.8,.8)],
+9:[/* DWDM: many wavelengths into one fibre, amplified on the way without leaving the light */
+   k=>k.plate(8.4,4.4)+[0,1,2,3,4].map(i=>k.box(.4,.5+i*.7,0,.6,.4,.4)+k.line([[1,.7+i*.7,.2],[2.3,2.15,.35]],'flow')).join('')+
+     k.box(2.3,1.7,0,.8,.9,.7)+k.line([[3.1,2.15,.35],[5,2.15,.35]],'flow')+k.box(5,1.8,0,.9,.7,.6)+k.ellipse(5.45,2.15,.6,.25,'l f')+
+     k.line([[5.9,2.15,.35],[8.2,2.15,.35]],'flow'),
+   /* hollow-core fibre: light runs through air in the middle, not through glass */
+   k=>k.plate(6.4,6)+k.cyl(2.4,2.4,0,1.6,1.4)+[0,1,2,3,4,5].map(i=>{const a=i*Math.PI/3;return k.ellipse(2.4+.95*Math.cos(a),2.4+.95*Math.sin(a),1.4,.38,'l f');}).join('')+
+     k.ellipse(2.4,2.4,1.4,.5,'pl')+k.cyl(4.9,4.7,0,.65,1.4)+k.ellipse(4.9,4.7,1.4,.2,'t'),
+   /* beamforming: many small antennas, timed so their waves add up in one direction */
+   k=>k.plate(7,6)+k.box(.8,2.4,0,3,3,.2)+[0,1,2,3].flatMap(i=>[0,1,2,3].map(j=>[i,j])).sort((a,b)=>a[0]+a[1]-b[0]-b[1]).map(q=>
+     k.cyl(1.2+q[0]*.72,2.8+q[1]*.72,.2,.17,.16)).join('')+
+     [[1.6,3.4],[2.3,3.9],[3,4.4]].map(q=>k.line([[q[0],q[1],.4],[5.4+q[0]*.2,.4+q[1]*.1,4.2]],'d')).join('')+sat(k,5.6,.6,4.2),
+   /* lasers between satellites, above the air */
+   k=>k.plate(8.4,5)+k.curve([.2,4.8,0],[8.2,4.8,0],-.8,'d')+sat(k,.6,1.6,3)+sat(k,3.8,1.6,3.6)+sat(k,7,1.6,3)+
+     k.line([[1.3,1.95,3.35],[3.8,1.95,3.95]],'flow')+k.line([[4.5,1.95,3.95],[7,1.95,3.35]],'flow')],
+10:[/* a brushless motor: coils round a rotor of magnets, switched in turn so it spins */
+   k=>k.plate(6,6)+k.cyl(3,3,0,2,1)+
+     (()=>{const C=[0,1,2,3,4,5,6,7,8].map(i=>{const a=i*40*Math.PI/180;return [3+1.45*Math.cos(a),3+1.45*Math.sin(a)];}).sort((a,b)=>a[0]+a[1]-b[0]-b[1]);
+       const coil=q=>k.box(q[0]-.22,q[1]-.22,1,.44,.44,.4);
+       return C.filter(q=>q[0]+q[1]<6).map(coil).join('')+k.cyl(3,3,1,.75,.55)+k.cyl(3,3,1.55,.16,1)+C.filter(q=>q[0]+q[1]>=6).map(coil).join('');})(),
+   /* a strain-wave drive: an oval cam flexes a thin gear inside a rigid ring */
+   k=>k.plate(6,6)+k.cyl(3,3,0,2,.8)+k.ellipse(3,3,.8,1.65,'pl')+
+     [0,1,2,3,4,5,6,7,8,9,10,11].map(i=>{const a=i*30*Math.PI/180;return k.line([[3+1.65*Math.cos(a),3+1.65*Math.sin(a),.8],[3+1.85*Math.cos(a),3+1.85*Math.sin(a),.8]],'l f');}).join('')+
+     k.oval(3,3,.84,1.6,1.15,'t')+k.oval(3,3,.88,1.05,.62,'s2')+k.cyl(3,3,.88,.22,.4),
+   /* LiDAR: time the laser's echo to place each point; a skin of sensors feels the grip */
+   k=>k.plate(7,6)+k.cyl(1.2,1.4,0,.14,1.8)+k.cyl(1.2,1.4,1.8,.42,.45)+
+     [[4.4,1.6,1.2],[4.4,2.2,.7],[4.4,2.6,1.3],[5,3.4,.6]].map(q=>k.line([[1.6,1.5,2],q],'d')).join('')+
+     k.box(4.4,1.2,0,1.4,1.6,1.5)+[[4.4,1.6,1.2],[4.4,2.2,.7],[4.4,2.6,1.3],[4.4,1.6,.5],[4.4,2.6,.4]].map(q=>k.ball(...q,.07,'t')).join('')+
+     k.box(1.4,4,0,2.2,1.3,.16)+[0,1,2,3].flatMap(i=>[0,1].map(j=>k.cyl(1.7+i*.5,4.35+j*.55,.16,.1,.08))).join('')+k.box(2.2,4.2,.24,.8,.8,.6),
+   /* lithium-ion: ions shuttle across the separator between anode and cathode */
+   k=>k.plate(6.4,5)+k.box(.8,1,0,.6,3,2.4)+[[1.7,1.6,1.6],[1.9,2.6,.8],[2.2,3.2,1.9],[2.6,1.8,1.1],[2.8,3.4,.6],[3.1,2.4,1.7]].map(q=>k.ball(...q,.11,'t')).join('')+
+     k.panel(2.4,1,0,3,2.4,'x','glass')+k.line([[1.6,4.4,2],[3.5,4.4,2]],'flow')+k.box(3.6,1,0,.6,3,2.4),
+   /* two loops: a slow one that sees and decides, a fast one that keeps the body upright */
+   k=>k.plate(6,6)+k.line([[2.9,3.1,3.7],[.4,1.4,0]],'d')+k.line([[2.9,3.1,3.7],[.4,3.6,0]],'d')+
+     k.ellipse(3,3.2,.05,.9,'flow')+humanoid(k,3,3.2,0,1.8)+k.ellipse(3,3.2,2.6,2.1,'d')]
+};
 const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
 
 /* ── the data centre campus, every layer in its place ─────────────────────
@@ -432,6 +660,7 @@ window.ISO={
   layer:n=>LAYER[n]?draw(LAYER[n]):'',
   sub:(n,bi)=>SUB[n]&&SUB[n][bi]?draw(SUB[n][bi]):'',
   fig:key=>FIG[key]?draw(FIG[key]):'',
+  tech:(n,i)=>TECHFIG[n]&&TECHFIG[n][i]?draw(TECHFIG[n][i]):'',
   dc:()=>{const k=kit(); const body=campus(k); return k.svg(body,'',16).replace('class="iso"','class="iso dc-svg"');}
 };
 })();
