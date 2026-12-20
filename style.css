@@ -2872,11 +2872,13 @@ footer{
   font-variant-numeric:tabular-nums}
 .tp-eq-big{font-size:15px; padding:7px 12px}
 .tp-eq sub,.tp-eq sup{font-size:.72em}
-.tp-subs{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px}
-.tp-sub{padding:0; margin:0}
-.tp-sub h3{display:flex; align-items:baseline; gap:8px; margin:0 0 8px; font-size:14px; font-weight:600; color:var(--ink)}
+/* each sublayer is a full-width band; its technologies sit side by side in it */
+.tp-subs{display:flex; flex-direction:column}
+.tp-sub{display:flex; flex-wrap:wrap; gap:10px 12px; padding:16px 0; margin:0; border-top:1px solid var(--line)}
+.tp-sub:first-child{border-top:0; padding-top:4px}
+.tp-sub h3{flex:0 0 100%; display:flex; align-items:baseline; gap:8px; margin:0; font-size:14px; font-weight:600; color:var(--ink)}
 .tp-sub h3 span{font:500 12px var(--f); color:var(--c); font-variant-numeric:tabular-nums}
-.tp-item{padding:12px 14px; margin:0 0 10px; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
+.tp-item{flex:1 1 340px; min-width:0; padding:12px 14px; margin:0; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
 .tp-item:has(.tp-fig){display:grid; grid-template-columns:132px minmax(0,1fr); gap:16px; align-items:start}
 .tp-fig{--iso-bg:var(--surface2); padding-top:2px}
 .tp-item h4{margin:0 0 5px; font-size:13.5px; font-weight:600; color:var(--ink)}
@@ -2890,7 +2892,7 @@ footer{
   .tp-law{grid-template-columns:1fr; gap:10px}
   .tp-art{max-width:200px}
   .tp-open{display:none}
-  .tp-subs{grid-template-columns:1fr}
+  .tp-item{flex-basis:100%}
   .tp-item:has(.tp-fig){grid-template-columns:96px minmax(0,1fr); gap:12px}
 }
 

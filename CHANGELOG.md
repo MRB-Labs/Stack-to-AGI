@@ -34,6 +34,8 @@ step in `docs/RELEASE.md`.
 
 ### Overview and infrastructure drawings
 
+- On Technology & physics, each sublayer is now a full-width band, with its
+  technologies side by side inside it, instead of a column.
 - The data centre drawing on the overview is more compact: the power plants
   sit along its left side and the mine and the fab right behind it, both drawn
   larger and in more detail: a terraced pit with its trucks, shaft, smelter and
