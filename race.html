@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=96f8e025">
+<link rel="stylesheet" href="style.css?v=60581eb8">
 </head>
 <body class="doc">
 
@@ -70,22 +70,28 @@
     <h3 class="race-h">1 · The players</h3>
     <div class="tw"><table class="dat" id="race-now" style="min-width:900px"></table></div>
 
-    <h3 class="race-h">2 · Who owns the compute, and on which chips</h3>
-    <div class="chartbox" id="race-own"></div>
-    <div class="chartbox" id="race-grow" style="margin-top:16px"></div>
-
-    <h3 class="race-h">3 · What each player uses, and the chip deals behind it</h3>
+    <h3 class="race-h">2 · Where the race stands at the end of 2026</h3>
     <div class="chartbox" id="race-used"></div>
-    <div class="chartbox" id="race-labmix" style="margin-top:16px"></div>
-
-    <h3 class="race-h">4 · What they spend, and their largest sites</h3>
-    <div class="split">
-      <div class="block"><div class="chartbox" id="race-capex"></div></div>
-      <div class="block"><div class="chartbox" id="race-big"></div></div>
+    <div class="chartbox" id="race-own" style="margin-top:16px"></div>
+    <div class="split" style="margin-top:16px">
+      <div class="block"><div class="chartbox" id="race-cum"></div></div>
+      <div class="block"><div class="chartbox" id="race-gw"></div></div>
     </div>
 
-    <h3 class="race-h">5 · The sites being built</h3>
-    <div class="tw"><table class="dat" id="race-sites" style="min-width:880px"></table></div>
+    <h2 class="blockhead">Commitments and projections</h2>
+    <p class="blocksub">What the players have promised, and where it could lead. Commitments run over different years, so each says its period.</p>
+
+    <h3 class="race-h">3 · What has been committed</h3>
+    <div class="chartbox" id="race-labmix"></div>
+    <div class="chartbox" id="race-spend" style="margin-top:16px"></div>
+    <div class="chartbox" id="race-gwc" style="margin-top:16px"></div>
+
+    <h3 class="race-h">4 · Where it could lead by 2035</h3>
+    <div class="chartbox" id="race-proj"></div>
+
+    <h3 class="race-h">5 · The largest sites</h3>
+    <div class="chartbox" id="race-big"></div>
+    <div class="tw" style="margin-top:16px"><table class="dat" id="race-sites" style="min-width:880px"></table></div>
 
     <h3 class="race-h">6 · The deals that commit the power</h3>
     <div class="tw"><table class="dat" id="race-deals" style="min-width:820px"></table></div>
@@ -95,18 +101,7 @@
     <div class="tw"><table class="dat" id="race-others" style="min-width:720px"></table></div>
     <p class="tnote" id="race-othernote"></p>
 
-    <h2 class="blockhead">Projections</h2>
-    <p class="blocksub">Only what the players themselves, or a named bank, have projected. None of it is a commitment.</p>
-
-    <h3 class="race-h">8 · What each player says it is aiming for</h3>
-    <div class="tw"><table class="dat" id="race-targets" style="min-width:820px"></table></div>
-
-    <div class="chartbox" id="race-gwt" style="margin-top:16px"></div>
-
-    <h3 class="race-h">9 · SpaceX, on Earth and in orbit</h3>
-    <div class="chartbox" id="race-ms"></div>
-
-    <h3 class="race-h">10 · The report’s figures, checked</h3>
+    <h3 class="race-h">8 · The report’s figures, checked</h3>
     <p class="blocksub">Each claim from the December 2026 custom silicon report, against the sources on this page.</p>
     <div class="tw"><table class="dat" id="race-check" style="min-width:880px"></table></div>
 
@@ -141,7 +136,7 @@
 <footer><div class="wrap"><a href="about.html">About</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a><br>Stack to AGI — revision 11, last updated 10 September 2026. Figures change rapidly; where a claim is time-sensitive its own date and source are given beside it. All diagrams and charts are drawn from the underlying data as inline vector graphics. The only imported images are company logos, vendored to identify the businesses named — each remains the trademark of its owner and appears for identification, not endorsement — element photographs, credited on the Method page, and makers’ own product images on the AI accelerators page, each credited beside it. Nothing here is investment advice.</div></footer>
 
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-race.js?v=b5e4b633"></script>
-<script src="script.js?v=1cca9872"></script>
+<script src="assets/content-race.js?v=80ea7ea7"></script>
+<script src="script.js?v=c64bda27"></script>
 </body>
 </html>

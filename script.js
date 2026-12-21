@@ -2040,19 +2040,26 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     return `<h3 class="cb-t">${G.t}</h3>`+svg(300,g,G.t)+key(G.s)+note(G.u,G.note);
   }
 
+  // ranked bars with a small line under each name saying what the figure covers
+  function hrows(H,fmt){
+    const mx=Math.max(...H.rows.map(r=>r[1]));
+    return `<h3 class="cb-t">${H.t}</h3>`+H.rows.map(([n,v,sub])=>`<div class="race-mix-row race-hrow"><span class="lb2">${coMarks(n.split(' (')[0])}<span>${n}<small class="race-sub">${sub}</small></span></span>`+
+      `<span class="race-mix-track"><span class="race-mix-bar" style="width:${v?(100*v/mx).toFixed(1):0}%"><i style="flex:1;background:var(--l5)"></i></span><b>${v?fmt(v):'\u2014'}</b></span></div>`).join('')+note(H.u,H.note);
+  }
   put('race-est',R.est);
   put('race-now',tblL(rows(R.now),[0]));
-  put('race-own',mix(R.own,v=>f(v)+'M'));
-  put('race-grow',lines(R.grow,360));
   put('race-used',grouped(R.used));
+  put('race-own',mix(R.own,v=>f(v)+'M'));
+  put('race-cum',hrows(R.cum,v=>'$'+Math.round(v)+'bn'));
+  put('race-gw',hrows(R.gw,v=>f(v)+' GW'));
   put('race-labmix',mix(R.labmix,v=>f(v)+' GW'));
-  put('race-capex',chart(R.capex)); put('race-big',chart(R.sites));
+  put('race-spend',hrows(R.spend,v=>'$'+Math.round(v).toLocaleString('en-US')+'bn'));
+  put('race-gwc',hrows(R.gwc,v=>f(v)+' GW'));
+  put('race-proj',lines(R.proj,440));
+  put('race-big',chart(R.sites));
   put('race-sites',tblL(rows(R.sitetbl),[1]));
   put('race-deals',tblL(rows(R.deals),[1,2])); put('race-dealnote',R.deals.note);
   put('race-others',tblL(R.others,[0])); put('race-othernote',R.others.note);
-  put('race-targets',tblL(rows(R.targets),[0]));
-  put('race-gwt',lines(R.gwt,360));
-  put('race-ms',chart(R.ms));
   put('race-check',tblL(rows(R.check),[]));
   put('race-read',R.read.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
   const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
