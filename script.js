@@ -1955,20 +1955,66 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 })();
 
 
-/* Race to AGI: sourced tables and bar charts from RACE, with company marks. */
+/* Race to AGI: sourced tables, chip-mix bars, and line and bar charts drawn
+   as inline SVG from RACE. Every figure carries its source in RACE.src. */
 (function(){
   if(!onPage('race-now')||typeof RACE==='undefined') return;
-  const R=RACE, rows=o=>({h:o.h,r:o.r.map(x=>x.c||x)});
+  const R=RACE, rows=o=>({h:o.h,r:o.r.map(x=>x.c||x)}), K=R.fam;
   const chart=cfg=>bars(cfg).replace(/^<h4>([\s\S]*?)<\/h4>/,'<h3 class="cb-t">$1</h3>');
+  const W=900, svg=(h,inner,label)=>`<div class="race-scroll" tabindex="0" role="group" aria-label="${_escAttr(label)}, scrolls sideways on small screens"><svg class="race-svg" viewBox="0 0 ${W} ${h}" role="img" aria-label="${_escAttr(label)}">${inner}</svg></div>`;
+  const key=items=>`<ul class="race-key">${items.map(([n,c])=>`<li><i style="background:${c}"></i>${n}</li>`).join('')}</ul>`;
+  const ticks=(mx,n)=>{ const raw=mx/n, p=Math.pow(10,Math.floor(Math.log10(raw))), st=[1,2,2.5,5,10].map(m=>m*p).find(m=>m>=raw); const t=[]; for(let v=0;v<=mx+1e-9;v+=st) t.push(+v.toFixed(6)); if(t[t.length-1]<mx) t.push(+(t[t.length-1]+st).toFixed(6)); return t; };
+  const grid=(t,x0,x1,y)=>t.map(v=>`<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" class="race-grid"/><text x="${x0-8}" y="${y(v)+4}" text-anchor="end" class="race-ax">${v}</text>`).join('');
+  const note=(u,n)=>`<p class="cnote"><b style="color:var(--ink2)">Units: ${u}.</b> ${n}</p>`;
+  const f=v=>+v.toFixed(v<10?2:1);
+
+  // one stacked bar per owner, widths to scale, each segment labelled with its share
+  function mix(M,fmt){
+    const tot=M.r.map(([,v])=>v.reduce((a,b)=>a+b,0)), mx=Math.max(...tot), used=K.filter((_,i)=>M.r.some(([,v])=>v[i]));
+    const row=([n,v],r)=>`<div class="race-mix-row"><span class="lb2">${coMarks(n)}<span>${n}</span></span><span class="race-mix-track"><span class="race-mix-bar" style="width:${(100*tot[r]/mx).toFixed(1)}%">${v.map((x,i)=>{ if(!x) return ''; const sh=Math.round(100*x/tot[r]);
+      return `<i style="flex:${x};background:${K[i][1]}" title="${_escAttr(K[i][0]+': '+fmt(x)+', '+sh+'%')}">${sh>=12&&x/mx>=.07?sh+'%':''}</i>`; }).join('')}</span><b>${fmt(tot[r])}</b></span></div>`;
+    return `<h3 class="cb-t">${M.t}</h3>`+M.r.map(row).join('')+key(used)+note(M.u,M.note);
+  }
+  // lines by year; points are [year,value,reported]; reported solid, targets dashed
+  function lines(L,h){
+    const Y=L.years, S=L.s.map(s=>[s[0],s[1],s.length>3?s[2]:s[0],(s.length>3?s[3]:s[2]).map((v,i)=>Array.isArray(v)?v:[Y[i],v,1])]);
+    const t=ticks(Math.max(...S.flatMap(s=>s[3].map(p=>p[1]))),5), top=t[t.length-1];
+    const x0=56,x1=W-170,y0=16,y1=h-30, x=yr=>x0+(x1-x0)*(yr-Y[0])/(Y[Y.length-1]-Y[0]), y=v=>y1-(v/top)*(y1-y0);
+    let g=grid(t,x0,x1,y); Y.forEach(yr=>g+=`<text x="${x(yr)}" y="${y1+18}" text-anchor="middle" class="race-ax">${yr}</text>`);
+    const ends=[];
+    S.forEach(([n,c,sh,P])=>{ P.forEach((p,i)=>{ if(i) g+=`<line x1="${x(P[i-1][0]).toFixed(1)}" y1="${y(P[i-1][1]).toFixed(1)}" x2="${x(p[0]).toFixed(1)}" y2="${y(p[1]).toFixed(1)}" stroke="${c}" stroke-width="2.2"${p[2]?'':' stroke-dasharray="6 5"'}/>`;
+        g+=`<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3.5" fill="${p[2]?c:'var(--bg)'}" stroke="${c}" stroke-width="2"><title>${_escAttr(n+', '+p[0]+': '+f(p[1]))}</title></circle>`; });
+      const e=P[P.length-1]; ends.push([y(e[1]),c,f(e[1]),sh]); });
+    ends.sort((a,b)=>b[0]-a[0]); let last=y1+4;
+    ends.forEach(e=>{ const yy=Math.min(e[0],last-15); last=yy; g+=`<text x="${x1+10}" y="${(yy+4).toFixed(1)}" class="race-end" fill="${e[1]}">${e[3]} ${e[2]}</text>`; });
+    return `<h3 class="cb-t">${L.t}</h3>`+svg(h,g,L.t)+key(S.map(s=>[s[0],s[1]]))+note(L.u,L.note);
+  }
+  // grouped bars, one group per lab
+  function grouped(G){
+    const t=ticks(Math.max(...G.b.flatMap(b=>b.slice(1))),5), mx=t[t.length-1];
+    const x0=56,x1=W-16,y0=20,y1=270, y=v=>y1-(v/mx)*(y1-y0), gw=(x1-x0)/G.b.length, bw=Math.min(34,gw/3.5);
+    let g=grid(t,x0,x1,y);
+    G.b.forEach((b,i)=>{ const cx=x0+gw*i+gw/2;
+      G.s.forEach((s,j)=>{ const v=b[j+1], xx=cx+(j-G.s.length/2)*(bw+4)+2;
+        g+=`<rect x="${xx.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw}" height="${(y1-y(v)).toFixed(1)}" fill="${s[1]}" rx="2"/><text x="${(xx+bw/2).toFixed(1)}" y="${(y(v)-5).toFixed(1)}" text-anchor="middle" class="race-v">${f(v)}</text>`; });
+      g+=`<text x="${cx}" y="${y1+18}" text-anchor="middle" class="race-lb">${b[0]}</text>`; });
+    return `<h3 class="cb-t">${G.t}</h3>`+svg(300,g,G.t)+key(G.s)+note(G.u,G.note);
+  }
+
   put('race-est',R.est);
   put('race-now',tblL(rows(R.now),[0]));
+  put('race-own',mix(R.own,v=>f(v)+'M'));
+  put('race-grow',lines(R.grow,360));
+  put('race-used',grouped(R.used));
+  put('race-labmix',mix(R.labmix,v=>f(v)+' GW'));
   put('race-capex',chart(R.capex)); put('race-big',chart(R.sites));
-  put('race-oai',chart(R.oai)); put('race-labs',chart(R.labs));
   put('race-sites',tblL(rows(R.sitetbl),[1]));
   put('race-deals',tblL(rows(R.deals),[1,2])); put('race-dealnote',R.deals.note);
   put('race-others',tblL(R.others,[0])); put('race-othernote',R.others.note);
   put('race-targets',tblL(rows(R.targets),[0]));
+  put('race-gwt',lines(R.gwt,360));
   put('race-ms',chart(R.ms));
+  put('race-check',tblL(rows(R.check),[]));
   put('race-read',R.read.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
   const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
   put('race-src',`<ol class="src-list">${R.src.map(([n,use,u])=>`<li class="src"><a class="src-name" href="${u}" target="_blank" rel="noopener noreferrer">${_esc(n)}${_arrow}</a>`+
