@@ -9,6 +9,13 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Race to AGI, checked again.** The SpaceX-with-Starmind line is redrawn:
+  Morgan Stanley's orbital compute starts in 2028, so the line no longer jumps
+  in 2027 and reaches 82.5 GW in 2035, not 135.2 GW. SpaceX's capacity is
+  given as its S-1 states it, and the S-1's goal of 100 GW a year in orbit is
+  now marked confirmed. Fairwater Wisconsin is 2.35 GW; Abilene is fully
+  delivered at 832 MW. Sources added for the 3.5 GW TPU deal and the October
+  capex figures.
 - **Layout.** Method and About have left the top bar and sit with Disclaimer
   and Privacy at the foot of every page. Pages and their text now run the full
   width of the window. The Infrastructure page is titled "The infrastructure:
