@@ -95,5 +95,10 @@
     "LAYERS",
     "LAYER_ICONS",
     "ACCEL"
+  ],
+  "race.html": [
+    "LAYERS",
+    "LAYER_ICONS",
+    "RACE"
   ]
 }

@@ -1924,12 +1924,77 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     `<div class="acc-grid">${A.chips.filter(c=>c.g===g).map(card).join('')}</div></div>`).join(''));
   const chart=cfg=>bars(cfg).replace(/^<h4>([\s\S]*?)<\/h4>/,'<h3 class="cb-t">$1</h3>');
   put('acc-cap',chart(A.cap)); put('acc-bw',chart(A.bw));
+  put('acc-build',tbl(A.build)); put('acc-buildnote',A.buildnote); put('acc-hbm',chart(A.hbm));
+  put('acc-arm',A.arm.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
   put('acc-flops',tbl(A.flops)); put('acc-mix',tbl(A.mix)); put('acc-cpu',tbl(A.cpu));
   put('acc-deep',A.deep.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
   const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
   put('acc-src',`<ol class="src-list">${A.src.map(([n,use,u])=>`<li class="src"><a class="src-name" href="${u}" target="_blank" rel="noopener noreferrer">${_esc(n)}${_arrow}</a>`+
     `<span class="src-use">${_esc(use)}</span><span class="src-host">${_esc(host(u))}</span></li>`).join('')}</ol><p class="tnote">${A.srcnote}</p>`);
   if(typeof fill==='function') fill();
+})();
+
+
+/* Race to AGI: tables, a grouped bar chart, chip-mix bars and two line charts
+   drawn as inline SVG from RACE. Lines are solid to 2026 and dashed after,
+   as in the report. Each chart's numbers are also in a table on the page. */
+(function(){
+  if(!onPage('race-now')||typeof RACE==='undefined') return;
+  const R=RACE, rows=o=>({h:o.h,r:o.r.map(x=>x.c||x)});
+  const W=900, svg=(h,inner,label)=>`<div class="race-scroll" tabindex="0" role="group" aria-label="${_escAttr(label)}, scrolls sideways on small screens"><svg class="race-svg" viewBox="0 0 ${W} ${h}" role="img" aria-label="${_escAttr(label)}">${inner}</svg></div>`;
+  const key=items=>`<ul class="race-key">${items.map(([n,c])=>`<li><i style="background:${c}"></i>${n}</li>`).join('')}</ul>`;
+  const ticks=(mx,n)=>{ const raw=mx/n, p=Math.pow(10,Math.floor(Math.log10(raw))), st=[1,2,2.5,5,10].map(m=>m*p).find(m=>m>=raw); const t=[]; for(let v=0;v<=mx+1e-9;v+=st) t.push(+v.toFixed(6)); if(t[t.length-1]<mx) t.push(+(t[t.length-1]+st).toFixed(6)); return t; };
+  const grid=(t,x0,x1,y)=>t.map(v=>`<line x1="${x0}" x2="${x1}" y1="${y(v)}" y2="${y(v)}" class="race-grid"/><text x="${x0-8}" y="${y(v)+4}" text-anchor="end" class="race-ax">${v}</text>`).join('');
+
+  put('race-est',R.est);
+  put('race-now',tbl(rows(R.now)));
+
+  // grouped bars: 2025, late 2026, 2027 target
+  (function(){
+    const N=R.near, t=ticks(Math.max(...N.b.map(b=>b[3])),5), mx=t[t.length-1];
+    const x0=56,x1=W-16,y0=20,y1=290, y=v=>y1-(v/mx)*(y1-y0), gw=(x1-x0)/N.b.length, bw=Math.min(26,gw/4.5);
+    let g=grid(t,x0,x1,y);
+    N.b.forEach((b,i)=>{ const cx=x0+gw*i+gw/2;
+      [1,2,3].forEach((k,j)=>{ const x=cx+(j-1.5)*bw+ (j-1)*3, v=b[k];
+        g+=`<rect x="${x.toFixed(1)}" y="${y(v).toFixed(1)}" width="${bw}" height="${(y1-y(v)).toFixed(1)}" fill="${N.s[j][1]}" rx="2"/><text x="${(x+bw/2).toFixed(1)}" y="${(y(v)-5).toFixed(1)}" text-anchor="middle" class="race-v">${v}</text>`; });
+      g+=`<text x="${cx}" y="${y1+18}" text-anchor="middle" class="race-lb">${b[0]}</text>`; });
+    put('race-near',`<h3 class="cb-t">${N.t}</h3>`+svg(320,g,N.t)+key(N.s)+`<p class="cnote"><b style="color:var(--ink2)">Units: gigawatts.</b> The report\u2019s estimates.</p>`);
+  })();
+
+  // chip mix: one stacked bar per player
+  (function(){
+    const M=R.mix, K=R.mixk;
+    const bar=([n,v])=>`<div class="race-mix-row"><span class="lb2">${n}</span><span class="race-mix-bar">${v.map((p,i)=>p?`<i style="width:${p}%;background:${K[i][1]}" title="${_escAttr(K[i][0]+': '+p+'%')}">${p>=9?p+'%':''}</i>`:'').join('')}</span></div>`;
+    put('race-mix',`<h3 class="cb-t">Share of compute by chip family</h3>`+M.r.map(bar).join('')+key(K)+`<p class="cnote">${M.note}</p>`);
+  })();
+
+  put('race-sites',tbl(rows(R.sites)));
+  put('race-deals',tbl(rows(R.deals))); put('race-dealnote',R.deals.note);
+  put('race-others',tbl(R.others)); put('race-othernote',R.others.note);
+
+  // line chart, solid to 2026 and dashed after
+  function lines(S,title,h){
+    const Y=R.years, mx=ticks(Math.max(...S.flatMap(s=>s[s.length-1])),5), top=mx[mx.length-1];
+    const x0=56,x1=W-150,y0=16,y1=h-30, x=i=>x0+(x1-x0)*i/(Y.length-1), y=v=>y1-(v/top)*(y1-y0), k=Y.indexOf(2026);
+    let g=grid(mx,x0,x1,y)+`<rect x="${x(k)}" y="${y0}" width="${x1-x(k)}" height="${y1-y0}" class="race-fc"/><text x="${x(k)+6}" y="${y0+14}" class="race-ax">Projection</text>`;
+    Y.forEach((yr,i)=>{ if(i%2===0||i===Y.length-1) g+=`<text x="${x(i)}" y="${y1+18}" text-anchor="middle" class="race-ax">${yr}</text>`; });
+    const path=(v,a,b)=>v.slice(a,b+1).map((p,j)=>`${j?'L':'M'}${x(a+j).toFixed(1)} ${y(p).toFixed(1)}`).join('');
+    const ends=[];
+    S.forEach(sr=>{ const n=sr[0],c=sr[1],v=sr[sr.length-1],sh=sr.length>3?sr[2]:n; g+=`<path d="${path(v,0,k)}" fill="none" stroke="${c}" stroke-width="2.2"/><path d="${path(v,k,v.length-1)}" fill="none" stroke="${c}" stroke-width="2.2" stroke-dasharray="6 5"/>`;
+      ends.push([y(v[v.length-1]),c,v[v.length-1],sh]); });
+    ends.sort((a,b)=>b[0]-a[0]); let last=y1+4;
+    ends.forEach(e=>{ const yy=Math.min(e[0],last-14); last=yy; g+=`<text x="${x1+8}" y="${(yy+4).toFixed(1)}" class="race-end" fill="${e[1]}">${e[3]} ${e[2]}</text>`; });
+    return `<h3 class="cb-t">${title}</h3>`+svg(h,g,title)+key(S.map(s=>[s[0],s[1]]))+`<p class="cnote"><b style="color:var(--ink2)">Units: gigawatts of AI compute.</b> The report\u2019s estimates and projections.</p>`;
+  }
+  put('race-traj',lines(R.traj.s,'AI compute by player, 2022 to 2035',380));
+  put('race-orbit',lines(R.orbit.s,'SpaceX in orbit against the largest players on Earth',380));
+  put('race-tiers',tbl(rows(R.tiers)));
+  put('race-data',tbl({h:['Year'].concat(R.traj.s.map(s=>s[0]),['SpaceX prospectus']),
+    r:R.years.map((yr,i)=>[yr].concat(R.traj.s.map(s=>s[s.length-1][i]),[R.orbit.s[0][3][i]]))}));
+  put('race-read',R.read.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
+  const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  put('race-src',`<ol class="src-list">${R.src.map(([n,use,u])=>`<li class="src"><a class="src-name" href="${u}" target="_blank" rel="noopener noreferrer">${_esc(n)}${_arrow}</a>`+
+    `<span class="src-use">${_esc(use)}</span><span class="src-host">${_esc(host(u))}</span></li>`).join('')}</ol><p class="tnote">${R.srcnote}</p>`);
 })();
 
 (function(){

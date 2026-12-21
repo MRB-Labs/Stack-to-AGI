@@ -33,7 +33,7 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'stack.html', 'technology.html', 'accelerators.html', 'environment.html',
+PAGES = ['index.html', 'stack.html', 'technology.html', 'accelerators.html', 'race.html', 'environment.html',
          'investor.html', 'projects.html', 'method.html', 'sources.html',
     'about.html', 'disclaimer.html', 'privacy.html']
 BASELINE = ROOT / 'content' / 'a11y-baseline.json'

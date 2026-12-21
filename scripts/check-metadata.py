@@ -12,7 +12,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = [
-    'index.html', 'stack.html', 'technology.html', 'accelerators.html', 'environment.html',
+    'index.html', 'stack.html', 'technology.html', 'accelerators.html', 'race.html', 'environment.html',
     'investor.html', 'projects.html', 'method.html', 'sources.html',
     'about.html', 'disclaimer.html', 'privacy.html']
 BASE = 'https://stacktoagi.com/'

@@ -2961,8 +2961,29 @@ chips:[
  {g:1,mk:'Amazon (AWS)',tk:'AMZN',n:'Trainium3',img:'assets/images/chips/trainium3.jpg',cap:'A rendering of the Trainium3 package',cr:'Amazon',ty:'ASIC',st:'Generally available since December 2025',mem:'144 GB HBM3e',bw:'4.9 TB/s',fl:'2.52 PF FP8',use:'AWS\u2019s first 3 nm chip; up to 144 chips per Trn3 UltraServer.'},
  {g:1,mk:'Microsoft',tk:'MSFT',n:'Maia 200',img:'assets/images/chips/maia200.jpg',cap:'The Maia 200 chip',cr:'Microsoft',ty:'ASIC',st:'In Azure since January 2026',mem:'216 GB HBM3e, plus 272 MB of SRAM',bw:'7 TB/s',fl:'Over 10 PF FP4, over 5 PF FP8',use:'Built for inference, at 750 W, on TSMC 3 nm.'},
  {g:1,mk:'Meta',tk:'META',n:'MTIA 300 to 500',ty:'ASIC',st:'Four generations announced March 2026, due by the end of 2027',mem:'Not disclosed per chip',bw:'Rises 4.5 times from the 300 to the 500',fl:'Not disclosed',use:'Co-developed with Broadcom; ranking and recommendation first, generative inference next.'},
+ {g:1,mk:'OpenAI',tk:'Private',n:'First in-house accelerator',ty:'ASIC',st:'Built with Broadcom; first deployments reported for late 2026',mem:'Not disclosed',bw:'—',fl:'—',use:'The first chip of a 10 GW programme with Broadcom announced in October 2025, for inference first. NVIDIA, AMD and Cerebras supply the rest.'},
+ {g:1,mk:'Anthropic',tk:'Private',n:'No chip of its own yet',ty:'Buyer',st:'A chip design team is reported; no chip announced',mem:'—',bw:'—',fl:'—',use:'Rents all three families: Google TPUs built with Broadcom, AWS Trainium and NVIDIA GPUs. In April 2026 it agreed about 3.5 GW of new TPU capacity with Google and Broadcom, from 2027.'},
  {g:2,mk:'Cerebras',tk:'Private',n:'WSE-3',img:'assets/images/chips/wse3.jpg',cap:'A Cerebras system built around the wafer-scale chip',cr:'Cerebras',ty:'Wafer-scale',st:'Shipping since 2024',mem:'44 GB of on-chip SRAM',bw:'21 PB/s on chip',fl:'125 PF, with sparsity',use:'One chip the size of a whole wafer: four trillion transistors and 900,000 cores.'},
  {g:2,mk:'Groq',tk:'Private',n:'LPU',ty:'Inference ASIC',st:'Technology licensed to NVIDIA, December 2025',mem:'On-chip SRAM, no HBM',bw:'—',fl:'—',use:'NVIDIA licensed the design and hired its leaders in a deal reported at $20bn in December 2025; GroqCloud continues.'}],
+build:{h:['Chip','Designed by','Design partner','Made by','HBM from'],r:[
+ ['NVIDIA Blackwell and Rubin','NVIDIA','None; designed in-house','TSMC','SK hynix first; Micron and Samsung also supply HBM4 for Rubin (reported)'],
+ ['AMD Instinct MI355X and MI455X','AMD','None; designed in-house','TSMC','Samsung is the main HBM4 supplier for the MI455X, SK hynix second (reported, July 2026)'],
+ ['Google TPU','Google','Broadcom (AVGO); MediaTek reported on some versions','TSMC','Samsung the larger share, with SK hynix (reported)'],
+ ['AWS Trainium','Annapurna Labs, owned by Amazon','Marvell (MRVL) on Trainium2; Alchip reported on Trainium3','TSMC','Not disclosed'],
+ ['Microsoft Maia','Microsoft','Marvell (MRVL), reported','TSMC','SK hynix, reported as sole supplier for the Maia 200 (January 2026)'],
+ ['Meta MTIA','Meta','Broadcom (AVGO)','TSMC','Not disclosed'],
+ ['OpenAI accelerator','OpenAI','Broadcom (AVGO)','TSMC','Not disclosed'],
+ ['Anthropic','No chip of its own','Rents custom TPUs that Google designs with Broadcom','TSMC','As for Google TPU'],
+ ['Arm AGI CPU','Arm, with Meta','None; Arm\u2019s own design','TSMC, 3 nm','Ordinary DRAM; CPUs carry no HBM'],
+ ['Cerebras WSE-3','Cerebras','None; designed in-house','TSMC','None; memory is on the wafer']]},
+buildnote:'Design partners turn a customer\u2019s design into a manufacturable chip: they supply the input-output circuits, the packaging and the links to HBM, and handle the foundry. Broadcom and Marvell do most of this work. Supplier names marked reported come from industry press, not from the companies.',
+hbm:{t:'HBM revenue share, April to June 2026',u:'per cent, Counterpoint Research',c:'var(--l3)',b:[['SK hynix',50],['Samsung',33],['Micron',18]],
+ note:'Three companies make all the HBM in this layer. SK hynix led from the start; Samsung has caught up through AMD and Google.'},
+arm:[
+ ['Arm designs the instruction set, and most of the CPUs',
+  'Arm Holdings (ARM), majority-owned by SoftBank, sells no chips in volume. It licenses its instruction set and its Neoverse core designs, and takes a royalty on every chip shipped. <b>NVIDIA\u2019s Grace and Vera, AWS\u2019s Graviton, Microsoft\u2019s Cobalt and Google\u2019s Axion are all Arm CPUs.</b> Every accelerator rack built around them pays Arm.'],
+ ['Since March 2026, Arm also sells its own chip',
+  'The AGI CPU, launched in March 2026, has 136 Neoverse V3 cores and is made by TSMC at 3 nm. <b>Meta is its first customer, with OpenAI, Cloudflare and SAP among the seven others committed.</b> It puts Arm in competition with the licensees who pay it royalties, which is the risk investors watch.']],
 cap:{t:'Memory per chip',u:'gigabytes',c:'var(--l4)',b:[['AMD MI455X',432],['NVIDIA B300',288],['NVIDIA Rubin',288],['AMD MI355X',288],['Microsoft Maia 200',216],['NVIDIA B200',192],['Google Ironwood',192],['AWS Trainium3',144],['Intel Gaudi 3',128]],
  note:'How large a model, and how long a context, fits on one chip.'},
 bw:{t:'Memory bandwidth per chip',u:'terabytes per second',c:'var(--l4)',b:[['AMD MI455X',19.6],['NVIDIA Rubin',19.2],['NVIDIA B300',8],['NVIDIA B200',8],['AMD MI355X',8],['Google Ironwood',7.37],['Microsoft Maia 200',7],['AWS Trainium3',4.9]],
@@ -2986,6 +3007,7 @@ mix:{h:['Buyer','What it runs on','Its own silicon'],r:[
  ['Anthropic','Three families at once: Google TPUs, AWS Trainium and NVIDIA GPUs','None of its own; it rents all three'],
  ['xAI and SpaceX','NVIDIA only, in the Colossus clusters','Kyber Galaxy, a space-qualified NVIDIA design, for Starmind']]},
 cpu:{h:['CPU','Maker','Cores','Where it sits'],r:[
+ ['AGI CPU','Arm','136 Arm Neoverse V3, 3 nm','Arm\u2019s first chip of its own, launched March 2026; Meta is the first customer'],
  ['Grace','NVIDIA','72 Arm Neoverse V2','Beside two Blackwell GPUs in each GB200 and GB300 superchip'],
  ['Vera','NVIDIA','88 custom Arm cores, 176 threads','Beside Rubin in Vera Rubin racks, and sold on its own'],
  ['Graviton5','Amazon (AWS)','192 Arm Neoverse V3, 3 nm','General computing in AWS, announced December 2025'],
@@ -3015,8 +3037,116 @@ src:[
  ['Cerebras — the chip','WSE-3 specifications','https://cerebras.ai/chip/'],
  ['Intel — Gaudi 3','Gaudi 3 memory, process and power','https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-gaudi-3-ai-accelerator.html'],
  ['TechCrunch — NVIDIA and Groq','The December 2025 licensing deal','https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/'],
+ ['CNBC — Arm launches its own CPU','The AGI CPU and its first customers','https://www.cnbc.com/2026/03/24/arm-launches-its-own-cpu-with-meta-as-first-customer.html'],
+ ['Anthropic — Google and Broadcom compute deal','Anthropic\u2019s TPU capacity from 2027','https://www.anthropic.com/news/google-broadcom-partnership-compute'],
+ ['TrendForce — Maia 200 and SK hynix','SK hynix as Maia 200\u2019s HBM supplier','https://www.trendforce.com/news/2026/01/27/news-microsoft-unveils-maia-200-ai-chip-on-tsmc-3nm-sk-hynix-reportedly-sole-hbm3e-supplier/'],
+ ['TensorCore — HBM market share 2026','HBM revenue shares by quarter','https://tensorcore.si/hbm-market-share/'],
+ ['Marvell — annual report, fiscal 2026','Marvell\u2019s custom silicon business','https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm'],
  ['The Register — Graviton5','AWS\u2019s 192-core CPU','https://www.theregister.com/2025/12/04/amazon_graviton_5/']],
 srcnote:'Specifications are the makers\u2019 own, as published; they are not independent measurements. The custom silicon report of December 2026 supplied the structure of this page; its gigawatt and market-share estimates are not shown because they could not be checked.'
+};
+
+/* Race to AGI page (race.html), added 2026-12-21. Most gigawatt, capex and
+   hardware-mix figures are the estimates of the custom silicon report of
+   December 2026 (kept outside the repository); they could not be checked, and
+   every row carrying them has as_of:'report estimate' and is labelled so on
+   the page. The deals table holds announced agreements, each checked against
+   the announcement or its reporting. */
+const RACE={
+est:'Estimates from the custom silicon report of December 2026. They could not be checked here, and they count capacity twice where one player hosts another: Anthropic\u2019s compute also appears in Google\u2019s, Amazon\u2019s and SpaceX\u2019s; OpenAI\u2019s in Microsoft\u2019s.',
+players:[
+ ['SpaceX (with xAI)','var(--l3)'],['Meta','var(--l5)'],['Google','var(--l10)'],['Amazon (AWS)','var(--l1)'],
+ ['OpenAI','var(--l7)'],['Anthropic','var(--l2)'],['Microsoft','var(--l9)']],
+now:{h:['','Business','Live AI compute, late 2026','Announced pipeline','2026 capex or commitments'],r:[
+ {as_of:'report estimate',c:['Google','Cloud, and its own lab (Gemini)','3.5–5 GW','7 GW more in 2027, plus 7.4 GW of TPUs sold to others in 2027–28','$195–205bn capex']},
+ {as_of:'report estimate',c:['Meta','Consumer apps and its own lab','3.5–4.5 GW','14 GW in 2027 including leases; Hyperion to 5 GW by about 2032','$125–145bn capex']},
+ {as_of:'report estimate',c:['Amazon (AWS)','Cloud (AWS, Bedrock)','3–4 GW','4–5 GW or more a year, sold out through 2027','About $220bn capex']},
+ {as_of:'report estimate',c:['Microsoft','Cloud (Azure, Copilot)','2–3 GW of its 12 GW total','12–13 GW of AI capacity by 2032','About $175bn capex, $100bn or more in leases']},
+ {as_of:'report estimate',c:['OpenAI','Frontier lab (ChatGPT, Codex)','2–3 GW, all rented','About 28.8 GW announced to 2030','$750bn–$1.15tn in multi-year deals']},
+ {as_of:'report estimate',c:['Anthropic','Frontier lab (Claude)','About 3.5 GW, all rented','11–15 GW committed to 2031','About $895bn of commitments']},
+ {as_of:'report estimate',c:['SpaceX (with xAI)','Frontier lab and rented compute (Grok)','1.7–2.7 GW','13 GW on Earth by the end of 2027, plus orbit','About $350bn estimated for 13 GW']}]},
+near:{t:'Gigawatts of AI compute: 2025, late 2026 and the 2027 target',
+ s:[['2025','var(--l8)'],['Late 2026','var(--l5)'],['2027 target','var(--l1)']],
+ b:[['SpaceX',0.5,2.7,13],['Meta',2.2,4,9.5],['Google',2.5,4.2,8.5],['Amazon',2,3.5,7.5],['OpenAI',1.9,2.8,7.5],['Anthropic',1.4,3.5,6.5],['Microsoft',1.8,2.8,5.5]],
+ as_of:'report estimate'},
+mixk:[['NVIDIA','var(--l10)'],['Google TPU','var(--l5)'],['AWS Trainium','var(--l1)'],['Broadcom custom','var(--l3)'],['AMD','var(--l2)'],['Maia or MTIA','var(--l7)'],['Cerebras','var(--l8)']],
+mix:{as_of:'report estimate',r:[
+ ['Google',[20,80,0,0,0,0,0]],['Meta',[82,0,0,0,0,18,0]],['Amazon',[67,0,33,0,0,0,0]],['Microsoft',[88,0,0,0,0,12,0]],
+ ['OpenAI',[35,0,7,35,21,0,3]],['Anthropic',[42,40,11,0,7,0,0]],['SpaceX',[100,0,0,0,0,0,0]]],
+ note:'Share of each player\u2019s compute by chip family, using the midpoint where the report gives a range. OpenAI\u2019s and Anthropic\u2019s shares are of their whole announced pipelines, not only what is running.'},
+sites:{h:['Site','Owner and user','Where','Size','Chips','Status'],r:[
+ {as_of:'report estimate',c:['Prometheus','Meta','New Albany, Ohio','1 GW','NVIDIA GPUs, about a million','First phase running, about 471 MW in late 2026; on-site gas power']},
+ {as_of:'report estimate',c:['Hyperion','Meta, with Blue Owl','Richland Parish, Louisiana','5 GW','NVIDIA GPUs and MTIA','Under construction: 2 GW by 2030, 5 GW by about 2032']},
+ {as_of:'report estimate',c:['Stargate Abilene','Oracle and OpenAI','Abilene, Texas','1.2 GW','NVIDIA GB200 and GB300','The first Stargate site; running and expanding']},
+ {as_of:'report estimate',c:['Project Rainier','AWS, for Anthropic','Indiana','1.04 GW','About 1.05 million Trainium chips','Running since late 2025, expanding']},
+ {as_of:'report estimate',c:['Colossus 1','SpaceX (xAI)','Memphis, Tennessee','About 300 MW','About 230,000 NVIDIA GPUs','Running; leased to Anthropic']},
+ {as_of:'report estimate',c:['Colossus 2','SpaceX (xAI)','Memphis area','About 2.4 GW','Up to 1.21 million GB200 and GB300','Building out through late 2026']},
+ {as_of:'report estimate',c:['Starmind','SpaceX','Low Earth orbit','Up to a million satellites','NVIDIA Vera Rubin (Kyber Galaxy)','Licensed by the FCC in November 2026; launches not begun']}]},
+deals:{h:['Announced','Buyer','Supplier','What','Size'],r:[
+ {as_of:'July 2025',c:['July 2025','OpenAI','Oracle','Stargate capacity in the US','4.5 GW, reported at $300bn over five years']},
+ {as_of:'September 2025',c:['September 2025','OpenAI','NVIDIA','Letter of intent for NVIDIA systems, with NVIDIA investing up to $100bn','At least 10 GW']},
+ {as_of:'October 2025',c:['October 2025','OpenAI','AMD','Instinct GPUs from the MI450, with warrants for up to 160 million AMD shares','6 GW']},
+ {as_of:'October 2025',c:['October 2025','OpenAI','Broadcom','OpenAI-designed accelerators and networking, from late 2026','10 GW']},
+ {as_of:'November 2025',c:['November 2025','OpenAI','AWS','NVIDIA GPUs on AWS over seven years','$38bn']},
+ {as_of:'January 2026',c:['January 2026','OpenAI','Cerebras','Wafer-scale inference capacity through 2028','750 MW, reported above $10bn']},
+ {as_of:'October 2025',c:['October 2025','Anthropic','Google','Up to a million TPUs','Over 1 GW in 2026']},
+ {as_of:'November 2025',c:['November 2025','Anthropic','Microsoft and NVIDIA','Azure capacity on NVIDIA systems; NVIDIA and Microsoft invest','$30bn of Azure compute']},
+ {as_of:'April 2026',c:['April 2026','Anthropic','Google and Broadcom','Next-generation TPU capacity from 2027','About 3.5 GW']},
+ {as_of:'September 2025',c:['September 2025','Meta','CoreWeave','GPU cloud capacity','$14.2bn']},
+ {as_of:'November 2025',c:['November 2025','Meta','Nebius','GPU cloud capacity','About $3bn']}],
+ note:'Agreements as announced or reported at the time; most are commitments to buy capacity over several years, and several are conditional.'},
+others:{h:['Player','Role in the race','Its chips'],r:[
+ ['Oracle','Builds and runs Stargate sites for OpenAI','NVIDIA, and AMD MI450'],
+ ['CoreWeave','The largest specialist GPU cloud; rents to Microsoft, OpenAI and Meta','NVIDIA only'],
+ ['Nebius','Specialist GPU cloud in Europe and the US; rents to Microsoft and Meta','NVIDIA only'],
+ ['Tesla','Trains driving and robot models at its Cortex cluster in Texas','NVIDIA, and its own AI5 inference chip'],
+ ['Alibaba','China\u2019s largest cloud and the Qwen models','NVIDIA where export rules allow, and its own chips'],
+ ['ByteDance','China\u2019s largest AI consumer apps (Doubao)','NVIDIA where allowed; rents capacity abroad'],
+ ['Huawei','China\u2019s alternative to NVIDIA','Ascend: 950 due in late 2026, 960 in 2027, 970 in 2028; Atlas SuperPoDs of up to 8,192 chips'],
+ ['Mistral AI','Europe\u2019s frontier lab, building its own compute in France','NVIDIA']],
+ note:'No gigawatt figures are given for these players: none could be checked.'},
+years:[2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035],
+traj:{as_of:'report estimate',s:[
+ ['SpaceX (Earth and 10% of Starmind)','var(--l3)','SpaceX',[0,0.02,0.15,0.5,2.7,13.05,17.5,22.5,28,34,40.5,47,53.5,60]],
+ ['OpenAI','var(--l7)',[0.05,0.2,0.6,1.9,2.8,7.5,14,21.5,28.8,34,39,44,49,54]],
+ ['Meta','var(--l5)',[0.25,0.6,1.3,2.2,4,9.5,14.5,19.5,25,30.5,36,41.5,47,52.5]],
+ ['Google','var(--l10)',[0.4,0.8,1.5,2.5,4.2,8.5,13.5,18.5,24,29.5,35,40.5,46,52]],
+ ['Amazon','var(--l1)',[0.2,0.5,1.1,2,3.5,7.5,12,17,22,27,32,37.5,43,48.5]],
+ ['Anthropic','var(--l2)',[0.02,0.1,0.4,1.4,3.5,6.5,9.5,12.5,15,18,21,24,27,30]],
+ ['Microsoft','var(--l9)',[0.2,0.6,1.2,1.8,2.8,5.5,8.5,11.5,14.5,17.5,20.5,23.5,26.5,30]]]},
+orbit:{as_of:'report estimate',s:[
+ ['SpaceX prospectus: 100 GW a year in orbit','var(--l3)','Prospectus',[0,0,0,0,3,14,28,65,140,240,340,440,545,650]],
+ ['A million AI1 satellites at average power','var(--l2)','Full licence',[0,0.02,0.15,0.5,2.7,13.2,20,33,55,89,128,167,196,220]],
+ ['Consensus: 10% of Starmind','var(--l1)','Consensus',[0,0.02,0.15,0.5,2.7,13.05,17.5,22.5,28,34,40.5,47,53.5,60]],
+ ['OpenAI on Earth','var(--l7)','OpenAI',[0.05,0.2,0.6,1.9,2.8,7.5,14,21.5,28.8,34,39,44,49,54]],
+ ['Meta on Earth','var(--l5)','Meta',[0.25,0.6,1.3,2.2,4,9.5,14.5,19.5,25,30.5,36,41.5,47,52.5]]]},
+tiers:{h:['Starmind scenario','In orbit','SpaceX in total, 2035','What it assumes'],r:[
+ {as_of:'report estimate',c:['Consensus','About 15 GW','60 GW: 45 on Earth, 15 in orbit','Launches from late 2027; about 100,000 satellites, a tenth of the licence, by 2035']},
+ {as_of:'report estimate',c:['Full licence, average power','175 GW','220 GW','A million first-generation AI1 satellites at 175 kW each']},
+ {as_of:'report estimate',c:['Full licence, peak power','250 GW','295 GW','The same satellites at their 250 kW peak']},
+ {as_of:'report estimate',c:['Morgan Stanley, to 2040','364 GW by 2040','425 GW or more by 2040','Later satellite generations with more power per launch']},
+ {as_of:'report estimate',c:['SpaceX prospectus','600 GW or more by 2035','650 GW or more','A million tonnes a year to orbit by Starship at 100 kW a tonne: 100 GW added each year']}]},
+read:[
+ ['Seven players, all within a factor of two today',
+  'By the report\u2019s estimates every one of the seven runs between about 2 and 4 GW of AI compute at the end of 2026. <b>The race is not yet decided by size; it is decided by who can add gigawatts fastest from 2027.</b>'],
+ ['The labs rent, the clouds own',
+  'OpenAI and Anthropic own almost none of their compute: they sign multi-year commitments with clouds and chip makers. <b>Their pipelines are the largest because they are promises to pay, not buildings.</b> If revenue falls short, those commitments are the first thing tested.'],
+ ['Who supplies the chips is shifting',
+  'Google already runs mostly on its own TPUs. OpenAI plans to buy as much from Broadcom as from NVIDIA, and Anthropic nearly as much from Google. <b>NVIDIA remains the largest supplier to every player except Google, but its share of new commitments is falling.</b>'],
+ ['Power, not chips, sets the pace',
+  'Every player\u2019s 2027 target depends on sites that are still being connected to the grid or built with their own gas turbines. <b>The projections from 2027 are only as good as the power behind them</b>, which is why layer 1 leads this report.'],
+ ['Orbit is the wild card',
+  'If SpaceX launches even a tenth of its licensed Starmind satellites, it becomes the largest single holder of AI compute by the early 2030s on the report\u2019s December 2026 projections. <b>The spread between scenarios, from 60 GW to 650 GW, shows how uncertain that is.</b>']],
+src:[
+ ['OpenAI — Cerebras partnership','The 750 MW Cerebras agreement, January 2026','https://openai.com/index/cerebras-partnership/'],
+ ['Anthropic — Google and Broadcom compute deal','About 3.5 GW of TPU capacity from 2027','https://www.anthropic.com/news/google-broadcom-partnership-compute'],
+ ['OpenAI — Broadcom collaboration','The 10 GW custom accelerator programme, October 2025','https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/'],
+ ['OpenAI — AMD partnership','The 6 GW Instinct agreement, October 2025','https://openai.com/index/openai-amd-strategic-partnership/'],
+ ['OpenAI — NVIDIA partnership','The 10 GW letter of intent, September 2025','https://openai.com/index/openai-nvidia-systems-partnership/'],
+ ['Anthropic — Google Cloud TPUs','Up to a million TPUs, October 2025','https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services'],
+ ['Tom\u2019s Hardware — Huawei\u2019s Ascend roadmap','Ascend 950 to 970 and the Atlas SuperPoD','https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints'],
+ ['CoreWeave — quarterly results','Contracted power and customers','https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/ex991.htm']],
+srcnote:'The players\u2019 gigawatts, capex, hardware mix, sites and projections are the custom silicon report\u2019s estimates (December 2026) and are shown as such; they were not checked. The deals are as announced.'
 };
 
 const TECH={

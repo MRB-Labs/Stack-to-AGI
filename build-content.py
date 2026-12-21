@@ -25,7 +25,7 @@ MAP  = json.loads((ROOT / 'content' / 'page-tables.json').read_text())
 PAGES = {k: v for k, v in MAP.items() if not k.startswith('_')}
 
 # Pages that carry no #rail and no #panels, so no layer panel is ever built.
-LITE_PAGES = {'index.html', 'technology.html', 'accelerators.html', 'environment.html', 'method.html'}
+LITE_PAGES = {'index.html', 'technology.html', 'accelerators.html', 'race.html', 'environment.html', 'method.html'}
 
 BEGIN = '<!-- BEGIN no-script-summary -->'
 END   = '<!-- END no-script-summary -->'

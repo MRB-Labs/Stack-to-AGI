@@ -9,7 +9,16 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
-Nothing yet.
+- **Race to AGI**, a new tab, tracks the seven largest builders of AI
+  compute (Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX)
+  by gigawatts: what each runs, what it has committed, which chips it buys,
+  the sites being built and the deals behind them, with projections to 2035
+  and SpaceX's orbital scenarios. Most figures are a December 2026 report's
+  estimates and are labelled as such.
+- **AI accelerators** now shows who builds each company's chip (Broadcom,
+  Marvell and others), who supplies its memory (SK hynix, Samsung, Micron),
+  Arm's role and its own AGI CPU, and where OpenAI and Anthropic stand on
+  chips of their own.
 
 ## Revision 11 — 21 December 2026
 

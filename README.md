@@ -12,6 +12,7 @@ value. Published with GitHub Pages from `main`.
 | `stack.html` | The ten layers: description, value chain and materials for each |
 | `investor.html` | Thesis, companies and risks for each layer, and the general risk case |
 | `accelerators.html` | AI accelerators: GPUs, custom silicon, specialists and CPUs, compared |
+| `race.html` | Race to AGI: each player's AI compute, deals, chips and projections to 2035 |
 | `environment.html` | Environmental impact by layer, with what is measured badly |
 | `projects.html` | Two fully costed build projects |
 | `method.html` | Method, evidence hierarchy and the full source register |
