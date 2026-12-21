@@ -7,13 +7,17 @@ A revision gets its number when it is published. Everything under
 **Unreleased** becomes the next revision; moving it under a new heading is a
 step in `docs/RELEASE.md`.
 
+## Unreleased — since revision 11
+
+Nothing yet.
+
+## Revision 11 — 21 December 2026
+
 - **1 GW space data centre** gains a chapter on why cooling works in a vacuum, a 100 kW satellite broken down subsystem by subsystem, the launch price at which orbit matches grid power, a five-year ground-against-orbit cost model, the three phases in which orbital compute could pay, and the dated events of 2025–2026 (the FCC's Starmind licence, NVIDIA's Kyber Galaxy, Starcloud-1, Project Suncatcher).
 
 - **One gigawatt data centre** gains a Cooling chapter: power per rack from air-cooled racks to NVIDIA's 600 kW Kyber, the four steps of liquid cooling from cold plates to channels etched in the chip, and the 2024–2026 deals in which power, chiller and water companies bought the liquid-cooling specialists.
 
 - **Technology and physics** gains one explanatory diagram per layer, under its governing law: the current needed to carry a megawatt at each voltage, silicon purity in nines, the wavelengths used to print chips, the energy of computing against fetching from memory, where power goes at each PUE, replication against erasure coding, the roofline, the agent loop, light in glass against vacuum, and a robot's two control loops.
-
-## Unreleased — since revision 10
 
 ### AI accelerators
 
