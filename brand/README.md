@@ -132,7 +132,7 @@ Added the same day for the page itself:
 | gb200-nvl72-rack.jpg | GB200 NVL72 racks | Black | nvidianews.nvidia.com — Blackwell platform release, March 2024 |
 | vera-rubin-nvl72-rack.jpg | Vera Rubin NVL72 racks | Black | nvidianews.nvidia.com — Rubin platform release, January 2026 |
 | helios-rack.jpg | AMD Helios rack | White (cut-out) | amd.com — MI400 product page |
-| ironwood-superpod.jpg | Part of an Ironwood superpod | Photo | cloud.google.com/blog — Ironwood TPUs and Axion VMs post |
+| ironwood-superpod.jpg | An Ironwood board beside a row of Ironwood racks | Photo, cropped to 3:2 | Supplied by Mark on 2026-12-21; source page not recorded |
 | trainium-racks.jpg | A Trainium chip and two racks | Black | aws.amazon.com — Trainium page |
 | maia200-rack.jpg | Maia 200 racks and cooling unit | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
 | cerebras-cs3.jpg | Two Cerebras racks, front and side | White | Supplied by Mark on 2026-12-21; source page not recorded |
