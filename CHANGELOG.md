@@ -9,6 +9,11 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Race to AGI: SpaceX brought up to date.** From its October 2026 call:
+  1.7 GW at the end of September, 2.5–3 GW by the end of 2026, and 10 GW more
+  planned for 2027, so about 13 GW, third among announced gigawatts. Its 2026
+  capital spending, about $86bn, now appears in place of "not disclosed", and
+  the projection climbs to 13 GW in 2027.
 - **Race to AGI, checked again.** The SpaceX-with-Starmind line is redrawn:
   Morgan Stanley's orbital compute starts in 2028, so the line no longer jumps
   in 2027 and reaches 82.5 GW in 2035, not 135.2 GW. SpaceX's capacity is
