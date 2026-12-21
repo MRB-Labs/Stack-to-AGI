@@ -28,6 +28,8 @@ function kit(){
     plate(w,d,h){return k.box(0,0,-(h||.35),w,d,h||.35,'pl');},
     /* draw what follows at (ox, oy), shrunk by s; at(0,0,1) puts it back */
     at(ox,oy,s){T=[ox,oy,s||1]; return '';},
+    /* a point on screen, and the current scale: for the moving parts */
+    pt(x,y,z){return P(x,y,z);}, sc(){return T[2];},
     /* draw without widening the frame: what runs past it is cropped */
     free(fn){const b=[minX,minY,maxX,maxY], o=fn(); [minX,minY,maxX,maxY]=b; return o;},
     box(x,y,z,w,d,h,c){const v=(i,j,m)=>P(x+i*w,y+j*d,z+m*h); c=c||'';
@@ -719,8 +721,24 @@ const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
    come last. */
 function campus(k){
   const parts=[], put=(l,key,svg)=>parts.push([key,`<g data-l="${l}" style="--c:var(--l${l})">${svg}</g>`]);
-  const rack=(x,y,z,h,n)=>k.box(x,y,z,.8,.9,h)+k.rowsY(x,y+.9,z,.8,h,n||4);
+  const rack=(x,y,z,h,n)=>k.box(x,y,z,.8,.9,h)+k.rowsY(x,y+.9,z,.8,h,n||4)+leds(x,y+.9,z,h);
   const F=.15;                                   /* the hall's floor level */
+  /* ── the moving parts. Every one is a CSS animation on a group (style.css,
+     "the data centre, moving"), so reduced motion stops them all. vec is a
+     move along the ground's axes in screen pixels; mv wraps what moves. ── */
+  const n1=v=>v.toFixed(1);
+  const vec=(dx,dy,dz)=>{const s=k.sc(); return [n1((dx-dy)*CS*U*s), n1(((dx+dy)*.5-(dz||0))*U*s)];};
+  const mv=(cls,svg,style)=>`<g class="mv ${cls}"${style?` style="${style}"`:''}>${svg}</g>`;
+  let led=0;
+  /* a light that blinks: a dot on a rack's front, out of step with its neighbours */
+  const leds=(x,y,z,h)=>k.free(()=>[[.2,.8],[.55,.5]].map(q=>{const p=k.pt(x+q[0],y,z+h*q[1]); led++;
+    return `<circle class="mv-led" cx="${n1(p[0])}" cy="${n1(p[1])}" r="1.6" style="animation-delay:-${((led*37)%23)/10}s"/>`;}).join(''));
+  /* puffs from a cooling tower's mouth */
+  const steam=(x,y,z,r)=>k.free(()=>{const p=k.pt(x,y,z), R=r*U*k.sc();
+    return [0,1,2].map(i=>`<circle class="mv-steam" cx="${n1(p[0])}" cy="${n1(p[1])}" r="${n1(R)}" style="animation-delay:-${i*1.4}s"/>`).join('');});
+  /* rings leaving an antenna */
+  const waves=(x,y,z)=>k.free(()=>{const p=k.pt(x,y,z);
+    return [0,1,2].map(i=>`<circle class="mv-wave" cx="${n1(p[0])}" cy="${n1(p[1])}" r="5" style="animation-delay:-${i*.8}s"/>`).join('');});
   parts.push([-1,`<g class="dc-ground">${k.plate(44,34)}</g>`]);
 
   /* Off the site, drawn smaller and pulled in close: the power that feeds
@@ -740,7 +758,7 @@ function campus(k){
     return o+k.box(11.6,10.6,0,2.4,1.6,1)+k.slotsY(11.8,12.2,.25,2,.5,4)+xfmr(k,14.2,10.8,.7)+fence(16,14);}));
   /* nuclear: two cooling towers, the containment dome, the turbine hall, the switchyard */
   put(1,-80,far(N[0],N[1],E,()=>{const ct=[[0,2.2],[1.8,1.75],[3.6,1.45],[4.8,1.5],[5.6,1.7]];
-    let o=k.lathe(3.4,3.4,ct)+k.arc(3.4,3.4,.6,2.05)+k.lathe(8.4,2.8,ct)+k.arc(8.4,2.8,.6,2.05);
+    let o=k.lathe(3.4,3.4,ct)+k.arc(3.4,3.4,.6,2.05)+steam(3.4,3.4,6,1.1)+k.lathe(8.4,2.8,ct)+k.arc(8.4,2.8,.6,2.05)+steam(8.4,2.8,6,1.1);
     o+=k.box(12.4,2,0,.7,.7,5.6)+k.box(12.3,1.9,5,.9,.9,.2);
     o+=k.box(8.2,6.6,0,4.6,3,2.4)+k.frustum(8.4,6.8,2.4,4.2,2.6,.35,.3)+k.slotsY(8.4,9.6,.6,4.2,1.2,6)+k.slotsY(8.4,9.6,1.6,4.2,.4,6);
     o+=k.lathe(4.4,9.8,[[0,1.9],[1.9,1.9],[2.6,1.7],[3.2,1.25],[3.55,.7],[3.7,.08]])+k.arc(4.4,9.8,.7,1.9)+k.arc(4.4,9.8,1.4,1.9);
@@ -764,7 +782,8 @@ function campus(k){
     const ramp=[];for(let i=0;i<=40;i++){const t=i/40, a=(-20+t*300)*Math.PI/180, r=4.6-t*3.6; ramp.push([c[0]+r*Math.cos(a),c[1]+r*Math.sin(a),-t*2.6]);}
     o+=k.line(ramp,'l f');
     o+=k.box(5.2,5.5,-2.75,.8,.6,.4)+k.tube([5.6,5.8,-2.3],[6.5,5.2,-1.7],2.2)+k.frustum(6.3,4.9,-2.1,.5,.5,.35,.1);
-    o+=truck(10.8,3.6)+truck(1.4,1.2);
+    {const a=vec(1.4,0,0); o+=mv('mv-truck',truck(10.8,3.6),`--mx:${a[0]}px;--my:${a[1]}px`)+
+      mv('mv-truck',truck(1.4,1.2),`--mx:${a[0]}px;--my:${a[1]}px;animation-delay:-2s`);}
     o+=[[12.8,2],[13.6,2],[12.8,2.8],[13.6,2.8]].map(q=>k.line([[q[0],q[1],0],[13.2,2.4,3.6]])).join('')+
       k.line([[12.95,2.15,1.6],[13.45,2.15,1.6],[13.45,2.65,1.6]],'l f')+k.vcircle(13.2,2.4,3.6,.35,'x','t')+
       k.box(14,3.3,0,1.3,1,.9)+k.line([[14,3.8,.8],[13.2,2.4,3.5]],'w');
@@ -794,11 +813,12 @@ function campus(k){
     k.box(9.4,9.4,.1,2.4,1.6,1)+k.ellipse(10,10.2,1.1,.5,'s1')+k.ellipse(11.2,10.2,1.1,.4,'s1')+
     k.box(12.6,9,.1,2,3,2.8)+[0,1,2,3,4].map(i=>k.line([[12.7,12,.5+i*.5],[14.5,12,.5+i*.5]],'l f')).join('')+
     k.box(2.4,11.7,.1,5,1,.9)+[0,1,2,3].map(i=>k.ellipse(3+i*1.2,12.2,1,.32,'s1')).join('')));
-  put(10,-77,far(B[0],B[1],.75,()=>arm(k,7.6,6.6,.1,1.1,2)+arm(k,7,10.2,.1,1.1,1.8)));
+  put(10,-77,far(B[0],B[1],.75,()=>[[7.6,6.6,2,0],[7,10.2,1.8,1.5]].map(q=>{const b=k.pt(q[0],q[1],.4);
+    return mv('mv-arm',arm(k,q[0],q[1],.1,1.1,q[2]),`transform-origin:${n1(b[0])}px ${n1(b[1])}px;animation-delay:-${q[3]}s`);}).join('')));
   /* 1 · the lines in: each source to a collecting pylon, then over one more to the site */
-  put(1,-70,k.pylon(-5,15,3.6)+k.pylon(-1.6,8.5,3.6)+
-    k.curve(g(W,15,11.4,1.4),[-5,13.9,2.24],.3,'l')+k.curve(g(N,14,11.4,3),[-5,16.1,2.24],.3,'l')+k.curve(g(S,12.4,11.2,1.6),[-5,16.1,2.24],.4,'l')+
-    k.curve([-5,14.15,2.89],[-1.6,9.6,2.89],.3,'l')+k.curve([-1.6,7.4,2.89],[2.6,3.5,3.7],.3,'l'));
+  {const lines=c=>k.curve(g(W,15,11.4,1.4),[-5,13.9,2.24],.3,c)+k.curve(g(N,14,11.4,3),[-5,16.1,2.24],.3,c)+k.curve(g(S,12.4,11.2,1.6),[-5,16.1,2.24],.4,c)+
+    k.curve([-5,14.15,2.89],[-1.6,9.6,2.89],.3,c)+k.curve([-1.6,7.4,2.89],[2.6,3.5,3.7],.3,c);
+  put(1,-70,k.pylon(-5,15,3.6)+k.pylon(-1.6,8.5,3.6)+lines('l')+lines('mv-power'));}
   put(2,-69,k.line([[2,-12.4,.02],[5,-.3,.02]],'d'));
   put(3,-68,k.line([[24,-12.4,.02],[24,-.3,.02]],'d'));
 
@@ -813,7 +833,8 @@ function campus(k){
   /* the site's fence: posts along the two near sides, a rail round all four */
   parts.push([-.8,`<g class="dc-ground">${k.line([[0,34,.5],[0,0,.5],[44,0,.5]],'l f')}</g>`]);
   parts.push([78.5,`<g class="dc-ground">${k.line([[0,34,.5],[44,34,.5],[44,0,.5]],'l f')}${[...Array(22)].map((_,i)=>k.line([[i*2,34,0],[i*2,34,.5]],'l f')).join('')}${[...Array(17)].map((_,i)=>k.line([[44,i*2,0],[44,i*2,.5]],'l f')).join('')}</g>`]);
-  [[-12,38.3],[-1,40.5],[9,38.3],[20,40.5],[30,38.3],[39,40.5]].forEach((q,i)=>put(10,90+i,k.free(()=>car(k,q[0],q[1],1.1))));
+  [[-12,38.3],[-1,40.5],[9,38.3],[20,40.5],[30,38.3],[39,40.5]].forEach((q,i)=>{const a=vec(14,0,0);
+    put(10,90+i,mv('mv-car',k.free(()=>car(k,q[0],q[1],1.1)),`--mx:${a[0]}px;--my:${a[1]}px;animation-delay:-${(i*2.3)%9}s`));});
 
   /* 1 · more of the plant: battery containers by the substation, diesel for
      the generators, water stored for the cooling plant */
@@ -833,16 +854,16 @@ function campus(k){
 
   /* 1 · the grid comes in over pylons to the substation */
   put(1,5,k.pylon(2.6,2.4,5.6)); put(1,10,k.pylon(7.6,2.2,5.6));
-  put(1,11,k.curve([2.6,1.3,4],[2.2,7.2,1.5],.3,'l')+k.curve([7.6,1.1,4],[4.6,7.2,1.5],.3,'l'));
+  put(1,11,['l','mv-power'].map(c=>k.curve([2.6,1.3,4],[2.2,7.2,1.5],.3,c)+k.curve([7.6,1.1,4],[4.6,7.2,1.5],.3,c)).join(''));
   [[1.6,7.4],[4.0,7.4],[6.4,7.4]].forEach((q,i)=>put(1,q[0]+q[1]+1.5,
     k.box(q[0],q[1],0,1.7,1.5,1.3)+[0,1,2,3].map(i=>k.panel(q[0]+1.7,q[1]+.2+i*.32,.2,.22,.9,'x','s2')).join('')+k.cyl(q[0]+.45,q[1]+.4,1.3,.14,.45)+k.cyl(q[0]+.85,q[1]+.75,1.3,.14,.45)+k.cyl(q[0]+1.25,q[1]+1.1,1.3,.14,.45)));
   /* backup generators, each a container with its exhaust stack */
   [13,16.6,20.2].forEach(y=>put(1,y+6.5,k.box(1.4,y,0,4.6,2.3,1.8)+k.slotsY(1.6,y+2.3,.35,4.2,1,6)+k.cyl(4.9,y+.6,1.8,.22,.8)+
     k.box(1.7,y+.3,1.8,2,1.7,.22)+[0,1].map(j=>k.ellipse(2.2+j*1,y+1.15,2.03,.4,'s1')+k.ellipse(2.2+j*1,y+1.15,2.03,.1,'t')).join('')));
   /* feeds into the hall, drawn heavy on the ground */
-  put(1,19,k.line([[8.1,8.2,.05],[9.5,8.2,.05],[9.5,10.7,.05],[11,10.7,.05]],'flow')+
-           k.line([[6,14.2,.05],[9.5,14.2,.05],[9.5,13,.05],[11,13,.05]],'flow')+
-           k.line([[6,21.4,.05],[9.5,21.4,.05],[9.5,15,.05],[11,15,.05]],'flow'));
+  put(1,19,['flow','mv-power'].map(c=>k.line([[8.1,8.2,.05],[9.5,8.2,.05],[9.5,10.7,.05],[11,10.7,.05]],c)+
+           k.line([[6,14.2,.05],[9.5,14.2,.05],[9.5,13,.05],[11,13,.05]],c)+
+           k.line([[6,21.4,.05],[9.5,21.4,.05],[9.5,15,.05],[11,15,.05]],c)).join(''));
   /* inside: UPS cabinets and battery strings */
   [10,12.2,14.4].forEach(y=>put(1,11+y+1.5,k.box(11,y,F,1.1,1.5,1.9)+k.slotsY(11.1,y+1.5,F+.4,.9,1,2)));
   [11.2,12.4,13.6].forEach(x=>put(1,x+24,k.box(x,17.4,F,.8,6.4,1.1)+[0,1,2,3,4,5].map(j=>k.line([[x+.8,17.8+j*1,F+.25],[x+.8,17.8+j*1,F+.85]],'l f')).join('')));
@@ -850,7 +871,7 @@ function campus(k){
   /* 9 · fibre arrives from the tower and the dish, through a vault, to the network racks */
   put(9,40,(()=>{const x=40.5,y=3,h=6;let o='';[[-1,0],[1,0],[0,-1],[0,1]].forEach(q=>{o+=k.line([[x+q[0]*.6,y+q[1]*.6,0],[x,y,h]]);});
     [1.4,2.8,4.2].forEach(z=>{const r=.6*(1-z/h);o+=k.line([[x-r,y,z],[x,y+r,z],[x+r,y,z]]);});
-    return o+k.box(x-.45,y-.15,h-.9,.22,.3,.7)+k.box(x+.23,y-.15,h-.9,.22,.3,.7);})());
+    return o+k.box(x-.45,y-.15,h-.9,.22,.3,.7)+k.box(x+.23,y-.15,h-.9,.22,.3,.7)+waves(x,y,h-.5);})());
   put(9,39,k.cyl(36.6,2.6,0,.4,.8)+k.vcircle(36.6,2.6,2,1.2,'x','s1')+k.line([[36.6,2.6,2],[37.2,2.1,2.8]]));
   put(9,38.5,k.cyl(33.2,5.2,0,.7,.18));
   put(9,39.2,k.curve([40.5,3,4.6],[33.2,5.2,.2],-.6,'d')+k.curve([36.6,2.6,2],[33.2,5.2,.2],-.3,'d')+
@@ -868,14 +889,21 @@ function campus(k){
     o+=k.box(x+5.45,y+.45,.3,.3,1.1,.85)+k.line([[x+5.75,y+.65,.95],[x+5.75,y+1.35,.95]],'l f');
     [0,1,2].forEach(j=>{const cx=x+1+j*1.8, cy=y+1.3, z=1.67, p=(r,t)=>[cx+r*Math.cos(t),cy+r*Math.sin(t),z];
       o+=k.cyl(cx,cy,1.37,.74,.3);
-      for(let b=0;b<5;b++){const a=b*1.2566+.3; o+=k.face([p(.13,a-.45),p(.64,a-.2),p(.64,a+.24),p(.13,a+.35)],'s1');}
+      /* the blades are drawn flat and laid on the fan's plane by one matrix, so
+         they turn as a circle would and not as an oval */
+      {const c0=k.pt(cx,cy,z), s=k.sc(), m=[CS*U*s,.5*U*s,-CS*U*s,.5*U*s].map(n=>n.toFixed(3)).join(' '), q=(r,t)=>(r*Math.cos(t)).toFixed(3)+' '+(r*Math.sin(t)).toFixed(3);
+        let bl='';
+        for(let b=0;b<5;b++){const a=b*1.2566+.3; bl+=`<path class="s1" vector-effect="non-scaling-stroke" d="M${q(.13,a-.45)} L${q(.64,a-.2)} L${q(.64,a+.24)} L${q(.13,a+.35)} Z"/>`;}
+        o+=`<g transform="matrix(${m} ${n1(c0[0])} ${n1(c0[1])})"><g class="mv mv-fan" style="animation-delay:-${j*.3}s">${bl}</g></g>`;}
       o+=k.ellipse(cx,cy,z+.01,.14,'s2')+k.ellipse(cx,cy,z+.06,.68,'l f')+k.ellipse(cx,cy,z+.06,.42,'l f')+
         k.line([p(-.68,0),p(.68,0)].map(q=>[q[0],q[1],z+.06]),'l f')+k.line([[cx,cy-.68,z+.06],[cx,cy+.68,z+.06]],'l f');});
     return o;};
   [10,14.4,18.8].forEach(y=>put(1,40.5+y+2.6,chiller(34.6,y)));
   /* the chilled-water pumps on the loop */
   [11.3,15.7,20.1].forEach(y=>put(1,33.4+y+.4,k.cyl(33.4,y,0,.32,.42)+k.box(33.05,y-.2,.42,.7,.4,.3)));
-  put(1,46,[11.3,15.7,20.1].map(y=>k.line([[34.6,y,.55],[32.3,y,.55],[31.4,y+1.2,.55]],'flow')).join(''));
+  /* chilled water in along the pipe drawn first, warm water back along a second */
+  put(1,46,[11.3,15.7,20.1].map(y=>k.line([[34.6,y,.55],[32.3,y,.55],[31.4,y+1.2,.55]],'flow')+k.line([[34.6,y,.55],[32.3,y,.55],[31.4,y+1.2,.55]],'mv-cold')+
+    k.line([[31.4,y+1.7,.55],[32.3,y+.6,.55],[34.6,y+.6,.55]],'flow')+k.line([[31.4,y+1.7,.55],[32.3,y+.6,.55],[34.6,y+.6,.55]],'mv-hot')).join(''));
 
   /* 6 · storage cabinets and the databases on them */
   for(let i=0;i<7;i++){const x=15.9+i*1;put(6,x+21.6,rack(x,20.7,F,2.1,7));}
@@ -894,7 +922,7 @@ function campus(k){
   put(10,46,humanoid(k,21,23.8,F,1.3));
   put(10,62,k.box(35.4,27.8,0,4,4,.14)+k.ellipse(37.4,29.8,.15,1.4,'l f')+k.line([[36.9,29.2,.15],[36.9,30.4,.15]],'l f')+
     k.line([[37.9,29.2,.15],[37.9,30.4,.15]],'l f')+k.line([[36.9,29.8,.15],[37.9,29.8,.15]],'l f'));
-  put(10,1010,drone(k,37.6,29.6,3.2,1.1));
+  put(10,1010,mv('mv-hover',drone(k,37.6,29.6,3.2,1.1)));
 
   /* in the air above the hall: 3 · a server tray lifted out of a rack,
      with its chips; 7 · the model the racks run; 8 · the agents on top */
@@ -906,7 +934,7 @@ function campus(k){
   parts.push([1010,`<g class="dc-deck">${k.box(13,.6,4.2,18.6,6.2,.08,'glass')}${k.line([[17,6.8,4.2],[17.3,10.2,F+2.4]],'d')}${k.line([[27,6.8,4.2],[27.2,10.2,F+2.4]],'d')}</g>`]);
   put(7,1020,k.panel(14.2,3.4,4.3,6,3.6,'y','s1 glass')+(()=>{const cols=[[15,[.8,1.8,2.8]],[16.6,[.5,1.4,2.3,3.1]],[18.2,[.5,1.4,2.3,3.1]],[19.5,[1.2,2.2]]];let o='';
     for(let i=0;i<cols.length-1;i++) cols[i][1].forEach(a=>cols[i+1][1].forEach(b=>{o+=k.line([[cols[i][0],3.4,a+4.3],[cols[i+1][0],3.4,b+4.3]],'w');}));
-    cols.forEach(c=>c[1].forEach(z=>{o+=k.vcircle(c[0],3.4,z+4.3,.2,'y','t');}));return o;})());
+    cols.forEach((c,i)=>c[1].forEach(z=>{o+=k.vcircle(c[0],3.4,z+4.3,.2,'y','t mv-node mv-n'+i);}));return o;})());
   const win=(x,y,z,w,h)=>k.panel(x,y,z,w,h,'y','s1')+k.panel(x,y,z+h-.4,w,.4,'y','t')+
     [1,2,3].map(i=>k.line([[x+.3,y,z+h-.4-i*.5],[x+w-(i===3?1:.3),y,z+h-.4-i*.5]],'l f')).join('');
   put(8,1030,win(22.4,2.2,4.3,3,2.3)); put(8,1032,win(25,3.8,4.3,3,2.3)); put(8,1034,win(27.6,5.4,4.3,3,2.3));

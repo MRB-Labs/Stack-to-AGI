@@ -2864,6 +2864,40 @@ footer{
 #dcmap .dc-deck .d{stroke-opacity:.6}
 #dcmap .is-hl .dc-deck{opacity:.35}
 .iso .flow{stroke-width:2}
+/* the data centre, moving (assets/iso.js: mv, leds, steam, waves). At rest
+   with reduced motion: lights lit, no steam or waves, nothing travelling. */
+#dcmap .mv-led{fill:#5FD38D; stroke:none; opacity:.85}
+#dcmap .mv-steam,#dcmap .mv-wave{opacity:0}
+#dcmap .mv-steam{fill:var(--muted); stroke:none}
+#dcmap .mv-wave{fill:none; stroke:var(--c); stroke-width:1; vector-effect:non-scaling-stroke}
+#dcmap .mv-power,#dcmap .mv-cold,#dcmap .mv-hot{fill:none; stroke-linecap:round; stroke-dasharray:0 9; stroke-width:3}
+#dcmap .mv-power{stroke:var(--c)}
+#dcmap .mv-cold{stroke:#4C8DD6}
+#dcmap .mv-hot{stroke:#D6634C}
+@media (prefers-reduced-motion:no-preference){
+  #dcmap .mv-power,#dcmap .mv-cold,#dcmap .mv-hot{animation:mv-flow 1.2s linear infinite}
+  #dcmap .mv-led{animation:mv-blink 2.3s steps(1) infinite}
+  #dcmap .mv-steam{transform-box:fill-box; transform-origin:center; animation:mv-steam 4.2s ease-out infinite}
+  #dcmap .mv-wave{transform-box:fill-box; transform-origin:center; animation:mv-wave 2.4s ease-out infinite}
+  #dcmap .mv-fan{transform-origin:0 0; animation:mv-spin 1.6s linear infinite}
+  #dcmap .mv-arm{animation:mv-arm 3s ease-in-out infinite alternate}
+  #dcmap .mv-truck{animation:mv-drive 4s ease-in-out infinite alternate}
+  #dcmap .mv-car{animation:mv-pass 9s linear infinite}
+  #dcmap .mv-hover{animation:mv-hover 2.2s ease-in-out infinite alternate}
+  #dcmap .mv-node{animation:mv-node 2.4s ease-in-out infinite}
+  #dcmap .mv-n1{animation-delay:.3s} #dcmap .mv-n2{animation-delay:.6s} #dcmap .mv-n3{animation-delay:.9s}
+}
+@keyframes mv-flow{to{stroke-dashoffset:-9}}
+@keyframes mv-blink{0%{opacity:.85} 40%{opacity:.15} 55%{opacity:.85} 80%{opacity:.4}}
+@keyframes mv-steam{0%{opacity:0; transform:translateY(0) scale(.6)} 20%{opacity:.35} 100%{opacity:0; transform:translateY(-34px) scale(1.7)}}
+@keyframes mv-wave{0%{opacity:.8; transform:scale(.4)} 100%{opacity:0; transform:scale(3.2)}}
+@keyframes mv-spin{to{transform:rotate(360deg)}}
+@keyframes mv-arm{from{transform:rotate(-7deg)} to{transform:rotate(6deg)}}
+@keyframes mv-drive{to{transform:translate(var(--mx),var(--my))}}
+@keyframes mv-pass{0%{opacity:0; transform:translate(calc(var(--mx) * -.5),calc(var(--my) * -.5))} 10%,90%{opacity:1}
+  100%{opacity:0; transform:translate(calc(var(--mx) * .5),calc(var(--my) * .5))}}
+@keyframes mv-hover{to{transform:translateY(-4px)}}
+@keyframes mv-node{0%,60%,100%{fill:color-mix(in srgb, var(--c) 24%, var(--iso-bg))} 25%{fill:var(--c)}}
 
 /* ── Technology and physics ─────────────────────────────────────────────── */
 .tp-stack{grid-template-columns:282px minmax(0,1fr); gap:18px}
