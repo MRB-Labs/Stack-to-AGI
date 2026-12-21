@@ -61,7 +61,7 @@ const LOGO={
  'Confluent':'confluent',
  'Constellation':'constellation-energy',
  'Copilot':'microsoft',
- 'CoreWeave':'coreweave',
+ 'CoreWeave':'coreweave', 'SpaceX':'spacex', 'Nebius':'nebius',
  'Corning':'corning',
  'Credo':'credo-technology',
  'CrowdStrike':'crowdstrike',
@@ -405,7 +405,8 @@ cpu:{h:['CPU','Maker','Cores','Where it sits'],r:[
  ['Graviton5','Amazon (AWS)','192 Arm Neoverse V3, 3 nm','General computing in AWS, announced December 2025'],
  ['Cobalt 200','Microsoft','132 Arm Neoverse V3, 3 nm','General computing in Azure'],
  ['Axion','Google','Arm Neoverse; count not disclosed for the current generation','General computing in Google Cloud'],
- ['EPYC and Xeon','AMD and Intel','x86','The host in most servers that do not use NVIDIA\u2019s own CPU']]},
+ ['EPYC','AMD','x86','The host in many servers that do not use NVIDIA\u2019s own CPU'],
+ ['Xeon','Intel','x86','The host in many servers that do not use NVIDIA\u2019s own CPU']]},
 deep:[
  ['NVIDIA still sets the pace, and now sells the whole rack',
   'The GPU is one part of what NVIDIA sells: NVLink switches, networking, the rack design and CUDA come with it. <b>Competitors must match a system, not a chip.</b> Licensing Groq\u2019s design shows it buying the inference ideas it did not have, rather than leaving them to rivals.'],

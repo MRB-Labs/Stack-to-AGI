@@ -57,6 +57,16 @@ investment suitability. A company can appear at several stages and in several
 layers. Ownership and listing status are time-sensitive and should be refreshed
 before publication.
 
+## Marks added in December 2026
+
+- `nebius.png` — the colour logo from Nebius's own media kit
+  (nebius.com/media-kit), scaled to 96 px wide. Nebius allows its brand assets
+  in articles and commentary, unaltered.
+- `spacex.png` — the SpaceX "X" mark from CompaniesLogo.com, scaled to 96 px.
+  SpaceX's site offers no logo file.
+- Fluidstack has no mark yet: its site refused automated requests and
+  CompaniesLogo.com has none. It shows its name alone.
+
 ## Product images on the AI accelerators page
 
 `assets/images/chips/` holds one image per chip, downloaded on 2026-12-21 from

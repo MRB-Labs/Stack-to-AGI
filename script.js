@@ -668,7 +668,7 @@ function tbl(o){
    one shows its name alone; nothing stands in for a missing mark. */
 const CO_MARKS=[['SK hynix','SK hynix'],['NVIDIA','NVIDIA'],['AMD','AMD'],['Intel','Intel'],['Google','Google'],
   ['Amazon','Amazon'],['AWS','AWS'],['Microsoft','Microsoft'],['Meta','Meta'],['OpenAI','OpenAI'],['Anthropic','Anthropic'],
-  ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
+  ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['SpaceX','SpaceX'],['Nebius','Nebius'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
   ['Mistral','Mistral'],['Arm','Arm'],['Broadcom','Broadcom'],['Marvell','Marvell'],['Samsung','Samsung'],
   ['Micron','Micron'],['TSMC','TSMC']];
 function coMarks(text){
@@ -1971,19 +1971,21 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   // one stacked bar per owner, widths to scale, each segment labelled with its share
   function mix(M,fmt){
     const tot=M.r.map(([,v])=>v.reduce((a,b)=>a+b,0)), mx=Math.max(...tot), used=K.filter((_,i)=>M.r.some(([,v])=>v[i]));
-    const row=([n,v],r)=>`<div class="race-mix-row"><span class="lb2">${coMarks(n)}<span>${n}</span></span><span class="race-mix-track"><span class="race-mix-bar" style="width:${(100*tot[r]/mx).toFixed(1)}%">${v.map((x,i)=>{ if(!x) return ''; const sh=Math.round(100*x/tot[r]);
+    const row=([n,v],r)=>`<div class="race-mix-row"><span class="lb2">${coMarks(n.split(' (')[0])}<span>${n}</span></span><span class="race-mix-track"><span class="race-mix-bar" style="width:${(100*tot[r]/mx).toFixed(1)}%">${v.map((x,i)=>{ if(!x) return ''; const sh=Math.round(100*x/tot[r]);
       return `<i style="flex:${x};background:${K[i][1]}" title="${_escAttr(K[i][0]+': '+fmt(x)+', '+sh+'%')}">${sh>=12&&x/mx>=.07?sh+'%':''}</i>`; }).join('')}</span><b>${fmt(tot[r])}</b></span></div>`;
     return `<h3 class="cb-t">${M.t}</h3>`+M.r.map(row).join('')+key(used)+note(M.u,M.note);
   }
   // lines by year; points are [year,value,reported]; reported solid, targets dashed
   function lines(L,h){
     const Y=L.years, S=L.s.map(s=>[s[0],s[1],s.length>3?s[2]:s[0],(s.length>3?s[3]:s[2]).map((v,i)=>Array.isArray(v)?v:[Y[i],v,1])]);
-    const t=ticks(Math.max(...S.flatMap(s=>s[3].map(p=>p[1]))),5), top=t[t.length-1];
-    const x0=56,x1=W-170,y0=16,y1=h-30, x=yr=>x0+(x1-x0)*(yr-Y[0])/(Y[Y.length-1]-Y[0]), y=v=>y1-(v/top)*(y1-y0);
+    const vals=S.flatMap(s=>s[3].map(p=>p[1])), lo=L.log?Math.pow(10,Math.floor(Math.log10(Math.min(...vals)))):0;
+    const t=L.log?Array.from({length:Math.ceil(Math.log10(Math.max(...vals)/lo))+1},(_,i)=>+(lo*Math.pow(10,i)).toPrecision(1)):ticks(Math.max(...vals),5), top=t[t.length-1];
+    const x0=56,x1=W-170,y0=16,y1=h-30, x=yr=>x0+(x1-x0)*(yr-Y[0])/(Y[Y.length-1]-Y[0]),
+      y=L.log?v=>y1-(Math.log10(v/lo)/Math.log10(top/lo))*(y1-y0):v=>y1-(v/top)*(y1-y0);
     let g=grid(t,x0,x1,y); Y.forEach(yr=>g+=`<text x="${x(yr)}" y="${y1+18}" text-anchor="middle" class="race-ax">${yr}</text>`);
     const ends=[];
     S.forEach(([n,c,sh,P])=>{ P.forEach((p,i)=>{ if(i) g+=`<line x1="${x(P[i-1][0]).toFixed(1)}" y1="${y(P[i-1][1]).toFixed(1)}" x2="${x(p[0]).toFixed(1)}" y2="${y(p[1]).toFixed(1)}" stroke="${c}" stroke-width="2.2"${p[2]?'':' stroke-dasharray="6 5"'}/>`;
-        g+=`<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3.5" fill="${p[2]?c:'var(--bg)'}" stroke="${c}" stroke-width="2"><title>${_escAttr(n+', '+p[0]+': '+f(p[1]))}</title></circle>`; });
+        g+=`<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3.5" fill="${p[2]===1?c:'var(--bg)'}" stroke="${c}" stroke-width="2"><title>${_escAttr(n+', '+p[0]+': '+f(p[1]))}</title></circle>`; });
       const e=P[P.length-1]; ends.push([y(e[1]),c,f(e[1]),sh]); });
     ends.sort((a,b)=>b[0]-a[0]); let last=y1+4;
     ends.forEach(e=>{ const yy=Math.min(e[0],last-15); last=yy; g+=`<text x="${x1+10}" y="${(yy+4).toFixed(1)}" class="race-end" fill="${e[1]}">${e[3]} ${e[2]}</text>`; });
@@ -1992,7 +1994,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   // grouped bars, one group per lab
   function grouped(G){
     const t=ticks(Math.max(...G.b.flatMap(b=>b.slice(1))),5), mx=t[t.length-1];
-    const x0=56,x1=W-16,y0=20,y1=270, y=v=>y1-(v/mx)*(y1-y0), gw=(x1-x0)/G.b.length, bw=Math.min(34,gw/3.5);
+    const x0=56,x1=W-16,y0=20,y1=270, y=v=>y1-(v/mx)*(y1-y0), gw=(x1-x0)/G.b.length, bw=Math.min(34,(gw-16)/G.s.length-4);
     let g=grid(t,x0,x1,y);
     G.b.forEach((b,i)=>{ const cx=x0+gw*i+gw/2;
       G.s.forEach((s,j)=>{ const v=b[j+1], xx=cx+(j-G.s.length/2)*(bw+4)+2;
