@@ -110,14 +110,14 @@ the makers publish these for press use, and none gives a written licence.
 | mi355x-module-dark.jpg | MI350-series module and heatsink | Dark | amd.com — MI355X product page |
 | mi455x-die.jpg | MI400-series package, half lidded | White (cut-out) | amd.com — MI400 product page |
 | mi455x-lidded.jpg | MI450X package, lidded | White (cut-out) | amd.com — MI400 product page |
-| gaudi3-module.jpg | Gaudi 3 module | White (cut-out) | intel.com — Gaudi product page |
+| gaudi3-module.jpg | Gaudi 3 module | White | Supplied by Mark on 2026-12-21; source page not recorded |
 | gaudi3-exploded.jpg | Gaudi 3 software-stack diagram | White (cut-out) | intel.com — Gaudi product page |
 | ironwood-chip.jpg | Ironwood chip | Dark photo | cloud.google.com/blog — Ironwood TPUs and Axion VMs post |
 | trainium3-chip-dark.jpg | Trainium3 package | Black photo | aboutamazon.com — Trainium3 UltraServer story |
 | trainium3-board.jpg | Trainium3 on its board | Photo | aboutamazon.com — Trainium3 UltraServer story |
 | maia200-chip.jpg | Maia 200 chip | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
 | maia200-blade.jpg | Maia 200 server blade | White (cut-out) | blogs.microsoft.com — Maia 200 post, January 2026 |
-| mtia-chip.jpg | MTIA chip | Light grey studio, white sides | ai.meta.com — "Four MTIA Chips in Two Years" |
+| mtia-chip.jpg | MTIA chip, top-down | Grey studio photo, white margin | Supplied by Mark on 2026-12-21; source page not recorded |
 | wse3-wafer.jpg | WSE-3 wafer | White (cut-out) | cerebras.ai/company/press-kit — Wafer-Scale Engine zip |
 | wse3-wafer-hand.jpg | WSE-3 wafer held in gloves | Photo | cerebras.ai/company/press-kit — Wafer-Scale Engine zip |
 | groq3-lpx-rack.jpg | NVIDIA Groq 3 LPX rack | Black | nvidianews.nvidia.com — Vera Rubin release, March 2026 |
@@ -135,7 +135,7 @@ Added the same day for the page itself:
 | ironwood-superpod.jpg | Part of an Ironwood superpod | Photo | cloud.google.com/blog — Ironwood TPUs and Axion VMs post |
 | trainium-racks.jpg | A Trainium chip and two racks | Black | aws.amazon.com — Trainium page |
 | maia200-rack.jpg | Maia 200 racks and cooling unit | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
-| cerebras-cs3.jpg | Cerebras system | White (cut-out) | cerebras.ai — press kit page |
+| cerebras-cs3.jpg | Two Cerebras racks, front and side | White | Supplied by Mark on 2026-12-21; source page not recorded |
 
 **What the page uses.** Section 1 (the chips) uses the `-chip`, `-module`,
 `-die` and `-wafer` files; section 5 (the racks) uses the rack files above plus
