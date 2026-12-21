@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Race to AGI · Stack to AGI</title>
-<meta name="description" content="The race for AI compute: how many gigawatts Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX run, what they have committed, which chips they buy, and where it is projected to go to 2035.">
+<meta name="description" content="The race for AI compute: how many gigawatts Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX run, what they spend and have contracted, which chips they buy, and what they say they are aiming for, each with its source.">
 <link rel="canonical" href="https://stacktoagi.com/race.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stack to AGI">
 <meta property="og:url" content="https://stacktoagi.com/race.html">
 <meta property="og:title" content="Race to AGI · Stack to AGI">
 <meta name="twitter:title" content="Race to AGI · Stack to AGI">
-<meta property="og:description" content="The race for AI compute: how many gigawatts Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX run, what they have committed, which chips they buy, and where it is projected to go to 2035.">
-<meta name="twitter:description" content="The race for AI compute: how many gigawatts Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX run, what they have committed, which chips they buy, and where it is projected to go to 2035.">
+<meta property="og:description" content="The race for AI compute: how many gigawatts Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX run, what they spend and have contracted, which chips they buy, and what they say they are aiming for, each with its source.">
+<meta name="twitter:description" content="The race for AI compute: how many gigawatts Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX run, what they spend and have contracted, which chips they buy, and what they say they are aiming for, each with its source.">
 <meta property="og:image" content="https://stacktoagi.com/assets/images/social-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=ead300a2">
+<link rel="stylesheet" href="style.css?v=8bcfd58d">
 </head>
 <body class="doc">
 
@@ -57,24 +57,30 @@
   <div class="wrap">
     <div class="sec-head">
       <h1>Race to AGI</h1>
-      <p>Seven players are spending the most to reach more capable AI: Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX, which now owns xAI. This page tracks the battle by the one measure they all share, gigawatts of AI compute: what each runs today, what it has committed, which chips it buys, and where the commitments are projected to lead.</p>
+      <p>Seven players are spending the most to reach more capable AI: Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX, which now owns xAI. This page tracks the battle in gigawatts and dollars: what each says it runs, what it spends and has contracted, which chips it buys, and what it is aiming for.</p>
     </div>
 
     <div class="verdict">
-      <h2>Read the numbers as estimates</h2>
+      <h2>Where the numbers come from</h2>
       <p id="race-est"></p>
     </div>
 
     <h2 class="blockhead">Today</h2>
 
-    <h3 class="race-h">1 · The players at the end of 2026</h3>
-    <div class="tw"><table class="dat" id="race-now" style="min-width:860px"></table></div>
+    <h3 class="race-h">1 · The players</h3>
+    <div class="tw"><table class="dat" id="race-now" style="min-width:900px"></table></div>
 
-    <h3 class="race-h">2 · From 2025 to the 2027 target</h3>
-    <div class="chartbox" id="race-near"></div>
+    <h3 class="race-h">2 · What they spend, and their largest sites</h3>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="race-capex"></div></div>
+      <div class="block"><div class="chartbox" id="race-big"></div></div>
+    </div>
 
-    <h3 class="race-h">3 · Which chips each player runs on</h3>
-    <div class="chartbox" id="race-mix"></div>
+    <h3 class="race-h">3 · How fast the labs are growing, and from whom they buy</h3>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="race-oai"></div></div>
+      <div class="block"><div class="chartbox" id="race-labs"></div></div>
+    </div>
 
     <h3 class="race-h">4 · The sites being built</h3>
     <div class="tw"><table class="dat" id="race-sites" style="min-width:880px"></table></div>
@@ -88,17 +94,13 @@
     <p class="tnote" id="race-othernote"></p>
 
     <h2 class="blockhead">Projections</h2>
-    <p class="blocksub">Solid lines are the report’s history to 2026; dashed lines are its projections from committed pipelines, power and launch plans. None of the projected values is a commitment.</p>
+    <p class="blocksub">Only what the players themselves, or a named bank, have projected. None of it is a commitment.</p>
 
-    <h3 class="race-h">7 · All seven, 2022 to 2035</h3>
-    <div class="chartbox" id="race-traj"></div>
+    <h3 class="race-h">7 · What each player says it is aiming for</h3>
+    <div class="tw"><table class="dat" id="race-targets" style="min-width:820px"></table></div>
 
-    <h3 class="race-h">8 · SpaceX’s orbital scenarios against the leaders on Earth</h3>
-    <div class="chartbox" id="race-orbit"></div>
-    <div class="tw"><table class="dat" id="race-tiers" style="min-width:820px"></table></div>
-
-    <h3 class="race-h">9 · The full dataset</h3>
-    <div class="tw"><table class="dat num" id="race-data" style="min-width:820px"></table></div>
+    <h3 class="race-h">8 · SpaceX, on Earth and in orbit</h3>
+    <div class="chartbox" id="race-ms"></div>
 
     <h2 class="blockhead">What it means for investors</h2>
     <div class="deep" id="race-read"></div>
@@ -131,7 +133,7 @@
 <footer><div class="wrap"><a href="about.html">About</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a><br>Stack to AGI — revision 11, last updated 10 September 2026. Figures change rapidly; where a claim is time-sensitive its own date and source are given beside it. All diagrams and charts are drawn from the underlying data as inline vector graphics. The only imported images are company logos, vendored to identify the businesses named — each remains the trademark of its owner and appears for identification, not endorsement — element photographs, credited on the Method page, and makers’ own product images on the AI accelerators page, each credited beside it. Nothing here is investment advice.</div></footer>
 
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-race.js?v=9515a388"></script>
-<script src="script.js?v=34bf5fc4"></script>
+<script src="assets/content-race.js?v=dc06b65f"></script>
+<script src="script.js?v=14c2c3be"></script>
 </body>
 </html>

@@ -3046,42 +3046,37 @@ src:[
 srcnote:'Specifications are the makers\u2019 own, as published; they are not independent measurements. The custom silicon report of December 2026 supplied the structure of this page; its gigawatt and market-share estimates are not shown because they could not be checked.'
 };
 
-/* Race to AGI page (race.html), added 2026-12-21. Most gigawatt, capex and
-   hardware-mix figures are the estimates of the custom silicon report of
-   December 2026 (kept outside the repository); they could not be checked, and
-   every row carrying them has as_of:'report estimate' and is labelled so on
-   the page. The deals table holds announced agreements, each checked against
-   the announcement or its reporting. */
+/* Race to AGI page (race.html). Rebuilt 2026-12-21 on sourced figures only:
+   each row carries as_of, the date of the statement or estimate it comes
+   from, and every source is listed on the page. The custom silicon report's
+   own gigawatt totals, chip-mix shares and 2027-2035 curves were removed:
+   none could be traced to a public source. */
 const RACE={
-est:'Estimates from the custom silicon report of December 2026. They could not be checked here, and they count capacity twice where one player hosts another: Anthropic\u2019s compute also appears in Google\u2019s, Amazon\u2019s and SpaceX\u2019s; OpenAI\u2019s in Microsoft\u2019s.',
-players:[
- ['SpaceX (with xAI)','var(--l3)'],['Meta','var(--l5)'],['Google','var(--l10)'],['Amazon (AWS)','var(--l1)'],
- ['OpenAI','var(--l7)'],['Anthropic','var(--l2)'],['Microsoft','var(--l9)']],
-now:{h:['','Business','Live AI compute, late 2026','Announced pipeline','2026 capex or commitments'],r:[
- {as_of:'report estimate',c:['Google','Cloud, and its own lab (Gemini)','3.5–5 GW','7 GW more in 2027, plus 7.4 GW of TPUs sold to others in 2027–28','$195–205bn capex']},
- {as_of:'report estimate',c:['Meta','Consumer apps and its own lab','3.5–4.5 GW','14 GW in 2027 including leases; Hyperion to 5 GW by about 2032','$125–145bn capex']},
- {as_of:'report estimate',c:['Amazon (AWS)','Cloud (AWS, Bedrock)','3–4 GW','4–5 GW or more a year, sold out through 2027','About $220bn capex']},
- {as_of:'report estimate',c:['Microsoft','Cloud (Azure, Copilot)','2–3 GW of its 12 GW total','12–13 GW of AI capacity by 2032','About $175bn capex, $100bn or more in leases']},
- {as_of:'report estimate',c:['OpenAI','Frontier lab (ChatGPT, Codex)','2–3 GW, all rented','About 28.8 GW announced to 2030','$750bn–$1.15tn in multi-year deals']},
- {as_of:'report estimate',c:['Anthropic','Frontier lab (Claude)','About 3.5 GW, all rented','11–15 GW committed to 2031','About $895bn of commitments']},
- {as_of:'report estimate',c:['SpaceX (with xAI)','Frontier lab and rented compute (Grok)','1.7–2.7 GW','13 GW on Earth by the end of 2027, plus orbit','About $350bn estimated for 13 GW']}]},
-near:{t:'Gigawatts of AI compute: 2025, late 2026 and the 2027 target',
- s:[['2025','var(--l8)'],['Late 2026','var(--l5)'],['2027 target','var(--l1)']],
- b:[['SpaceX',0.5,2.7,13],['Meta',2.2,4,9.5],['Google',2.5,4.2,8.5],['Amazon',2,3.5,7.5],['OpenAI',1.9,2.8,7.5],['Anthropic',1.4,3.5,6.5],['Microsoft',1.8,2.8,5.5]],
- as_of:'report estimate'},
-mixk:[['NVIDIA','var(--l10)'],['Google TPU','var(--l5)'],['AWS Trainium','var(--l1)'],['Broadcom custom','var(--l3)'],['AMD','var(--l2)'],['Maia or MTIA','var(--l7)'],['Cerebras','var(--l8)']],
-mix:{as_of:'report estimate',r:[
- ['Google',[20,80,0,0,0,0,0]],['Meta',[82,0,0,0,0,18,0]],['Amazon',[67,0,33,0,0,0,0]],['Microsoft',[88,0,0,0,0,12,0]],
- ['OpenAI',[35,0,7,35,21,0,3]],['Anthropic',[42,40,11,0,7,0,0]],['SpaceX',[100,0,0,0,0,0,0]]],
- note:'Share of each player\u2019s compute by chip family, using the midpoint where the report gives a range. OpenAI\u2019s and Anthropic\u2019s shares are of their whole announced pipelines, not only what is running.'},
-sites:{h:['Site','Owner and user','Where','Size','Chips','Status'],r:[
- {as_of:'report estimate',c:['Prometheus','Meta','New Albany, Ohio','1 GW','NVIDIA GPUs, about a million','First phase running, about 471 MW in late 2026; on-site gas power']},
- {as_of:'report estimate',c:['Hyperion','Meta, with Blue Owl','Richland Parish, Louisiana','5 GW','NVIDIA GPUs and MTIA','Under construction: 2 GW by 2030, 5 GW by about 2032']},
- {as_of:'report estimate',c:['Stargate Abilene','Oracle and OpenAI','Abilene, Texas','1.2 GW','NVIDIA GB200 and GB300','The first Stargate site; running and expanding']},
- {as_of:'report estimate',c:['Project Rainier','AWS, for Anthropic','Indiana','1.04 GW','About 1.05 million Trainium chips','Running since late 2025, expanding']},
- {as_of:'report estimate',c:['Colossus 1','SpaceX (xAI)','Memphis, Tennessee','About 300 MW','About 230,000 NVIDIA GPUs','Running; leased to Anthropic']},
- {as_of:'report estimate',c:['Colossus 2','SpaceX (xAI)','Memphis area','About 2.4 GW','Up to 1.21 million GB200 and GB300','Building out through late 2026']},
- {as_of:'report estimate',c:['Starmind','SpaceX','Low Earth orbit','Up to a million satellites','NVIDIA Vera Rubin (Kyber Galaxy)','Licensed by the FCC in November 2026; launches not begun']}]},
+est:'Every figure on this page comes from the company itself, a regulator, a filing, or a named tracker, with its date. The players count gigawatts differently: some give total data-centre power, some only AI chips, some what is under contract. And capacity is counted twice where one player hosts another: Anthropic\u2019s compute sits in Amazon\u2019s, Google\u2019s and Microsoft\u2019s data centres; OpenAI\u2019s in Microsoft\u2019s and Oracle\u2019s.',
+now:{h:['Player','What it has said about its compute','2026 capex guidance','Chips it runs on'],r:[
+ {as_of:'October 2026',c:['Google','Gives no gigawatt figure. Rents up to a million TPUs to Anthropic (October 2025)','$195\u2013205bn, kept in October 2026','Mostly its own TPUs; NVIDIA GPUs for cloud customers']},
+ {as_of:'October 2026',c:['Meta','\u201cTens of gigawatts this decade, and hundreds of gigawatts or more over time\u201d (Zuckerberg, January 2026)','$135\u2013145bn, narrowed in October 2026','Mostly NVIDIA, with AMD; its own MTIA for ranking and inference']},
+ {as_of:'October 2026',c:['Amazon (AWS)','Added 3.9 GW of power in the year to February 2026; on track to double its 2025 power by the end of 2027','About $220bn, kept in October 2026','NVIDIA GPUs and its own Trainium']},
+ {as_of:'October 2026',c:['Microsoft','Added about 1 GW in the quarter to June 2026; aims to roughly double its capacity in two years','About $170bn, guided in October 2026','Mostly NVIDIA, with AMD; its own Maia for inference']},
+ {as_of:'January 2026',c:['OpenAI','About 1.9 GW at the end of 2025, up from 0.6 GW in 2024 and 0.2 GW in 2023 (CFO, January 2026)','Rents; no capex of its own to report','NVIDIA, AMD, Broadcom-built chips and Cerebras, by contract']},
+ {as_of:'April 2026',c:['Anthropic','Gives no total. Over 1 GW of Google TPUs in 2026, about 3.5 GW more from 2027, up to 1 GW on Azure (2025\u20132026 agreements)','Rents, and $50bn for its own US data centres with Fluidstack (November 2025)','Google TPUs, AWS Trainium and NVIDIA GPUs']},
+ {as_of:'June 2026',c:['SpaceX (with xAI)','1.4 GW across Colossus 1 and 2 at 30 June 2026, as reported from its S-1; bought xAI in February 2026','Not separately disclosed','NVIDIA only']}]},
+capex:{t:'2026 capital spending guidance',u:'billions of US dollars, midpoint of each range',c:'var(--l5)',b:[['Amazon',220],['Google (Alphabet)',200],['Microsoft',170],['Meta',140]],
+ note:'As guided on the October 2026 earnings calls. Amazon\u2019s is cash capex; Meta\u2019s includes finance-lease payments; reports differ on which period Microsoft\u2019s covers. Not all of it is AI.',as_of:'October 2026'},
+sites:{t:'Largest AI data centres by power in use, December 2026',u:'megawatts of IT power, Epoch AI estimates',c:'var(--l1)',b:[['Colossus 2 (SpaceX)',1246],['New Carlisle (Amazon, for Anthropic)',1037],['Prometheus (Meta)',833],['Stargate Abilene (Oracle, for OpenAI)',824],['Fairwater Atlanta (Microsoft)',636]],
+ note:'Epoch AI tracks frontier sites from permits, satellite images and filings. The largest planned is Microsoft\u2019s Fairwater in Wisconsin, at 2.26 GW.',as_of:'December 2026'},
+oai:{t:'OpenAI\u2019s compute, as its CFO reported it',u:'gigawatts at year end',c:'var(--l7)',b:[['2023',0.2],['2024',0.6],['2025',1.9]],
+ note:'Roughly tripling each year. OpenAI\u2019s stated goal is about 30 GW by 2030.',as_of:'January 2026'},
+labs:{t:'Gigawatts the two labs have contracted, by chip supplier',u:'gigawatts announced',c:'var(--l3)',b:[['OpenAI: NVIDIA',10],['OpenAI: Broadcom-built',10],['OpenAI: AMD',6],['OpenAI: Cerebras',0.75],['Anthropic: Google TPU',4.5],['Anthropic: NVIDIA on Azure',1]],
+ note:'From the announcements in the deals table: multi-year, several conditional, and not all of it running yet. Anthropic\u2019s TPU figure adds the 2026 tranche of over 1 GW to the 3.5 GW from 2027.',as_of:'April 2026'},
+sitetbl:{h:['Site','Owner and user','Where','Planned size','Status'],r:[
+ {as_of:'December 2026',c:['Colossus 1 and 2','SpaceX (xAI)','Memphis, Tennessee','Colossus 2 is the largest tracked site','About 1.25 GW in use at Colossus 2 (Epoch AI); connected to the TVA grid in December 2025']},
+ {as_of:'December 2026',c:['Project Rainier, New Carlisle','Amazon, for Anthropic','Indiana','Over 1 GW','About 1.04 GW in use (Epoch AI); Trainium chips']},
+ {as_of:'October 2026',c:['Prometheus','Meta','New Albany, Ohio','About 1 GW','First phase complete (Meta, October 2026); about 833 MW in use (Epoch AI)']},
+ {as_of:'October 2025',c:['Hyperion','Meta, financed with Blue Owl','Richland Parish, Louisiana','5 GW target','Under construction; $27bn joint venture, 80% Blue Owl (October 2025)']},
+ {as_of:'December 2026',c:['Stargate Abilene','Oracle and Crusoe, for OpenAI','Abilene, Texas','About 1.2 GW','About 824 MW in use (Epoch AI)']},
+ {as_of:'December 2026',c:['Fairwater','Microsoft','Wisconsin and Atlanta','2.26 GW planned in Wisconsin','369 MW online in Wisconsin, 636 MW in Atlanta (Epoch AI)']},
+ {as_of:'November 2026',c:['Starmind','SpaceX','Low Earth orbit','Up to a million satellites','Authorised by the FCC in November 2026; launches not begun']}]},
 deals:{h:['Announced','Buyer','Supplier','What','Size'],r:[
  {as_of:'July 2025',c:['July 2025','OpenAI','Oracle','Stargate capacity in the US','4.5 GW, reported at $300bn over five years']},
  {as_of:'September 2025',c:['September 2025','OpenAI','NVIDIA','Letter of intent for NVIDIA systems, with NVIDIA investing up to $100bn','At least 10 GW']},
@@ -3090,7 +3085,8 @@ deals:{h:['Announced','Buyer','Supplier','What','Size'],r:[
  {as_of:'November 2025',c:['November 2025','OpenAI','AWS','NVIDIA GPUs on AWS over seven years','$38bn']},
  {as_of:'January 2026',c:['January 2026','OpenAI','Cerebras','Wafer-scale inference capacity through 2028','750 MW, reported above $10bn']},
  {as_of:'October 2025',c:['October 2025','Anthropic','Google','Up to a million TPUs','Over 1 GW in 2026']},
- {as_of:'November 2025',c:['November 2025','Anthropic','Microsoft and NVIDIA','Azure capacity on NVIDIA systems; NVIDIA and Microsoft invest','$30bn of Azure compute']},
+ {as_of:'November 2025',c:['November 2025','Anthropic','Microsoft and NVIDIA','Azure capacity on NVIDIA Grace Blackwell and Vera Rubin; NVIDIA invests up to $10bn, Microsoft up to $5bn','$30bn of Azure compute, up to 1 GW']},
+ {as_of:'November 2025',c:['November 2025','Anthropic','Fluidstack','Its own data centres in Texas and New York, online through 2026','$50bn']},
  {as_of:'April 2026',c:['April 2026','Anthropic','Google and Broadcom','Next-generation TPU capacity from 2027','About 3.5 GW']},
  {as_of:'September 2025',c:['September 2025','Meta','CoreWeave','GPU cloud capacity','$14.2bn']},
  {as_of:'November 2025',c:['November 2025','Meta','Nebius','GPU cloud capacity','About $3bn']}],
@@ -3104,49 +3100,53 @@ others:{h:['Player','Role in the race','Its chips'],r:[
  ['ByteDance','China\u2019s largest AI consumer apps (Doubao)','NVIDIA where allowed; rents capacity abroad'],
  ['Huawei','China\u2019s alternative to NVIDIA','Ascend: 950 due in late 2026, 960 in 2027, 970 in 2028; Atlas SuperPoDs of up to 8,192 chips'],
  ['Mistral AI','Europe\u2019s frontier lab, building its own compute in France','NVIDIA']],
- note:'No gigawatt figures are given for these players: none could be checked.'},
-years:[2022,2023,2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035],
-traj:{as_of:'report estimate',s:[
- ['SpaceX (Earth and 10% of Starmind)','var(--l3)','SpaceX',[0,0.02,0.15,0.5,2.7,13.05,17.5,22.5,28,34,40.5,47,53.5,60]],
- ['OpenAI','var(--l7)',[0.05,0.2,0.6,1.9,2.8,7.5,14,21.5,28.8,34,39,44,49,54]],
- ['Meta','var(--l5)',[0.25,0.6,1.3,2.2,4,9.5,14.5,19.5,25,30.5,36,41.5,47,52.5]],
- ['Google','var(--l10)',[0.4,0.8,1.5,2.5,4.2,8.5,13.5,18.5,24,29.5,35,40.5,46,52]],
- ['Amazon','var(--l1)',[0.2,0.5,1.1,2,3.5,7.5,12,17,22,27,32,37.5,43,48.5]],
- ['Anthropic','var(--l2)',[0.02,0.1,0.4,1.4,3.5,6.5,9.5,12.5,15,18,21,24,27,30]],
- ['Microsoft','var(--l9)',[0.2,0.6,1.2,1.8,2.8,5.5,8.5,11.5,14.5,17.5,20.5,23.5,26.5,30]]]},
-orbit:{as_of:'report estimate',s:[
- ['SpaceX prospectus: 100 GW a year in orbit','var(--l3)','Prospectus',[0,0,0,0,3,14,28,65,140,240,340,440,545,650]],
- ['A million AI1 satellites at average power','var(--l2)','Full licence',[0,0.02,0.15,0.5,2.7,13.2,20,33,55,89,128,167,196,220]],
- ['Consensus: 10% of Starmind','var(--l1)','Consensus',[0,0.02,0.15,0.5,2.7,13.05,17.5,22.5,28,34,40.5,47,53.5,60]],
- ['OpenAI on Earth','var(--l7)','OpenAI',[0.05,0.2,0.6,1.9,2.8,7.5,14,21.5,28.8,34,39,44,49,54]],
- ['Meta on Earth','var(--l5)','Meta',[0.25,0.6,1.3,2.2,4,9.5,14.5,19.5,25,30.5,36,41.5,47,52.5]]]},
-tiers:{h:['Starmind scenario','In orbit','SpaceX in total, 2035','What it assumes'],r:[
- {as_of:'report estimate',c:['Consensus','About 15 GW','60 GW: 45 on Earth, 15 in orbit','Launches from late 2027; about 100,000 satellites, a tenth of the licence, by 2035']},
- {as_of:'report estimate',c:['Full licence, average power','175 GW','220 GW','A million first-generation AI1 satellites at 175 kW each']},
- {as_of:'report estimate',c:['Full licence, peak power','250 GW','295 GW','The same satellites at their 250 kW peak']},
- {as_of:'report estimate',c:['Morgan Stanley, to 2040','364 GW by 2040','425 GW or more by 2040','Later satellite generations with more power per launch']},
- {as_of:'report estimate',c:['SpaceX prospectus','600 GW or more by 2035','650 GW or more','A million tonnes a year to orbit by Starship at 100 kW a tonne: 100 GW added each year']}]},
+ note:'No gigawatt figures are given for these players: none could be traced to a source.'},
+targets:{h:['Player','Stated target','Said by, when'],r:[
+ {as_of:'April 2026',c:['OpenAI','About 30 GW of compute by 2030','OpenAI, April 2026; Altman put commitments at about 30 GW and $1.4tn in November 2025']},
+ {as_of:'January 2026',c:['Meta','Tens of gigawatts this decade, hundreds over time; Hyperion alone to 5 GW','Zuckerberg, January 2026']},
+ {as_of:'October 2026',c:['Amazon','Double its 2025 power capacity by the end of 2027','Jassy, February 2026, repeated through October 2026']},
+ {as_of:'September 2026',c:['Microsoft','Roughly double capacity in two years; 38 GW of data centres by 2032, from about 12 GW','Nadella, July 2026; the 38 GW plan as reported by Bloomberg, September 2026']},
+ {as_of:'April 2026',c:['Anthropic','No stated total; contracts reach into 2031','Anthropic, April 2026']},
+ {as_of:'November 2026',c:['SpaceX','Up to a million Starmind satellites; each AI1 satellite designed for 175 kW on average and 250 kW at peak','FCC authorisation, November 2026; SpaceX S-1']},
+ {as_of:'2026',c:['Google','No stated gigawatt target','\u2014']}]},
+ms:{t:'Morgan Stanley\u2019s projection of SpaceX\u2019s compute, on Earth and in orbit',u:'gigawatts',c:'var(--l3)',b:[['2027',8.3],['2030',25.5],['2035',135.2],['2040',388.7]],
+ note:'As reported from Morgan Stanley\u2019s 2027 space outlook, which puts orbital capacity alone at 364 GW by 2040. One bank\u2019s projection, not a plan. A full million AI1 satellites at 175 kW would be 175 GW; the FCC licence needs only the first by 2033.',as_of:'December 2026'},
 read:[
- ['Seven players, all within a factor of two today',
-  'By the report\u2019s estimates every one of the seven runs between about 2 and 4 GW of AI compute at the end of 2026. <b>The race is not yet decided by size; it is decided by who can add gigawatts fastest from 2027.</b>'],
- ['The labs rent, the clouds own',
-  'OpenAI and Anthropic own almost none of their compute: they sign multi-year commitments with clouds and chip makers. <b>Their pipelines are the largest because they are promises to pay, not buildings.</b> If revenue falls short, those commitments are the first thing tested.'],
+ ['Nobody discloses the number that matters most',
+  'Only OpenAI and SpaceX have published how many gigawatts of AI compute they run. The clouds report capital spending and total power, which includes ordinary cloud work. <b>Third-party trackers such as Epoch AI, measuring sites one by one, are the most consistent view of the race.</b>'],
+ ['Four companies will spend over $700bn in 2026',
+  'Amazon, Google, Microsoft and Meta guided to between $720bn and $740bn of capital spending for 2026, most of it for AI. <b>That spending is the floor under the whole stack</b>, from power equipment in layer 1 to memory in layer 4.'],
+ ['The labs rent; the clouds and SpaceX own',
+  'OpenAI and Anthropic own almost none of their compute: they sign multi-year contracts with clouds and chip makers. <b>Their commitments are the largest in the race because they are promises to pay, not buildings.</b> If revenue falls short, those contracts are tested first.'],
  ['Who supplies the chips is shifting',
-  'Google already runs mostly on its own TPUs. OpenAI plans to buy as much from Broadcom as from NVIDIA, and Anthropic nearly as much from Google. <b>NVIDIA remains the largest supplier to every player except Google, but its share of new commitments is falling.</b>'],
- ['Power, not chips, sets the pace',
-  'Every player\u2019s 2027 target depends on sites that are still being connected to the grid or built with their own gas turbines. <b>The projections from 2027 are only as good as the power behind them</b>, which is why layer 1 leads this report.'],
+  'OpenAI has contracted as many gigawatts from Broadcom-built chips as from NVIDIA, and Anthropic its largest share from Google\u2019s TPUs. <b>NVIDIA is still in every player\u2019s mix except Google\u2019s own training, but no longer the only supplier anyone relies on.</b>'],
  ['Orbit is the wild card',
-  'If SpaceX launches even a tenth of its licensed Starmind satellites, it becomes the largest single holder of AI compute by the early 2030s on the report\u2019s December 2026 projections. <b>The spread between scenarios, from 60 GW to 650 GW, shows how uncertain that is.</b>']],
+  'SpaceX holds a licence for up to a million compute satellites, and Morgan Stanley projects hundreds of gigawatts by 2040. <b>None has launched yet; treat orbital figures as options, not capacity.</b>']],
 src:[
- ['OpenAI — Cerebras partnership','The 750 MW Cerebras agreement, January 2026','https://openai.com/index/cerebras-partnership/'],
- ['Anthropic — Google and Broadcom compute deal','About 3.5 GW of TPU capacity from 2027','https://www.anthropic.com/news/google-broadcom-partnership-compute'],
- ['OpenAI — Broadcom collaboration','The 10 GW custom accelerator programme, October 2025','https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/'],
- ['OpenAI — AMD partnership','The 6 GW Instinct agreement, October 2025','https://openai.com/index/openai-amd-strategic-partnership/'],
+ ['Epoch AI — Largest AI data centers by power','Site power in use and planned, December 2026','https://epoch.ai/graphs/largest-ai-data-centers-by-power-capacity'],
+ ['SiliconANGLE — OpenAI\u2019s compute tripled to 1.9 GW in 2025','OpenAI\u2019s CFO on compute by year, January 2026','https://siliconangle.com/2026/01/19/openai-reveals-data-center-capacity-tripled-1-9gw-2025/'],
+ ['Android Headlines — OpenAI\u2019s 30 GW goal for 2030','OpenAI\u2019s 2030 compute goal, April 2026','https://www.androidheadlines.com/2026/04/openai-30gw-compute-power-2030-goal.html'],
+ ['MLQ — Big Tech\u2019s 2026 capex range','Alphabet, Meta, Amazon and Microsoft guidance after October 2026','https://mlq.ai/news/big-techs-2026-capex-range-reaches-720-billion-to-745-billion/'],
+ ['The Motley Fool — Amazon Q3 2026 call','Amazon\u2019s $220bn and its capacity plans, October 2026','https://www.fool.com/earnings/call-transcripts/2026/10/30/amazon-amzn-q3-2026-earnings-call-transcript/'],
+ ['The Register — AWS to double capacity by 2027','3.9 GW added, and the doubling target, February 2026','https://www.theregister.com/off-prem/2026/02/06/aws-to-spend-200-billion-to-double-capacity-by-end-of-2027/4524861'],
+ ['Microsoft — Q1 fiscal 2027 results','Microsoft\u2019s results and guidance, October 2026','https://www.sec.gov/Archives/edgar/data/0000789019/000119312526436122/msft-ex99_1.htm'],
+ ['The Silicon Review — Microsoft\u2019s 38 GW plan for 2032','The 2032 capacity plan as reported, September 2026','https://thesiliconreview.com/2026/09/microsoft-data-center-expansion-38-gigawatts-demand'],
+ ['TechCrunch — Meta Compute','Zuckerberg\u2019s gigawatt goal, January 2026','https://techcrunch.com/2026/01/12/mark-zuckerberg-says-meta-is-launching-its-own-ai-infrastructure-initiative'],
+ ['Engineering at Meta — Inside Prometheus','Prometheus\u2019s first phase, October 2026','https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/'],
+ ['DCD — Meta and Blue Owl\u2019s Hyperion joint venture','The $27bn Hyperion financing, October 2025','https://www.datacenterdynamics.com/en/news/meta-forms-27-billion-joint-venture-with-blue-owl-to-fund-gigawatt-scale-ai-data-center-campus-in-louisiana/'],
+ ['SpaceX — Form S-1','SpaceX\u2019s compute and Starmind plans','https://www.sec.gov/Archives/edgar/data/0001181412/000162828026036936/spaceexplorationtechnologi.htm'],
+ ['PBS — FCC approves a million SpaceX compute satellites','The Starmind licence, November 2026','https://www.pbs.org/newshour/nation/fcc-says-spacex-can-deploy-1-million-satellites-for-data-centers-in-space-scientists-are-skeptical'],
+ ['Futu News — Morgan Stanley\u2019s 2027 space outlook','The SpaceX compute projection','https://news.futunn.com/en/post/1007789429/morgan-stanley-s-2027-commercial-space-outlook-spacex-reshapes-the'],
  ['OpenAI — NVIDIA partnership','The 10 GW letter of intent, September 2025','https://openai.com/index/openai-nvidia-systems-partnership/'],
+ ['OpenAI — AMD partnership','The 6 GW Instinct agreement, October 2025','https://openai.com/index/openai-amd-strategic-partnership/'],
+ ['OpenAI — Broadcom collaboration','The 10 GW accelerator programme, October 2025','https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/'],
+ ['OpenAI — Cerebras partnership','The 750 MW agreement, January 2026','https://openai.com/index/cerebras-partnership/'],
  ['Anthropic — Google Cloud TPUs','Up to a million TPUs, October 2025','https://www.anthropic.com/news/expanding-our-use-of-google-cloud-tpus-and-services'],
- ['Tom\u2019s Hardware — Huawei\u2019s Ascend roadmap','Ascend 950 to 970 and the Atlas SuperPoD','https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints'],
- ['CoreWeave — quarterly results','Contracted power and customers','https://www.sec.gov/Archives/edgar/data/1769628/000176962826000154/ex991.htm']],
-srcnote:'The players\u2019 gigawatts, capex, hardware mix, sites and projections are the custom silicon report\u2019s estimates (December 2026) and are shown as such; they were not checked. The deals are as announced.'
+ ['Anthropic — Microsoft and NVIDIA','$30bn of Azure, up to 1 GW, November 2025','https://www.anthropic.com/news/microsoft-nvidia-anthropic-announce-strategic-partnerships'],
+ ['DCD — Anthropic\u2019s $50bn with Fluidstack, 2025','Its own US data centres, November 2025','https://www.datacenterdynamics.com/en/news/anthropic-plans-50bn-us-data-center-spend-starting-with-fluidstack-sites-in-texas-and-new-york/'],
+ ['Anthropic — Google and Broadcom compute deal','About 3.5 GW of TPUs from 2027, April 2026','https://www.anthropic.com/news/google-broadcom-partnership-compute'],
+ ['Tom\u2019s Hardware — Huawei\u2019s Ascend roadmap','Ascend 950 to 970 and the Atlas SuperPoD','https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints']],
+srcnote:'The custom silicon report of December 2026 suggested which players and deals to follow. Its own gigawatt totals, chip-mix percentages and 2027\u20132035 projections are not shown: they could not be traced to any public source.'
 };
 
 const TECH={

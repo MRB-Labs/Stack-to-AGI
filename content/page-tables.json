@@ -94,11 +94,13 @@
   "accelerators.html": [
     "LAYERS",
     "LAYER_ICONS",
-    "ACCEL"
+    "ACCEL",
+    "LOGO"
   ],
   "race.html": [
     "LAYERS",
     "LAYER_ICONS",
-    "RACE"
+    "RACE",
+    "LOGO"
   ]
 }
