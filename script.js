@@ -668,7 +668,7 @@ function tbl(o){
    one shows its name alone; nothing stands in for a missing mark. */
 const CO_MARKS=[['SK hynix','SK hynix'],['NVIDIA','NVIDIA'],['AMD','AMD'],['Intel','Intel'],['Google','Google'],
   ['Amazon','Amazon'],['AWS','AWS'],['Microsoft','Microsoft'],['Meta','Meta'],['OpenAI','OpenAI'],['Anthropic','Anthropic'],
-  ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['SpaceX','SpaceX'],['Nebius','Nebius'],['Nscale','Nscale'],['IREN','IREN'],['ByteDance','ByteDance'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
+  ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['SpaceX','SpaceX'],['Nebius','Nebius'],['Nscale','Nscale'],['IREN','IREN'],['ByteDance','ByteDance'],['Cerebras','Cerebras'],['Fluidstack','Fluidstack'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
   ['Mistral','Mistral'],['Arm','Arm'],['Broadcom','Broadcom'],['Marvell','Marvell'],['Samsung','Samsung'],
   ['Micron','Micron'],['TSMC','TSMC']];
 function coMarks(text){

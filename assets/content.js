@@ -1072,7 +1072,7 @@ const LOGO={
  'Confluent':'confluent',
  'Constellation':'constellation-energy',
  'Copilot':'microsoft',
- 'CoreWeave':'coreweave', 'SpaceX':'spacex', 'Nebius':'nebius', 'Nscale':'nscale', 'IREN':'iren', 'ByteDance':'bytedance',
+ 'CoreWeave':'coreweave', 'SpaceX':'spacex', 'Nebius':'nebius', 'Nscale':'nscale', 'IREN':'iren', 'ByteDance':'bytedance', 'Cerebras':'cerebras', 'Fluidstack':'fluidstack',
  'Corning':'corning',
  'Credo':'credo-technology',
  'CrowdStrike':'crowdstrike',

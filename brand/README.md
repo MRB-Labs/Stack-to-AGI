@@ -70,8 +70,12 @@ before publication.
   drawn at 96 px wide.
 - `bytedance.png` — the mark ByteDance serves as the icon of bytedance.com,
   from its own CDN, scaled to 96 px. ByteDance publishes no press kit.
-- Fluidstack has no mark yet: its site refused automated requests and
-  CompaniesLogo.com has none. It shows its name alone.
+- `cerebras.png` — the colour logo for white backgrounds from Cerebras's own
+  press kit (cerebras.ai/company/press-kit), scaled to 144 px wide.
+- `fluidstack.png` — the picture of Fluidstack's own GitHub account
+  (github.com/fluidstackio, verified and linked to fluidstack.io), white on
+  black as they show it, empty margin trimmed. Its site refuses automated
+  requests and publishes no press kit that we found.
 
 ## Data-centre photos on the Race to AGI page
 
@@ -130,7 +134,7 @@ the makers publish these for press use, and none gives a written licence.
 | trainium3-board.jpg | Trainium3 on its board | Photo | aboutamazon.com — Trainium3 UltraServer story |
 | maia200-chip.jpg | Maia 200 chip | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
 | maia200-blade.jpg | Maia 200 server blade | White (cut-out) | blogs.microsoft.com — Maia 200 post, January 2026 |
-| mtia-chip.jpg | MTIA chip, top-down | Grey studio photo, white margin | Supplied by Mark on 2026-12-21; source page not recorded |
+| mtia-chip.jpg | MTIA chip, from above | Photo, cropped to 3:2 (621 px wide, all the source gives) | Supplied by Mark on 2026-12-21, replacing an earlier one with white margins; source page not recorded |
 | wse3-wafer.jpg | WSE-3 wafer | White (cut-out) | cerebras.ai/company/press-kit — Wafer-Scale Engine zip |
 | wse3-wafer-hand.jpg | WSE-3 wafer held in gloves | Photo | cerebras.ai/company/press-kit — Wafer-Scale Engine zip |
 | groq3-lpx-rack.jpg | NVIDIA Groq 3 LPX rack | Black | nvidianews.nvidia.com — Vera Rubin release, March 2026 |
