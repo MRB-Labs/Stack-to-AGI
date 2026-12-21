@@ -40,6 +40,7 @@ These came from Mark directly. They override convenience.
 | `assets/content-<page>.js`, and each page's `<noscript>` summary | `assets/content.js` + `content/page-tables.json` | `python3 build-content.py` |
 | the footer on every page | `content/footer.html` + `content/REVISION` + `content/UPDATED` | `python3 bump-assets.py` |
 | `?v=` hashes on every asset link | file contents | `python3 bump-assets.py` |
+| `?v=` hashes on image links in the per-page content files | the image files | `python3 build-content.py` (keep plain paths in `content.js`) |
 | `assets/market/fundamentals.json` | Financial Modeling Prep | `.github/workflows/fundamentals.yml` |
 | `assets/images/social-card.png` | `style.css` palette | `python3 scripts/build-social-card.py` |
 

@@ -17,7 +17,7 @@ empty section rather than throwing a ReferenceError and taking out the page.
     python3 build-content.py            write assets/content-<page>.js
     python3 build-content.py --check    fail if a generated file has drifted
 """
-import json, re, sys, pathlib
+import hashlib, json, re, sys, pathlib
 
 ROOT = pathlib.Path(__file__).parent
 SRC  = ROOT / 'assets' / 'content.js'
@@ -280,6 +280,27 @@ def ticker_index(src):
                      for n, t, l in rows) + '];\n')
 
 
+IMG_LINK = re.compile(r"""(['"])(assets/images/[^'"?]+\.(?:jpe?g|png|webp|svg|gif|avif))(?:\?v=[0-9a-f]*)?\1""")
+
+
+def stamp_images(text):
+    """Tag every image link with a hash of the file it points at.
+
+    Browsers keep an image for hours, so a picture replaced under the same
+    name went on showing the old copy (the Gaudi 3, MTIA, Cerebras and Ironwood
+    swaps of 2026-12-21). A tag drawn from the file's bytes changes the moment
+    the file does. The source keeps plain paths; only the generated files carry
+    tags, and --check fails when a tag no longer matches its file.
+    """
+    def tag(m):
+        f = ROOT / m.group(2)
+        if not f.exists():
+            return m.group(0)            # check-site-links.py reports it
+        v = hashlib.sha256(f.read_bytes()).hexdigest()[:8]
+        return '%s%s?v=%s%s' % (m.group(1), m.group(2), v, m.group(1))
+    return IMG_LINK.sub(tag, text)
+
+
 def main():
     check = '--check' in sys.argv
     src = SRC.read_text()
@@ -306,7 +327,7 @@ def main():
         if page == 'index.html':
             parts.append(ticker_index(src))
         out = ROOT / 'assets' / ('content-%s.js' % page[:-5])
-        text = ''.join(parts)
+        text = stamp_images(''.join(parts))
         if check:
             if not out.exists() or out.read_text() != text:
                 stale.append(out.name)
