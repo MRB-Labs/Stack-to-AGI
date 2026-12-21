@@ -90,12 +90,18 @@ jobs:
           python-version: '3.12'
 
       - name: Install Playwright with Chromium, Firefox and WebKit
-        # normally about a minute; on 20 December 2026 this hung for over 15
-        # minutes with no limit, holding the deploy. Fail fast, then re-run.
-        timeout-minutes: 15
+        # normally about a minute, but the download hung on 20 and 21 December
+        # 2026 until the step's limit ran out. Each attempt now gets four
+        # minutes and a hung one is tried once more, so a hang costs about five
+        # minutes and needs no re-run by hand.
+        timeout-minutes: 10
         run: |
           pip install playwright==1.47.0 axe-playwright-python==0.1.4
-          python -m playwright install --with-deps chromium firefox webkit
+          for attempt in 1 2; do
+            timeout 240 python -m playwright install --with-deps chromium firefox webkit && exit 0
+            echo "::warning::Browser install attempt $attempt failed or hung; retrying"
+          done
+          exit 1
 
       - name: Pages load cleanly and accessibility does not regress
         run: python3 scripts/check-browsers.py
