@@ -751,7 +751,7 @@ function campus(k){
      the grid along the left side, the mine and the fab right behind the
      campus. Lines bring each one in. */
   const far=(ox,oy,s,fn)=>{k.at(ox,oy,s); const o=fn(); k.at(0,0,1); return o;};
-  const W=[-16,3.5],N=[-16,12.8],S=[-16,22.1],M=[-4,-23],B=[18,-23], E=.6, g=(o,x,y,z)=>[o[0]+x*E,o[1]+y*E,z*E];
+  const W=[-16,0],N=[-16,9],S=[-16,18],M=[-4,-23],B=[18,-23], E=.6, g=(o,x,y,z)=>[o[0]+x*E,o[1]+y*E,z*E];
   parts.push([-90,`<g class="dc-ground">${[W,N,S].map(o=>far(o[0],o[1],E,()=>k.plate(16,14))).join('')}${far(M[0],M[1],.75,()=>k.plate(16,14))}${far(B[0],B[1],.75,()=>k.plate(16,14))}</g>`]);
   /* Nuclear is one way to feed the grid, not the only one: a wind farm behind
      it and a solar field with battery containers in front, on the same line. */
@@ -959,7 +959,7 @@ function campus(k){
   put(8,1030,win(22.4,2.2,4.3,3,2.3)); put(8,1032,win(25,3.8,4.3,3,2.3)); put(8,1034,win(27.6,5.4,4.3,3,2.3));
 
   parts.sort((a,b)=>a[0]-b[0]);
-  const pins=[[1,-13.2,18.7,2.3],[2,.2,-18.65,.2],[3,23.25,-20.75,3.6],[4,25,16.6,2.7],[5,12,26.2,.9],
+  const pins=[[1,-13.2,14.9,2.3],[2,.2,-18.65,.2],[3,23.25,-20.75,3.6],[4,25,16.6,2.7],[5,12,26.2,.9],
     [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,40.5,3,6.3],[10,21,23.8,2.9]];
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
