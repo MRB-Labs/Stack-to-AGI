@@ -29,6 +29,9 @@ jobs:
       - name: Per-page content files are current
         run: python3 build-content.py --check
 
+      - name: Market-data fetcher logic holds
+        run: python3 scripts/fetch_fundamentals.py --selftest
+
       - name: Atlas layout is sound
         run: python3 scripts/check-atlas.py
 

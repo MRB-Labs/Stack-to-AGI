@@ -55,7 +55,10 @@ def get(path, key, budget, params=None):
             req = urllib.request.Request(url, headers={'User-Agent': 'stack-to-agi-fundamentals'})
             with urllib.request.urlopen(req, timeout=20) as r:
                 budget.rate_limited = 0
-                return json.loads(r.read().decode('utf-8'))
+                d = json.loads(r.read().decode('utf-8'))
+                # FMP has answered errors as a normal reply holding a message;
+                # anything but a list of results is treated as no data
+                return d if isinstance(d, list) else None
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 # three of these in a row means the daily allowance is gone;
@@ -83,6 +86,10 @@ def num(v):
         return None if f != f else f          # drop NaN
     except (TypeError, ValueError):
         return None
+
+def site(v):
+    """Only a plain web address is kept; the page links to it."""
+    return v if isinstance(v, str) and v.startswith(('https://', 'http://')) and not any(c in v for c in '"<> ') else None
 
 def refresh(key, budget, retry_all=False):
     # first response of each kind has its field names recorded, so a rename in
@@ -146,7 +153,7 @@ def refresh(key, budget, retry_all=False):
             for name in names:
                 out[name].update({'beta': num(pick(p, 'beta')),
                                   'currency': pick(p, 'currency'),
-                                  'site': pick(p, 'website') or None})
+                                  'site': site(pick(p, 'website'))})
 
     # ── per-symbol: statements, stalest first, only while budget allows ────────
     order = sorted(syms, key=lambda n: out[n].get('statementsAt') or '')
@@ -200,6 +207,7 @@ def selftest():
     """Exercise the shaping logic with no key and no network."""
     assert num('12.5') == 12.5 and num(None) is None and num('x') is None
     assert pick({'a': 1}, 'z', 'a') == 1 and pick({'a': None}, 'a', 'b') is None
+    assert site('https://ir.example.com') and site('javascript:x') is None and site('https://a"b') is None
     assert BASE.endswith('/stable'), 'should target the current API, not /api/v3'
     b = Budget(2)
     assert b.take() and b.take() and not b.take() and b.stopped == 'call budget reached'

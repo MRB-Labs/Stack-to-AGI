@@ -1,13 +1,13 @@
 {
- "total": 220,
+ "total": 212,
  "undated": {
   "BREAKS": 1,
   "CHAIN": 1,
   "COMETA": 18,
   "CONC": 5,
-  "GW": 58,
+  "GW": 52,
   "HOWTO": 13,
-  "HU": 58,
+  "HU": 56,
   "LAYERS": 10,
   "LAYER_MATERIALS": 19,
   "LAYER_METRICS": 24,

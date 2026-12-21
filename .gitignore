@@ -9,3 +9,6 @@ Periodic_Elements/
 # The source databases now live outside the repository; this keeps them out if copied back.
 CLEAN/
 NEW/
+
+# Obsidian vault: notes, never part of the site
+/STACK TO AGI/

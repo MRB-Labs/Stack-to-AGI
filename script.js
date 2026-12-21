@@ -2594,7 +2594,7 @@ function tvTheme(){
     dlg.querySelector('.cod-foot').innerHTML=
       `Quote, chart and financials by <a href="https://www.tradingview.com/symbols/${_esc(sym.replace(':','-'))}/" target="_blank" rel="noopener noreferrer">TradingView</a>`+
       `${ct&&ct[1]?` &middot; <a href="${SA}${ct[1]}/" target="_blank" rel="noopener noreferrer">full profile on Stock Analysis</a>`:''}`+
-      `${(FUNDA&&FUNDA[name]&&FUNDA[name].site)?` &middot; <a href="${FUNDA[name].site}" target="_blank" rel="noopener noreferrer">investor site</a>`:''}`+
+      `${(FUNDA&&FUNDA[name]&&/^https?:\/\//.test(FUNDA[name].site||''))?` &middot; <a href="${_escAttr(FUNDA[name].site)}" target="_blank" rel="noopener noreferrer">investor site</a>`:''}`+
       `<br>Market data is delayed and shown for reference. Nothing here is investment advice &mdash; see the <a href="disclaimer.html">disclaimer</a>.`;
     dlg.setAttribute('aria-label', name+' — market information');
     dlg.showModal();
@@ -2663,7 +2663,7 @@ function fundamentalsBlock(name){
   if(!f) return '<p class="cod-nodata"><b>No stored fundamentals for this company.</b> '+
     'The figures collected below the chart cover US-listed companies only; '+
     'for everything else the quote and chart above are served live.</p>';
-  const cur=f.currency||'';
+  const cur=_esc(f.currency||'');
   const rows=[
     ['Market cap', _fmtBig(f.marketCap)],
     ['P/E ratio', _fmtNum(f.pe)],
@@ -2686,8 +2686,8 @@ function fundamentalsBlock(name){
   const stamp=f.quoteAt?new Date(f.quoteAt).toLocaleString(undefined,
     {dateStyle:'medium',timeStyle:'short'}):null;
   return (rows.length?`<h5 class="cod-h">Key statistics${cur?` <span>${cur}</span>`:''}</h5>${grid(rows)}`:'')+
-    (fin.length?`<h5 class="cod-h">Latest annual results${f.fiscalYear?` <span>FY${f.fiscalYear}`+
-      `${f.reportCurrency&&f.reportCurrency!==cur?' · '+f.reportCurrency:''}</span>`:''}</h5>${grid(fin)}`:'')+
+    (fin.length?`<h5 class="cod-h">Latest annual results${f.fiscalYear?` <span>FY${_esc(f.fiscalYear)}`+
+      `${f.reportCurrency&&_esc(f.reportCurrency)!==cur?' · '+_esc(f.reportCurrency):''}</span>`:''}</h5>${grid(fin)}`:'')+
     (stamp?`<p class="cod-stamp">Fundamentals as of ${stamp}</p>`:'');
 }
 

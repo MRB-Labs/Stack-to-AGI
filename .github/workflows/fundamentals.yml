@@ -55,6 +55,8 @@ jobs:
           git commit -m "Refresh fundamentals from FMP
 
           Automated by .github/workflows/fundamentals.yml."
+          # someone may have pushed while this ran; without this the push is refused
+          git pull --rebase
           git push
           echo "pushed=true" >> "$GITHUB_OUTPUT"
 

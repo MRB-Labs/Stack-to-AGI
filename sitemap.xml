@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stacktoagi.com/</loc><lastmod>2026-09-18</lastmod><priority>1.0</priority></url>
-  <url><loc>https://stacktoagi.com/stack.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/technology.html</loc><lastmod>2026-12-19</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/accelerators.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/race.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/method.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/environment.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/investor.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/sources.html</loc><lastmod>2026-09-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://stacktoagi.com/about.html</loc><lastmod>2026-09-18</lastmod><priority>0.4</priority></url>
-  <url><loc>https://stacktoagi.com/disclaimer.html</loc><lastmod>2026-09-18</lastmod><priority>0.4</priority></url>
-  <url><loc>https://stacktoagi.com/privacy.html</loc><lastmod>2026-09-18</lastmod><priority>0.4</priority></url>
+  <url><loc>https://stacktoagi.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://stacktoagi.com/stack.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/technology.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/accelerators.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/race.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/method.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/environment.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/investor.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/sources.html</loc><priority>0.8</priority></url>
+  <url><loc>https://stacktoagi.com/about.html</loc><priority>0.4</priority></url>
+  <url><loc>https://stacktoagi.com/disclaimer.html</loc><priority>0.4</priority></url>
+  <url><loc>https://stacktoagi.com/privacy.html</loc><priority>0.4</priority></url>
 </urlset>
