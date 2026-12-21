@@ -73,6 +73,26 @@ before publication.
 - Fluidstack has no mark yet: its site refused automated requests and
   CompaniesLogo.com has none. It shows its name alone.
 
+## Data-centre photos on the Race to AGI page
+
+`assets/images/datacenters/` holds eight site photos, added on 2026-12-21, each
+cropped to 16:9 and at most 1600 px wide. They come from the builders' own
+newsrooms and pages and are stored here (no hotlinking). Each is shown with a
+caption naming the company. None of these pages states terms, so the photos
+are not under a written licence. If a company objects, delete the file and its
+row in `RACE.photos`.
+
+| File | Shows | Source |
+|---|---|---|
+| google-the-dalles.jpg | The Dalles, Oregon, at dusk | datacenters.google — Oregon location page |
+| meta-hyperion.jpg | Hyperion, Louisiana, under construction | about.fb.com — Richland Parish post, December 2025 |
+| amazon-rainier-aerial.jpg | Project Rainier, Indiana, at sunset (first frame of an animation) | aboutamazon.com — Project Rainier post |
+| amazon-rainier-dusk.jpg | Project Rainier lit at dusk | aboutamazon.com — Project Rainier post |
+| microsoft-fairwater-atlanta.jpg | Fairwater, Atlanta, from the air | news.microsoft.com — AI superfactory feature, November 2025 |
+| microsoft-fairwater-wisconsin.jpg | Cooling fans at Fairwater, Wisconsin, during construction (1072 px, the largest published) | blogs.microsoft.com — Fairwater post, September 2025 |
+| openai-stargate-abilene.jpg | Stargate, Abilene, Texas | openai.com — five new Stargate sites post |
+| xai-colossus.jpg | Colossus, Memphis | spacexsi.com/colossus |
+
 ## Product images on the AI accelerators page
 
 `assets/images/chips/` holds the chip and rack images, downloaded from the

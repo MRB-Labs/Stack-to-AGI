@@ -3083,6 +3083,16 @@ srcnote:'Specifications are the makers\u2019 own, as published; they are not ind
    own gigawatt totals, chip-mix shares and 2027-2035 curves were removed:
    none could be traced to a public source. */
 const RACE={
+photos:{d:'What the race looks like on the ground: finished campuses and ones still being built. Anthropic has no campus photo of its own; Amazon built Project Rainier for it.',p:[
+ ['assets/images/datacenters/google-the-dalles.jpg','Google','Google’s data centre at The Dalles, Oregon, at dusk','Google'],
+ ['assets/images/datacenters/meta-hyperion.jpg','Meta','Meta’s Hyperion campus in Richland Parish, Louisiana, under construction','Meta'],
+ ['assets/images/datacenters/amazon-rainier-aerial.jpg','Amazon (AWS)','Project Rainier in Indiana, the Trainium campus Amazon built for Anthropic','Amazon'],
+ ['assets/images/datacenters/amazon-rainier-dusk.jpg','Amazon (AWS)','Project Rainier at dusk','Amazon'],
+ ['assets/images/datacenters/microsoft-fairwater-atlanta.jpg','Microsoft','Microsoft’s Fairwater AI datacenter in Atlanta, Georgia','Microsoft'],
+ ['assets/images/datacenters/microsoft-fairwater-wisconsin.jpg','Microsoft','Cooling fans at Fairwater in Mount Pleasant, Wisconsin, during construction','Microsoft'],
+ ['assets/images/datacenters/openai-stargate-abilene.jpg','OpenAI','Stargate in Abilene, Texas, OpenAI’s first Stargate site','OpenAI'],
+ ['assets/images/datacenters/xai-colossus.jpg','SpaceX (xAI)','Colossus in Memphis, Tennessee, the xAI supercomputer','SpaceX']
+]},
 est:'Every figure on this page comes from the company itself, a regulator, a filing, or a named tracker, with its date. The players count gigawatts differently: some give total data-centre power, some only AI chips, some what is under contract. And capacity is counted twice where one player hosts another: Anthropic\u2019s compute sits in Amazon\u2019s, Google\u2019s and Microsoft\u2019s data centres; OpenAI\u2019s in Microsoft\u2019s and Oracle\u2019s.',
 now:{h:['Player','What it has said about its compute','2026 capex guidance','Chips it runs on'],r:[
  {as_of:'October 2026',c:['Google','Gives no gigawatt figure. Rents up to a million TPUs to Anthropic (October 2025)','$195\u2013205bn, kept in October 2026','Mostly its own TPUs; NVIDIA GPUs for cloud customers']},

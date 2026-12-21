@@ -9,6 +9,10 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Race to AGI** opens with photographs of the players' sites: Google's The
+  Dalles, Meta's Hyperion under construction, Amazon's Project Rainier (built
+  for Anthropic), Microsoft's Fairwater, OpenAI's Stargate Abilene and xAI's
+  Colossus.
 - **Investor Space** now opens on five tabs across the top: Chokepoint and
   moat, 10 Layers, Projects, Deployment and Markets, and How this breaks. The
   list of layers appears only inside 10 Layers, and How this breaks has a
