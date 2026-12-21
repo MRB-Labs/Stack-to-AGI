@@ -916,6 +916,13 @@ gw:{title:'Sources — one gigawatt data centre',
    ['Epoch AI','The gigawatt data centre cost study behind the $37.9bn capital stack and the $8.51bn annualised TCO','https://epoch.ai/'],
    ['Lawrence Berkeley National Laboratory','United States data centre energy use, cooling and efficiency research','https://www.lbl.gov/'],
    ['Uptime Institute','PUE benchmarks, outage data and commissioning practice','https://uptimeinstitute.com/']]],
+  ['Cooling',[
+   ['NVIDIA Technical Blog — 800 V HVDC','Kyber racks and the 800 V power plan, as published in 2025','https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/'],
+   ['Vertiv investor relations','Fourth-quarter 2025 results and the year-end order backlog','https://investors.vertiv.com/'],
+   ['Ecolab Form 10-Q, 30 June 2026','The CoolIT purchase price and its closing date','https://www.sec.gov/Archives/edgar/data/0000031462/000162828026053886/ecl-20260630.htm'],
+   ['Trane Technologies investor relations','The LiquidStack acquisition, announced and completed in 2026','https://investors.tranetechnologies.com/'],
+   ['Business Wire — Eaton and Boyd Thermal','The $9.5bn agreement of November 2025','https://www.businesswire.com/news/home/20251103856036/en'],
+   ['Data Center Frontier — Microsoft microfluidics','The in-chip cooling tests with Corintis','https://www.datacenterfrontier.com/cooling/article/55326929/microsofts-in-chip-microfluidics-technology-resets-the-limits-of-ai-cooling']]],
   ['Power, generation and interconnection',[
    ['US Energy Information Administration','Generation capacity, fuel prices and capacity additions','https://www.eia.gov/'],
    ['International Energy Agency','Data centre demand projections and grid investment','https://www.iea.org/'],
@@ -2306,6 +2313,27 @@ const LAYER_RISKS={
 };
 
 const GW={
+/* Cooling, from the cooling landscape note (NEW/, kept outside the repository).
+   Only what could be checked against a company or NVIDIA source is kept;
+   each figure carries the year it is from. */
+cooldens:{h:['Rack','Power per rack','What it means for cooling'],r:[
+ ['Air-cooled enterprise rack','Tens of kilowatts at most','Fans and chilled air cannot move heat faster than this'],
+ ['NVIDIA GB200 NVL72, 2024','About 120 kW for 72 GPUs, in 2024','Liquid to the chip is no longer optional; cold plates become standard'],
+ ['NVIDIA Kyber, Rubin Ultra, shown March 2025 for 2027','Up to 600 kW, as shown in March 2025','A rack drawing what a small town does; the 2027 design may differ'],
+ ['NVIDIA 800 V power, announced 2025 for 2027','Racks of 1 MW and more, from 2027','NVIDIA\u2019s 2025 figure: at 54 V, one 1 MW rack would need up to 200 kg of copper bus bar']]},
+coolpath:{h:['Step','How it works','Where it stops'],r:[
+ ['Single-phase direct-to-chip','Water and glycol run through a cold plate on each chip and never boil','As chips pass a few kilowatts, pressure drop and coolant warming set the limit'],
+ ['Two-phase direct-to-chip','A refrigerant boils on the cold plate and carries the heat away as vapour','Boiling has a ceiling: past it a vapour film insulates the chip and its temperature runs away'],
+ ['Immersion','Whole servers sit in a fluid that conducts heat but not electricity','Heavy tanks, fluid supply after 3M left PFAS, and servicing by lifting boards out of liquid'],
+ ['Microfluidics in the silicon','Channels finer than a hair are etched into the chip, so the coolant touches the die itself','Still a laboratory result; in 2025 Microsoft cut peak temperature rise by up to 65% in tests']]},
+coolco:{h:['Company','Move','Why it matters'],r:[
+ ['Vertiv','Record order backlog of about $15bn at the end of 2025','The largest pure supplier of data-centre power and cooling, and NVIDIA\u2019s reference partner'],
+ ['Ecolab','Bought CoolIT, a cold-plate and coolant-unit maker, for $4.75bn; closed July 2026','A water-treatment company paying about 29 times earnings to own liquid cooling'],
+ ['Eaton','Agreed to buy Boyd Thermal for $9.5bn in November 2025','An electrical company buying cooling: power and heat are being sold as one system'],
+ ['Trane Technologies','Took full ownership of LiquidStack in March 2026','The chiller makers are moving inside the rack'],
+ ['Schneider Electric','Bought 75% of Motivair for $850m in 2024','Coolant units and cold plates added to switchgear and power'],
+ ['Flex','Bought JetCool, which sprays coolant jets directly onto the chip, in 2024','Contract manufacturers want the cooling content of the servers they build'],
+ ['Microsoft with Corintis','Microfluidic cooling inside the chip, shown in September 2025','The next step if cold plates run out of room']]},
 risk:{h:['Risk','Likelihood','Impact','Mitigation'],r:[
 ['Power delivery delay','<span class="hl">High</span>','Extreme','Behind-the-meter generation; secure a turbine slot early'],
 ['Transformer or switchgear delay','<span class="hl">High</span>','Extreme','Order at month zero; pre-engineered modular skids'],

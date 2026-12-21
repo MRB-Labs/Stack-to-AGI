@@ -9,6 +9,8 @@ step in `docs/RELEASE.md`.
 
 - **1 GW space data centre** gains a chapter on why cooling works in a vacuum, a 100 kW satellite broken down subsystem by subsystem, the launch price at which orbit matches grid power, a five-year ground-against-orbit cost model, the three phases in which orbital compute could pay, and the dated events of 2025–2026 (the FCC's Starmind licence, NVIDIA's Kyber Galaxy, Starcloud-1, Project Suncatcher).
 
+- **One gigawatt data centre** gains a Cooling chapter: power per rack from air-cooled racks to NVIDIA's 600 kW Kyber, the four steps of liquid cooling from cold plates to channels etched in the chip, and the 2024–2026 deals in which power, chiller and water companies bought the liquid-cooling specialists.
+
 ## Unreleased — since revision 10
 
 ### Technology and physics

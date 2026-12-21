@@ -1165,7 +1165,7 @@ document.getElementById('gw-facts').innerHTML=factgrid(GW.facts);
 document.getElementById('gw-capex').innerHTML=bars(GW.capex);
 document.getElementById('gw-lead').innerHTML=bars(GW.lead);
 document.getElementById('gw-land').innerHTML=bars(GW.land);
-[['gw-fac',GW.fac],['gw-bom1',GW.bom1],['gw-bom2',GW.bom2],['gw-energy',GW.energy],['gw-be',GW.be],
+[['gw-cooldens',GW.cooldens],['gw-coolpath',GW.coolpath],['gw-coolco',GW.coolco],['gw-fac',GW.fac],['gw-bom1',GW.bom1],['gw-bom2',GW.bom2],['gw-energy',GW.energy],['gw-be',GW.be],
  ['gw-util',GW.util],['gw-mkt',GW.mkt],['gw-verdict',GW.verdict],['gw-lab',GW.lab],['gw-cap',GW.cap],['gw-proj',GW.proj]]
  .forEach(([id,d])=>document.getElementById(id).innerHTML=tbl(d));
 document.getElementById('gw-phase').innerHTML=GW.phase.map(p=>
@@ -1255,7 +1255,7 @@ function selProject(i,focus){
 addMobileProjectPicker();
 
 const CHAPTER_LABELS={
-  gw:['Brief','Capital','Schedule','Bill of materials','Power options','Economics','Labour + market','Risk gates','Thesis','Sources'],
+  gw:['Brief','Capital','Schedule','Bill of materials','Cooling','Power options','Economics','Labour + market','Risk gates','Thesis','Sources'],
   space:['Brief','Cooling physics','Capital','Schedule','Bill of materials','One satellite','Power options','Economics','Builders','Risk gates','Thesis','Sources'],
   hu:['Brief','Fleet stack','Bottleneck','Cost curve','Battery + edge','Data flywheel','Capital + energy','Timeline','Deployment','Failure cases','Sources']
 };

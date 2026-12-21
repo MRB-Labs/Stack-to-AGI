@@ -100,6 +100,13 @@ gw:{title:'Sources — one gigawatt data centre',
    ['Epoch AI','The gigawatt data centre cost study behind the $37.9bn capital stack and the $8.51bn annualised TCO','https://epoch.ai/'],
    ['Lawrence Berkeley National Laboratory','United States data centre energy use, cooling and efficiency research','https://www.lbl.gov/'],
    ['Uptime Institute','PUE benchmarks, outage data and commissioning practice','https://uptimeinstitute.com/']]],
+  ['Cooling',[
+   ['NVIDIA Technical Blog — 800 V HVDC','Kyber racks and the 800 V power plan, as published in 2025','https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-generation-of-ai-factories/'],
+   ['Vertiv investor relations','Fourth-quarter 2025 results and the year-end order backlog','https://investors.vertiv.com/'],
+   ['Ecolab Form 10-Q, 30 June 2026','The CoolIT purchase price and its closing date','https://www.sec.gov/Archives/edgar/data/0000031462/000162828026053886/ecl-20260630.htm'],
+   ['Trane Technologies investor relations','The LiquidStack acquisition, announced and completed in 2026','https://investors.tranetechnologies.com/'],
+   ['Business Wire — Eaton and Boyd Thermal','The $9.5bn agreement of November 2025','https://www.businesswire.com/news/home/20251103856036/en'],
+   ['Data Center Frontier — Microsoft microfluidics','The in-chip cooling tests with Corintis','https://www.datacenterfrontier.com/cooling/article/55326929/microsofts-in-chip-microfluidics-technology-resets-the-limits-of-ai-cooling']]],
   ['Power, generation and interconnection',[
    ['US Energy Information Administration','Generation capacity, fuel prices and capacity additions','https://www.eia.gov/'],
    ['International Energy Agency','Data centre demand projections and grid investment','https://www.iea.org/'],
