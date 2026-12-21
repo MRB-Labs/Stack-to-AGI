@@ -1934,14 +1934,17 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 (function(){
   if(!onPage('acc-cards')||typeof ACCEL==='undefined') return;
   const A=ACCEL;
+  // one card shape for chips and racks; a rack card adds a Chips row first
   const card=c=>`<article class="acc-card">`+
     (c.img?`<figure class="acc-img"><img src="${c.img}" alt="${_escAttr(c.cap)}" loading="lazy" decoding="async"><figcaption>${c.cap}. Image: ${c.cr}</figcaption></figure>`:'')+
     `<div class="acc-body"><p class="acc-mk">${coMarks(c.mk)}${c.mk} <span class="acc-tk">${c.tk}</span></p><h4>${c.n}</h4>`+
     `<p class="acc-st"><span class="chip">${c.ty}</span>${c.st}</p>`+
-    `<dl class="acc-spec"><dt>Memory</dt><dd>${c.mem}</dd><dt>Bandwidth</dt><dd>${c.bw}</dd><dt>Headline</dt><dd>${c.fl}</dd></dl>`+
+    `<dl class="acc-spec">${(c.ch?[[A.rackspec[0],c.ch]]:[]).concat([[A.rackspec[1],c.mem],[A.rackspec[2],c.bw],[A.rackspec[3],c.fl]]).map(([t,v])=>`<dt>${t}</dt><dd>${v}</dd>`).join('')}</dl>`+
     `<p class="acc-use">${c.use}</p></div></article>`;
-  put('acc-cards',A.groups.map(([t,d],g)=>`<div class="acc-group"><h3 class="mini-h">${t}</h3><p class="acc-gd">${d}</p>`+
-    `<div class="acc-grid">${A.chips.filter(c=>c.g===g).map(card).join('')}</div></div>`).join(''));
+  const groups=(G,items)=>G.map(([t,d],g)=>`<div class="acc-group"><h3 class="mini-h">${t}</h3><p class="acc-gd">${d}</p>`+
+    `<div class="acc-grid">${items.filter(c=>c.g===g).map(card).join('')}</div></div>`).join('');
+  put('acc-cards',groups(A.groups,A.chips));
+  put('acc-racks',groups(A.rackgroups,A.racks));
   const chart=cfg=>bars(cfg).replace(/^<h4>([\s\S]*?)<\/h4>/,'<h3 class="cb-t">$1</h3>');
   put('acc-cap',chart(A.cap)); put('acc-bw',chart(A.bw));
   put('acc-build',tblL(A.build,[0,2,4])); put('acc-buildnote',A.buildnote); put('acc-hbm',chart(A.hbm));

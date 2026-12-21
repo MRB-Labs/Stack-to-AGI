@@ -92,3 +92,55 @@ and `cr` fields in `ACCEL`, and the card shows its text alone.
 Not used: Meta's MTIA image has marketing text printed over the chip; Intel
 publishes Gaudi 3 only as a 27 MB zip; Groq shows no product image. Those cards
 show the chip's name alone.
+
+### The 3:2 image set
+
+A second set was added on 2026-12-21 for a consistent look, and the page now
+uses it. Each image is on a 3:2 canvas, at most
+1800 px wide and never enlarged beyond its source. Cut-outs were placed on white
+with a 10% margin; photos were centre-cropped. The same terms apply as above:
+the makers publish these for press use, and none gives a written licence.
+
+| File | Shows | Background | Source page |
+|---|---|---|---|
+| b200-chip.jpg | Blackwell GPU (render) | White: **black replaced with white by us** | nvidianews.nvidia.com — Blackwell platform release, March 2024 |
+| b300-rack.jpg | Blackwell Ultra rack | Black | nvidianews.nvidia.com — Blackwell Ultra release, March 2025 |
+| rubin-nvl4-board.jpg | Vera Rubin NVL4 board | Black | nvidia.com — Rubin platform page |
+| mi355x-module.jpg | Instinct MI350-series module | White | amd.com — MI355X product page |
+| mi355x-module-dark.jpg | MI350-series module and heatsink | Dark | amd.com — MI355X product page |
+| mi455x-die.jpg | MI400-series package, half lidded | White (cut-out) | amd.com — MI400 product page |
+| mi455x-lidded.jpg | MI450X package, lidded | White (cut-out) | amd.com — MI400 product page |
+| gaudi3-module.jpg | Gaudi 3 module | White (cut-out) | intel.com — Gaudi product page |
+| gaudi3-exploded.jpg | Gaudi 3 software-stack diagram | White (cut-out) | intel.com — Gaudi product page |
+| ironwood-chip.jpg | Ironwood chip | Dark photo | cloud.google.com/blog — Ironwood TPUs and Axion VMs post |
+| trainium3-chip-dark.jpg | Trainium3 package | Black photo | aboutamazon.com — Trainium3 UltraServer story |
+| trainium3-board.jpg | Trainium3 on its board | Photo | aboutamazon.com — Trainium3 UltraServer story |
+| maia200-chip.jpg | Maia 200 chip | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
+| maia200-blade.jpg | Maia 200 server blade | White (cut-out) | blogs.microsoft.com — Maia 200 post, January 2026 |
+| mtia-chip.jpg | MTIA chip | Light grey studio, white sides | ai.meta.com — "Four MTIA Chips in Two Years" |
+| wse3-wafer.jpg | WSE-3 wafer | White (cut-out) | cerebras.ai/company/press-kit — Wafer-Scale Engine zip |
+| wse3-wafer-hand.jpg | WSE-3 wafer held in gloves | Photo | cerebras.ai/company/press-kit — Wafer-Scale Engine zip |
+| groq3-lpx-rack.jpg | NVIDIA Groq 3 LPX rack | Black | nvidianews.nvidia.com — Vera Rubin release, March 2026 |
+
+Added the same day for the page itself:
+
+| File | Shows | Background | Source page |
+|---|---|---|---|
+| b300-chip.jpg | Blackwell Ultra GPU (render) | White: **black replaced with white by us** | developer.nvidia.com — Inside NVIDIA Blackwell Ultra |
+| rubin-chip.jpg | Rubin GPU (render) | White, cropped from NVIDIA's comparison graphic | developer.nvidia.com — Inside NVIDIA Groq 3 LPX |
+| groq3-lpu-chip.jpg | Groq 3 LPU (render) | White, cropped from the same graphic | developer.nvidia.com — Inside NVIDIA Groq 3 LPX |
+| gb200-nvl72-rack.jpg | GB200 NVL72 racks | Black | nvidianews.nvidia.com — Blackwell platform release, March 2024 |
+| vera-rubin-nvl72-rack.jpg | Vera Rubin NVL72 racks | Black | nvidianews.nvidia.com — Rubin platform release, January 2026 |
+| helios-rack.jpg | AMD Helios rack | White (cut-out) | amd.com — MI400 product page |
+| ironwood-superpod.jpg | Part of an Ironwood superpod | Photo | cloud.google.com/blog — Ironwood TPUs and Axion VMs post |
+| trainium-racks.jpg | A Trainium chip and two racks | Black | aws.amazon.com — Trainium page |
+| maia200-rack.jpg | Maia 200 racks and cooling unit | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
+| cerebras-cs3.jpg | Cerebras system | White (cut-out) | cerebras.ai — press kit page |
+
+**What the page uses.** Section 1 (the chips) uses the `-chip`, `-module`,
+`-die` and `-wafer` files; section 5 (the racks) uses the rack files above plus
+`b300-rack.jpg` and `groq3-lpx-rack.jpg`. The nine older 760 px files are no
+longer referenced and can be deleted.
+
+No Trainium3 UltraServer photo was published; the rack card shows the Trainium
+hardware AWS shows on its Trainium page.

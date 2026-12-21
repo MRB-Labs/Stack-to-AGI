@@ -20,6 +20,12 @@ step in `docs/RELEASE.md`.
   Marvell and others), who supplies its memory (SK hynix, Samsung, Micron),
   Arm's role and its own AGI CPU, and where OpenAI and Anthropic stand on
   chips of their own.
+- **AI accelerators** shows a clear picture of each chip, mostly on white,
+  and gains a section on the racks: GB200, GB300 and Vera Rubin NVL72, AMD
+  Helios, the Ironwood superpod, the Trn3 UltraServer, Maia 200, Cerebras CS-3
+  and Groq 3 LPX, each with its chip count, memory and headline figure.
+- The tabs are now title case: The Infrastructure, Technology & Physics,
+  AI Accelerators, Environmental Impact, Investor Space.
 
 ## Revision 11 — 21 December 2026
 
