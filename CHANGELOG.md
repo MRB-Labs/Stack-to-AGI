@@ -15,6 +15,20 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 10
 
+### AI accelerators
+
+- A new tab, "AI accelerators", compares the chips of layer 4 for investors:
+  NVIDIA and AMD GPUs, Intel Gaudi 3, Google's TPU, Amazon's Trainium,
+  Microsoft's Maia and Meta's MTIA, Cerebras and Groq, then the CPUs beside
+  them. Memory and bandwidth are charted; compute is shown as each maker
+  states it, with the format, since the formats are not comparable.
+- "Deployment and markets" is now a tab of Investor space, before "How this
+  breaks". The old address redirects there.
+- The overview's About, Disclaimer and Privacy links now sit at the bottom of
+  the page, not behind the header.
+- The footer's date is now the day of the published commit, set at every
+  deploy.
+
 ### Technology and physics
 
 - A new tab, "Technology & physics", between the infrastructure and

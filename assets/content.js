@@ -1668,6 +1668,8 @@ const TABINTRO={
 const LAYER_ICONS={
  /* not a layer: the investor page's chokepoint and moat tab, a tower over its moat */
  moat:'<path d="M15 31 V14 H13.5 V8.5 H17.5 V11.5 H20 V8.5 H24 V11.5 H26.5 V8.5 H30.5 V14 H29 V31"/><path d="M19.5 31 V26 A2.5 2.5 0 0 1 24.5 26 V31"/><path d="M9 31 H35"/><path d="M7 36 Q10.75 33.5 14.5 36 T22 36 T29.5 36 T37 36"/>',
+ /* not a layer: the investor page's deployment and markets tab, a rising line */
+ market:'<path d="M9 34 H35"/><path d="M9 34 V10"/><path d="M13 28 L19 21 L24 25 L33 14"/><path d="M27 14 H33 V20"/>',
  0:'<circle cx="22" cy="22" r="15"/><ellipse cx="22" cy="22" rx="6.6" ry="15"/><path d="M7.4 16.5 H36.6"/><path d="M7.4 27.5 H36.6"/>',
  1:'<path d="M22 7 L12 38"/><path d="M22 7 L32 38"/><path d="M9 15 H35"/><path d="M6 23 H38"/><path d="M9 15 V18.5"/><path d="M35 15 V18.5"/><path d="M6 23 V26.5"/><path d="M38 23 V26.5"/><path d="M18.6 11 L25.4 19"/><path d="M25.4 11 L18.6 19"/><path d="M15.4 26 L28.6 36"/><path d="M28.6 26 L15.4 36"/>',
  '1p':'<rect x="8" y="8" width="28" height="28" rx="7"/><path d="M24.5 13.5 L17.5 23 H22.5 L19.5 30.5 L26.5 21 H21.5 Z"/>',
@@ -2938,6 +2940,85 @@ const CONC={
    physics of every layer, by sublayer, with the sources each draws on. From
    Mark's blueprint (stack_to_agi_technology_physics_blueprint.md, kept outside
    the deploy in NEW/). Equations are HTML; the page renders them as written. */
+/* AI accelerators page (accelerators.html), added 2026-12-21 from the custom
+   silicon report in NEW/ (kept outside the repository) and checked against the
+   makers' own pages. The report's gigawatt and share estimates are not used:
+   they could not be checked. Where sources differ, the lower figure is charted
+   and the text says so. img: a vendored product photograph, when there is one. */
+const ACCEL={
+groups:[
+ ['Merchant GPUs','Sold to every cloud, lab and enterprise. The default choice, and the one everything else is measured against.'],
+ ['Hyperscaler silicon','Designed by the clouds for their own work, usually with a partner such as Broadcom, and made by TSMC.'],
+ ['Specialists','Different architectures that bet on on-chip memory instead of HBM.']],
+chips:[
+ {g:0,mk:'NVIDIA',tk:'NVDA',n:'B200',img:'assets/images/chips/b200.jpg',cap:'The GB200 NVL72 rack, which carries B200 GPUs',cr:'NVIDIA',ty:'GPU',st:'Shipping since late 2024',mem:'192 GB HBM3e',bw:'8 TB/s',fl:'About 10 PF dense FP4',use:'The first Blackwell part: HGX servers and GB200 NVL72 racks.'},
+ {g:0,mk:'NVIDIA',tk:'NVDA',n:'B300 (Blackwell Ultra)',img:'assets/images/chips/b300.jpg',cap:'A GB300 NVL72 rack',cr:'NVIDIA',ty:'GPU',st:'Shipping since late 2025',mem:'288 GB HBM3e',bw:'8 TB/s',fl:'15 PF dense NVFP4',use:'Twelve-high memory stacks for longer contexts; GB300 NVL72 racks.'},
+ {g:0,mk:'NVIDIA',tk:'NVDA',n:'Rubin',img:'assets/images/chips/rubin.jpg',cap:'Vera Rubin NVL72 racks',cr:'NVIDIA',ty:'GPU',st:'In production 2026, in Vera Rubin NVL72 racks',mem:'288 GB HBM4',bw:'19.2–22 TB/s',fl:'50 PF NVFP4 for inference',use:'The first HBM4 part. NVIDIA first quoted 22 TB/s; reports put the shipping figure lower.'},
+ {g:0,mk:'AMD',tk:'AMD',n:'Instinct MI355X',img:'assets/images/chips/mi355x.jpg',cap:'An Instinct MI350-series module',cr:'AMD',ty:'GPU',st:'Shipping since mid-2025',mem:'288 GB HBM3E',bw:'8 TB/s',fl:'About 5 PF FP8',use:'Matches Blackwell Ultra on memory; the volume AMD part of 2025 and 2026.'},
+ {g:0,mk:'AMD',tk:'AMD',n:'Instinct MI455X',img:'assets/images/chips/mi455x.jpg',cap:'An MI400-series compute tray',cr:'AMD',ty:'GPU',st:'Announced, for Helios racks in 2026',mem:'432 GB HBM4',bw:'19.6–23.3 TB/s',fl:'About 40 PF FP4',use:'The most memory of any announced GPU. AMD figures for its bandwidth have differed.'},
+ {g:0,mk:'Intel',tk:'INTC',n:'Gaudi 3',ty:'Accelerator',st:'Shipping since 2024',mem:'128 GB HBM2e',bw:'—',fl:'—',use:'Made by TSMC at 5 nm, 900 W. Sold on price against the H100 generation.'},
+ {g:1,mk:'Google',tk:'GOOGL',n:'TPU7x (Ironwood)',img:'assets/images/chips/ironwood.jpg',cap:'Ironwood chips on a board',cr:'Google',ty:'TPU',st:'In service on Google Cloud',mem:'192 GB HBM',bw:'7.37 TB/s',fl:'4.6 PF FP8',use:'Pods of up to 9,216 chips in a 3D torus, linked by optical switches.'},
+ {g:1,mk:'Amazon (AWS)',tk:'AMZN',n:'Trainium3',img:'assets/images/chips/trainium3.jpg',cap:'A rendering of the Trainium3 package',cr:'Amazon',ty:'ASIC',st:'Generally available since December 2025',mem:'144 GB HBM3e',bw:'4.9 TB/s',fl:'2.52 PF FP8',use:'AWS\u2019s first 3 nm chip; up to 144 chips per Trn3 UltraServer.'},
+ {g:1,mk:'Microsoft',tk:'MSFT',n:'Maia 200',img:'assets/images/chips/maia200.jpg',cap:'The Maia 200 chip',cr:'Microsoft',ty:'ASIC',st:'In Azure since January 2026',mem:'216 GB HBM3e, plus 272 MB of SRAM',bw:'7 TB/s',fl:'Over 10 PF FP4, over 5 PF FP8',use:'Built for inference, at 750 W, on TSMC 3 nm.'},
+ {g:1,mk:'Meta',tk:'META',n:'MTIA 300 to 500',ty:'ASIC',st:'Four generations announced March 2026, due by the end of 2027',mem:'Not disclosed per chip',bw:'Rises 4.5 times from the 300 to the 500',fl:'Not disclosed',use:'Co-developed with Broadcom; ranking and recommendation first, generative inference next.'},
+ {g:2,mk:'Cerebras',tk:'Private',n:'WSE-3',img:'assets/images/chips/wse3.jpg',cap:'A Cerebras system built around the wafer-scale chip',cr:'Cerebras',ty:'Wafer-scale',st:'Shipping since 2024',mem:'44 GB of on-chip SRAM',bw:'21 PB/s on chip',fl:'125 PF, with sparsity',use:'One chip the size of a whole wafer: four trillion transistors and 900,000 cores.'},
+ {g:2,mk:'Groq',tk:'Private',n:'LPU',ty:'Inference ASIC',st:'Technology licensed to NVIDIA, December 2025',mem:'On-chip SRAM, no HBM',bw:'—',fl:'—',use:'NVIDIA licensed the design and hired its leaders in a deal reported at $20bn in December 2025; GroqCloud continues.'}],
+cap:{t:'Memory per chip',u:'gigabytes',c:'var(--l4)',b:[['AMD MI455X',432],['NVIDIA B300',288],['NVIDIA Rubin',288],['AMD MI355X',288],['Microsoft Maia 200',216],['NVIDIA B200',192],['Google Ironwood',192],['AWS Trainium3',144],['Intel Gaudi 3',128]],
+ note:'How large a model, and how long a context, fits on one chip.'},
+bw:{t:'Memory bandwidth per chip',u:'terabytes per second',c:'var(--l4)',b:[['AMD MI455X',19.6],['NVIDIA Rubin',19.2],['NVIDIA B300',8],['NVIDIA B200',8],['AMD MI355X',8],['Google Ironwood',7.37],['Microsoft Maia 200',7],['AWS Trainium3',4.9]],
+ note:'How quickly it reads the model for each token. Where figures differ, the lower is shown. HBM4 more than doubles it.'},
+flops:{h:['Chip','Headline compute','Format','Note'],r:[
+ ['NVIDIA Rubin','50 PF','NVFP4, inference','NVIDIA\u2019s own four-bit format; 35 PF for training'],
+ ['AMD MI455X','About 40 PF','FP4','Announced figure'],
+ ['NVIDIA B300','15 PF','NVFP4, dense','Without sparsity'],
+ ['Microsoft Maia 200','Over 10 PF','FP4','Over 5 PF at FP8'],
+ ['NVIDIA B200','About 10 PF','FP4, dense','Without sparsity'],
+ ['AMD MI355X','About 5 PF','FP8',''],
+ ['Google Ironwood','4.6 PF','FP8','42.5 exaflops across a full pod'],
+ ['AWS Trainium3','2.52 PF','FP8 (MXFP8)','362 PF across a 144-chip UltraServer'],
+ ['Cerebras WSE-3','125 PF','With sparsity','One wafer, not one die: compare per system, not per chip']]},
+mix:{h:['Buyer','What it runs on','Its own silicon'],r:[
+ ['Google','Mostly its own TPUs, with NVIDIA GPUs for cloud customers','TPU, with Broadcom; also rents TPU capacity to outside labs, Anthropic among them'],
+ ['Amazon','NVIDIA GPUs and its own Trainium','Trainium; Trainium2 runs Project Rainier for Anthropic'],
+ ['Microsoft','Mostly NVIDIA, with AMD Instinct','Maia for inference, Cobalt CPUs'],
+ ['Meta','Mostly NVIDIA, with AMD','MTIA, with Broadcom, for ranking, recommendation and inference'],
+ ['OpenAI','NVIDIA through Microsoft, Oracle and CoreWeave; AMD Instinct under an October 2025 deal','Custom accelerators with Broadcom, announced October 2025'],
+ ['Anthropic','Three families at once: Google TPUs, AWS Trainium and NVIDIA GPUs','None of its own; it rents all three'],
+ ['xAI and SpaceX','NVIDIA only, in the Colossus clusters','Kyber Galaxy, a space-qualified NVIDIA design, for Starmind']]},
+cpu:{h:['CPU','Maker','Cores','Where it sits'],r:[
+ ['Grace','NVIDIA','72 Arm Neoverse V2','Beside two Blackwell GPUs in each GB200 and GB300 superchip'],
+ ['Vera','NVIDIA','88 custom Arm cores, 176 threads','Beside Rubin in Vera Rubin racks, and sold on its own'],
+ ['Graviton5','Amazon (AWS)','192 Arm Neoverse V3, 3 nm','General computing in AWS, announced December 2025'],
+ ['Cobalt 200','Microsoft','132 Arm Neoverse V3, 3 nm','General computing in Azure'],
+ ['Axion','Google','Arm Neoverse; count not disclosed for the current generation','General computing in Google Cloud'],
+ ['EPYC and Xeon','AMD and Intel','x86','The host in most servers that do not use NVIDIA\u2019s own CPU']]},
+deep:[
+ ['NVIDIA still sets the pace, and now sells the whole rack',
+  'The GPU is one part of what NVIDIA sells: NVLink switches, networking, the rack design and CUDA come with it. <b>Competitors must match a system, not a chip.</b> Licensing Groq\u2019s design shows it buying the inference ideas it did not have, rather than leaving them to rivals.'],
+ ['Custom silicon is a margin decision',
+  'Google, Amazon, Microsoft and Meta do not design chips because GPUs are too slow. They design them because buying everything from one supplier at its margins is expensive. <b>The beneficiaries are the design partners, Broadcom above all, behind Google\u2019s TPUs, Meta\u2019s MTIA and OpenAI\u2019s chips.</b>'],
+ ['Everyone meets at the same two chokepoints',
+  'Every chip on this page that carries HBM, merchant or custom, is made by TSMC and buys its memory from SK hynix, Samsung or Micron. <b>Who designs the chip is contested; who makes it and its memory is not.</b> That is why layer 3 and the memory makers hold the strongest positions in this layer.'],
+ ['Memory is the new spec sheet',
+  'Memory per chip now runs from 144 GB to 432 GB, and HBM4 more than doubles how fast it can be read. <b>For inference, the bandwidth column predicts real performance better than the compute column.</b>'],
+ ['Quantum computers are a co-processor, not a threat',
+  'Quantum processors suit simulation and search over small inputs; they cannot stream terabytes of data or run matrix arithmetic at this scale, and they need cooling near absolute zero. <b>They may generate training data for chemistry and materials models; they will not replace these chips.</b>']],
+src:[
+ ['NVIDIA Technical Blog — Inside the Vera Rubin platform','Rubin and Vera specifications','https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/'],
+ ['NVIDIA — GB300 NVL72','Blackwell Ultra memory and compute','https://www.nvidia.com/en-us/data-center/gb300-nvl72/'],
+ ['Tom\u2019s Hardware — Blackwell Ultra B300','B200 and B300 dense FP4 compared','https://www.tomshardware.com/pc-components/gpus/nvidia-announces-blackwell-ultra-b300-1-5x-faster-than-b200-with-288gb-hbm3e-and-15-pflops-dense-fp4'],
+ ['TechPowerUp — AMD Instinct MI455X','MI455X memory, bandwidth and compute','https://www.techpowerup.com/gpu-specs/instinct-mi455x.c4423'],
+ ['Google Cloud — TPU7x (Ironwood)','Ironwood per-chip and pod specifications','https://docs.cloud.google.com/tpu/docs/tpu7x'],
+ ['AWS — Amazon EC2 Trn3','Trainium3 and the Trn3 UltraServer','https://aws.amazon.com/ec2/instance-types/trn3/'],
+ ['Microsoft — Maia 200','Maia 200 process, memory and compute','https://blogs.microsoft.com/blog/2026/01/26/maia-200-the-ai-accelerator-built-for-inference/'],
+ ['StorageReview — Meta\u2019s MTIA roadmap','The four MTIA generations and Meta\u2019s stated gains','https://www.storagereview.com/news/metas-mtia-roadmap-four-chip-generations-in-two-years-put-genai-inference-first'],
+ ['Cerebras — the chip','WSE-3 specifications','https://cerebras.ai/chip/'],
+ ['Intel — Gaudi 3','Gaudi 3 memory, process and power','https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-gaudi-3-ai-accelerator.html'],
+ ['TechCrunch — NVIDIA and Groq','The December 2025 licensing deal','https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/'],
+ ['The Register — Graviton5','AWS\u2019s 192-core CPU','https://www.theregister.com/2025/12/04/amazon_graviton_5/']],
+srcnote:'Specifications are the makers\u2019 own, as published; they are not independent measurements. The custom silicon report of December 2026 supplied the structure of this page; its gigawatt and market-share estimates are not shown because they could not be checked.'
+};
+
 const TECH={
 jump:'Go to a layer',
 law:'Governing physics',

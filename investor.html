@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=221a0aa9">
+<link rel="stylesheet" href="style.css?v=8b5aaf8e">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
       <a href="index.html">Overview</a>
       <a href="stack.html">The infrastructure</a>
       <a href="technology.html">Technology &amp; physics</a>
-      <a href="markets.html">Deployment &amp; markets</a>
+      <a href="accelerators.html">AI accelerators</a>
       <a href="environment.html">Environmental impact</a>
       <a href="investor.html" aria-current="page">Investor space</a>
       <a href="projects.html">Projects</a>
@@ -64,6 +64,75 @@
       <div class="rail" role="tablist" aria-label="Investor views by layer" id="rail" data-modes="thesis companies risks"></div>
       <div id="panels"></div>
     </div>
+    <!-- Deployment and markets: moved here from its own page on 2026-12-21.
+         The rail's Deployment and markets tab takes this block into its panel. -->
+    <div id="markets-src" hidden>
+    <div class="verdict">
+      <h3>What this section answers</h3>
+      <p>Who buys the system. Which business problem it solves. Who integrates and operates it. Who carries implementation and liability risk. How value is measured and monetised. And, separately from all of that, <b>who captures the economic surplus</b> — because a technically essential supplier can capture very little, and an integrator who invented none of the technology can capture a great deal.</p>
+    </div>
+
+    <h3 class="blockhead">1 · The adoption pipeline</h3>
+    <p class="blocksub">Eleven stages between a customer problem and a renewal. Technical readiness gets a deployment to about stage three; everything after that is integration, approval and change management.</p>
+    <ol class="dep-flow" id="dep-pipeline"></ol>
+
+    <h3 class="blockhead">2 · Buyer and stakeholder map</h3>
+    <p class="blocksub">The buyer is not always the beneficiary, and the beneficiary is not always the person affected. Seven roles with genuinely different incentives, any of which can stop a deployment.</p>
+    <div id="dep-stake"></div>
+
+    <h3 class="blockhead">3 · End markets</h3>
+    <p class="blocksub">Fifteen markets with different regulatory gates, integration costs and willingness to pay. They are listed in rough order of how quickly capability has converted into deployment, not by size.</p>
+    <div class="dep-mkgrid" id="dep-markets"></div>
+
+    <h3 class="blockhead">4 · Systems integrators and the channel</h3>
+    <p class="blocksub">The participants that turn a product into a working deployment. Most of them are not technology companies, and in physical markets they capture more of the value than the vendors do.</p>
+    <div class="block">
+      <h4>Who is actually in the value chain</h4>
+      <p>Consultants and engineering firms; systems integrators; managed-service providers; distributors and channel partners; industry-specific software providers; robot integrators and automation specialists; training and change-management providers; certification, testing and audit organisations; insurers and financiers; and maintenance, repair and lifecycle-service providers.</p>
+      <p class="cap">None of these appear in the ten technical layers, and no deployment at scale happens without several of them. Their margin comes out of the same customer budget as the vendor's.</p>
+    </div>
+
+    <h3 class="blockhead">5 · Business models</h3>
+    <p class="blocksub">Eleven ways the same capability gets sold. The model chosen decides what the vendor is exposed to far more than the technology does.</p>
+    <div id="dep-models"></div>
+
+    <h3 class="blockhead">6 · Unit economics and return</h3>
+    <p class="blocksub">What has to be measured before a deployment can be called economic. Deployment and integration costs are the lines most often under-counted.</p>
+    <div id="dep-unit"></div>
+    <h4 class="mini-h">Additionally, for embodied systems</h4>
+    <ul class="dep-list" id="dep-embodied"></ul>
+
+    <h3 class="blockhead">7 · Regulation, safety and liability</h3>
+    <p class="blocksub">The gate that decides which markets open, and in what order.</p>
+    <div class="block">
+      <h4>Three separate questions, routinely merged</h4>
+      <p><b>Is it permitted?</b> Sector regulation — medical device approval, financial supervision, automotive type approval, aviation certification. <b>Is it safe enough to deploy here?</b> A safety case for this specific installation, which is site work rather than product work. <b>Who pays when it is wrong?</b> Liability allocation between vendor, integrator, operator and insurer, which is unsettled in most markets and will determine which business models are viable in several of them.</p>
+      <p class="cap">A capability can clear the first and fail the third. Insurance pricing can remove a technology from a market without any regulator banning it.</p>
+    </div>
+
+    <h3 class="blockhead">8 · Operation, maintenance and lifecycle</h3>
+    <p class="blocksub">What happens after the deployment, which is where most of the lifetime cost and most of the durable revenue both sit.</p>
+    <div class="block">
+      <h4>The part that is not a launch</h4>
+      <p>Monitoring and support; incident response; exception handling by people; spares, repair and refurbishment; recalibration and requalification after any change; software and model updates, staged and reversible; retraining of staff as procedures change; and eventually replacement, resale or disposal. For physical systems the maintenance line is higher in year three than in year one, and it is the line that decides whether a leasing or as-a-service structure works at all.</p>
+    </div>
+
+    <h3 class="blockhead">9 · Value capture by layer</h3>
+    <p class="blocksub">Where the surplus lands. Technical necessity and pricing power are different properties, and this is the distinction the whole report is built to make.</p>
+    <ol class="dep-caps" id="dep-capture"></ol>
+
+    <h3 class="blockhead">10 · Investment implications</h3>
+    <p class="blocksub">What follows from the sections above, stated as claims that can be argued with.</p>
+    <div id="dep-implications"></div>
+
+    <div class="verdict">
+      <h3>Claims this section refuses to make</h3>
+      <ul class="dep-avoid" id="dep-avoid"></ul>
+      <p>Each is common, each is convenient, and each fails on contact with an actual deployment. Market sizing built by multiplying jobs or wages by an assumed automation percentage is the most persistent of them, and it is not a method.</p>
+    </div>
+
+    <p class="tnote">Every market-size and productivity claim in this section is deliberately qualitative. A defensible one would need the use case, customer, geography, adoption rate, price, implementation cost, time horizon and source stated together — and where this report cannot state all of those, it does not give a number.</p>
+    </div>
   </div>
 </section>
 
@@ -89,9 +158,9 @@
 </noscript>
 <!-- END no-script-summary -->
 </main>
-<footer><div class="wrap"><a href="about.html">About</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a><br>Stack to AGI — revision 10, last updated 10 September 2026. Figures are current as of that date and change rapidly; where a claim is time-sensitive its own date and source are given beside it. All diagrams and charts are drawn from the underlying data as inline vector graphics. The only imported images are company logos, vendored to identify the businesses named — each remains the trademark of its owner and appears for identification, not endorsement — and element photographs, credited on the Method page. Nothing here is investment advice.</div></footer>
+<footer><div class="wrap"><a href="about.html">About</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a><br>Stack to AGI — revision 10, last updated 10 September 2026. Figures change rapidly; where a claim is time-sensitive its own date and source are given beside it. All diagrams and charts are drawn from the underlying data as inline vector graphics. The only imported images are company logos, vendored to identify the businesses named — each remains the trademark of its owner and appears for identification, not endorsement — element photographs, credited on the Method page, and makers’ own product images on the AI accelerators page, each credited beside it. Nothing here is investment advice.</div></footer>
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-investor.js?v=f38e1fde"></script>
-<script src="script.js?v=107472d8"></script>
+<script src="assets/content-investor.js?v=0a8184f1"></script>
+<script src="script.js?v=c5abbfa7"></script>
 </body>
 </html>

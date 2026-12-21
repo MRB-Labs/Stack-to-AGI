@@ -133,6 +133,13 @@ jobs:
                 --exclude='/README.md' --exclude='assets/atlas/README.md' \
                 ./ _site/
           touch _site/.nojekyll
+          # The footer's date is the day the published commit was made. It is
+          # stamped here, after every guard, so the committed pages never
+          # change under the asset-hash guard (content/UPDATED is only the
+          # local preview's date).
+          d=$(TZ=UTC git log -1 --date=format-local:'%-d %B %Y' --format=%cd)
+          sed -i -E "s/last updated [0-9]{1,2} [A-Z][a-z]+ [0-9]{4}\./last updated $d./" _site/*.html
+          grep -c "last updated $d\." _site/index.html
 
       # Moved to the Node 24 releases on 2026-12-16: on v3/v4 the upload
       # reported success and deploy-pages then found no artifact. v4+ skip

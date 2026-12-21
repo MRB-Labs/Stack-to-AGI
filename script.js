@@ -945,7 +945,7 @@ function addMobileLayerSelect(rail){
     value:String(i),
     label:(tab.textContent||'').trim().replace(/\s+/g,' '),
     color:i>0&&LAYERS[i-1]?C[LAYERS[i-1].n]:'var(--accent)',
-    icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):(i===0&&IS_INVESTOR?pickerLayerIcon('moat',0):pickerLayerIcon(0)),
+    icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):(i===0&&IS_INVESTOR?pickerLayerIcon('moat',0):tab.dataset.hash==='markets'?pickerLayerIcon('market',4):pickerLayerIcon(0)),
   }));
   const picker=mobilePicker('Choose layer','Choose layer','mobile-layer-select',options);
   picker.querySelectorAll('.mp-option').forEach(button=>button.onclick=()=>{
@@ -1045,27 +1045,37 @@ LAYERS.forEach((L,i0)=>{
 /* The investor page closes the rail with the case against the thesis, read
    once the layer cases are in hand. */
 if(IS_INVESTOR){
-  const i=LAYERS.length+1, col='var(--flag)';
-  const b=document.createElement('button');
-  b.className='tab world-tab'; b.setAttribute('role','tab'); b.id='tb'+i;
-  b.setAttribute('aria-controls','pn'+i); b.setAttribute('aria-selected','false');
-  b.innerHTML=`${layerIcon(0,'rail-icon')}<span class="t">How this breaks</span>`;
-  b.onclick=()=>sel(i);
-  b.onkeydown=e=>{
-    if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel(i-1,1)}
-    if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel(0,1)}};
-  rail.appendChild(b);
-  const p=document.createElement('div');
-  p.className='panel world-panel'; p.id='pn'+i; p.setAttribute('role','tabpanel');
-  p.setAttribute('aria-labelledby','tb'+i); p.hidden=true;
-  p.innerHTML=`<div class="card" style="border-top-color:${col}">
+  /* after the ten layer cases: the commercial system around them, then the
+     case against the whole thesis. Each has an address of its own. */
+  const src=document.getElementById('markets-src');
+  [{hash:'markets',icon:'market',tone:4,label:'Deployment and markets',index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
+    body:()=>{const d=document.createElement('div'); if(src){src.hidden=false; src.className='dep-body'; d.appendChild(src);} return d}},
+   {hash:'breaks',icon:0,label:'How this breaks',index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
+    body:()=>{const d=document.createElement('div'); d.innerHTML=breaksPane(); return d}}]
+  .forEach((x,k)=>{
+    const i=LAYERS.length+1+k;
+    const b=document.createElement('button');
+    b.className='tab world-tab'; b.setAttribute('role','tab'); b.id='tb'+i; b.dataset.hash=x.hash;
+    b.setAttribute('aria-controls','pn'+i); b.setAttribute('aria-selected','false');
+    b.innerHTML=`${layerIcon(x.icon,'rail-icon',x.tone)}<span class="t">${x.label}</span>`;
+    b.onclick=()=>sel(i);
+    b.onkeydown=e=>{
+      if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel(i-1,1)}
+      if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel(k?0:i+1,1)}};
+    rail.appendChild(b);
+    const p=document.createElement('div');
+    p.className='panel world-panel'; p.id='pn'+i; p.setAttribute('role','tabpanel');
+    p.setAttribute('aria-labelledby','tb'+i); p.hidden=true;
+    p.innerHTML=`<div class="card" style="border-top-color:${x.col}">
     <div class="layer-head">
-      <div class="layer-head-main">${layerIcon(0,'head-icon')}<div><div class="layer-index">After the layer cases</div>
-      <div class="layer-headline"><h3>How this breaks</h3><span class="chip warn">Attack the thesis</span></div></div></div>
+      <div class="layer-head-main">${layerIcon(x.icon,'head-icon',x.tone)}<div><div class="layer-index">${x.index}</div>
+      <div class="layer-headline"><h3>${x.label}</h3><span class="chip${x.warn?' warn':''}">${x.chip}</span></div></div></div>
     </div>
-    <div class="layer-body world-body" tabindex="0"><div class="layer-pane on">${breaksPane()}</div></div>
+    <div class="layer-body world-body" tabindex="0"><div class="layer-pane on"></div></div>
   </div>`;
-  panels.appendChild(p);
+    p.querySelector('.layer-pane').appendChild(x.body());
+    panels.appendChild(p);
+  });
 }
 addMobileLayerSelect(rail);
 
@@ -1349,10 +1359,10 @@ window.addEventListener('resize',fill); fill();
 (function(){
   const tabs=[...document.querySelectorAll('#rail .tab')];
   if(!tabs.length) return;
-  /* the investor page's closing tab is not a layer: it has an address of its own */
-  const END=tabs.length>LAYERS.length+1?tabs.length-1:-1;
+  /* the investor page's closing tabs are not layers: each has an address of its own */
   const indexFromHash=()=>{
-    if(location.hash==='#breaks') return END;
+    const named=tabs.findIndex(t=>t.dataset.hash&&'#'+t.dataset.hash===location.hash);
+    if(named>=0) return named;
     const m=/^#layer-(\d+)$/.exec(location.hash);
     if(!m) return -1;
     if(+m[1]===0) return 0;                       // the physical world leads the rail
@@ -1366,9 +1376,9 @@ window.addEventListener('resize',fill); fill();
     tabs[i].scrollIntoView({block:'nearest',inline:'nearest'});
   };
   tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
-    history.replaceState(null,'',i===END?'#breaks':'#layer-'+(i===0?0:LAYERS[i-1].n));
+    history.replaceState(null,'',tab.dataset.hash?'#'+tab.dataset.hash:'#layer-'+(i===0?0:LAYERS[i-1].n));
   }));
-  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+|breaks)$/.test(location.hash)) apply(); });
+  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+|breaks|markets)$/.test(location.hash)) apply(); });
   apply();
 })();
 
@@ -1894,6 +1904,32 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   });
   const apply=()=>{const i=fromHash(); if(i>=0) show(i)};
   window.addEventListener('hashchange',apply); apply();
+})();
+
+
+/* AI accelerators: product cards by group, two memory charts, the makers'
+   compute claims, who runs on what, the CPUs, and the investor reading. All
+   words and figures come from ACCEL. A card shows a photograph only when one
+   is vendored for it; there is no stand-in image. */
+(function(){
+  if(!onPage('acc-cards')||typeof ACCEL==='undefined') return;
+  const A=ACCEL;
+  const card=c=>`<article class="acc-card">`+
+    (c.img?`<figure class="acc-img"><img src="${c.img}" alt="${_escAttr(c.cap)}" loading="lazy" decoding="async"><figcaption>${c.cap}. Image: ${c.cr}</figcaption></figure>`:'')+
+    `<div class="acc-body"><p class="acc-mk">${c.mk} <span class="acc-tk">${c.tk}</span></p><h4>${c.n}</h4>`+
+    `<p class="acc-st"><span class="chip">${c.ty}</span>${c.st}</p>`+
+    `<dl class="acc-spec"><dt>Memory</dt><dd>${c.mem}</dd><dt>Bandwidth</dt><dd>${c.bw}</dd><dt>Headline</dt><dd>${c.fl}</dd></dl>`+
+    `<p class="acc-use">${c.use}</p></div></article>`;
+  put('acc-cards',A.groups.map(([t,d],g)=>`<div class="acc-group"><h3 class="mini-h">${t}</h3><p class="acc-gd">${d}</p>`+
+    `<div class="acc-grid">${A.chips.filter(c=>c.g===g).map(card).join('')}</div></div>`).join(''));
+  const chart=cfg=>bars(cfg).replace(/^<h4>([\s\S]*?)<\/h4>/,'<h3 class="cb-t">$1</h3>');
+  put('acc-cap',chart(A.cap)); put('acc-bw',chart(A.bw));
+  put('acc-flops',tbl(A.flops)); put('acc-mix',tbl(A.mix)); put('acc-cpu',tbl(A.cpu));
+  put('acc-deep',A.deep.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
+  const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  put('acc-src',`<ol class="src-list">${A.src.map(([n,use,u])=>`<li class="src"><a class="src-name" href="${u}" target="_blank" rel="noopener noreferrer">${_esc(n)}${_arrow}</a>`+
+    `<span class="src-use">${_esc(use)}</span><span class="src-host">${_esc(host(u))}</span></li>`).join('')}</ol><p class="tnote">${A.srcnote}</p>`);
+  if(typeof fill==='function') fill();
 })();
 
 (function(){

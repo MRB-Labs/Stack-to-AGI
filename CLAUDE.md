@@ -72,7 +72,9 @@ python3 bump-assets.py                    # re-stamp the hashes — always last
 `bump-assets.py` runs **last**, after any change to `style.css`, `script.js`,
 `assets/*.js` or the footer. Skipping it ships a page pointing at a stale hash.
 
-The footer's date lives in `content/UPDATED` and only moves when you pass
+The published footer's date is stamped by the deploy's staging step: the day
+the published commit was made, written into `_site/` after every guard has run.
+`content/UPDATED` is only the local preview's date and moves when you pass
 `--today`. It used to come from the last commit, which meant the date changed
 the moment you committed — CI then regenerated a different footer and the
 asset-hash guard failed on a commit that had touched nothing.

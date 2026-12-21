@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 BASE = 'https://stacktoagi.com/'
 STALE_DAYS = 4          # the fundamentals workflow runs daily; four days is a fault
 
-PAGES = ['', 'stack.html', 'technology.html', 'investor.html', 'markets.html',
+PAGES = ['', 'stack.html', 'technology.html', 'investor.html', 'accelerators.html',
          'environment.html', 'projects.html', 'method.html', 'sources.html',
     'about.html', 'disclaimer.html', 'privacy.html']
 # Each page loads its own slice of the content; the unsplit source is not

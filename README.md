@@ -11,7 +11,7 @@ value. Published with GitHub Pages from `main`.
 | `index.html` | The interactive AI infrastructure atlas, the loop, and the chokepoint-and-moat scatter |
 | `stack.html` | The ten layers: description, value chain and materials for each |
 | `investor.html` | Thesis, companies and risks for each layer, and the general risk case |
-| `markets.html` | Deployment, integration and end markets — the commercial system |
+| `accelerators.html` | AI accelerators: GPUs, custom silicon, specialists and CPUs, compared |
 | `environment.html` | Environmental impact by layer, with what is measured badly |
 | `projects.html` | Two fully costed build projects |
 | `method.html` | Method, evidence hierarchy and the full source register |

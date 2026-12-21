@@ -56,3 +56,29 @@ Inclusion means relevance to the stage, not market leadership, endorsement or
 investment suitability. A company can appear at several stages and in several
 layers. Ownership and listing status are time-sensitive and should be refreshed
 before publication.
+
+## Product images on the AI accelerators page
+
+`assets/images/chips/` holds one image per chip, downloaded on 2026-12-21 from
+the maker's own newsroom, product page, blog or press kit, resized to 760 px
+and stored here (no hotlinking). Each one is published by its maker for press
+use and is shown with a caption naming the maker. Only Google states terms
+("Source: Google"); the others give none, so these images are not under a
+written licence. If a maker objects, delete the file and the chip's `img`, `cap`
+and `cr` fields in `ACCEL`, and the card shows its text alone.
+
+| File | Shows | Source page |
+|---|---|---|
+| b200.jpg | GB200 NVL72 racks | nvidianews.nvidia.com — Blackwell platform release, March 2024 |
+| b300.jpg | GB300 NVL72 rack | nvidianews.nvidia.com — Blackwell Ultra release, March 2025 |
+| rubin.jpg | Vera Rubin NVL72 racks | nvidianews.nvidia.com — Rubin platform release, January 2026 |
+| mi355x.jpg | Instinct MI350-series module | amd.com — MI355X product page |
+| mi455x.jpg | MI400-series compute tray | amd.com — MI400 product page |
+| ironwood.jpg | Ironwood chips on a board | blog.google — Ironwood post, April 2025 |
+| trainium3.jpg | Trainium3 package (rendering) | aboutamazon.com — Trainium3 story |
+| maia200.jpg | Maia 200 chip | blogs.microsoft.com — Maia 200 post, January 2026 |
+| wse3.jpg | Cerebras system | cerebras.ai/company/press-kit |
+
+Not used: Meta's MTIA image has marketing text printed over the chip; Intel
+publishes Gaudi 3 only as a 27 MB zip; Groq shows no product image. Those cards
+show the chip's name alone.

@@ -53,12 +53,8 @@
     "COMETA",
     "CDESC",
     "MOATWHY",
-    "CXINTRO"
-  ],
-  "markets.html": [
-    "LAYERS",
-    "DEPLOY",
-    "LAYER_ICONS"
+    "CXINTRO",
+    "DEPLOY"
   ],
   "environment.html": [
     "LAYERS",
@@ -94,5 +90,10 @@
   ],
   "about.html": [],
   "disclaimer.html": [],
-  "privacy.html": []
+  "privacy.html": [],
+  "accelerators.html": [
+    "LAYERS",
+    "LAYER_ICONS",
+    "ACCEL"
+  ]
 }
