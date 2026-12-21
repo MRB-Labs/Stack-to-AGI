@@ -242,10 +242,9 @@ nav{height:var(--nav-h); box-shadow:0 1px 0 rgba(255,255,255,.65); background:rg
 /* Stack workspace */
 #stack{padding:18px 0}
 #stack>.wrap{display:grid; grid-template-rows:auto minmax(0,1fr); gap:14px}
-#stack .sec-head{display:flex; align-items:end; justify-content:space-between; gap:30px;
-  max-width:none; margin:0; padding-bottom:12px; border-bottom:1px solid var(--line)}
-#stack .sec-head h1,#stack .sec-head h2,
-#stack .sec-head p p{font-size:12.5px; max-width:85ch; margin:0; line-height:1.5; text-align:right}
+#stack .sec-head{display:block; max-width:none; margin:0; padding-bottom:12px; border-bottom:1px solid var(--line)}
+#stack .sec-head h1,#stack .sec-head h2{margin:0 0 6px; text-align:left}
+#stack .sec-head p{font-size:13.5px; margin:0; line-height:1.55; color:var(--ink2)}
 #stack .stack{height:100%; min-height:0; grid-template-columns:250px minmax(0,1fr); gap:16px}
 #stack .rail{height:100%; overflow-y:auto; border:1px solid var(--line); border-radius:12px; padding:8px;
   background:rgba(252,251,249,.58); box-shadow:0 10px 30px rgba(38,32,23,.035)}
@@ -404,7 +403,6 @@ dialog::backdrop{background:rgba(25,23,20,.56); -webkit-backdrop-filter:blur(4px
   #overview .dia:first-child>.dia-shell svg{height:auto; min-height:650px}
   #overview .strip{order:3}
   #stack>.wrap{height:100%; min-height:620px}
-  #stack .sec-head p p{display:none}
   #stack .stack{grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr)}
   #stack .rail{height:auto; flex-direction:row; overflow-x:auto; border-left:1px solid var(--line)}
   #stack .tab{white-space:nowrap; min-height:42px; border-left:0!important; border-bottom:3px solid transparent}
@@ -2256,7 +2254,6 @@ nav{
 #stack .sec-head h1,#stack .sec-head h2{
   font-size:clamp(24px,2.2vw,34px); letter-spacing:-.02em; white-space:normal;
 }
-#stack .sec-head p p{font-size:13.5px; color:var(--ink2)}
 #stack .stack{gap:18px; grid-template-columns:282px minmax(0,1fr)}
 #stack .rail{
   padding:8px; border-radius:16px; background:var(--surface);
@@ -2576,7 +2573,7 @@ footer{
     font-size:clamp(27px,9vw,38px); line-height:1.05;
     overflow-wrap:anywhere;
   }
-  #stack .sec-head p p,body.doc .sec-head p{
+  #stack .sec-head p,body.doc .sec-head p{
     font-size:14px; line-height:1.5;
   }
   #stack .stack{display:block}
@@ -3056,7 +3053,8 @@ footer{
 
 /* Company marks inline, on the accelerators and race pages */
 /* one size on both pages: 36 px tall, and wide wordmarks get up to 84 px so they stay legible */
-.co-ilogo{height:36px; width:auto; min-width:36px; max-width:84px; flex:none; object-fit:contain; background:#fff; border-radius:8px; padding:4px 6px; box-shadow:0 0 0 1px rgba(23,32,42,.08)}
+/* one rectangle for every mark, wide or square, the mark fitted inside it */
+.co-ilogo{height:36px; width:84px; flex:none; box-sizing:border-box; object-fit:contain; background:#fff; border-radius:8px; padding:4px 6px; box-shadow:0 0 0 1px rgba(23,32,42,.08)}
 .co-icell{display:flex; align-items:center; gap:10px}
 .co-imarks{display:flex; gap:6px; flex:none}
 .acc-mk{display:flex; align-items:center; gap:8px}
@@ -3084,3 +3082,11 @@ footer{
 .race-photo figcaption{padding:8px 14px 10px; font-size:12.5px; color:var(--ink2)}
 .race-photo figcaption b{color:var(--ink); font-weight:600; margin-right:4px}
 @media (max-width:640px){ .race-photos{grid-template-columns:minmax(0,1fr)} }
+
+/* ── Full width: every page runs the width of the window, and its prose with
+   it, so wide screens get no thick empty frame. The page padding stays. ── */
+.wrap,.nav-in,.main-view>.wrap,body.doc section>.wrap,body.doc footer>.wrap{max-width:none}
+.sec-head,.sec-head p,.lede,.why,.choke,.blocksub,.deep p,.verdict p,.disc,.dia .d-sub,
+.material-hero p,.sk-p,.chain-lead,.landing-rail .lede,.cs-what,.vr-desc,.how-list p,.how-money p,
+.tab-intro p,.cb-sub,.ds-body p,.dc-body p,.el-lead,.el-none,.env-lede,.cx-intro,.tp-law-t,.tpd-cap,
+#overview .dia .d-sub,body.doc .sec-head p,.project-chapter .sec-head p{max-width:none!important}

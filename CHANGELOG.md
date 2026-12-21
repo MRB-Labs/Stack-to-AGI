@@ -9,6 +9,12 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Layout.** Method and About have left the top bar and sit with Disclaimer
+  and Privacy at the foot of every page. Pages and their text now run the full
+  width of the window. The Infrastructure page is titled "The infrastructure:
+  ten layers on top of the physical world", with the title above its
+  introduction. Company logos on AI Accelerators and Race to AGI share one
+  rectangle.
 - **Inside a data centre** on the Overview now moves: steam rises from the
   cooling towers, power runs along the lines to the campus, chilled water goes
   in and warm water comes back, the chiller fans turn, rack lights blink, the
