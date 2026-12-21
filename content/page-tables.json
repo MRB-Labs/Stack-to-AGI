@@ -55,7 +55,12 @@
     "MOATWHY",
     "CXINTRO",
     "DEPLOY",
-    "INVTABS"
+    "INVTABS",
+    "PSOURCES",
+    "GW",
+    "SANKEY_GW",
+    "SPACE",
+    "HU"
   ],
   "environment.html": [
     "LAYERS",
@@ -66,22 +71,6 @@
     "LAYERS",
     "LAYER_ICONS",
     "TECH"
-  ],
-  "projects.html": [
-    "LAYERS",
-    "LAYER_ICONS",
-    "CDESC",
-    "TICK",
-    "CT",
-    "PSOURCES",
-    "TVSYM",
-    "LOGO",
-    "MCAP",
-    "MCAP_ASOF",
-    "GW",
-    "SANKEY_GW",
-    "SPACE",
-    "HU"
   ],
   "method.html": [
     "LAYERS",

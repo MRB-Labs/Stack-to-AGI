@@ -554,13 +554,11 @@
   /* ── particles: one loop, only on lit routes, stopped when unseen ──────── */
   let raf = null, lengths = new WeakMap(), onScreen = true;
   function runDots() {
-    /* At rest the core sequence keeps moving, so the map reads as something
-       running rather than something drawn. Point at anything and the particles
-       move to what is lit instead: never everything at once. */
+    /* At rest every route carries a particle, so the map reads as something
+       running rather than something drawn. Point at anything and only what is
+       lit keeps moving. */
     const anyLit = routeEls.some(r => r.querySelector('.rt').classList.contains('is-lit'));
-    const lit = routeEls.filter(r => anyLit
-      ? r.querySelector('.rt').classList.contains('is-lit')
-      : r.dataset.core === '1');
+    const lit = routeEls.filter(r => !anyLit || r.querySelector('.rt').classList.contains('is-lit'));
     routeEls.forEach(r => r.querySelector('.rt-dot').classList.remove('is-on'));
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     if (!lit.length || reduced.matches || document.hidden || !onScreen) return;

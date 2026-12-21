@@ -180,7 +180,7 @@ while the frame behind them stays hoverable as layer 10.
 | `via` | guides in order: `{x:…}` turns the run vertical there, `{y:…}` horizontal |
 | `trunk` | a fork: runs sharing a key leave as one line and branch where they part |
 | `icon` | (on a card) draw a different mark than its layer's — `'1p'` is the plant |
-| `core` | part of the main sequence: bright at rest, and carries a moving particle |
+| `core` | part of the main sequence: bright at rest |
 | `ends` | extra cards that light this route, beyond its two ends |
 | `tone` | override the colour, which otherwise comes from the `from` card |
 | `dash` | override the flow family's dash pattern |
@@ -189,6 +189,6 @@ A route may aim at a whole macro-system, written `#key` — the two lines out of
 the physical world do, because what they feed is the group that turns nature
 into supply, not one card inside it.
 
-Particles run on the `core` routes at rest and move to whatever is lit when
-something is hovered or filtered — never on everything at once, and never while
-the tab is hidden or reduced motion is asked for.
+Particles run on every route at rest and only on whatever is lit when
+something is hovered or filtered — never while the tab is hidden, the map is
+off screen, or reduced motion is asked for.

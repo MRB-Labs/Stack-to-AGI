@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=60581eb8">
+<link rel="stylesheet" href="style.css?v=4f4e0735">
 </head>
 <body>
 
@@ -37,7 +37,6 @@
       <a href="race.html">Race to AGI</a>
       <a href="environment.html">Environmental Impact</a>
       <a href="investor.html" aria-current="page">Investor Space</a>
-      <a href="projects.html">Projects</a>
       <a href="method.html">Method</a>
       <a href="about.html">About</a>
     </div>
@@ -64,6 +63,353 @@
     <div class="stack">
       <div class="rail" role="tablist" aria-label="Investor views by layer" id="rail" data-modes="thesis companies risks"></div>
       <div id="panels"></div>
+    </div>
+    <!-- Projects: moved here from its own page on 2026-12-21.
+         The Projects tab takes this block into its panel. -->
+    <div id="projects-src" class="pj-root" hidden>
+    <p class="blocksub">Abstractions become quantities when you build the thing on paper. Each project below is modelled bottom-up — quantities, materials, processes, labour, capital and returns — and each produced a bottleneck ranking that contradicts the consensus one.</p>
+    <div class="ptabs" role="tablist" aria-label="Projects">
+      <button class="ptab" role="tab" id="pt-gw" aria-controls="pj-gw" aria-selected="true">One gigawatt data centre</button>
+      <button class="ptab" role="tab" id="pt-space" aria-controls="pj-space" aria-selected="false">1 GW space data centre</button>
+      <button class="ptab" role="tab" id="pt-hu" aria-controls="pj-hu" aria-selected="false">Ten million humanoids</button>
+    </div>
+
+    <div class="ppanel on" id="pj-gw" role="tabpanel" aria-labelledby="pt-gw">
+    <div class="sec-head" style="margin-bottom:26px">
+      <h3 style="font-size:26px">A gigawatt data centre</h3>
+      <p style="font-size:15.5px">Modelled bottom-up from the Epoch AI cost study: 1 GW of IT capacity, PUE 1.14, roughly 500,000 Blackwell-class accelerators, 71% utilisation.</p>
+    </div>
+    <div class="facts" id="gw-facts"></div>
+    <div class="project-visual-grid">
+      <figure class="figwrap" id="cx-sankey" style="margin:0"></figure>
+      <div class="cost-lenses">
+        <h4>Two valid cost lenses</h4>
+        <p>The source plan and the supplied benchmark use different hardware, site and scope assumptions. Read the range as a scenario envelope, not a contradiction.</p>
+        <div class="cost-lens">
+          <header><b>Project Gigawatt plan</b><strong class="num">$38bn</strong></header>
+          <div class="lens-bar"><i style="width:56%;background:var(--l4)"></i><i style="width:30%;background:var(--l1)"></i><i style="width:14%;background:var(--l5)"></i></div>
+          <small>Servers $21.2bn · facility $11.4bn · network $4.9bn, rounded</small>
+        </div>
+        <div class="cost-lens">
+          <header><b>Gas-powered benchmark</b><strong class="num">$60bn</strong></header>
+          <div class="lens-bar"><i style="width:68%;background:var(--l4)"></i><i style="width:32%;background:var(--l6)"></i></div>
+          <small>IT hardware $41bn · infrastructure $19bn. GPU alone: $30bn.</small>
+        </div>
+        <p style="margin:11px 0 0"><b style="color:var(--ink2)">Shared conclusion:</b> compute owns the capital bill; power equipment owns the schedule.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Where the $38 billion goes</h3>
+    <p class="blocksub">Servers are 56% of upfront capital and 60% of lifetime cost. Anyone analysing this as a real estate project is analysing the wrong asset — it is a compute purchase wearing a construction project's clothing.</p>
+    <div class="cx-host" id="cx-tco"></div>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="gw-capex"></div></div>
+      <div class="block">
+        <h4>Facility capex decomposition</h4>
+        <div class="tw"><table class="dat" id="gw-fac"></table></div>
+        <p class="cap">Electrical infrastructure is the largest single category in the building — larger than cooling and shell combined. The building itself is only 10–15%.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">The critical path is procurement, not construction</h3>
+    <p class="blocksub">A heavy-duty gas turbine ordered today delivers in 2031. Large power transformers run 128 weeks. The shell takes 18–36 months. <b>The equipment takes longer than the building</b>, which means orders must be placed before the land is bought.</p>
+    <div class="cx-host" id="cx-lead-gantt"></div>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="gw-lead"></div></div>
+      <div class="block">
+        <h4>Programme schedule, conventional procurement</h4>
+        <div class="phase" id="gw-phase"></div>
+        <p class="cap">Accelerated paths reach 30–40 months using behind-the-meter generation to bypass the interconnection queue, pre-reserved turbine slots, modular electrical skids and phased energisation in 100 MW blocks.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Bill of materials</h3>
+    <div class="split">
+      <div class="block"><h4>Compute and electrical plant</h4><div class="tw"><table class="dat" id="gw-bom1"></table></div></div>
+      <div class="block"><h4>Raw materials and land</h4><div class="tw"><table class="dat" id="gw-bom2"></table></div>
+        <p class="cap">One facility consumes roughly 4% of the world's annual high-bandwidth memory output and 0.2% of global copper mine production.</p></div>
+    </div>
+
+    <h3 class="blockhead">Cooling half a million chips</h3>
+    <p class="blocksub">At 72 GPUs a rack, half a million accelerators is about 7,000 racks of roughly 120 kW each, and air gives up at around 50. Every one of them is cooled by liquid piped to the chip, which is why cooling takes 15–25% of the facility budget and why its suppliers are being bought.</p>
+    <div class="split">
+      <div class="block"><h4>Power per rack, and why air is finished</h4><div class="tw"><table class="dat" id="gw-cooldens"></table></div></div>
+      <div class="block"><h4>Four steps of liquid cooling</h4><div class="tw"><table class="dat" id="gw-coolpath"></table></div>
+        <p class="cap">Each step moves the coolant closer to the transistor. The Open Compute Project describes three walls: where cooling costs more energy than it saves, where it costs more money than it is worth, and where the chip simply overheats. Between the second and the third, a site still runs, but badly.</p></div>
+    </div>
+    <h4 style="margin:30px 0 14px; font-size:15px">Who is buying the cooling supply chain</h4>
+    <div class="tw"><table class="dat" id="gw-coolco" style="min-width:760px"></table></div>
+    <p class="cap">Power-equipment, chiller and water companies are paying high prices for liquid-cooling specialists. Cooling is becoming part of the electrical system, sold with it.</p>
+
+    <h3 class="blockhead">Three ways to power it</h3>
+    <p class="blocksub">Serving 1 GW of IT at PUE 1.14 requires roughly 1.15 GW of firm, continuous supply and about 7.1 TWh a year. Firmness is the requirement that eliminates most options immediately.</p>
+    <div class="tw"><table class="dat" id="gw-energy" style="min-width:760px"></table></div>
+    <div class="cx-host" id="cx-energy-scatter"></div>
+    <div class="split" style="margin-top:28px">
+      <div class="block"><div class="chartbox" id="gw-land"></div></div>
+      <div class="block">
+        <h4>The strategic conclusion</h4>
+        <p style="font-size:14.5px; color:var(--ink2); margin-top:0">Energy source changes annual cost by a few hundred million dollars on an $8.5bn annual total. It changes the schedule by <b>years</b> — and schedule determines whether the asset exists at all. Choose for speed to power, not for levelised cost.</p>
+        <p style="font-size:14.5px; color:var(--ink2)">Solar sized for genuine round-the-clock firmness needs roughly fourfold overbuild plus overnight storage, occupying on the order of 100 km² — about ninety times the campus it serves. Its realistic role is a fuel-cost supplement, not a sole source.</p>
+        <p class="cap">Most real projects land on a hybrid: grid where available, behind-the-meter gas for firmness and speed, solar for fuel cost, and a long-dated nuclear PPA for the 2030s. Pure-play strategies are for press releases.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Does it pay?</h3>
+    <p class="blocksub">Break-even price per GPU-hour at a 12% hurdle, across four energy scenarios and three depreciation assumptions. Read down, not across.</p>
+    <div class="split">
+      <div class="block">
+        <h4>Break-even price per GPU-hour</h4>
+        <div class="tw"><table class="dat" id="gw-be"></table></div>
+        <p class="cap">The depreciation axis spans $1.66; the energy axis spans $0.19. <b>Depreciation swings the answer 8.7 times harder</b> than the choice between gas, solar and nuclear.</p>
+      </div>
+      <div class="block">
+        <h4>Break-even by utilisation rate</h4>
+        <div class="tw"><table class="dat" id="gw-util"></table></div>
+        <p class="cap">At 50% utilisation even the seven-year case needs $3.75, above the contract floor. Utilisation is the second most powerful variable, and the one that breaks first if demand softens.</p>
+      </div>
+    </div>
+    <div class="cx-host" id="cx-tornado"></div>
+    <div class="cx-host" id="cx-util-lines"></div>
+    <div class="split">
+      <div class="block"><h4>Market reference, 1 September 2026</h4><div class="tw"><table class="dat" id="gw-mkt"></table></div></div>
+      <div class="block">
+        <h4>The verdict on each case</h4>
+        <div class="tw"><table class="dat" id="gw-verdict"></table></div>
+        <p class="cap">Base case at grid power, five-year life and $4.00 per GPU-hour: NPV $13.1bn, project IRR 20.2%, payback in year five, $124bn of ten-year revenue against $64bn of capital deployed including one server replacement cycle.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Labour, capital structure and who is actually building</h3>
+    <div class="split">
+      <div class="block"><h4>Workforce</h4><div class="tw"><table class="dat" id="gw-lab"></table></div>
+        <p class="cap"><b>$38 billion of capital creates roughly 300 permanent jobs.</b> Derived from the $40m annual labour line. Meta's Hyperion reports 7,500 peak construction jobs and about 1,000 permanent for 5 GW — the same ratio.</p></div>
+      <div class="block"><h4>Capital structure, typical 2026 shapes</h4><div class="tw"><table class="dat" id="gw-cap"></table></div>
+        <p class="cap">A representative neocloud carries five-year loans against three-year customer contracts and fifteen-year leases. Borrowing long against depreciating collateral with short revenue is the oldest failure mode in project finance.</p></div>
+    </div>
+    <div class="cx-host" id="cx-capstack"></div>
+    <h4 style="margin:30px 0 14px; font-size:15px">Gigawatt-scale projects under construction or operational</h4>
+    <div class="tw"><table class="dat" id="gw-proj" style="min-width:820px"></table></div>
+    <p class="tnote">Nineteen of eighty-four tracked facilities carry 1 GW or more, together 27.9 GW — roughly 65% of tracked capacity in under a quarter of the sites. Texas alone hosts 15 facilities and 14.8 GW. Announced capacity is not delivered capacity: only about a third of announced 2026 US capacity was under active construction.</p>
+
+    <h3 class="blockhead">Risk register and decision gates</h3>
+    <div class="split">
+      <div class="block"><h4>Risk register</h4><div class="tw"><table class="dat" id="gw-risk" style="min-width:620px"></table></div></div>
+      <div class="block"><h4>Go / no-go gates</h4><div class="tw"><table class="dat" id="gw-gate" style="min-width:560px"></table></div>
+        <p class="cap">Gates one and two must clear <b>before land is purchased.</b> The conventional sequence — buy land, design, then procure — is how projects end up as powered shells with no power. In this market, procurement leads development.</p></div>
+    </div>
+    <h3 class="blockhead">What this exercise reveals about the thesis</h3>
+    <div class="deep" id="gw-deep"></div>
+    <h3 class="blockhead">Sources</h3>
+    <div id="gw-src"></div>
+    </div>
+
+    <div class="ppanel" id="pj-space" role="tabpanel" aria-labelledby="pt-space">
+    <div class="sec-head" style="margin-bottom:26px">
+      <h3 style="font-size:26px">1 GW space data centre</h3>
+      <p style="font-size:15.5px">The same 1 GW IT target moved into orbit: abundant solar flux, no terrestrial water use, and a radically harder stack for heat rejection, launch cadence, radiation, servicing and downlink.</p>
+    </div>
+    <div class="facts" id="space-facts"></div>
+    <div class="project-visual-grid">
+      <div class="block">
+        <h4>The simple pitch</h4>
+        <p style="font-size:14.5px;color:var(--ink2);margin-top:0">Space data centres sound attractive because sunlight is continuous in the right orbit, land is not scarce, and cooling can radiate to deep space. SpaceX's Starlink architecture, inter-satellite lasers and Starship-class launch capacity make the idea newly discussable; NVIDIA and Starcloud have made orbital AI compute visible as a category.</p>
+        <p class="cap">The hard truth: a data centre is mostly a machine for moving electricity into chips and heat out of chips. In orbit, every watt of compute becomes a watt that must be rejected by radiators, while every kilogram of radiator, battery, shield and server must be launched, assembled and replaced.</p>
+      </div>
+      <div class="block">
+        <h4>Why SpaceX and Grok matter</h4>
+        <p style="font-size:14.5px;color:var(--ink2);margin-top:0">xAI's Colossus is already one of the clearest examples of AI capability being constrained by physical infrastructure: power, turbines, water, land, chips and networking. Grok sits on top of that stack. SpaceX adds the missing orbital pieces: reusable launch, Starlink laser networking, satellite manufacturing and a plausible path to dedicated AI compute satellites.</p>
+        <p class="cap">This project therefore compares two futures: AI compute as terrestrial industrial infrastructure, and AI compute as a space-manufactured, laser-networked orbital utility.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Why cooling in space works</h3>
+    <p class="blocksub">A vacuum stops heat travelling by contact or air, but not by radiation. A radiator coated to reflect sunlight and glow in the infrared sheds heat straight into deep space, which sits at about 2.7 K. The catch is that radiation rises with the fourth power of temperature, so the hotter the coolant, the smaller the radiator.</p>
+    <div class="tw"><table class="dat" id="space-physics" style="min-width:720px"></table></div>
+    <p class="cap">The International Space Station is the usual objection, and the wrong benchmark: it keeps its loops cool for the crew. An unmanned satellite in a dawn–dusk orbit keeps its solar wings in sunlight and its radiators edge-on to the Sun, so both faces of each panel look at cold sky.</p>
+
+    <h3 class="blockhead">Where the orbital capital goes</h3>
+    <p class="blocksub">The illustrative model is deliberately conservative about claims and aggressive about constraints. It treats the orbital system as a power plant, a thermal plant, a communications network and a server fleet launched together.</p>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="space-capex"></div></div>
+      <div class="block"><h4>Orbital capex decomposition</h4><div class="tw"><table class="dat" id="space-fac"></table></div>
+        <p class="cap">Launch is not the only cost. The largest categories are still compute modules, power conversion and thermal hardware. The difference is that the building shell becomes spacecraft structure.</p></div>
+    </div>
+
+    <h3 class="blockhead">The critical path is flight cadence and thermal qualification</h3>
+    <p class="blocksub">A terrestrial gigawatt campus waits for transformers and turbines. A space gigawatt campus waits for reusable launch cadence, qualified radiator panels, orbital assembly robotics, radiation-screened compute modules and laser downlink approvals.</p>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="space-lead"></div></div>
+      <div class="block"><h4>Programme sequence</h4><div class="phase" id="space-phase"></div>
+        <p class="cap">The most useful early project is a small orbital inference node, far short of 1 GW, that proves thermal stability, bit-error handling, autonomous reboot, downlink economics and replacement logistics.</p></div>
+    </div>
+
+    <h3 class="blockhead">Bill of materials</h3>
+    <div class="split">
+      <div class="block"><h4>Compute and spacecraft systems</h4><div class="tw"><table class="dat" id="space-bom1"></table></div></div>
+      <div class="block"><h4>Materials and orbital infrastructure</h4><div class="tw"><table class="dat" id="space-bom2"></table></div>
+        <p class="cap">Compared with Earth, copper and concrete become less important; power electronics, radiation shielding, deployable structures, thermal loops, batteries and optical terminals become the stack.</p></div>
+    </div>
+
+    <h3 class="blockhead">One 100 kW satellite, subsystem by subsystem</h3>
+    <p class="blocksub">A gigawatt in orbit is thousands of satellites, so the unit that matters is one of them. This reference design runs 100 kW of compute in a 600 km dawn–dusk orbit for five years.</p>
+    <div class="tw"><table class="dat" id="space-sat" style="min-width:760px"></table></div>
+    <p class="cap">Compute is only a quarter of the mass. Power, heat and structure make up most of what has to be launched, which is why the price per kilogram, more than the price of chips, decides the case. A reference model with its totals re-checked, not a design SpaceX has published.</p>
+
+    <h3 class="blockhead">Four ways to power it</h3>
+    <p class="blocksub">Solar power is abundant in orbit, but useful compute is continuous. Eclipse periods, battery cycling, array degradation, pointing, radiation and heat rejection decide whether the electron reaches the chip at the right time.</p>
+    <div class="tw"><table class="dat" id="space-energy" style="min-width:760px"></table></div>
+    <div class="split" style="margin-top:28px">
+      <div class="block"><div class="chartbox" id="space-land"></div></div>
+      <div class="block">
+        <h4>The strategic conclusion</h4>
+        <p style="font-size:14.5px; color:var(--ink2); margin-top:0">Free sunlight does not win the space case. Launch cost, satellite manufacturing, radiators, optical networking and autonomous servicing all have to fall together. If any one of those remains expensive, terrestrial data centres keep the advantage.</p>
+        <p class="cap">The first viable market is probably orbital or latency-tolerant inference for space-generated data, not full-scale frontier training in orbit.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Does it pay?</h3>
+    <p class="blocksub">The economics are dominated by mission life and replacement cadence. A failed server rack on Earth is repaired by a technician. A failed orbital module becomes logistics.</p>
+    <div class="split">
+      <div class="block"><h4>Break-even price per GPU-hour</h4><div class="tw"><table class="dat" id="space-be"></table></div>
+        <p class="cap">The point is not that these prices are precise. The point is that orbital compute needs either much longer life, much cheaper launch, or a workload that pays a premium for being in orbit.</p></div>
+      <div class="block"><h4>Break-even by utilisation rate</h4><div class="tw"><table class="dat" id="space-util"></table></div>
+        <p class="cap">Utilisation is harder in orbit because maintenance windows, thermal constraints and communications passes can remove capacity even when demand exists.</p></div>
+    </div>
+
+    <div class="split" style="margin-top:28px">
+      <div class="block"><h4>What launch has to cost</h4><div class="tw"><table class="dat" id="space-launch"></table></div>
+        <p class="cap">Every satellite is paid for up front, so launch is the electricity bill paid in advance. Below about $200 per kilogram, that bill matches what a US data centre pays its utility.</p></div>
+      <div class="block"><h4>A 100 MW campus over five years, ground against orbit</h4><div class="tw"><table class="dat" id="space-tco"></table></div>
+        <p class="cap">Orbit wins on running costs and loses on hardware: derated chips, spare satellites and a space-qualification premium, with nothing left to sell at the end. If Starship reached $100 per kilogram the gap would narrow to about 10%. A model with its arithmetic re-checked, not a quote.</p></div>
+    </div>
+    <h4 style="margin:30px 0 14px; font-size:15px">When it makes sense</h4>
+    <div class="tw"><table class="dat" id="space-when" style="min-width:720px"></table></div>
+    <p class="cap">Each step pays only if the one before it has. Orbital training at gigawatt scale is the last step, not the first.</p>
+
+    <h3 class="blockhead">Labour, capital structure and who is actually building</h3>
+    <div class="split">
+      <div class="block"><h4>Workforce</h4><div class="tw"><table class="dat" id="space-lab"></table></div>
+        <p class="cap">The permanent workforce shifts from facility technicians to flight software, satellite operations, optical network operations and robotic servicing.</p></div>
+      <div class="block"><h4>Capital structure, likely shape</h4><div class="tw"><table class="dat" id="space-cap"></table></div>
+        <p class="cap">A credible project would look less like a real-estate financing and more like a telecom constellation with GPU depreciation layered on top.</p></div>
+    </div>
+    <h4 style="margin:30px 0 14px; font-size:15px">Space AI compute signals to watch</h4>
+    <div class="tw"><table class="dat" id="space-proj" style="min-width:820px"></table></div>
+
+    <h3 class="blockhead">Risk register and decision gates</h3>
+    <div class="split">
+      <div class="block"><h4>Risk register</h4><div class="tw"><table class="dat" id="space-risk" style="min-width:620px"></table></div></div>
+      <div class="block"><h4>Go / no-go gates</h4><div class="tw"><table class="dat" id="space-gate" style="min-width:560px"></table></div>
+        <p class="cap">The gates must be proven at megawatt scale before a gigawatt project is credible. Skipping the demo stage would turn a systems problem into a capital incinerator.</p></div>
+    </div>
+    <h3 class="blockhead">What this exercise reveals about the thesis</h3>
+    <div class="deep" id="space-deep"></div>
+    <h3 class="blockhead">Sources</h3>
+    <div id="space-src"></div>
+    </div>
+
+    <div class="ppanel" id="pj-hu" role="tabpanel" aria-labelledby="pt-hu">
+    <div class="sec-head" style="margin-bottom:26px">
+      <h3 style="font-size:26px">Ten million humanoids</h3>
+      <p style="font-size:15.5px">A fundamentally different engineering problem. Modelled bottom-up from a mid-range commercial humanoid: 45 actuators, 2.0 kWh battery, 350 W average draw, 16 hours a day.</p>
+    </div>
+    <div class="facts" id="hu-facts"></div>
+    <div class="humanoid-blueprint" aria-label="Five-layer infrastructure required for ten million humanoids">
+      <div class="blueprint-node" style="border-top-color:#4F7A46"><small>Layer 1</small><b>Robot hardware</b><span>450m actuators<br>250m precision reducers</span></div>
+      <div class="blueprint-node" style="border-top-color:#3D6A8F"><small>Layer 3</small><b>Edge intelligence</b><span>10–30 Hz action loop<br>~1.3 GW distributed compute</span></div>
+      <div class="blueprint-node" style="border-top-color:#2F7A73"><small>Layer 4</small><b>Fleet data</b><span>200 Tbps raw ceiling<br>selective upload required</span></div>
+      <div class="blueprint-node" style="border-top-color:#8E4F5B"><small>Layer 5</small><b>Training + simulation</b><span>3–5 GW central compute<br>synthetic + real data</span></div>
+      <div class="blueprint-node" style="border-top-color:#C07A2C"><small>Layer 6</small><b>Deployment</b><span>3–5m docks<br>~5 GW peak charging</span></div>
+    </div>
+
+    <h3 class="blockhead">The five layers a working fleet requires</h3>
+    <div class="tw" style="margin-bottom:28px"><table class="dat" id="hu-layers" style="min-width:700px"></table></div>
+
+    <h3 class="blockhead">The bottleneck is mechanical, not computational</h3>
+    <p class="blocksub">Fleet demand measured against today's entire world output. One number dominates: <b>the precision reducer industry must grow roughly fiftyfold.</b> Batteries, sensors and copper — the inputs people worry about — are rounding errors at fleet scale.</p>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="hu-cap"></div></div>
+      <div class="block">
+        <h4>Component demand for 10 million units</h4>
+        <div class="tw"><table class="dat" id="hu-comp"></table></div>
+        <p class="cap">A strain-wave reducer uses a thin-walled steel cup that deforms elastically millions of cycles without fatigue failure. The constraint is metallurgy, heat treatment and grinding capacity — none of which can be bought quickly.</p>
+      </div>
+    </div>
+
+    <div class="cx-host" id="cx-bottleneck"></div>
+    <div class="cx-host" id="cx-policy"></div>
+
+    <h3 class="blockhead">Where the cost sits</h3>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="hu-bom"></div></div>
+      <div class="block">
+        <h4>Bill of materials by platform</h4>
+        <div class="tw"><table class="dat" id="hu-cost"></table></div>
+        <p class="cap">A twentyfold spread tells you these are not competing in the same market. Chinese supply-chain BOM was around $46,000 in 2025, projected to fall at roughly 11% CAGR to about $16,000 at one million units a year around 2034.</p>
+      </div>
+    </div>
+
+    <div class="cx-host" id="cx-bom-donut"></div>
+
+    <h3 class="blockhead">The battery is the worst constraint and the least important one</h3>
+    <p class="blocksub">No commercial humanoid runs a full eight-hour shift. Cells sit at 280–300 Wh/kg, close to the practical lithium-ion ceiling. Yet fleet demand is 20 GWh — 1.1% of world output. <b>Severe per robot, negligible per fleet.</b></p>
+    <div class="split">
+      <div class="block"><h4>Platform battery specifications</h4><div class="tw"><table class="dat" id="hu-batt"></table></div>
+        <p class="cap">The physics trap: adding a kilowatt-hour adds mass, which raises hip and knee torque demand, which eats the runtime the extra capacity was meant to buy. Duty cycles also demand 5C–15C discharge for grasping and stumble recovery, in a package with almost no airflow.</p></div>
+      <div class="block"><h4>Edge inference, measured</h4><div class="tw"><table class="dat" id="hu-edge"></table></div>
+        <p class="cap">The central technical tension: the models good enough to be commercially useful do not yet run fast enough on hardware small enough to carry. Jetson Thor falls below the frame rate of most cameras. Every deployment today is a compromise between capability and latency.</p></div>
+    </div>
+
+    <h3 class="blockhead">The data problem solves itself at scale</h3>
+    <p class="blocksub">Today there are roughly 500,000 hours of high-quality robot interaction data in existence, against an estimated 1–10 billion needed. A ten-million-robot fleet generates 58.4 billion hours a year — <b>reproducing the entire existing global corpus every 4.5 minutes.</b></p>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="hu-data"></div></div>
+      <div class="block">
+        <h4>What this implies strategically</h4>
+        <p style="font-size:14.5px; color:var(--ink2); margin-top:0">The data gap is real today and effectively disappears above roughly one million deployed units. That creates severe winner-take-most dynamics: whoever reaches fleet scale first acquires an asset a later entrant cannot replicate with capital. It explains behaviour that otherwise looks irrational — deploying at negative margin to get past the threshold.</p>
+        <p style="font-size:14.5px; color:var(--ink2)">The counter-argument is serious. Carnegie Mellon and Stanford independently found in 2026 that policies trained on 40% synthetic data matched policies trained on 100% real demonstrations. <b>If that holds, real data is a threshold asset, not a scaling asset</b> — you need enough to seed the simulator, and the race has a finish line closer than the raw hour counts imply.</p>
+      </div>
+    </div>
+
+    <h3 class="blockhead">Energy, capital and the timeline</h3>
+    <div class="split">
+      <div class="block"><h4>Fleet energy and communications</h4><div class="tw"><table class="dat" id="hu-eng"></table></div>
+        <p class="cap">Ten million humanoids consume less electricity than three AI data centres. But 200 Tbps of continuous uplink is not buildable — which forces robots to curate their own data on board and upload only novel, failed or corrected episodes.</p></div>
+      <div class="block"><h4>Capital and economic output</h4><div class="tw"><table class="dat" id="hu-econ"></table></div>
+        <p class="cap">At $10/hour the fleet pays back its hardware in about a year. The arithmetic is compelling; the productivity assumption behind it is a hypothesis. Unitree ships more humanoids than anyone and its Q1 2026 net profit fell 52%.</p></div>
+    </div>
+
+    <div class="cx-host" id="cx-energy-cmp"></div>
+
+    <h3 class="blockhead">Why this is 2034, not the near future</h3>
+    <p class="blocksub">Reaching 10 million cumulative units requires doubling production every year for nine consecutive years from a 2026 base of roughly 20,000. No hardware industry has ever sustained that — and none faced a component whose supply chain must grow fiftyfold.</p>
+    <div class="split">
+      <div class="block"><div class="chartbox" id="hu-ramp"></div></div>
+      <div class="block"><h4>Bottleneck ranking</h4><div class="tw"><table class="dat" id="hu-rank"></table></div></div>
+    </div>
+
+    <div class="cx-host" id="cx-ramp"></div>
+
+    <h3 class="blockhead">Deployment infrastructure — the layer everyone omits</h3>
+    <p class="blocksub">A robot that works is not a robot that is deployed. Every reducer, actuator and bearing in the fleet is a wear component with a finite duty life.</p>
+    <div class="split">
+      <div class="block"><div class="tw"><table class="dat" id="hu-deploy"></table></div></div>
+      <div class="block">
+        <p style="font-size:14.5px; color:var(--ink2); margin-top:0">Ten million robots with 45 actuators each implies a maintenance economy that does not currently exist and for which no training pipeline has been built. <b>The humanoid industry will create far more maintenance jobs than platform-manufacturing jobs</b> — a point almost entirely absent from a public debate focused on displacement.</p>
+        <p style="font-size:14.5px; color:var(--ink2)">The security dimension carries unusual force here. An agent with credentials that can only write to a database is a data breach risk. <b>An agent with credentials that can lift 25 kg is a physical safety risk.</b> Machine identity, per-action authorisation and delegation-chain tracking move from a compliance concern to a life-safety one — and regulation should be expected here before it arrives for software agents.</p>
+      </div>
+    </div>
+
+    <h4 style="margin:30px 0 14px; font-size:15px">Companies positioned in the humanoid supply chain</h4>
+    <div class="tw"><table class="co" id="hu-co"></table></div>
+    <p class="tnote">The volume thesis on actuator components is the strongest picks-and-shovels case in the AI complex. The margin thesis is under direct attack: Green Harmonic prices 30–50% below the Japanese incumbents, is already inside Tesla's supply chain, and targets 60% share. <b>You can be completely right that 250 million reducers get built and still lose money owning the incumbent.</b></p>
+
+    <h3 class="blockhead">What would make this analysis wrong</h3>
+    <div class="deep" id="hu-deep"></div>
+    <h3 class="blockhead">Sources</h3>
+    <div id="hu-src"></div>
+    </div>
     </div>
     <!-- Deployment and markets: moved here from its own page on 2026-12-21.
          The Deployment and Markets tab takes this block into its panel. -->
@@ -161,7 +507,7 @@
 </main>
 <footer><div class="wrap"><a href="about.html">About</a> · <a href="disclaimer.html">Disclaimer</a> · <a href="privacy.html">Privacy</a><br>Stack to AGI — revision 11, last updated 10 September 2026. Figures change rapidly; where a claim is time-sensitive its own date and source are given beside it. All diagrams and charts are drawn from the underlying data as inline vector graphics. The only imported images are company logos, vendored to identify the businesses named — each remains the trademark of its owner and appears for identification, not endorsement — element photographs, credited on the Method page, and makers’ own product images on the AI accelerators page, each credited beside it. Nothing here is investment advice.</div></footer>
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-investor.js?v=798f10d1"></script>
-<script src="script.js?v=447a11bd"></script>
+<script src="assets/content-investor.js?v=2b883bd9"></script>
+<script src="script.js?v=0898022f"></script>
 </body>
 </html>

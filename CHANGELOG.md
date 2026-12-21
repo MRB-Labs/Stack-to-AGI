@@ -9,10 +9,16 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
-- **Investor Space** now opens on four tabs across the top: Chokepoint and
-  moat, 10 Layers, Deployment and Markets, and How this breaks. The list of
-  layers appears only inside 10 Layers, and How this breaks has a torn-page
-  icon.
+- **Investor Space** now opens on five tabs across the top: Chokepoint and
+  moat, 10 Layers, Projects, Deployment and Markets, and How this breaks. The
+  list of layers appears only inside 10 Layers, and How this breaks has a
+  torn-page icon. **Projects** is no longer a page of its own; its old address
+  leads to the new tab.
+- **Overview**: every arrow on the AI map now carries a moving dot, not only
+  the core sequence, and each step of **The loop** has a small drawing of what
+  it means: a sensor scanning an object, data becoming a network, an arm and
+  an agent at work, and an object moved to a new place.
+- **Method**: the source lists for each layer start closed.
 - **Race to AGI**, a new tab, tracks the seven largest builders of AI
   compute (Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX)
   by gigawatts: what each runs, what it has committed, which chips it buys,

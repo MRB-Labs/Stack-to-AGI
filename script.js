@@ -965,7 +965,7 @@ function addMobileLayerSelect(rail){
     value:String(i),
     label:(tab.textContent||'').trim().replace(/\s+/g,' '),
     color:i>0&&LAYERS[i-1]?C[LAYERS[i-1].n]:'var(--accent)',
-    icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):(i===0&&IS_INVESTOR?pickerLayerIcon('moat',0):tab.dataset.hash==='markets'?pickerLayerIcon('market',4):pickerLayerIcon(0)),
+    icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):(i===0&&IS_INVESTOR?pickerLayerIcon('moat',0):tab.dataset.hash==='markets'?pickerLayerIcon('market',4):tab.dataset.hash==='projects'?pickerLayerIcon('projects','var(--accent)'):pickerLayerIcon(0)),
   })).filter(Boolean);
   const picker=mobilePicker('Choose layer','Choose layer','mobile-layer-select',options);
   picker.querySelectorAll('.mp-option').forEach(button=>button.onclick=()=>{
@@ -1067,12 +1067,14 @@ LAYERS.forEach((L,i0)=>{
 /* The investor page closes the rail with the case against the thesis, read
    once the layer cases are in hand. */
 if(IS_INVESTOR){
-  /* after the ten layer cases: the commercial system around them, then the
-     case against the whole thesis. Each has an address of its own. */
-  const src=document.getElementById('markets-src');
-  [{hash:'markets',icon:'market',tone:4,label:INVTABS[2],index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
+  /* after the ten layer cases: the projects built on paper, the commercial
+     system around them, then the case against the whole thesis. Each has an address of its own. */
+  const src=document.getElementById('markets-src'), pj=document.getElementById('projects-src');
+  [{hash:'projects',icon:'projects',tone:'var(--accent)',label:INVTABS[2],index:'Built on paper',chip:'Bottom-up models',col:'var(--accent)',
+    body:()=>{const d=document.createElement('div'); if(pj){pj.hidden=false; d.appendChild(pj);} return d}},
+   {hash:'markets',icon:'market',tone:4,label:INVTABS[3],index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
     body:()=>{const d=document.createElement('div'); if(src){src.hidden=false; src.className='dep-body'; d.appendChild(src);} return d}},
-   {hash:'breaks',icon:'breaks',tone:'var(--flag)',label:INVTABS[3],index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
+   {hash:'breaks',icon:'breaks',tone:'var(--flag)',label:INVTABS[4],index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
     body:()=>{const d=document.createElement('div'); d.innerHTML=breaksPane(); return d}}]
   .forEach((x,k)=>{
     const i=LAYERS.length+1+k;
@@ -1083,7 +1085,7 @@ if(IS_INVESTOR){
     b.onclick=()=>sel(i);
     b.onkeydown=e=>{
       if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel(i-1,1)}
-      if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel(k?0:i+1,1)}};
+      if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel(k===2?0:i+1,1)}};
     rail.appendChild(b);
     const p=document.createElement('div');
     p.className='panel world-panel'; p.id='pn'+i; p.setAttribute('role','tabpanel');
@@ -1099,15 +1101,15 @@ if(IS_INVESTOR){
     panels.appendChild(p);
   });
 }
-/* The investor page reads as four tabs across the top. Only the second, the
-   ten layers, shows the rail; the other three take the full width. The rail
+/* The investor page reads as five tabs across the top. Only the second, the
+   ten layers, shows the rail; the other four take the full width. The rail
    still holds every tab so tab and panel indices stay aligned — the ones that
    belong to another top tab are simply not shown. */
 if(IS_INVESTOR){
   const stackEl=rail.closest('.stack'), N=LAYERS.length;
-  const groupOf=i=>i===0?0:i<=N?1:i===N+1?2:3;
+  const groupOf=i=>i===0?0:i<=N?1:i-N+1;
   [...rail.querySelectorAll('.tab')].forEach((t,i)=>{ if(groupOf(i)!==1) t.classList.add('inv-off'); });
-  const icons=[['moat',0],['layers','var(--accent)'],['market',4],['breaks','var(--flag)']];
+  const icons=[['moat',0],['layers','var(--accent)'],['projects','var(--accent)'],['market',4],['breaks','var(--flag)']];
   const bar=document.createElement('div');
   bar.className='inv-tabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','Investor space');
   let lastLayer=1;
@@ -1116,10 +1118,10 @@ if(IS_INVESTOR){
     b.type='button'; b.className='inv-tab'; b.setAttribute('role','tab'); b.id='it'+g;
     b.setAttribute('aria-controls','panels'); b.setAttribute('aria-selected','false');
     b.innerHTML=`${layerIcon(icons[g][0],'inv-icon',icons[g][1])}<span>${label}</span>`;
-    b.onclick=()=>{ const i=[0,lastLayer,N+1,N+2][g]; const t=rail.querySelectorAll('.tab')[i]; if(t) t.click(); };
+    b.onclick=()=>{ const i=[0,lastLayer,N+1,N+2,N+3][g]; const t=rail.querySelectorAll('.tab')[i]; if(t) t.click(); };
     b.onkeydown=e=>{
       const d=['ArrowRight','ArrowDown'].includes(e.key)?1:['ArrowLeft','ArrowUp'].includes(e.key)?-1:0;
-      if(d){ e.preventDefault(); const n=tops[(g+d+4)%4]; n.click(); n.focus(); }};
+      if(d){ e.preventDefault(); const n=tops[(g+d+tops.length)%tops.length]; n.click(); n.focus(); }};
     bar.appendChild(b); return b;
   });
   stackEl.parentNode.insertBefore(bar,stackEl);
@@ -1286,8 +1288,8 @@ function syncMobileProjectSelect(i){
   });
 }
 function addMobileProjectPicker(){
-  const tabs=[...document.querySelectorAll('#projects .ptab')];
-  const holder=document.querySelector('#projects .ptabs');
+  const tabs=[...document.querySelectorAll('.pj-root .ptab')];
+  const holder=document.querySelector('.pj-root .ptabs');
   if(!tabs.length||!holder||holder.parentElement.querySelector('.mobile-project-select')) return;
   const meta={
     gw:{color:'var(--accent)',icon:'GW'},
@@ -1432,7 +1434,7 @@ window.addEventListener('resize',fill); fill();
   tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
     history.replaceState(null,'',tab.dataset.hash?'#'+tab.dataset.hash:'#layer-'+(i===0?0:LAYERS[i-1].n));
   }));
-  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+|breaks|markets)$/.test(location.hash)) apply(); });
+  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+|breaks|markets|projects)$/.test(location.hash)) apply(); });
   apply();
 })();
 
@@ -2296,7 +2298,7 @@ fillAll();
 (function(){
   const host=document.getElementById('allsources');
   if(!host||typeof SOURCES==='undefined'||typeof LAYERS==='undefined') return;
-  host.innerHTML=LAYERS.map(L=>`<details class="src-layer"${L.n===1?' open':''}>
+  host.innerHTML=LAYERS.map(L=>`<details class="src-layer">
     <summary>${layerIcon(L.n,'src-icon')}<span>Layer ${L.n} &middot; ${_esc(L.t)}</span></summary>
     <div class="src-layer-body">${sourcePane(L.n)}</div></details>`).join('');
 })();

@@ -1415,6 +1415,8 @@ const LAYER_ICONS={
  moat:'<path d="M15 31 V14 H13.5 V8.5 H17.5 V11.5 H20 V8.5 H24 V11.5 H26.5 V8.5 H30.5 V14 H29 V31"/><path d="M19.5 31 V26 A2.5 2.5 0 0 1 24.5 26 V31"/><path d="M9 31 H35"/><path d="M7 36 Q10.75 33.5 14.5 36 T22 36 T29.5 36 T37 36"/>',
  /* not a layer: the investor page's deployment and markets tab, a rising line */
  market:'<path d="M9 34 H35"/><path d="M9 34 V10"/><path d="M13 28 L19 21 L24 25 L33 14"/><path d="M27 14 H33 V20"/>',
+ /* not a layer: the investor page's projects tab, a building drawn on a sheet with its dimension */
+ projects:'<path d="M9 9 H35 V35 H9 Z"/><path d="M14 27 V18 L20 14 L26 18 V27 Z"/><path d="M18.5 27 V22.5 H21.5 V27"/><path d="M14 31 H26"/><path d="M14 29.5 V32.5"/><path d="M26 29.5 V32.5"/><path d="M30 14 V30"/>',
  /* not a layer: the investor page's ten-layers tab, three stacked sheets */
  layers:'<path d="M22 8 L36 15 L22 22 L8 15 Z"/><path d="M8 21.5 L22 28.5 L36 21.5"/><path d="M8 28 L22 35 L36 28"/>',
  /* not a layer: the investor page's how-this-breaks tab, a page torn in two */

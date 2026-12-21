@@ -242,11 +242,10 @@ nav{height:var(--nav-h); box-shadow:0 1px 0 rgba(255,255,255,.65); background:rg
 /* Stack workspace */
 #stack{padding:18px 0}
 #stack>.wrap{display:grid; grid-template-rows:auto minmax(0,1fr); gap:14px}
-#stack .sec-head,#projects>.wrap>.sec-head{display:flex; align-items:end; justify-content:space-between; gap:30px;
+#stack .sec-head{display:flex; align-items:end; justify-content:space-between; gap:30px;
   max-width:none; margin:0; padding-bottom:12px; border-bottom:1px solid var(--line)}
 #stack .sec-head h1,#stack .sec-head h2,
-#projects>.wrap>.sec-head h1,#projects>.wrap>.sec-head h2{font-size:25px; white-space:nowrap}
-#stack .sec-head p,#projects>.wrap>.sec-head p{font-size:12.5px; max-width:85ch; margin:0; line-height:1.5; text-align:right}
+#stack .sec-head p p{font-size:12.5px; max-width:85ch; margin:0; line-height:1.5; text-align:right}
 #stack .stack{height:100%; min-height:0; grid-template-columns:250px minmax(0,1fr); gap:16px}
 #stack .rail{height:100%; overflow-y:auto; border:1px solid var(--line); border-radius:12px; padding:8px;
   background:rgba(252,251,249,.58); box-shadow:0 10px 30px rgba(38,32,23,.035)}
@@ -339,13 +338,11 @@ nav{height:var(--nav-h); box-shadow:0 1px 0 rgba(255,255,255,.65); background:rg
 .layer-verdict b{color:#fff}
 
 /* Projects: project tabs + generated chapter tabs */
-#projects{padding:18px 0}
-#projects>.wrap{display:grid; grid-template-rows:auto auto minmax(0,1fr); gap:10px}
-#projects .ptabs{margin:0; flex-wrap:nowrap; gap:7px; border:0}
-#projects .ptab{margin:0; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:rgba(252,251,249,.65); font-size:12.5px}
-#projects .ptab[aria-selected="true"]{color:#fff; border-color:var(--accent); background:var(--accent)}
-#projects .ppanel{min-height:0; height:100%}
-#projects .ppanel.on{display:grid; grid-template-rows:auto minmax(0,1fr)}
+.pj-root .ptabs{margin:0; flex-wrap:nowrap; gap:7px; border:0}
+.pj-root .ptab{margin:0; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:rgba(252,251,249,.65); font-size:12.5px}
+.pj-root .ptab[aria-selected="true"]{color:#fff; border-color:var(--accent); background:var(--accent)}
+.pj-root .ppanel:not(.on){display:none}
+.pj-root .ppanel.on{display:block}
 .project-chapter-nav{display:flex; gap:3px; overflow-x:auto; padding:1px 0 8px; scrollbar-width:none}
 .project-chapter-nav::-webkit-scrollbar{display:none}
 .chapter-tab{appearance:none; border:0; background:transparent; color:var(--muted); padding:6px 10px; border-radius:6px;
@@ -406,8 +403,8 @@ dialog::backdrop{background:rgba(25,23,20,.56); -webkit-backdrop-filter:blur(4px
   #overview .dia-grid{display:grid; grid-template-columns:1fr; height:auto}
   #overview .dia:first-child>.dia-shell svg{height:auto; min-height:650px}
   #overview .strip{order:3}
-  #stack>.wrap,#projects>.wrap{height:100%; min-height:620px}
-  #stack .sec-head p,#projects>.wrap>.sec-head p{display:none}
+  #stack>.wrap{height:100%; min-height:620px}
+  #stack .sec-head p p{display:none}
   #stack .stack{grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr)}
   #stack .rail{height:auto; flex-direction:row; overflow-x:auto; border-left:1px solid var(--line)}
   #stack .tab{white-space:nowrap; min-height:42px; border-left:0!important; border-bottom:3px solid transparent}
@@ -449,8 +446,8 @@ nav{background:var(--bg); box-shadow:none; border-bottom:1px solid var(--line)}
 .navlinks{background:var(--surface)}
 .navlinks a:hover,.navlinks button:hover{background:var(--surface2)}
 .navlinks a[aria-current="page"],.navlinks button[aria-selected="true"]{color:var(--bg); background:var(--accent); box-shadow:none}
-#overview .strip,#overview .dia,#stack .rail,.project-chapters,#projects .ptab{background:var(--panel-a)}
-#projects .ptab[aria-selected="true"]{color:var(--bg)}
+#overview .strip,#overview .dia,#stack .rail,.project-chapters,.pj-root .ptab{background:var(--panel-a)}
+.pj-root .ptab[aria-selected="true"]{color:var(--bg)}
 .chapter-tab:hover,.tab:hover,.layer-mode:hover{background:var(--surface2)}
 .bar .tr,.risk-meter .meter-track{background:var(--track)}
 .verdict,.layer-verdict{background:var(--invert-bg); color:var(--invert-fg2)}
@@ -535,7 +532,7 @@ dialog{max-width:min(980px,94vw)}
     overflow:visible!important; height:auto!important; inset:auto!important}
   .project-chapters,.card,#stack .card,#stack #panels,#stack .panel,.main-view>.wrap{
     height:auto!important; overflow:visible!important; box-shadow:none!important}
-  #overview>.wrap,#stack>.wrap,#projects>.wrap{display:block!important}
+  #overview>.wrap,#stack>.wrap{display:block!important}
   #overview .dia-grid{display:block!important}
   .tw{overflow:visible!important}
   table{page-break-inside:auto} tr{page-break-inside:avoid}
@@ -731,7 +728,7 @@ nav{box-shadow:none; border-bottom:1px solid var(--line)}
 
 /* Typography: V2 scale, mono reserved for small technical labels */
 h1,h2,h3,h4,h5{letter-spacing:-.018em}
-#overview .dia h3,#stack h1,#stack h2,#projects h1,#projects h2{font-weight:600}
+#overview .dia h3,#stack h1,#stack h2{font-weight:600}
 .eyebrow,.co-share,.cs,.lb,.lb-a,.lb-p,.lb-s{font-feature-settings:'tnum' 1}
 .eyebrow{font-family:var(--f-mono); letter-spacing:0.02em}
 .num,td.co-share,.cv,.bar .vl{font-variant-numeric:tabular-nums}
@@ -1354,7 +1351,32 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 #loopsvg .b-learn{--c:var(--l4)}
 #loopsvg .b-act{--c:var(--l2)}
 #loopsvg .b-change{--c:var(--l1)}
-#loopsvg .bk{width:22px; height:3px; border-radius:2px; background:var(--c); margin-bottom:6px}
+/* a drawing of what each stage does, in the stage's colour */
+#loopsvg .ld{display:block; width:100%; max-width:220px; height:auto; aspect-ratio:2/1; margin:0 0 8px; overflow:visible}
+#loopsvg .ld .s{fill:none; stroke:var(--c); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+#loopsvg .ld .m{fill:none; stroke:var(--muted); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
+#loopsvg .ld .f{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+#loopsvg .ld .s.f{fill:color-mix(in srgb,var(--c) 16%,transparent)}
+#loopsvg .ld .dot{fill:var(--c)}
+#loopsvg .ld .nd{fill:var(--surface)}
+#loopsvg .ld-dash{stroke-dasharray:3 4}
+@media (prefers-reduced-motion:no-preference){
+  #loopsvg .ld-scan{animation:ld-scan 2.6s ease-in-out infinite alternate}
+  #loopsvg .ld-fan{animation:ld-fade 2.6s ease-in-out infinite alternate}
+  #loopsvg .ld .nd{animation:ld-node 2.4s ease-in-out infinite}
+  #loopsvg .ld .n2{animation-delay:.4s}
+  #loopsvg .ld .n3{animation-delay:.8s}
+  #loopsvg .ld-arm{transform-box:view-box; transform-origin:58px 26px; animation:ld-arm 3s ease-in-out infinite alternate}
+  #loopsvg .ld-ghost{animation:ld-fade 3s ease-in-out infinite alternate}
+  #loopsvg .ld .sp{animation:ld-rise 2.4s ease-out infinite}
+  #loopsvg .ld .sp2{animation-delay:.8s}
+  #loopsvg .ld .sp3{animation-delay:1.6s}
+}
+@keyframes ld-scan{to{transform:translateX(20px)}}
+@keyframes ld-fade{from{opacity:.35}to{opacity:1}}
+@keyframes ld-node{0%,100%{fill:var(--surface)}40%{fill:var(--c)}}
+@keyframes ld-arm{from{transform:rotate(-6deg)}to{transform:rotate(4deg)}}
+@keyframes ld-rise{from{transform:translateY(6px); opacity:0}30%{opacity:1}to{transform:translateY(-10px); opacity:0}}
 #loopsvg .bt{color:var(--ink); font-size:17px; font-weight:600; line-height:1.2}
 #loopsvg .bs{color:var(--ink2); font-size:13px; line-height:1.4}
 /* the arrow to the next stage, in the gap after each box */
@@ -2225,17 +2247,16 @@ nav{
   padding:10px 12px;
 }
 
-#stack>.wrap,#projects>.wrap{gap:18px}
-#stack .sec-head,#projects>.wrap>.sec-head{
+#stack>.wrap{gap:18px}
+#stack .sec-head{
   border:1px solid var(--chrome-line); border-radius:16px; padding:20px 24px;
   background:var(--surface);
   box-shadow:var(--shadow-sm); align-items:center;
 }
-#stack .sec-head h1,#stack .sec-head h2,#projects>.wrap>.sec-head h1,
-#projects>.wrap>.sec-head h2{
+#stack .sec-head h1,#stack .sec-head h2{
   font-size:clamp(24px,2.2vw,34px); letter-spacing:-.02em; white-space:normal;
 }
-#stack .sec-head p,#projects>.wrap>.sec-head p{font-size:13.5px; color:var(--ink2)}
+#stack .sec-head p p{font-size:13.5px; color:var(--ink2)}
 #stack .stack{gap:18px; grid-template-columns:282px minmax(0,1fr)}
 #stack .rail{
   padding:8px; border-radius:16px; background:var(--surface);
@@ -2328,14 +2349,6 @@ nav{
    each chapter scrolling inside its own box, so the wheel did nothing over the
    heading or the margins and a short window left a sliver to read in. */
 @media(min-width:761px){
-  html:has(#projects.main-view.on),
-  body:has(#projects.main-view.on){height:auto; min-height:100%; overflow-y:auto; overflow-x:hidden}
-  #projects.main-view{position:relative; inset:auto; overflow:visible;
-    min-height:calc(100vh - var(--nav-h)); padding:calc(var(--nav-h) + 24px) 0 44px}
-  #projects.main-view>.wrap{height:auto; min-height:0; display:block}
-  #projects>.wrap>*+*{margin-top:12px}
-  #projects .ppanel,#projects .ppanel.on{height:auto; min-height:0; display:block}
-  #projects .ppanel:not(.on){display:none}
   .project-chapters{height:auto; min-height:0; overflow:visible}
   .project-chapter{position:static; inset:auto; overflow:visible}
   .project-chapter-nav,.project-chapters{scroll-margin-top:calc(var(--nav-h) + 16px)}
@@ -2553,18 +2566,17 @@ footer{
   #cx-matrix .dia-shell{grid-template-columns:1fr; gap:12px}
   #cx-matrix .dia-chart{padding:10px; overflow-x:auto}
 
-  #stack>.wrap,#projects>.wrap{display:block}
-  #stack .sec-head,#projects>.wrap>.sec-head,body.doc .sec-head{
+  #stack>.wrap{display:block}
+  #stack .sec-head,body.doc .sec-head{
     padding:16px; border-radius:16px; margin-bottom:16px;
     display:block;
   }
   #stack .sec-head h1,#stack .sec-head h2,
-  #projects>.wrap>.sec-head h1,#projects>.wrap>.sec-head h2,
   body.doc .sec-head h1{
     font-size:clamp(27px,9vw,38px); line-height:1.05;
     overflow-wrap:anywhere;
   }
-  #stack .sec-head p,#projects>.wrap>.sec-head p,body.doc .sec-head p{
+  #stack .sec-head p p,body.doc .sec-head p{
     font-size:14px; line-height:1.5;
   }
   #stack .stack{display:block}
@@ -2655,16 +2667,14 @@ footer{
      chapter is absolutely positioned inside it, scrolling on its own. A phone
      has no fixed height to fill, so the chapter box collapsed to nothing and
      the page went blank. Here the chapters simply flow. */
-  #projects .ppanel{height:auto}
-  #projects .ppanel.on{display:block}
   .project-chapters{height:auto; min-height:0}
   .project-chapter{position:static; inset:auto; overflow:visible; padding:16px 14px 20px}
   /* Project and chapter navigation becomes a picker on phones; the desktop
      tab strips stay in the DOM for larger screens and keyboard parity. */
-  #projects .ptabs,.project-chapter-nav{display:none}
+  .pj-root .ptabs,.project-chapter-nav{display:none}
   .mobile-project-select,.mobile-chapter-select{margin:0 0 12px}
   .mobile-chapter-select{padding:0 0 2px}
-  #projects .mp-icon b{font-size:11px; letter-spacing:.02em}
+  .pj-root .mp-icon b{font-size:11px; letter-spacing:.02em}
 
   /* Environmental impact: the rating labels ran up to 90px past the screen
      edge, where the page's overflow-x:hidden simply cut them off. */
