@@ -54,7 +54,8 @@
     "CDESC",
     "MOATWHY",
     "CXINTRO",
-    "DEPLOY"
+    "DEPLOY",
+    "INVTABS"
   ],
   "environment.html": [
     "LAYERS",

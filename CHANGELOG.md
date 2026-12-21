@@ -9,6 +9,10 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Investor Space** now opens on four tabs across the top: Chokepoint and
+  moat, 10 Layers, Deployment and Markets, and How this breaks. The list of
+  layers appears only inside 10 Layers, and How this breaks has a torn-page
+  icon.
 - **Race to AGI**, a new tab, tracks the seven largest builders of AI
   compute (Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX)
   by gigawatts: what each runs, what it has committed, which chips it buys,

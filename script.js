@@ -628,7 +628,7 @@ let __icn=0;
 function layerIcon(n,cls,tone){
   const id='wc'+(++__icn);
   const body=LAYER_ICONS[n].replace('url(#waferClip)','url(#'+id+')');
-  return `<svg class="licon ${cls||''}" viewBox="0 0 44 44" aria-hidden="true" style="stroke:var(--l${tone==null?n:tone})">`+
+  return `<svg class="licon ${cls||''}" viewBox="0 0 44 44" aria-hidden="true" style="stroke:${String(tone).startsWith('var(')?tone:`var(--l${tone==null?n:tone})`}">`+
     `<defs><clipPath id="${id}"><circle cx="22" cy="22" r="13.6"/></clipPath></defs>${body}</svg>`;
 }
 function pickerLayerIcon(n,tone){
@@ -961,12 +961,12 @@ function syncMobileModeSelect(panel,mode){
 function addMobileLayerSelect(rail){
   const tabs=[...rail.querySelectorAll('.tab')];
   if(!tabs.length||rail.parentElement.querySelector('.mobile-layer-select')) return;
-  const options=tabs.map((tab,i)=>({
+  const options=tabs.map((tab,i)=>tab.classList.contains('inv-off')?null:({
     value:String(i),
     label:(tab.textContent||'').trim().replace(/\s+/g,' '),
     color:i>0&&LAYERS[i-1]?C[LAYERS[i-1].n]:'var(--accent)',
     icon:i>0&&LAYERS[i-1]?pickerLayerIcon(LAYERS[i-1].n):(i===0&&IS_INVESTOR?pickerLayerIcon('moat',0):tab.dataset.hash==='markets'?pickerLayerIcon('market',4):pickerLayerIcon(0)),
-  }));
+  })).filter(Boolean);
   const picker=mobilePicker('Choose layer','Choose layer','mobile-layer-select',options);
   picker.querySelectorAll('.mp-option').forEach(button=>button.onclick=()=>{
     const tab=tabs[Number(button.dataset.value)];
@@ -980,6 +980,7 @@ function addMobileLayerSelect(rail){
    breaks, which is the thing to read before any of the layer cases. Both pages
    keep the slot filled so the tab and panel indices stay aligned. */
 const IS_INVESTOR = MODES.includes('thesis') && !MODES.includes('how');
+let invSync=null;   // set by the investor page's top tabs; sel() keeps them in step
 if(rail&&panels){
 (function addLead(){
   const i=0, col = IS_INVESTOR ? 'var(--flag)' : 'var(--accent)';
@@ -1025,8 +1026,9 @@ LAYERS.forEach((L,i0)=>{
   b.innerHTML=`${layerIcon(L.n,'rail-icon')}<span class="t">${L.n}. ${L.t}</span>`;
   b.onclick=()=>sel(i);
   b.onkeydown=e=>{
-    if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel((i+1)%LAYERS.length,1)}
-    if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel((i-1+LAYERS.length)%LAYERS.length,1)}};
+    const N=LAYERS.length;
+    if(['ArrowDown','ArrowRight'].includes(e.key)){e.preventDefault();sel(IS_INVESTOR?i%N+1:(i+1)%N,1)}
+    if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();sel(IS_INVESTOR?(i-2+N)%N+1:(i-1+N)%N,1)}};
   rail.appendChild(b);
   const p=document.createElement('div');
   p.className='panel'+(i===0?' on':''); p.id='pn'+i; p.setAttribute('role','tabpanel');
@@ -1068,9 +1070,9 @@ if(IS_INVESTOR){
   /* after the ten layer cases: the commercial system around them, then the
      case against the whole thesis. Each has an address of its own. */
   const src=document.getElementById('markets-src');
-  [{hash:'markets',icon:'market',tone:4,label:'Deployment and markets',index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
+  [{hash:'markets',icon:'market',tone:4,label:INVTABS[2],index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
     body:()=>{const d=document.createElement('div'); if(src){src.hidden=false; src.className='dep-body'; d.appendChild(src);} return d}},
-   {hash:'breaks',icon:0,label:'How this breaks',index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
+   {hash:'breaks',icon:'breaks',tone:'var(--flag)',label:INVTABS[3],index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
     body:()=>{const d=document.createElement('div'); d.innerHTML=breaksPane(); return d}}]
   .forEach((x,k)=>{
     const i=LAYERS.length+1+k;
@@ -1096,6 +1098,37 @@ if(IS_INVESTOR){
     p.querySelector('.layer-pane').appendChild(x.body());
     panels.appendChild(p);
   });
+}
+/* The investor page reads as four tabs across the top. Only the second, the
+   ten layers, shows the rail; the other three take the full width. The rail
+   still holds every tab so tab and panel indices stay aligned — the ones that
+   belong to another top tab are simply not shown. */
+if(IS_INVESTOR){
+  const stackEl=rail.closest('.stack'), N=LAYERS.length;
+  const groupOf=i=>i===0?0:i<=N?1:i===N+1?2:3;
+  [...rail.querySelectorAll('.tab')].forEach((t,i)=>{ if(groupOf(i)!==1) t.classList.add('inv-off'); });
+  const icons=[['moat',0],['layers','var(--accent)'],['market',4],['breaks','var(--flag)']];
+  const bar=document.createElement('div');
+  bar.className='inv-tabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','Investor space');
+  let lastLayer=1;
+  const tops=INVTABS.map((label,g)=>{
+    const b=document.createElement('button');
+    b.type='button'; b.className='inv-tab'; b.setAttribute('role','tab'); b.id='it'+g;
+    b.setAttribute('aria-controls','panels'); b.setAttribute('aria-selected','false');
+    b.innerHTML=`${layerIcon(icons[g][0],'inv-icon',icons[g][1])}<span>${label}</span>`;
+    b.onclick=()=>{ const i=[0,lastLayer,N+1,N+2][g]; const t=rail.querySelectorAll('.tab')[i]; if(t) t.click(); };
+    b.onkeydown=e=>{
+      const d=['ArrowRight','ArrowDown'].includes(e.key)?1:['ArrowLeft','ArrowUp'].includes(e.key)?-1:0;
+      if(d){ e.preventDefault(); const n=tops[(g+d+4)%4]; n.click(); n.focus(); }};
+    bar.appendChild(b); return b;
+  });
+  stackEl.parentNode.insertBefore(bar,stackEl);
+  stackEl.parentNode.classList.add('has-inv-tabs');
+  invSync=i=>{
+    const g=groupOf(i); if(g===1) lastLayer=i;
+    tops.forEach((b,k)=>{ b.setAttribute('aria-selected',k===g?'true':'false'); b.tabIndex=k===g?0:-1; });
+    stackEl.classList.toggle('no-rail',g!==1);
+  };
 }
 addMobileLayerSelect(rail);
 
@@ -1181,6 +1214,7 @@ function sel(i,focus){
   if(shown&&shown.querySelector(`.layer-mode[data-mode="${CURRENT_MODE}"]`)) selectLayerMode(shown,CURRENT_MODE,false);
   if(focus) document.getElementById('tb'+i).focus();
   syncMobileLayerSelect(i);
+  if(invSync) invSync(i);
   fill();
 }
 

@@ -3013,3 +3013,19 @@ footer{
 .co-imarks{display:flex; gap:4px; flex:none}
 .acc-mk{display:flex; align-items:center; gap:8px}
 .acc-mk .co-ilogo{width:30px; height:30px}
+
+/* Investor space: four tabs across the top; only "10 Layers" shows the rail */
+#stack>.wrap.has-inv-tabs{grid-template-rows:auto auto minmax(0,1fr)}
+.inv-tabs{display:flex; gap:7px; overflow-x:auto; scrollbar-width:none}
+.inv-tabs::-webkit-scrollbar{display:none}
+.inv-tab{appearance:none; display:flex; align-items:center; gap:8px; margin:0; padding:7px 14px 7px 10px; cursor:pointer;
+  border:1px solid var(--line); border-radius:8px; background:var(--panel-a); color:var(--muted);
+  font:500 13px var(--f); white-space:nowrap}
+.inv-tab:hover{color:var(--ink)}
+.inv-tab .inv-icon{width:22px; height:22px; flex:none}
+.inv-tab[aria-selected="true"]{color:var(--bg); border-color:var(--accent); background:var(--accent)}
+.inv-tab[aria-selected="true"] .inv-icon{stroke:currentColor!important}
+#rail .tab.inv-off{display:none}
+#stack .stack.no-rail{grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
+#stack .stack.no-rail>.rail,#stack .stack.no-rail>.mobile-layer-select{display:none}
+@media print{ .inv-tabs{display:none!important} }
