@@ -130,7 +130,11 @@ space:{title:'Sources — 2026 1 GW space data centre',
   ['Orbital AI compute and satellite data centres',[
    ['NVIDIA Newsroom','NVIDIA Space-1, IGX Thor and Jetson Orin platforms for orbital data centres, geospatial intelligence and autonomous space operations','https://nvidianews.nvidia.com/news/space-computing'],
    ['NVIDIA Blog — Starcloud','Starcloud orbital data-centre plan, H100 in orbit and the 2026 5 GW long-range concept','https://blogs.nvidia.com/blog/starcloud/'],
-   ['Starcloud, Y Combinator profile','Company description, orbital GPU demo and Hypercluster concept tied to Starship-class launch vehicles','https://www.ycombinator.com/companies/starcloud']]],
+   ['Starcloud, Y Combinator profile','Company description, orbital GPU demo and Hypercluster concept tied to Starship-class launch vehicles','https://www.ycombinator.com/companies/starcloud'],
+   ['FCC order DA 26-113','The conditional Starmind authorisation: altitudes, satellite count and deployment deadlines','https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf'],
+   ['SpaceX — Starmind AI satellite','AI1 wingspan, height and compute power as SpaceX publishes them','https://www.spacex.com/spacexai/starmind'],
+   ['NVIDIA Blog — GTC Washington 2026','Kyber Galaxy, the space-qualified Vera Rubin NVL72 built with SpaceX','https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/'],
+   ['Google — Project Suncatcher','The 2025 design study, the $200/kg launch threshold and the 2026 four-TPU prototype','https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/']]],
   ['Independent reality checks',[
    ['Secure World Foundation','2026 review of orbital data-centre activity and unresolved feasibility questions','https://www.swfound.org/publications-and-reports/to-odc-or-not-to-odc-insight-2026'],
    ['arXiv — Orbital Data Centers','Engineering and economic feasibility constraints for orbital solar, thermal rejection, communications and replacement cadence','https://arxiv.org/abs/2604.27197']]]],

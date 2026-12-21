@@ -1175,7 +1175,8 @@ document.getElementById('space-facts').innerHTML=factgrid(SPACE.facts);
 document.getElementById('space-capex').innerHTML=bars(SPACE.capex);
 document.getElementById('space-lead').innerHTML=bars(SPACE.lead);
 document.getElementById('space-land').innerHTML=bars(SPACE.land);
-[['space-fac',SPACE.fac],['space-bom1',SPACE.bom1],['space-bom2',SPACE.bom2],['space-energy',SPACE.energy],
+[['space-physics',SPACE.physics],['space-sat',SPACE.sat],['space-launch',SPACE.launch],['space-tco',SPACE.tco],['space-when',SPACE.when],
+ ['space-fac',SPACE.fac],['space-bom1',SPACE.bom1],['space-bom2',SPACE.bom2],['space-energy',SPACE.energy],
  ['space-be',SPACE.be],['space-util',SPACE.util],['space-lab',SPACE.lab],['space-cap',SPACE.cap],
  ['space-proj',SPACE.proj]]
  .forEach(([id,d])=>document.getElementById(id).innerHTML=tbl(d));
@@ -1255,7 +1256,7 @@ addMobileProjectPicker();
 
 const CHAPTER_LABELS={
   gw:['Brief','Capital','Schedule','Bill of materials','Power options','Economics','Labour + market','Risk gates','Thesis','Sources'],
-  space:['Brief','Capital','Schedule','Bill of materials','Power options','Economics','Builders','Risk gates','Thesis','Sources'],
+  space:['Brief','Cooling physics','Capital','Schedule','Bill of materials','One satellite','Power options','Economics','Builders','Risk gates','Thesis','Sources'],
   hu:['Brief','Fleet stack','Bottleneck','Cost curve','Battery + edge','Data flywheel','Capital + energy','Timeline','Deployment','Failure cases','Sources']
 };
 function buildProjectChapters(panel,key){

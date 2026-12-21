@@ -946,7 +946,11 @@ space:{title:'Sources — 2026 1 GW space data centre',
   ['Orbital AI compute and satellite data centres',[
    ['NVIDIA Newsroom','NVIDIA Space-1, IGX Thor and Jetson Orin platforms for orbital data centres, geospatial intelligence and autonomous space operations','https://nvidianews.nvidia.com/news/space-computing'],
    ['NVIDIA Blog — Starcloud','Starcloud orbital data-centre plan, H100 in orbit and the 2026 5 GW long-range concept','https://blogs.nvidia.com/blog/starcloud/'],
-   ['Starcloud, Y Combinator profile','Company description, orbital GPU demo and Hypercluster concept tied to Starship-class launch vehicles','https://www.ycombinator.com/companies/starcloud']]],
+   ['Starcloud, Y Combinator profile','Company description, orbital GPU demo and Hypercluster concept tied to Starship-class launch vehicles','https://www.ycombinator.com/companies/starcloud'],
+   ['FCC order DA 26-113','The conditional Starmind authorisation: altitudes, satellite count and deployment deadlines','https://docs.fcc.gov/public/attachments/DA-26-113A1.pdf'],
+   ['SpaceX — Starmind AI satellite','AI1 wingspan, height and compute power as SpaceX publishes them','https://www.spacex.com/spacexai/starmind'],
+   ['NVIDIA Blog — GTC Washington 2026','Kyber Galaxy, the space-qualified Vera Rubin NVL72 built with SpaceX','https://blogs.nvidia.com/blog/ian-buck-gtc-dc-26/'],
+   ['Google — Project Suncatcher','The 2025 design study, the $200/kg launch threshold and the 2026 four-TPU prototype','https://blog.google/innovation-and-ai/models-and-research/google-research/project-suncatcher-prototype/']]],
   ['Independent reality checks',[
    ['Secure World Foundation','2026 review of orbital data-centre activity and unresolved feasibility questions','https://www.swfound.org/publications-and-reports/to-odc-or-not-to-odc-insight-2026'],
    ['arXiv — Orbital Data Centers','Engineering and economic feasibility constraints for orbital solar, thermal rejection, communications and replacement cadence','https://arxiv.org/abs/2604.27197']]]],
@@ -2401,6 +2405,45 @@ proj:{h:['Project','Owner','Capacity','Status'],r:[
 ['Fayetteville, NC','Microsoft','~1 GW','Reached 1 GW March 2026']]}};
 
 const SPACE={
+/* From the orbital thesis of December 2026 (NEW/, kept outside the repository).
+   Physics and launch prices were checked against the sources listed; the
+   reference satellite and the 100 MW cost model are that thesis's own model,
+   with its arithmetic re-checked, and are marked as a model where shown. */
+physics:{as_of:'Physics constants and ISS radiator data; checked December 2026',
+ h:['Quantity','Value','What it means'],r:[
+ ['ISS radiators','About 70 kW rejected across about 475 m², roughly 147 W/m²','A crewed station runs its cooling loops near 15 °C, so each square metre sheds little heat'],
+ ['AI satellite radiator','About 1,300 W/m² from a two-sided panel at 63 °C (336 K), emissivity 0.9','Unmanned chips can run hot, and radiated heat rises with the fourth power of temperature: about nine times the ISS rate per square metre'],
+ ['Sunlight in orbit','1,361 W/m² above the atmosphere','No clouds, no night in a dawn–dusk orbit, no seasons to speak of'],
+ ['Solar array output','250–330 W/m² at 18–24% end-of-life efficiency','Cells degrade under radiation, so arrays are sized for year five, not day one'],
+ ['Array versus radiator','The solar array is 4–5× the radiator area','Collecting power, not shedding heat, sets the size of the spacecraft']]},
+sat:{as_of:'Reference design from the December 2026 orbital thesis; totals re-checked',
+ h:['Subsystem','Power (kW)','Mass (kg)','What it is'],r:[
+ ['AI compute payload','100.0','310','About 120–140 derated GPUs or TPUs with memory, fabric, cold plates and local shielding'],
+ ['Solar array and deployment','—','340','About 380 m² of roll-out blanket array, sized at 135–140 kW new to deliver 121 kW in year five'],
+ ['Thermal control and radiators','5.5','250','Pumped coolant loops and about 95 m² of two-sided radiator panels'],
+ ['Power distribution and battery','9.0','125','A 270–400 V bus, conversion losses, and a 15–20 kWh pack for short eclipses'],
+ ['Laser and radio links','4.5','55','Four 100–400 Gbps laser terminals and a Ka-band control link'],
+ ['Structure and mechanisms','—','175','The spine and gimbals that carry the wings'],
+ ['Attitude control and avionics','2.0','45','Reaction wheels strong enough to hold large wings, star trackers, flight computers'],
+ ['Electric propulsion and propellant','—','50','Hall thrusters and xenon or krypton for drag make-up and a guaranteed deorbit'],
+ ['<b>Total</b>','<b>121.0</b>','<b>1,350</b>','<b>About 13.5 kg launched per kilowatt of compute, for a five-year life</b>']]},
+launch:{as_of:'Prices as the December 2026 orbital thesis gives them, not re-checked here',
+ h:['Launch regime','Price to low orbit','What it allows'],r:[
+ ['Falcon 9 rideshare','$5,000–7,000/kg','Demonstrators only: a 60 kg satellite with one GPU'],
+ ['Falcon 9 dedicated','$2,300–3,600/kg','Still far above the cost of power on the ground'],
+ ['<b>Starship target</b>','<b>About $200/kg</b>','<b>Roughly where orbital power costs what grid power costs in the US</b>'],
+ ['Starship at high reuse','$50–100/kg','Power in orbit structurally cheaper than on Earth']]},
+tco:{as_of:'Model from the December 2026 orbital thesis; arithmetic re-checked',
+ h:['Five years, 100 MW of IT load','On the ground, US','In orbit, Starmind-type','Difference'],r:[
+ ['Upfront capital','$5.75bn','$7.91bn','+38%'],
+ ['Operating cost over five years','$1.07bn','$0.35bn','−67%'],
+ ['Value left at year five','$1.38bn','None: the satellites deorbit','—'],
+ ['<b>Net five-year cost</b>','<b>$5.44bn</b>','<b>$8.26bn</b>','<b>+52%</b>'],
+ ['<b>Cost per GPU-hour</b>','<b>$4.46</b>','<b>$5.39</b>','<b>+21%</b>']]},
+when:{h:['Phase','Workload','Condition'],r:[
+ ['Now to 2029','Processing satellite imagery, radar and defence data in orbit and sending down answers instead of raw data','Viable today: the data is already in space and the downlink is the bottleneck'],
+ ['2029 to 2033','Batch inference, synthetic data and simulation that can wait for a round trip','Starship below $500/kg, and terrestrial grid capacity still scarce'],
+ ['Mid-2030s on','Gigawatt-scale training clusters','Starship below $200/kg, terabit laser links between satellites, and space-qualified chips under 1.5–2× the ground price']]},
 risk:{h:['Risk','Likelihood','Impact','Mitigation'],r:[
 ['Thermal rejection mass','<span class="hl">High</span>','Extreme','Prove radiator specific power at module scale before committing to fleet scale'],
 ['Launch cadence and cost','<span class="hl">High</span>','Extreme','Tie the project to reusable heavy-lift capacity and phased deployment'],
@@ -2491,9 +2534,11 @@ cap:{h:['Source','Likely role','Comment'],r:[
 proj:{h:['Signal','Organisation','What it says','Why it matters'],r:[
 ['Colossus / Grok','xAI / SpaceXAI','Grok is powered by a physical supercomputing base in Memphis','Shows the terrestrial baseline: chips plus power plus cooling plus permitting'],
 ['Starlink V3','SpaceX','Higher power, proprietary chips and laser mesh networking','Creates the communications substrate for orbital compute'],
-['AI compute satellites','SpaceX filings and materials','Orbital AI compute discussed on top of Starlink and Starship architecture','Turns the idea from abstract to strategically relevant'],
-['Space computing platform','NVIDIA','Space-1, IGX Thor and Jetson Orin positioned for orbital data centres','Makes data-centre-class AI hardware part of the space stack'],
-['Orbital H100 demo','Starcloud','Data-centre-class NVIDIA GPU tested as orbital compute','The first proof point for real GPU workloads in space'],
+['Starmind licence, 25 Nov 2026','SpaceX / FCC','Conditional, partial grant for up to one million data-centre satellites at 500–1,002 km; the first must operate by 2033 and all by 2040','The main US licensing hurdle is cleared, though the FCC left feasibility, economics and heat rejection outside its review'],
+['Starmind AI1 satellite, 2026','SpaceX','A 75 m wingspan carrying 175 kW of compute on average and 250 kW at peak; first prototypes due early 2027, built at a new Bastrop, Texas factory','The company\u2019s own figures, not yet measured in orbit'],
+['Kyber Galaxy, 1 Dec 2026','NVIDIA with SpaceX','A Vera Rubin NVL72, 72 GPUs and 36 CPUs, redesigned for orbit at about a third of the ground rack\u2019s mass and volume; launch targeted for 2027','The leading AI chip maker is building space-qualified packaging rather than waiting for radiation-hardened chips'],
+['Starcloud-1, 2 Nov 2025','Starcloud','A 60 kg satellite carrying one H100 trained a small language model in orbit and ran Gemma','The first data-centre GPU to work in space'],
+['Project Suncatcher, 1 Oct 2026','Google with Planet','A prototype with four TPUs on about 1 kW of solar power; only one chip can run at a time','Even a small node is limited by power and heat first'],
 ['ODC ecosystem','Axiom, Kepler, Planet, Sophia Space, Aetherflux','Multiple space operators exploring accelerated computing','Indicates category formation, not just one company story']]},
 };
 

@@ -7,6 +7,8 @@ A revision gets its number when it is published. Everything under
 **Unreleased** becomes the next revision; moving it under a new heading is a
 step in `docs/RELEASE.md`.
 
+- **1 GW space data centre** gains a chapter on why cooling works in a vacuum, a 100 kW satellite broken down subsystem by subsystem, the launch price at which orbit matches grid power, a five-year ground-against-orbit cost model, the three phases in which orbital compute could pay, and the dated events of 2025–2026 (the FCC's Starmind licence, NVIDIA's Kyber Galaxy, Starcloud-1, Project Suncatcher).
+
 ## Unreleased — since revision 10
 
 ### Technology and physics
