@@ -668,7 +668,7 @@ function tbl(o){
    one shows its name alone; nothing stands in for a missing mark. */
 const CO_MARKS=[['SK hynix','SK hynix'],['NVIDIA','NVIDIA'],['AMD','AMD'],['Intel','Intel'],['Google','Google'],
   ['Amazon','Amazon'],['AWS','AWS'],['Microsoft','Microsoft'],['Meta','Meta'],['OpenAI','OpenAI'],['Anthropic','Anthropic'],
-  ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['SpaceX','SpaceX'],['Nebius','Nebius'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
+  ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['SpaceX','SpaceX'],['Nebius','Nebius'],['Nscale','Nscale'],['IREN','IREN'],['ByteDance','ByteDance'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
   ['Mistral','Mistral'],['Arm','Arm'],['Broadcom','Broadcom'],['Marvell','Marvell'],['Samsung','Samsung'],
   ['Micron','Micron'],['TSMC','TSMC']];
 function coMarks(text){
@@ -2019,14 +2019,17 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   function lines(L,h){
     const Y=L.years, S=L.s.map(s=>[s[0],s[1],s.length>3?s[2]:s[0],(s.length>3?s[3]:s[2]).map((v,i)=>Array.isArray(v)?v:[Y[i],v,1])]);
     const vals=S.flatMap(s=>s[3].map(p=>p[1])), lo=L.log?Math.pow(10,Math.floor(Math.log10(Math.min(...vals)))):0;
-    const t=L.log?Array.from({length:Math.ceil(Math.log10(Math.max(...vals)/lo))+1},(_,i)=>+(lo*Math.pow(10,i)).toPrecision(1)):ticks(Math.max(...vals),5), top=t[t.length-1];
+    const t=L.log?Array.from({length:Math.ceil(Math.log10(Math.max(...vals)/lo))+1},(_,i)=>+(lo*Math.pow(10,i)).toPrecision(1)):ticks(L.max||Math.max(...vals),5), top=t[t.length-1];
     const x0=56,x1=W-170,y0=16,y1=h-30, x=yr=>x0+(x1-x0)*(yr-Y[0])/(Y[Y.length-1]-Y[0]),
       y=L.log?v=>y1-(Math.log10(v/lo)/Math.log10(top/lo))*(y1-y0):v=>y1-(v/top)*(y1-y0);
     let g=grid(t,x0,x1,y); Y.forEach(yr=>g+=`<text x="${x(yr)}" y="${y1+18}" text-anchor="middle" class="race-ax">${yr}</text>`);
-    const ends=[];
+    const ends=[], cid='rc'+(++__icn);
+    // a line that runs above L.max is cut at the top edge and labelled with where it ends
+    g+=`<clipPath id="${cid}"><rect x="${x0-6}" y="${y0-6}" width="${x1-x0+12}" height="${y1-y0+12}"/></clipPath><g clip-path="url(#${cid})">`;
     S.forEach(([n,c,sh,P])=>{ P.forEach((p,i)=>{ if(i) g+=`<line x1="${x(P[i-1][0]).toFixed(1)}" y1="${y(P[i-1][1]).toFixed(1)}" x2="${x(p[0]).toFixed(1)}" y2="${y(p[1]).toFixed(1)}" stroke="${c}" stroke-width="2.2"${p[2]?'':' stroke-dasharray="6 5"'}/>`;
         g+=`<circle cx="${x(p[0]).toFixed(1)}" cy="${y(p[1]).toFixed(1)}" r="3.5" fill="${p[2]===1?c:'var(--bg)'}" stroke="${c}" stroke-width="2"><title>${_escAttr(n+', '+p[0]+': '+f(p[1]))}</title></circle>`; });
-      const e=P[P.length-1]; ends.push([y(e[1]),c,f(e[1]),sh]); });
+      const e=P[P.length-1]; ends.push([Math.max(y(e[1]),y0),c,f(e[1])+(e[1]>top?' \u2191':''),sh]); });
+    g+='</g>';
     ends.sort((a,b)=>b[0]-a[0]); let last=y1+4;
     ends.forEach(e=>{ const yy=Math.min(e[0],last-15); last=yy; g+=`<text x="${x1+10}" y="${(yy+4).toFixed(1)}" class="race-end" fill="${e[1]}">${e[3]} ${e[2]}</text>`; });
     return `<h3 class="cb-t">${L.t}</h3>`+svg(h,g,L.t)+key(S.map(s=>[s[0],s[1]]))+note(L.u,L.note);
@@ -2059,8 +2062,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   put('race-rent',mix(R.rent,v=>'$'+Math.round(v)+'bn'));
   put('race-spend',hrows(R.spend,v=>'$'+Math.round(v).toLocaleString('en-US')+'bn'));
   put('race-gwc',hrows(R.gwc,v=>f(v)+' GW'));
-  put('race-proj',lines(R.proj,420));
-  put('race-projx',lines(R.projx,360));
+  put('race-proj',lines(R.proj,460));
   put('race-big',chart(R.sites));
   put('race-sites',tblL(rows(R.sitetbl),[1]));
   put('race-deals',tblL(rows(R.deals),[1,2])); put('race-dealnote',R.deals.note);

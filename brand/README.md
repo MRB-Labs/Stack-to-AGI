@@ -64,6 +64,12 @@ before publication.
   in articles and commentary, unaltered.
 - `spacex.png` — the SpaceX "X" mark from CompaniesLogo.com, scaled to 96 px.
   SpaceX's site offers no logo file.
+- `nscale.png` — the wordmark from Nscale's own brand-asset site
+  (assets.nscale.com, `img/nscale/blue/logo.svg`), drawn at 96 px wide.
+- `iren.png` — the logo from IREN's own website (iren.com/icons/logo.svg),
+  drawn at 96 px wide.
+- `bytedance.png` — the mark ByteDance serves as the icon of bytedance.com,
+  from its own CDN, scaled to 96 px. ByteDance publishes no press kit.
 - Fluidstack has no mark yet: its site refused automated requests and
   CompaniesLogo.com has none. It shows its name alone.
 

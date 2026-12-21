@@ -19,6 +19,11 @@ step in `docs/RELEASE.md`.
   it means: a sensor scanning an object, data becoming a network, an arm and
   an agent at work, and an object moved to a new place.
 - **Method**: the source lists for each layer start closed.
+- **Race to AGI**: the 2035 projection is one chart, with SpaceX shown with
+  and without Starmind, and each line now climbs to the capacity committed in
+  section 3 before growing at the industry rate. Nscale, IREN and ByteDance
+  show their logos, and company logos are larger on this page and on AI
+  accelerators, at one size on both.
 - **Race to AGI**, a new tab, tracks the seven largest builders of AI
   compute (Google, Meta, Amazon, Microsoft, OpenAI, Anthropic and SpaceX)
   by gigawatts: what each runs, what it has committed, which chips it buys,
