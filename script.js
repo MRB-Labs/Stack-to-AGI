@@ -2007,6 +2007,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 
   // one stacked bar per owner, widths to scale, each segment labelled with its share
   function mix(M,fmt){
+    const K=M.k||RACE.fam;
     const tot=M.r.map(([,v])=>v.reduce((a,b)=>a+b,0)), mx=Math.max(...tot), used=K.filter((_,i)=>M.r.some(([,v])=>v[i]));
     const row=([n,v],r)=>`<div class="race-mix-row"><span class="lb2">${coMarks(n.split(' (')[0])}<span>${n}</span></span><span class="race-mix-track"><span class="race-mix-bar" style="width:${(100*tot[r]/mx).toFixed(1)}%">${v.map((x,i)=>{ if(!x) return ''; const sh=Math.round(100*x/tot[r]);
       return `<i style="flex:${x};background:${K[i][1]}" title="${_escAttr(K[i][0]+': '+fmt(x)+', '+sh+'%')}">${sh>=12&&x/mx>=.07?sh+'%':''}</i>`; }).join('')}</span><b>${fmt(tot[r])}</b></span></div>`;
@@ -2053,9 +2054,11 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   put('race-cum',hrows(R.cum,v=>'$'+Math.round(v)+'bn'));
   put('race-gw',hrows(R.gw,v=>f(v)+' GW'));
   put('race-labmix',mix(R.labmix,v=>f(v)+' GW'));
+  put('race-rent',mix(R.rent,v=>'$'+Math.round(v)+'bn'));
   put('race-spend',hrows(R.spend,v=>'$'+Math.round(v).toLocaleString('en-US')+'bn'));
   put('race-gwc',hrows(R.gwc,v=>f(v)+' GW'));
-  put('race-proj',lines(R.proj,440));
+  put('race-proj',lines(R.proj,420));
+  put('race-projx',lines(R.projx,360));
   put('race-big',chart(R.sites));
   put('race-sites',tblL(rows(R.sitetbl),[1]));
   put('race-deals',tblL(rows(R.deals),[1,2])); put('race-dealnote',R.deals.note);
