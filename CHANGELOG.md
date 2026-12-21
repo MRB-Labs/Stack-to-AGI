@@ -13,8 +13,10 @@ step in `docs/RELEASE.md`.
   cooling towers, power runs along the lines to the campus, chilled water goes
   in and warm water comes back, the chiller fans turn, rack lights blink, the
   model's network lights up layer by layer, the mast sends out signals, mine
-  trucks and fab robots work, the drone hovers and cars pass on the road.
-  Nothing moves for readers who ask their system for reduced motion.
+  trucks and fab robots work, the drone hovers and cars pass on the road. The
+  wind turbines turn, the chillers stand further out so the water pipes show,
+  a pylon now carries power to the fab too, and a car park by the road has
+  five chargers with three cars on charge. Nothing moves for readers who ask their system for reduced motion.
 - **Race to AGI** opens with photographs of the players' sites: Google's The
   Dalles, Meta's Hyperion under construction, Amazon's Project Rainier (built
   for Anthropic), Microsoft's Fairwater, OpenAI's Stargate Abilene and xAI's
