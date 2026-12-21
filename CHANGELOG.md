@@ -11,6 +11,8 @@ step in `docs/RELEASE.md`.
 
 - **One gigawatt data centre** gains a Cooling chapter: power per rack from air-cooled racks to NVIDIA's 600 kW Kyber, the four steps of liquid cooling from cold plates to channels etched in the chip, and the 2024–2026 deals in which power, chiller and water companies bought the liquid-cooling specialists.
 
+- **Technology and physics** gains one explanatory diagram per layer, under its governing law: the current needed to carry a megawatt at each voltage, silicon purity in nines, the wavelengths used to print chips, the energy of computing against fetching from memory, where power goes at each PUE, replication against erasure coding, the roofline, the agent loop, light in glass against vacuum, and a robot's two control loops.
+
 ## Unreleased — since revision 10
 
 ### Technology and physics

@@ -1817,6 +1817,47 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   const name=n=>{const t=TAXONOMY.find(x=>x.n===n); return t?t.name:''};
   rail.innerHTML=TECH.layers.map((L,i)=>`<button type="button" class="tab" role="tab" id="tpt-${L.n}" aria-controls="tp-${L.n}"`+
     ` aria-selected="${i===0}"${i?' tabindex="-1"':''} style="--c:var(--l${L.n})">${layerIcon(L.n,'rail-icon')}<span class="t">${L.n}. ${name(L.n)}</span></button>`).join('');
+  /* one explanatory diagram per layer, drawn from L.dia: bars, a stacked bar,
+     blocks, a loop of steps, or a roofline. HTML where it can be, so it
+     reflows on a phone; only the roofline needs SVG. */
+  const num=v=>v<0.1?String(v):v<10?String(+v.toFixed(1)):Math.round(v).toLocaleString('en-GB');
+  function techDia(d){
+    if(!d) return '';
+    let body='';
+    if(d.k==='bars'){
+      const vs=d.b.map(x=>x[1]), mx=Math.max(...vs), lo=Math.log10(Math.min(...vs))-0.5, hi=Math.log10(mx);
+      const w=v=>d.log?Math.max(2,(Math.log10(v)-lo)/(hi-lo)*100):Math.max(2,v/mx*100);
+      body=d.b.map(([l,v])=>`<div class="bar"><span class="lb2">${l}</span><span class="tr"><i class="fl" style="width:${w(v).toFixed(1)}%;background:var(--c)"></i></span>`+
+        `<span class="vl num">${num(v)}${d.u?' '+d.u:''}</span></div>`).join('')+`<p class="tpd-sc">${d.sc}</p>`;
+    }else if(d.k==='stack'){
+      const mx=Math.max(...d.b.map(x=>x[1]+x[2]));
+      body=`<p class="tpd-key"><i class="tpd-a"></i>${d.l[0]} <i class="tpd-b"></i>${d.l[1]}</p>`+
+        d.b.map(([l,a,b])=>`<div class="bar"><span class="lb2">${l}</span><span class="tr tpd-st"><i class="tpd-a" style="width:${(a/mx*100).toFixed(1)}%"></i>`+
+        `<i class="tpd-b" style="width:${(b/mx*100).toFixed(1)}%"></i></span><span class="vl num">${num(a+b)} W</span></div>`).join('');
+    }else if(d.k==='blocks'){
+      body=`<p class="tpd-key"><i class="tpd-a"></i>${d.l[0]} <i class="tpd-b"></i>${d.l[1]}</p>`+
+        d.r.map(([l,a,b,n])=>`<div class="tpd-bl"><p class="tpd-h">${l}</p><div class="tpd-cells">`+
+        '<i class="tpd-a"></i>'.repeat(a)+'<i class="tpd-b"></i>'.repeat(b)+`</div><p class="tpd-n">${n}</p></div>`).join('');
+    }else if(d.k==='flow'){
+      body=d.r.map(row=>`<div class="tpd-row">${row.tag?`<p class="tpd-tag">${row.tag}</p>`:''}<ol class="tpd-flow">`+
+        row.n.map(([h,p,f])=>`<li${f?' class="tpd-fence"':''}>${f&&d.gate?`<span class="tpd-gate">${d.gate}</span>`:''}`+
+          `${f&&d.fence?`<span class="tpd-fl">${d.fence}</span>`:''}<b>${h}</b><span>${p}</span></li>`).join('')+
+        `</ol><p class="tpd-back" aria-hidden="true">↺</p></div>`).join('');
+    }else if(d.k==='roof'){
+      const W=520,H=250,x0=44,y0=212,x1=500,y1=34,rx=x0+(x1-x0)*0.55;
+      const yAt=f=>{const x=x0+(x1-x0)*f; return x<rx?y0-(y0-y1)*(x-x0)/(rx-x0):y1};
+      body=`<svg class="tpd-roof" viewBox="0 0 ${W} ${H}" role="img" aria-label="${d.t}">`+
+        `<path d="M${x0} ${y1-14}V${y0}H${x1+6}" class="tpd-ax"/>`+
+        `<path d="M${x0} ${y0}L${rx} ${y1}H${x1}" class="tpd-line"/>`+
+        `<text x="${x0+(rx-x0)*0.45}" y="${y0-(y0-y1)*0.45-22}" transform="rotate(-33 ${x0+(rx-x0)*0.45} ${y0-(y0-y1)*0.45-22})" text-anchor="middle">${d.m}</text>`+
+        `<text x="${(rx+x1)/2}" y="${y1-10}" text-anchor="middle">${d.c}</text>`+
+        d.p.map(([l,f],j)=>{const x=x0+(x1-x0)*f,y=yAt(f);
+          return `<circle cx="${x}" cy="${y}" r="6" class="tpd-pt"/><text x="${x+(j?-10:12)}" y="${y+(j?26:4)}" text-anchor="${j?'end':'start'}" class="tpd-pl">${l}</text>`}).join('')+
+        `<text x="${(x0+x1)/2}" y="${H-8}" text-anchor="middle">${d.x} →</text>`+
+        `<text x="16" y="${(y0+y1)/2}" transform="rotate(-90 16 ${(y0+y1)/2})" text-anchor="middle">${d.y} →</text></svg>`;
+    }
+    return `<figure class="tpd tpd-k-${d.k}"><figcaption class="tpd-t">${d.t}</figcaption>${body}<p class="tpd-cap">${d.cap}</p></figure>`;
+  }
   root.innerHTML=TECH.layers.map((L,i)=>{
     const art=(window.ISO&&ISO.layer)?ISO.layer(L.n):'';
     let fi=0; /* the figures run on through the sublayers, in TECH's order */
@@ -1832,6 +1873,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       `<div class="layer-pane on"><div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
         `<div><p class="tp-k">${TECH.law}</p><p class="tp-law-t">${L.law}</p>`+
         (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
+      techDia(L.dia)+
       `<div class="tp-subs">${subs}</div>`+
       `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`+
     `</div></div>`}).join('');

@@ -2944,7 +2944,11 @@ law:'Governing physics',
 sources:'Key sources',
 open:'Open the layer',
 layers:[
-{n:1,law:'Conservation of energy and thermodynamics. An AI accelerator is fundamentally a machine that converts electrical potential energy into low-grade heat while performing irreversible bit erasures (Landauer’s principle).',eq:'η ≤ 1 − T<sub>C</sub> / T<sub>H</sub>',
+{n:1,dia:{k:'bars',log:true,u:'A',t:'Current needed to carry the same megawatt',sc:'amperes, log scale',b:[
+ ['Long-distance line, 765 kV',1.3],['Sub-transmission, 138 kV',7.2],['Medium-voltage feeder, 13.8 kV',72],
+ ['Building distribution, 480 V',2083],['Rack power from 2027, 800 V DC',1250],['Rack power today, 54 V DC',18519]],
+ cap:'Power is voltage times current, and the heat lost in a wire grows with the square of the current. So electricity travels at hundreds of kilovolts and is stepped down only at the last moment, and racks are moving from 54 V to 800 V: the same copper then carries fifteen times less current and loses a two-hundredth of the heat.'},
+law:'Conservation of energy and thermodynamics. An AI accelerator is fundamentally a machine that converts electrical potential energy into low-grade heat while performing irreversible bit erasures (Landauer’s principle).',eq:'η ≤ 1 − T<sub>C</sub> / T<sub>H</sub>',
 subs:[
  {t:'Generation',items:[
   {h:'Combined-cycle gas turbines (CCGT)',p:'Operates on the <b>Brayton cycle</b> (gas combustion expanding across a turbine) coupled with a <b>Rankine cycle</b> (exhaust heat boiling water to drive a steam turbine). Achieving &gt;60% thermal efficiency requires turbine inlet temperatures exceeding 1,600 °C — above the melting point of nickel superalloys — necessitating single-crystal cast blades with internal film-cooling channels.'},
@@ -2957,7 +2961,10 @@ subs:[
   {h:'Direct-to-chip liquid cooling and two-phase immersion',p:'Water has about 3,500× the volumetric heat capacity of air. Cold plates mounted directly on silicon dies circulate coolant to carry away &gt;1,000 W per package, while two-phase cooling uses the <b>latent heat of vaporisation</b> of dielectric fluids to maintain isothermal chip surfaces.'}]}],
 src:['U.S. Department of Energy (Lawrence Berkeley National Laboratory) — <i>United States Data Center Energy Usage Report</i>','International Energy Agency — <i>Electricity 2025</i> and <i>Energy and AI</i> special report','ASHRAE TC 9.9 — <i>Thermal Guidelines for Data Processing Environments</i>']},
 
-{n:2,law:'Solid-state chemistry, crystal lattice thermodynamics and electromagnetic band structure.',
+{n:2,dia:{k:'bars',log:true,u:'',t:'Impurity atoms per billion silicon atoms',sc:'log scale',b:[
+ ['Two nines, metallurgical silicon',20000000],['Six nines',1000],['Nine nines',1],['Eleven nines, chip-grade polysilicon',0.01]],
+ cap:'Each extra nine cuts the impurities tenfold. Silicon smelted for aluminium alloys is two nines pure; the silicon a chip is grown from is eleven: one stray atom in a hundred billion, because a single boron or phosphorus atom changes how a transistor conducts.'},
+law:'Solid-state chemistry, crystal lattice thermodynamics and electromagnetic band structure.',
 subs:[
  {t:'Ore, brine, gas and by-product streams',items:[
   {h:'High-purity quartz (HPQ)',p:'Silicon wafers and the crucibles used to grow them require SiO<sub>2</sub> with &gt;99.998% purity. Trace boron or phosphorus impurities alter semiconductor conductivity; trace alkali metals cause quartz crucibles to devitrify (crystallise and crack) at 1,450 °C.'},
@@ -2967,7 +2974,10 @@ subs:[
   {h:'Rare-earth solvent extraction',p:'Lanthanides (neodymium and dysprosium for permanent magnets in robotics and turbines) have nearly identical outer electron shells, differing only in inner 4f orbitals. Separating them requires hundreds of sequential counter-current liquid-liquid extraction stages exploiting tiny differences in ionic radii (the lanthanide contraction).'}]}],
 src:['U.S. Geological Survey — <i>Mineral Commodity Summaries</i>','International Energy Agency — <i>Global Critical Minerals Outlook</i>','SEMI — <i>Silicon Wafer and Electronic Materials Standards</i>']},
 
-{n:3,law:'Quantum tunnelling, optical diffraction limits (the Rayleigh criterion), plasma physics and thermomechanical stress.',eq:'CD = k<sub>1</sub> λ / NA',
+{n:3,dia:{k:'bars',log:false,u:'nm',t:'Wavelength of the light used to print chips',sc:'nanometres',b:[
+ ['Mercury lamp, i-line',365],['Krypton fluoride laser',248],['Argon fluoride laser',193],['Extreme ultraviolet, tin plasma',13.5]],
+ cap:'The finest line a scanner can print is k\u2081\u00b7\u03bb/NA: shorter light, finer lines. Extreme ultraviolet is fourteen times shorter than the argon fluoride light before it, and so short that air and glass absorb it. The whole machine runs in vacuum and focuses with mirrors.'},
+law:'Quantum tunnelling, optical diffraction limits (the Rayleigh criterion), plasma physics and thermomechanical stress.',eq:'CD = k<sub>1</sub> λ / NA',
 subs:[
  {t:'Design software (EDA) and IP',items:[
   {h:'Electronic design automation (EDA)',p:'Translates register-transfer level (RTL) code into billions of physical polygons. Solves NP-hard placement and routing problems while running SPICE circuit simulations and optical proximity correction (OPC) — pre-distorting photomask shapes to compensate for light diffraction at the wafer.'}]},
@@ -2984,7 +2994,10 @@ subs:[
   {h:'Thermomechanical physics',p:'Silicon (CTE ≈ 2.6 ppm/K) and organic substrates (CTE ≈ 15–17 ppm/K) expand at different rates when heated. Managing warpage and solder-joint fatigue across 3.3× to 5.5× reticle-sized packages is a primary yield bottleneck.'}]}],
 src:['ASML — <i>EUV lithography technical documentation</i>','TSMC — <i>3DFabric and CoWoS technology white papers</i>','IEEE — <i>International Roadmap for Devices and Systems (IRDS)</i>','SemiAnalysis — <i>advanced packaging and lithography deep dives</i>']},
 
-{n:4,law:'RC signal delay, capacitive switching energy and Shannon–Hartley channel capacity.',eq:'E = ½ C V<sup>2</sup>',
+{n:4,dia:{k:'bars',log:true,u:'pJ',t:'Energy per operation on a 45 nm chip (Horowitz, ISSCC 2014)',sc:'picojoules, log scale',b:[
+ ['Add two 8-bit integers',0.03],['Multiply two 32-bit floats',3.7],['Read 32 bits from on-chip SRAM',5],['Read 32 bits from off-chip DRAM',640]],
+ cap:'Fetching a number from off-chip memory costs over a hundred times more than computing with it. That is the memory wall: why HBM is stacked millimetres from the GPU, why FlashAttention keeps its work in on-chip SRAM, and why lower-precision numbers save so much energy.'},
+law:'RC signal delay, capacitive switching energy and Shannon–Hartley channel capacity.',eq:'E = ½ C V<sup>2</sup>',
 subs:[
  {t:'Accelerators (GPUs, TPUs, ASICs)',items:[
   {h:'Systolic arrays and tensor cores',p:'Deep learning is dominated by general matrix multiplication (GEMM). Instead of fetching every operand from registers (the von Neumann bottleneck), systolic arrays pass weights and activations rhythmically across a 2D grid of multiply-accumulate (MAC) units.'},
@@ -2997,7 +3010,10 @@ subs:[
   {h:'RDMA (InfiniBand and RoCEv2)',p:'Remote direct memory access bypasses the OS kernel and CPU, allowing one GPU to write directly into another GPU’s memory across the fabric with microsecond-level latency.'}]}],
 src:['NVIDIA — <i>Blackwell and Hopper architecture technical white papers</i>','JEDEC — <i>HBM3 and HBM4 standards</i>','Mark Horowitz — <i>Computing’s Energy Problem</i> (ISSCC)']},
 
-{n:5,law:'Queueing theory, distributed-systems consensus and facility-level thermodynamics (PUE).',eq:'PUE = total facility power / IT equipment power',
+{n:5,dia:{k:'stack',t:'Where the power goes, per watt reaching the servers',l:['Computing','Cooling, conversion and lighting'],b:[
+ ['PUE 1.1',1,0.1],['PUE 1.5',1,0.5],['PUE 2.0',1,1]],
+ cap:'Power usage effectiveness is total power divided by IT power. At 1.1, a tenth of a watt goes to fans, chillers, power conversion and lights for every watt of computing; at 2.0, a full watt does. The best AI halls aim for 1.05 to 1.15.'},
+law:'Queueing theory, distributed-systems consensus and facility-level thermodynamics (PUE).',eq:'PUE = total facility power / IT equipment power',
 subs:[
  {t:'Physical buildings and power and cooling architecture',items:[
   {h:'Power usage effectiveness (PUE)',p:'The ratio of everything the site draws to what reaches the IT equipment. Modern hyperscale AI facilities push PUE toward 1.05–1.15 using free-air economisers, adiabatic cooling and high-voltage DC busbars that eliminate redundant AC-DC conversion losses.',eq:'PUE = P<sub>facility</sub> / P<sub>IT</sub>'}]},
@@ -3007,7 +3023,11 @@ subs:[
   {h:'Thermal and latency envelopes',p:'Edge devices operate under strict SWaP (size, weight and power) constraints — typically 5 W to 100 W. They rely on unified memory architectures (LPDDR5X) and NPU quantisation to run inference locally when round-trip network latency to a cloud data centre is unacceptable.'}]}],
 src:['Meta Engineering — <i>Building Meta’s GenAI Infrastructure</i> (the Llama 3 cluster paper)','Uptime Institute — <i>Global Data Center Survey</i> and Tier Standards','Open Compute Project — <i>rack and power specifications</i>']},
 
-{n:6,law:'Information theory (Shannon entropy, Kolmogorov complexity) and the algorithmic scaling of search.',eq:'H = −Σ p log<sub>2</sub> p',
+{n:6,dia:{k:'blocks',t:'Storing ten blocks of data so that drives can fail',l:['Data','Copy or parity'],r:[
+ ['Three copies of everything',10,20,'Stores three times the data. Survives losing two copies of any block.'],
+ ['Reed\u2013Solomon, 10 + 4',10,4,'Stores 1.4 times the data. Survives losing any four blocks.']],
+ cap:'Erasure coding computes parity blocks from the data, so any ten of the fourteen blocks rebuild the rest. It survives more failures than three full copies, in less than half the disk.'},
+law:'Information theory (Shannon entropy, Kolmogorov complexity) and the algorithmic scaling of search.',eq:'H = −Σ p log<sub>2</sub> p',
 subs:[
  {t:'Ingestion, storage and cataloguing',items:[
   {h:'Object storage and erasure coding',p:'Petabyte-scale training corpora are stored in distributed object stores using <b>Reed-Solomon erasure coding</b>, splitting data into k data chunks and m parity chunks so any m drives can fail without data loss — at a fraction of the storage overhead of 3× replication.'}]},
@@ -3018,7 +3038,10 @@ subs:[
   {h:'Approximate nearest neighbour (ANN) search',p:'Searching exact cosine similarity across billions of high-dimensional embeddings is O(N). <b>HNSW (hierarchical navigable small world)</b> graphs create multi-layered skip-list networks that achieve O(log N) retrieval latency.'}]}],
 src:['Hugging Face — <i>FineWeb and FineWeb-Edu technical reports</i>','Malkov and Yashunin — <i>Efficient and Robust Approximate Nearest Neighbor Search Using Hierarchical Navigable Small World Graphs</i>','C2PA (Coalition for Content Provenance and Authenticity) — <i>technical specification</i>']},
 
-{n:7,law:'High-dimensional non-convex optimisation, the statistical mechanics of loss landscapes and roofline hardware modelling.',eq:'softmax(QK<sup>T</sup> / √d<sub>k</sub>) V',
+{n:7,dia:{k:'roof',t:'The roofline: what limits a chip',x:'Work done per byte read from memory',y:'Speed',m:'Memory bandwidth limit',c:'Compute limit',
+ p:[['Decode: one token at a time',0.2],['Prefill: the whole prompt at once',0.82]],
+ cap:'A chip is limited either by how fast it computes or by how fast memory feeds it. Decode reads every weight for each new token, so it sits on the sloped, memory-bound side. Batching many users together and caching keys and values push it to the right.'},
+law:'High-dimensional non-convex optimisation, the statistical mechanics of loss landscapes and roofline hardware modelling.',eq:'softmax(QK<sup>T</sup> / √d<sub>k</sub>) V',
 subs:[
  {t:'Frontier training',items:[
   {h:'The transformer and self-attention',p:'Computes contextual relationships between every pair of tokens. Standard attention scales quadratically, O(N²), with sequence length; <b>FlashAttention</b> tiles the computation into on-chip SRAM to avoid HBM reads and writes, turning a memory-bound operation into a compute-bound one.',eq:'Attention(Q,K,V) = softmax(QK<sup>T</sup> / √d<sub>k</sub>) V'},
@@ -3030,7 +3053,11 @@ subs:[
   {h:'KV caching, PagedAttention and speculative decoding',p:'Caching key and value tensors avoids recomputing past tokens. <b>PagedAttention</b> eliminates GPU memory fragmentation the way OS virtual memory does. <b>Speculative decoding</b> uses a tiny draft model to propose several tokens that the large model verifies in a single parallel forward pass.'}]}],
 src:['Vaswani et al. — <i>Attention Is All You Need</i> (2017)','Dao et al. — <i>FlashAttention-2</i> and <i>FlashAttention-3</i>','Hoffmann et al. (DeepMind) — <i>Training Compute-Optimal Large Language Models</i>','Kwon et al. — <i>Efficient Memory Management for Large Language Model Serving with PagedAttention</i> (vLLM)']},
 
-{n:8,law:'Control theory (closed-loop feedback), formal verification and distributed state machines.',eq:'plan → act → observe → reflect',
+{n:8,dia:{k:'flow',t:'An agent is a loop, and only one step touches the world',r:[
+ {tag:'Each turn',n:[['Plan','The model chooses the next step'],['Act','A tool call, run in a sandbox',1],['Observe','The result comes back as text'],['Reflect','Done, or plan again']]}],
+ fence:'Sandbox',gate:'A person approves anything irreversible',
+ cap:'The model cannot tell instructions from data: both arrive as tokens in the same stream. So safety comes from the loop around it: the act step runs in an isolated sandbox, tool inputs are checked against a schema, and a person signs off before anything that cannot be undone.'},
+law:'Control theory (closed-loop feedback), formal verification and distributed state machines.',eq:'plan → act → observe → reflect',
 subs:[
  {t:'Orchestration frameworks and agent runtimes',items:[
   {h:'State-graph execution and sandboxing',p:'Agents operate as directed cyclic graphs (plan → act → observe → reflect). Because LLMs are probabilistic, safe execution requires <b>microVM sandboxes</b> (Firecracker, WebAssembly) that isolate code execution and tool calls from host kernels in milliseconds.'}]},
@@ -3041,7 +3068,10 @@ subs:[
   {h:'Prompt injection defence',p:'Because LLMs process instructions and untrusted data in the same token stream (no hardware-level separation like the Harvard architecture), security relies on privilege separation, strict schema validation and human-in-the-loop approval gates for irreversible actions.'}]}],
 src:['Anthropic — <i>Building Effective Agents</i>','Yao et al. — <i>ReAct: Synergizing Reasoning and Acting in Language Models</i>','OWASP — <i>Top 10 for Large Language Model Applications</i>']},
 
-{n:9,law:'Maxwell’s equations, wave propagation, and the speed of light in glass against the speed of light in vacuum.',eq:'v = c / n ≈ 200,000 km/s',
+{n:9,dia:{k:'bars',log:false,u:'ms',t:'New York to London in a straight line, about 5,570 km',sc:'milliseconds, one way',b:[
+ ['Light in vacuum',18.6],['Hollow-core fibre, light in air',18.6],['Standard glass fibre',27.3],['Round trip in glass fibre',54.6]],
+ cap:'Light in glass travels at about two-thirds of its speed in vacuum. Hollow-core fibre and lasers between satellites win back that third. Real cables run longer than the straight line, and every switch adds its own delay on top.'},
+law:'Maxwell’s equations, wave propagation, and the speed of light in glass against the speed of light in vacuum.',eq:'v = c / n ≈ 200,000 km/s',
 subs:[
  {t:'Terrestrial and subsea optical networks',items:[
   {h:'Dense wavelength-division multiplexing (DWDM)',p:'Multiplexes more than a hundred distinct laser wavelengths down a single hair-thin glass fibre. <b>Erbium-doped fibre amplifiers (EDFAs)</b> boost optical signals directly in the photonic domain about every 80 km, without converting back to electricity.'},
@@ -3051,7 +3081,11 @@ subs:[
   {h:'LEO free-space optical inter-satellite links',p:'Lasers in the vacuum of space carry data between satellites with no atmospheric scattering, and with lower latency than subsea fibre over transoceanic distances.'}]}],
 src:['TeleGeography — <i>Submarine Cable Map</i> and global bandwidth research','IEEE Communications Society — <i>DWDM and coherent optical transmission tutorials</i>','3GPP — <i>5G-Advanced and 6G technical specifications</i>']},
 
-{n:10,law:'Classical mechanics (Newton–Euler dynamics, torque and inertia), electromagnetism (the Lorentz force) and electrochemistry.',eq:'F = q (v × B)',
+{n:10,dia:{k:'flow',t:'Two control loops, at two speeds',r:[
+ {tag:'5\u201320 times a second',n:[['Cameras','What the robot sees'],['Vision-language-action model','Chooses the next motion'],['Motion plan','A path for the arm or body']]},
+ {tag:'500\u20131,000 times a second',n:[['Joint and balance sensors','Angles, forces, tilt'],['Controller on the robot','Corrects every millisecond'],['Motors','Torque at each joint']]}],
+ cap:'The slow loop decides what to do; the fast loop keeps the machine upright while it does it. The fast loop runs on the robot itself, so a dropped network connection can make it pause, but never fall.'},
+law:'Classical mechanics (Newton–Euler dynamics, torque and inertia), electromagnetism (the Lorentz force) and electrochemistry.',eq:'F = q (v × B)',
 subs:[
  {t:'Actuators and reducers',items:[
   {h:'Brushless DC (BLDC) motors',p:'Torque is generated by the <b>Lorentz force</b>. Motors naturally spin fast with low torque, whereas robots need slow, high-torque joints.',eq:'F = q (v × B)'},
