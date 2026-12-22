@@ -51,20 +51,10 @@ def near_as_of(src, text):
 
 def survey():
     """{table: [(key, text), …]} for every string holding an undated figure."""
-    out, seen = {}, {}
-    for path in (ROOT / 'assets' / 'content.js', ROOT / 'script.js'):
-        src = path.read_text()
-        for t in cc.TABLES:
-            m = re.search(r'\bconst ' + t + r'\s*=\s*[\{\[]', src)
-            if not m:
-                continue
-            for key, text in cc.strings_in(src, m.start()):
-                if not FIGURE.search(text) or DATED.search(text):
-                    continue
-                if near_as_of(src, text):
-                    continue
-                seen[t] = seen.get(t, 0) + 1
-                out.setdefault(t, []).append(('%s/%s' % (t, key), text))
+    out = {}
+    for _, src, t, key, text in cc.tables():
+        if FIGURE.search(text) and not DATED.search(text) and not near_as_of(src, text):
+            out.setdefault(t, []).append(('%s/%s' % (t, key), text))
     return out
 
 

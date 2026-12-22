@@ -2195,108 +2195,6 @@ put('space-src',projectSourcePane('space'));
 put('hu-src',projectSourcePane('hu'));
 fillAll();
 
-/* ══════════════════════════════════════════════════════════════════════════
-   The overview map, read by pointing at it. Hovering a layer lights that
-   layer's outgoing arrows, reveals their labels — hidden otherwise, which is
-   what keeps the diagram legible — and fills the panel beside the map with
-   the layer's own thesis. Everything works on keyboard focus too.
-   ══════════════════════════════════════════════════════════════════════════ */
-/* Fill the map's mark slots from the shared set, so the icons have one source. */
-(function(){
-  document.querySelectorAll('#mapsvg .lic[data-icon]').forEach(g=>{
-    /* keys are usually the layer number, but '1p' is the on-site plant —
-       the same layer indoors, drawn differently so the two read apart. */
-    g.innerHTML=LAYER_ICONS[g.dataset.icon]||LAYER_ICONS[+g.dataset.icon]||'';
-  });
-})();
-
-(function(){
-  const svg=document.getElementById('mapsvg'), info=document.getElementById('mapinfo');
-  if(!svg||!info||!svg.querySelector('[data-ends]')) return;
-
-  const WORLD_TEXT='Not a layer, but the ground the stack is drawn from: where energy is '+
-    'captured, where materials are extracted, and where embodied machines eventually do the work. '+
-    'It feeds the base pair and takes the fleet’s work back.';
-  const REST='<p class="mi-eyebrow">The map</p><h4>Where each capability physically lives</h4>'+
-    '<p class="mi-lede">Not a single queue. An industrial supply base feeds two physical enclosures: '+
-    'the data centre, and the machine at the edge. Layers 4, 7 and 8 appear inside both, because the '+
-    'same capability class runs at two scales. Layer 9 is the only path between them.</p>'+
-    '<p class="mi-hint">Point at any layer to read it here and light up the arrows in and out of it. '+
-    'Click the layer itself to open it in full.</p>';
-
-  function card(n){
-    if(n===0) return '<p class="mi-eyebrow">Outside the stack</p><h4>The physical world</h4>'+
-      `<p class="mi-lede">${WORLD_TEXT}</p>`;
-    const L=LAYERS.find(x=>x.n===n); if(!L) return REST;
-    return `<p class="mi-eyebrow">Layer ${L.n}</p><h4>${L.t}</h4>`+
-      `<span class="chip ${L.mk}">${L.moat}</span>`+
-      `<p class="mi-lede">${L.lede}</p>`+
-      `<p class="mi-choke"><b>Binding constraint.</b> ${L.choke}</p>`;
-  }
-
-  /* ── who lights up ────────────────────────────────────────────────────
-     Every box carries a data-node id and every arrow a data-ends list of the
-     ids that light it. Ids, not layer numbers: layer 1 is drawn three times —
-     the grid, the plant in the hall, the battery in the machine — and a layer
-     number cannot tell them apart, which is why pointing at the battery used
-     to light the power lane running off to connectivity.
-
-     data-link is the arrow's real pair of ends, and decides which *boxes* light
-     up. It differs from data-ends wherever a flow is shared: the power lane
-     into connectivity is lit from the battery as well, so the lane still reads
-     whole, but its ends are energy and connectivity, so the battery does not
-     drag connectivity into the highlight. */
-  const arrows=[...svg.querySelectorAll('[data-ends]')];
-  const boxes=[...svg.querySelectorAll('[data-node]')];
-  const set=v=>new Set((v||'').split(/\s+/).filter(Boolean));
-
-  function highlight(id){
-    svg.classList.toggle('hl', id!==null);
-    const lit=new Set(), near=new Set();
-    if(id){
-      near.add(id);
-      arrows.forEach(el=>{
-        const ends=set(el.dataset.ends);
-        if(!ends.has(id)) return;
-        lit.add(el);
-        /* Only an arrow may name the boxes on its far side, and only from a
-           real end of it. A label carries the same data-ends so it appears
-           with the flow, but a label connects nothing. */
-        if(el.tagName!=='path') return;
-        const link=el.dataset.link?set(el.dataset.link):ends;
-        if(link.has(id)) link.forEach(x=>near.add(x));
-      });
-      /* An enclosure draws no arrow of its own, so it names its sources. */
-      const self=boxes.find(el=>el.dataset.node===id);
-      if(self) set(self.dataset.neighbours).forEach(x=>near.add(x));
-    }
-    arrows.forEach(el=>el.classList.toggle('on', lit.has(el)));
-    boxes.forEach(el=>el.classList.toggle('on', near.has(el.dataset.node)));
-  }
-
-  let pinned=null;
-  const show=(n,id)=>{ info.innerHTML=card(n); highlight(id); };
-  const clear=()=>{ if(pinned!==null) return; info.innerHTML=REST; highlight(null); };
-
-  /* Parse the layer out of the href properly. Taking the last character
-     worked while there were eight layers and breaks at ten: '#layer-10'
-     ends in '0', which is the physical world. */
-  const layerOf=a=>{const m=/#layer-(\d+)/.exec(a.getAttribute('href')||''); return m?+m[1]:null;};
-  const nodes=[...svg.querySelectorAll('a.node')].map(a=>[a,layerOf(a)]).filter(p=>p[1]!==null);
-  const world=svg.querySelector('.worldnode');
-  if(world) nodes.push([world,0]);
-
-  nodes.forEach(([el,n])=>{
-    const id=el.dataset.node||null;
-    el.addEventListener('mouseenter',()=>show(n,id));
-    el.addEventListener('mouseleave',clear);
-    el.addEventListener('focusin',()=>{pinned=n; show(n,id);});
-    el.addEventListener('focusout',()=>{pinned=null; clear();});
-  });
-  info.innerHTML=REST;
-  lockPanelHeight(info,[REST,card(0),...LAYERS.map(L=>card(L.n))]);
-})();
-
 /* All layer source registers, rendered onto the Method page now that the
    per-layer Sources tab is gone. */
 (function(){
@@ -2398,16 +2296,6 @@ function lockPanelHeight(panel, states){
   document.addEventListener('pointerdown',e=>{
     if(pinned&&!(e.target.closest&&e.target.closest('#dcmap [data-l], #dcleg'))){ pinned=''; light(''); }
   });
-})();
-
-/* When the photographic globe loads, retire the drawn one beneath it. If the
-   file is missing the image never fires load and the vector globe stays. */
-(function(){
-  const svg=document.getElementById('mapsvg'); if(!svg) return;
-  const img=svg.querySelector('image.earth'); if(!img) return;
-  const probe=new Image();
-  probe.onload=()=>svg.classList.add('has-earth');
-  probe.src=img.getAttribute('href');
 })();
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -2658,16 +2546,14 @@ const _fmtPct=v=>v==null?null:(v*100).toFixed(1)+'%';
 
 function fundamentalsBlock(name){
   const f=FUNDA&&FUNDA[name];
-  /* Coverage is partial, and saying so beats showing a gap. The stored set is
-     US-listed only, because that is what the data plan returns. */
-  if(!f) return '<p class="cod-nodata"><b>No stored fundamentals for this company.</b> '+
-    'The figures collected below the chart cover US-listed companies only; '+
+  /* Coverage is partial, and saying so beats showing a gap. An entry holding
+     neither a price nor results is only a stray beta with no date to it. */
+  if(!f||(f.price==null&&f.revenue==null)) return '<p class="cod-nodata"><b>No stored fundamentals for this company.</b> '+
+    'The figures collected below the chart cover only some US-listed companies; '+
     'for everything else the quote and chart above are served live.</p>';
   const cur=_esc(f.currency||'');
   const rows=[
     ['Market cap', _fmtBig(f.marketCap)],
-    ['P/E ratio', _fmtNum(f.pe)],
-    ['EPS', _fmtNum(f.eps)],
     ['Beta', _fmtNum(f.beta)],
     ['Volume', _fmtBig(f.volume)],
     ['Avg. volume', _fmtBig(f.avgVolume)],
@@ -2677,10 +2563,10 @@ function fundamentalsBlock(name){
   const fin=[
     ['Revenue', _fmtBig(f.revenue)],
     ['Net income', _fmtBig(f.netIncome)],
+    ['EPS', _fmtNum(f.eps)],
     ['Free cash flow', _fmtBig(f.freeCashFlow)],
     ['Gross margin', _fmtPct(f.grossMargin)],
   ].filter(r=>r[1]!=null);
-  if(!rows.length&&!fin.length) return '';
   const grid=r=>`<div class="cod-grid">${r.map(([k,v])=>
     `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`;
   const stamp=f.quoteAt?new Date(f.quoteAt).toLocaleString(undefined,

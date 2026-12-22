@@ -31,7 +31,7 @@ TABLES = ['LAYERS','CHAIN','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
           'LAYER_ELEMENTS','MOATWHY','SOURCES','PSOURCES','CONC','PROC','MATS',
           'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','LAYER_SHORT','DEPLOY','ENVIRO','EL_CODES','BREAKS',
           'CDESC','DESIGN_MODEL','COMETA','LAYER_METRICS','METRIC_FRAME','ATLAS_CARDS','ATLAS_REGIONS_TEXT','ATLAS_WORLD_TEXT',
-          'ATLAS_ROUTE_TEXT','ACCEL','RACE']
+          'ATLAS_ROUTE_TEXT','ACCEL','RACE','SPACE','CXINTRO','INVTABS','DCHINT','SRC_SHARED']
 PAGES = ['index.html','stack.html','technology.html','investor.html','accelerators.html', 'race.html','environment.html',
          'method.html','sources.html','404.html',
     'about.html', 'disclaimer.html', 'privacy.html']
@@ -48,12 +48,15 @@ NOISE = re.compile(r'^(?:[\d.,%+\-$£€\s]+|[a-z0-9_-]+\.(?:js|css|png|svg|json
 
 
 def strings_in(src, start):
-    """Yield (depth1_key, text) for every string literal inside one object,
-       tracking which top-level entry we are under."""
-    i = src.index('{', start)
-    depth = 0
+    """Every (key, text) string literal in the value that begins at `start`: an
+       object, a list or a single string. The value ends when every bracket it
+       opened, of either kind, is closed. `key` is the last field name seen one
+       brace deep, so it names the entry of an object and the field of a record
+       in a list."""
+    i = start
+    depth = 0             # braces only: decides the key
+    square = 0
     key = '_'
-    pending = ''
     out = []
     while i < len(src):
         c = src[i]
@@ -70,14 +73,26 @@ def strings_in(src, start):
             text = ''.join(buf)
             if len(text) >= MIN_LEN and not NOISE.match(text):
                 out.append((key, text))
-            pending = ''
             i += 1
+            if not depth and not square:
+                return out
+            continue
+        if src.startswith('/*', i):        # an apostrophe in a comment is not a quote
+            i = src.index('*/', i) + 2
+            continue
+        if src.startswith('//', i):
+            i = src.index('\n', i)
             continue
         if c == '{':
             depth += 1
-        elif c == '}':
-            depth -= 1
-            if depth == 0:
+        elif c == '[':
+            square += 1
+        elif c in '}]':
+            if c == '}':
+                depth -= 1
+            else:
+                square -= 1
+            if not depth and not square:
                 return out
         elif depth == 1:
             m = re.match(r'\s*[,{]?\s*["\']?([A-Za-z0-9_]+)["\']?\s*:', src[i:])
@@ -85,6 +100,24 @@ def strings_in(src, start):
                 key = m.group(1)
         i += 1
     return out
+
+
+def tables():
+    """Yield (file name, src, table, key, text) for every string the guards
+       hold: the prose tables, and the copy handed to each chart in script.js.
+       check-figures.py reads the same list, so the two cannot drift."""
+    # Prose lives in both files: the content tables were split into
+    # assets/content.js, but a few — BREAKS, DESIGN_MODEL, EL_CODES — sit
+    # beside the code that uses them. Scanning only one silently drops them.
+    for path in (ROOT / 'assets' / 'content.js', ROOT / 'script.js'):
+        src = path.read_text()
+        starts = [(t, m.end() - 1) for t in TABLES
+                  for m in [re.search(r'\bconst ' + t + r'\s*=\s*[\{\[\'"]', src)] if m]
+        starts += [('CHARTS', m.end() - 1)
+                   for m in re.finditer(r"\bput\('cx-[\w-]+',\s*CX\.\w+\(\{", src)]
+        for t, start in starts:
+            for key, text in strings_in(src, start):
+                yield path.name, src, t, key, text
 
 
 def key_for(snap, group, text):
@@ -101,17 +134,8 @@ def key_for(snap, group, text):
 
 def collect():
     snap = {}
-    # Prose lives in both files: the content tables were split into
-    # assets/content.js, but a few — BREAKS, DESIGN_MODEL, EL_CODES — sit
-    # beside the code that uses them. Scanning only one silently drops them.
-    for path in (ROOT / 'assets' / 'content.js', ROOT / 'script.js'):
-        src = path.read_text()
-        for t in TABLES:
-            m = re.search(r'\bconst ' + t + r'\s*=\s*[\{\[]', src)
-            if not m:
-                continue
-            for key, text in strings_in(src, m.start()):
-                snap[key_for(snap, '%s/%s/%s' % (path.name, t, key), text)] = text
+    for name, _, t, key, text in tables():
+        snap[key_for(snap, '%s/%s/%s' % (name, t, key), text)] = text
 
     # The no-script summary is generated from LAYERS by build-content.py, so its
     # words are already in the baseline at source. Counting them again would
@@ -155,7 +179,16 @@ def pair_edits(was, now, added, removed):
     return edits, still_added, [k for k in removed if k not in matched]
 
 
+def selftest():
+    """A list must be read to its end. Reading only its first record left nine
+       of the ten layers unguarded until December 2026."""
+    src = """const T=[{t:'first one',s:['a [b} c']}, /* don't */ {t:'second one'}]; const U='after it';"""
+    assert strings_in(src, src.index('[')) == [('t', 'first one'), ('s', 'a [b} c'), ('t', 'second one')]
+    assert strings_in(src, src.index("'after")) == [('_', 'after it')]
+
+
 def main():
+    selftest()
     now = collect()
     # Accept only the strings under the given group prefixes, and leave every
     # other string held to the old baseline. The atlas editor uses this: a

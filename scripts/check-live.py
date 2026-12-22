@@ -19,12 +19,10 @@ STALE_DAYS = 4          # the fundamentals workflow runs daily; four days is a f
 PAGES = ['', 'stack.html', 'technology.html', 'investor.html', 'accelerators.html', 'race.html',
          'environment.html', 'method.html', 'sources.html',
     'about.html', 'disclaimer.html', 'privacy.html']
-# Each page loads its own slice of the content; the unsplit source is not
-# served to anyone, so checking it would prove nothing.
-ASSETS = (['style.css', 'script.js', 'assets/taxonomy.js', 'robots.txt',
-           'sitemap.xml', 'assets/images/social-card.png']
-          + ['assets/content-%s.js' % p[:-5] for p in PAGES
-             if p and p != 'sources.html'])          # sources carries no script
+# No page links these. Scripts and styles are read off the pages themselves, so
+# a file added to a page is checked without anyone remembering to list it.
+ASSETS = ['robots.txt', 'sitemap.xml', 'assets/images/social-card.png']
+LINKED = re.compile(r'<(?:script|link)\b[^>]*?\b(?:src|href)="(?!https?:|//)([^"]+\.(?:js|css)(?:\?[^"]*)?)"')
 # (page, what must appear, why it matters)
 CONTENT = [
     ('',            r'id="atlas"',                  'the atlas mount'),
@@ -49,7 +47,8 @@ def main():
     base = a.base if a.base.endswith('/') else a.base + '/'
     bad, bodies = [], {}
 
-    for path in PAGES + ASSETS:
+    todo = PAGES + ASSETS                  # grows as the pages name their files
+    for path in todo:
         url = base + path
         try:
             status, body = get(url)
@@ -57,6 +56,8 @@ def main():
                 bad.append('%s returned %s' % (url, status))
             elif path in PAGES:
                 bodies[path] = body.decode('utf-8', 'replace')
+                todo += [f for f in dict.fromkeys(LINKED.findall(bodies[path]))
+                         if f not in todo]
         except (urllib.error.URLError, urllib.error.HTTPError, OSError) as e:
             bad.append('%s could not be fetched: %s' % (url, e))
 
@@ -105,7 +106,7 @@ def main():
             print('  ' + b)
         return 1
     print('live site healthy: %d pages, %d assets, sitemap resolves'
-          % (len(PAGES), len(ASSETS)))
+          % (len(PAGES), len(todo) - len(PAGES)))
     return 0
 
 

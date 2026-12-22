@@ -927,49 +927,12 @@ body.doc footer>.wrap{max-width:1280px; padding:0 30px}
 .dia a.node .lic{transition:opacity .18s ease}
 .dia a.node:hover .lic{opacity:1}
 
-/* ──────────────────────────────────────────────────────────────────────────
-   THE OVERVIEW MAP, READ BY POINTING
-   Arrow labels are hidden at rest — the diagram carries thirteen of them and
-   showing them all at once is most of what made it hard to read. Pointing at a
-   layer lights its outgoing arrows, reveals just those labels, and fills the
-   panel beside the map.
-   ────────────────────────────────────────────────────────────────────────── */
-/* superseded by .dia-shell */
-#mapsvg{width:100%; height:auto; min-height:0}
-
-/* data-ends marks anything that belongs to a flow — the arrow and its label.
-   Labels stay hidden until their flow is highlighted, so the map reads clean
-   at rest; the few that are always on say so themselves further down. */
-#mapsvg path[data-ends]{opacity:.72; transition:opacity .16s var(--ease), stroke-width .16s var(--ease)}
-#mapsvg text[data-ends]{opacity:0; transition:opacity .16s var(--ease)}
-#mapsvg.hl path[data-ends]:not(.on){opacity:.11}
-/* Highlighting brightens and thickens an arrow; it must not repaint it. An
-   arrow's colour says which family it belongs to — energy, material,
-   semiconductor, data, model — and recolouring it to whichever layer happens
-   to be under the cursor destroyed exactly the thing the colour encodes. */
-#mapsvg path[data-ends].on{opacity:1; stroke-width:2.4}
-#mapsvg text[data-ends].on{opacity:1}
-#mapsvg .worldnode{cursor:default}
-
-/* Hovering a layer fades every box that is not that layer, so what is left at
-   full strength is the layer itself and the arrows in and out of it. A layer
-   can own several boxes (layer 1 is the grid, the on-site plant and the
-   machine's battery); all of them stay lit. The fade is partial on purpose —
-   the rest of the map still has to read as context, not disappear. */
-#mapsvg a.node,#mapsvg a.worldnode{transition:opacity .16s var(--ease)}
-#mapsvg.hl [data-node]:not(.on){opacity:.3}
-
 /* Layer marks in the rail and the layer head on the infrastructure page */
 .licon{fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; flex:none}
 .rail-icon{width:23px; height:23px}
 #rail .tab{display:flex; align-items:center; gap:9px}
 .head-icon{width:40px; height:40px}
 .layer-head-main{display:flex; align-items:center; gap:14px; min-width:0}
-@media (prefers-reduced-motion:reduce){
-  #mapsvg path[data-ends],#mapsvg text[data-ends],
-  #mapsvg a.node,#mapsvg a.worldnode{transition:none}
-}
-
 /* Company marks on the value-chain chips. Logos sit on a light plate so marks
    drawn in dark ink stay legible on the dark theme, where many would otherwise
    disappear into the chip. */
@@ -1104,11 +1067,6 @@ table.co th:nth-child(7),table.co td:nth-child(7){width:16%}
 /* The physical world has no layer colour of its own; it borrows the accent, and
    resolves per theme because the accent does. */
 :root{--l0:var(--accent)}
-#mapsvg a.worldnode{cursor:pointer}
-#mapsvg a.worldnode .sea{transition:filter .18s ease}
-#mapsvg a.worldnode:hover .sea{filter:brightness(1.06)}
-#mapsvg a.worldnode:focus{outline:none}
-#mapsvg a.worldnode:focus-visible .sea{stroke-width:3}
 #rail .tab.world-tab{display:flex; align-items:center; gap:9px}
 
 /* Value chain row: mark, who they are, what they are worth, the share note,
@@ -1289,17 +1247,11 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   color:var(--muted); margin:0 0 5px; font-weight:600}
 .dia-info h5{font-size:17px; font-weight:600; letter-spacing:0; margin:0 0 10px;
   color:var(--ink); line-height:1.28}
-.dia-info .mi-eyebrow{font-size:10.5px; letter-spacing:0;
-  color:var(--muted); margin:0 0 5px; font-weight:600}
 .dia-info h4{font-size:17px; font-weight:600; letter-spacing:0; margin:0 0 9px; color:var(--ink)}
 
 /* The loop: same highlight grammar as the moat scatter */
 #loopsvg .loop-node{cursor:pointer}
 #loopsvg .loop-node:focus{outline:none}
-
-/* Hover labels on the map punch through whatever they cross */
-#mapsvg text[data-ends]{paint-order:stroke; stroke:var(--bg); stroke-width:3.6px;
-  stroke-linejoin:round}
 
 @media (max-width:1000px){
   .dia-shell{grid-template-columns:1fr}
@@ -1311,16 +1263,8 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 
 /* ──────────────────────────────────────────────────────────────────────────
    PER-FIGURE PROPORTIONS
-   Shared format, not shared size. The map is detailed and needs the width;
-   the loop is a row of four boxes, so its explanation sits below it.
+   Shared format, not shared size. The loop is a row of four boxes, so its explanation sits below it.
    ────────────────────────────────────────────────────────────────────────── */
-.dia-shell.is-map{grid-template-columns:minmax(0,1fr) minmax(168px,196px)}
-/* The map earns more of the page than the other two figures: it is wider,
-   carries four groupings and has to stay readable without zooming. Keep this
-   under the height the viewBox's own ratio gives at full width, or the box
-   letterboxes: -80 -96 1888 1184 is 1.595:1. */
-#mapsvg{min-height:660px}
-@media(max-width:1200px){ #mapsvg{min-height:0} }
 .dia-shell.is-loop{
   grid-template-columns:minmax(560px,.92fr) minmax(320px,1fr);
   align-items:stretch;
@@ -1414,21 +1358,13 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 0 34px rgba(85,186,210,.08);
 }
 @media (max-width:1000px){
-  .dia-shell.is-map{grid-template-columns:1fr}
   .dia-shell.is-loop{grid-template-columns:1fr}
 }
-
-/* The photographic globe replaces the drawn one when the Earth image exists;
-   the vector globe underneath remains the fallback. */
-#mapsvg .earth{pointer-events:none}
 
 /* Deliberately no scroll-behavior:smooth on .layer-pane. Smooth scrolling is a
    no-op in some embeddings of this page, and once it is set every scrollTop
    assignment routes through it and silently does nothing. Stage jumps are
    instant, which also means they need no reduced-motion guard. */
-
-/* The drawn globe is the fallback; it steps aside once the photograph loads. */
-#mapsvg.has-earth .sea,#mapsvg.has-earth .leaf{display:none}
 
 /* ──────────────────────────────────────────────────────────────────────────
    ELEMENT DETAIL DIALOG
@@ -1650,39 +1586,6 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
 @media(max-width:640px){ .cqr{grid-template-columns:1fr; gap:2px} }
 
 /* ──────────────────────────────────────────────────────────────────────────
-   THE ARCHITECTURE MAP — containment, not a stack
-   The map shows two physical enclosures (the data centre and the machine)
-   with the same layers appearing inside both, so it needs group boxes,
-   nested cards at two type sizes, and four kinds of arrow that must stay
-   distinguishable: physical supply, data up, models down, and the world.
-   ────────────────────────────────────────────────────────────────────────── */
-#mapsvg .mg-box{fill:none; stroke:var(--line2); stroke-width:1.4; stroke-dasharray:7 6}
-#mapsvg .mg-label{fill:var(--muted); font:600 13px var(--f); letter-spacing:0;}
-#mapsvg .mg-panel{fill:var(--surface2); stroke:var(--line); stroke-width:1.2}
-#mapsvg .mg-h{fill:var(--ink); font:600 15px var(--f); letter-spacing:0}
-#mapsvg .mg-note{fill:var(--muted); font:500 11.5px var(--f-mono); letter-spacing:0.02em}
-#mapsvg .mg-tag{fill:var(--muted); font:600 11px var(--f); letter-spacing:0;}
-#mapsvg .bt2{fill:var(--ink); font:600 16px var(--f); letter-spacing:0}
-#mapsvg .bt3{fill:var(--ink); font:600 14px var(--f); letter-spacing:0}
-#mapsvg .bs2{fill:var(--ink2); font:400 11.5px var(--f)}
-#mapsvg .bn2{fill:var(--on-layer); font:600 10px var(--f)}
-#mapsvg .encl-box{fill:var(--surface); fill-opacity:.5; stroke-width:2.2}
-
-/* four arrow families, deliberately different in weight and dash */
-#mapsvg .ln-s{stroke:var(--l3); stroke-width:1.6; fill:none}
-#mapsvg .ln-i{stroke:var(--line2); stroke-width:1.5; fill:none}
-#mapsvg .ln-d{stroke:var(--l7); stroke-width:1.6; fill:none; stroke-dasharray:5 4}
-#mapsvg .ln-m{stroke:var(--l8); stroke-width:1.6; fill:none; stroke-dasharray:5 4}
-#mapsvg .ln-g{stroke:var(--l9); stroke-width:1.6; fill:none; stroke-dasharray:5 4}
-#mapsvg .lb-d{fill:var(--l7); font:500 11.5px var(--f)}
-#mapsvg .lb-m2{fill:var(--l8); font:500 11.5px var(--f)}
-#mapsvg .lb-g{fill:var(--l9); font:500 11.5px var(--f)}
-
-/* the enclosure box must not swallow clicks meant for the cards inside it */
-#mapsvg a.encl{pointer-events:none}
-#mapsvg a.encl .encl-box,#mapsvg a.encl text,#mapsvg a.encl circle{pointer-events:auto}
-
-/* ──────────────────────────────────────────────────────────────────────────
    DEPLOYMENT AND MARKETS
    The commercial system beside the ten layers. Reuses the report's card and
    table grammar; adds a numbered pipeline, a market grid and a per-layer
@@ -1811,52 +1714,6 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
 .eld-layers a>span:last-child{grid-column:2; font-size:12px; line-height:1.5; color:var(--ink2)}
 
 /* ──────────────────────────────────────────────────────────────────────────
-   THE PHYSICAL WORLD
-   Vector, in the same family as the layer marks, but coloured and carrying
-   more detail — it is the one thing on the map nobody designed.
-   ────────────────────────────────────────────────────────────────────────── */
-:root{
-  --globe-sea:#2E7FC4; --globe-land:#4E9E62; --globe-ice:#F2F7FA;
-  --globe-line:rgba(255,255,255,.36); --globe-edge:#1B5C93; --globe-cloud:#FFFFFF;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --globe-sea:#2C6FA6; --globe-land:#4B9159; --globe-ice:#E4EDF4;
-    --globe-line:rgba(255,255,255,.28); --globe-edge:#7FB6E2; --globe-cloud:#F4F8FB;
-  }
-}
-:root[data-theme="dark"]{
-  --globe-sea:#2C6FA6; --globe-land:#4B9159; --globe-ice:#E4EDF4;
-  --globe-line:rgba(255,255,255,.28); --globe-edge:#7FB6E2; --globe-cloud:#F4F8FB;
-}
-#mapsvg .g-sea{fill:var(--globe-sea)}
-#mapsvg .g-land{fill:var(--globe-land); stroke:var(--globe-edge); stroke-width:.7;
-  stroke-linejoin:round; opacity:.96}
-#mapsvg .g-ice{fill:var(--globe-ice); opacity:.9}
-#mapsvg .g-cloud{fill:var(--globe-cloud); opacity:.3}
-#mapsvg .g-grid{fill:none; stroke:var(--globe-line); stroke-width:.8}
-#mapsvg .g-edge{fill:none; stroke:var(--globe-edge); stroke-width:1.9}
-#mapsvg .worldnode{cursor:pointer}
-#mapsvg .worldnode:hover .g-edge{stroke-width:2.6}
-#mapsvg .globe{transition:transform .2s var(--ease)}
-
-/* primary-source lines: always legible, since nothing is bought here */
-#mapsvg .wl,#mapsvg .wl2{opacity:.6}
-#mapsvg .lb-w{fill:var(--muted); font:500 12px var(--f)}
-
-
-/* The map's reading panel gives width back to the drawing: the schematic is
-   the thing being read, and the panel is a caption for it. */
-.dia-shell.is-map .dia-info{padding:12px 13px 13px}
-.dia-shell.is-map .dia-info h4{font-size:13.5px; margin-bottom:7px; line-height:1.3}
-.dia-shell.is-map .dia-info .mi-eyebrow{font-size:9.5px; margin-bottom:4px}
-.dia-shell.is-map .dia-info .mi-lede{font-size:11.5px; line-height:1.5}
-.dia-shell.is-map .dia-info .mi-choke{font-size:10.5px; line-height:1.45; margin-top:9px}
-.dia-shell.is-map .dia-info .mi-hint{font-size:10px; line-height:1.42; margin-top:10px}
-.dia-shell.is-map .dia-info .mi-more{font-size:10.5px; margin-top:10px}
-.dia-shell.is-map .dia-info .chip{font-size:10.5px; margin-bottom:8px}
-
-/* ──────────────────────────────────────────────────────────────────────────
    ENVIRONMENTAL IMPACT
    Built to be filled in. Every claim carries how well it is currently
    measured, because in this field that is usually the more interesting fact.
@@ -1954,29 +1811,6 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
   font-size:12.5px; line-height:1.55; color:var(--ink2)}
 .cod-nodata b{color:var(--ink)}
 
-/* ──────────────────────────────────────────────────────────────────────────
-   THE WORLD AND THE MACHINE — arrow colours
-   .ln-a and .lb-a are older classes meaning "the accented flow", from the map
-   this one replaced. On the new map the two arrows they carry have owners:
-   actuators belong to the machine, sensors to the physical world. Left as they
-   were, the actuator arrow drew a blue line under a green arrowhead and the
-   sensor arrow a grey line under a blue one.
-   ────────────────────────────────────────────────────────────────────────── */
-#mapsvg .ln-a{stroke:var(--l10); stroke-width:1.7; fill:none}
-#mapsvg .lb-a{fill:var(--l10)}
-#mapsvg .ln-w{stroke:var(--accent); stroke-width:1.7; fill:none}
-#mapsvg .lb-wf{fill:var(--accent); font:500 11px var(--f)}
-
-/* The world's two exchanges with the machine stay legible without hovering:
-   they are the loop the whole report is about, not a detail to discover. */
-#mapsvg text.lb-a,#mapsvg text.lb-wf{opacity:1}
-
-/* Sub-groups inside the data centre: what is made of metal, and what is made
-   of information. Lighter than the outer group boxes so the hierarchy reads
-   enclosure → division → layer rather than three competing boxes. */
-#mapsvg .mg-sub{fill:none; stroke:var(--line2); stroke-width:1.1; stroke-dasharray:4 5; opacity:.75}
-#mapsvg .mg-sublabel{fill:var(--muted); font:600 11px var(--f); letter-spacing:0;}
-
 /* Supply constraints live in the element dialog now, not on the card. The card
    stays a compact index entry; the detail is one click away. */
 .eld-cons{list-style:none; margin:0; padding:0; display:grid; gap:8px}
@@ -1987,10 +1821,6 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
   color:var(--muted); border:1px solid var(--line2); border-radius:4px; padding:1px 6px}
 .eld-c-why{display:block; margin-top:6px; font-size:12.5px; line-height:1.55; color:var(--ink2)}
 .eld-c-chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
-
-/* The layer marks are the quickest way to tell one box from another, so they
-   are drawn a size up from where they started. */
-#mapsvg .lic{stroke-width:2.1}
 
 /* ──────────────────────────────────────────────────────────────────────────
    HOW A LAYER IS MEASURED

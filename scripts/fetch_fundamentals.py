@@ -132,10 +132,7 @@ def refresh(key, budget, retry_all=False):
                     'change': num(pick(q, 'change')),
                     'changePct': num(pick(q, 'changesPercentage', 'changePercentage')),
                     'marketCap': num(pick(q, 'marketCap', 'marketCapitalization')),
-                    'pe': num(pick(q, 'pe', 'peRatio')),
-                    'eps': num(pick(q, 'eps')),
                     'volume': num(pick(q, 'volume')),
-                    'avgVolume': num(pick(q, 'avgVolume', 'averageVolume')),
                     'yearHigh': num(pick(q, 'yearHigh')), 'yearLow': num(pick(q, 'yearLow')),
                     'exchange': pick(q, 'exchange', 'exchangeShortName'),
                     'quoteAt': datetime.now(timezone.utc).isoformat(timespec='seconds'),
@@ -144,14 +141,17 @@ def refresh(key, budget, retry_all=False):
     for sym in sorted(by_symbol):
         if budget.left < 1: break
         names = by_symbol[sym]
-        if all(out[n].get('beta') is not None for n in names): continue  # profile is static
-        if not retry_all and out[names[0]].get('misses', 0) >= 3 and out[names[0]].get('price') is None:
-            continue
+        # a priced company is asked every run, because average volume moves; for
+        # the rest the profile only supplies the web address, so once is enough
+        if out[names[0]].get('price') is None:
+            if all(out[n].get('beta') is not None for n in names): continue
+            if not retry_all and out[names[0]].get('misses', 0) >= 3: continue
         data = get('profile', key, budget, {'symbol': sym}) or []
         if data and not seen_keys['profile']: seen_keys['profile'] = sorted(data[0].keys())
         for p in data:
             for name in names:
                 out[name].update({'beta': num(pick(p, 'beta')),
+                                  'avgVolume': num(pick(p, 'averageVolume', 'avgVolume', 'volAvg')),
                                   'currency': pick(p, 'currency'),
                                   'site': site(pick(p, 'website'))})
 
@@ -172,6 +172,7 @@ def refresh(key, budget, retry_all=False):
             rev, gp = num(pick(r, 'revenue')), num(pick(r, 'grossProfit'))
             out[name].update({
                 'revenue': rev, 'netIncome': num(pick(r, 'netIncome')),
+                'eps': num(pick(r, 'eps')),
                 'grossMargin': (gp / rev) if (rev and gp is not None and rev != 0) else None,
                 'fiscalYear': pick(r, 'calendarYear', 'fiscalYear'),
                 'reportCurrency': pick(r, 'reportedCurrency'),
@@ -188,8 +189,9 @@ def refresh(key, budget, retry_all=False):
     missing = sorted(n for n, v in out.items() if v.get('price') is None)
     missing_us = [n for n in missing if n not in intl]
     missing_intl = [n for n in missing if n in intl]
-    expected = {'quote': ['marketCap', 'eps', 'pe', 'avgVolume', 'yearHigh', 'yearLow'],
-                'profile': ['beta', 'website'], 'income': ['revenue', 'netIncome', 'grossProfit'],
+    expected = {'quote': ['marketCap', 'yearHigh', 'yearLow'],
+                'profile': ['beta', 'website', 'averageVolume'],
+                'income': ['revenue', 'netIncome', 'grossProfit', 'eps'],
                 'cashflow': ['freeCashFlow']}
     unknown = {k: [f for f in v if seen_keys[k] and f not in seen_keys[k]]
                for k, v in expected.items()}
@@ -228,6 +230,14 @@ def selftest():
     try: payload, stats = refresh('test', Budget(500))
     finally: get = real_get
     assert stats['fetched'] == 1 and len(calls) == 2, (stats['fetched'], calls)
+    # EPS comes with the annual results and average volume with the profile: the
+    # quote carries neither, and both stood empty for every company until they moved
+    replies = {'quote': [{'price': 1.0}], 'profile': [{'averageVolume': 7}],
+               'income-statement': [{'revenue': 4, 'eps': 2.5}]}
+    get = lambda path, key, budget, params=None: replies.get(path) if budget.take() else None
+    try: full, _ = refresh('test', Budget(9999), retry_all=True)
+    finally: get = real_get
+    assert all(c['avgVolume'] == 7 and c['eps'] == 2.5 for c in full['companies'].values())
     prev = {}
     if os.path.exists(OUT): prev = json.load(open(OUT)).get('companies', {})
     charged = [n for n, v in payload['companies'].items()

@@ -39,8 +39,8 @@ def live(url):
     req = urllib.request.Request(url, method='HEAD', headers={'User-Agent': 'stack-to-agi-canary'})
     got = urllib.request.urlopen(req, timeout=30).headers.get('Content-Security-Policy')
     if not got:
-        print('no Content-Security-Policy header on %s yet — set it from content/csp.txt' % url)
-        return 0
+        print('no Content-Security-Policy header on %s — restore it in Cloudflare from content/csp.txt' % url)
+        return 1
     if norm(got) != norm(CSP):
         print('the live Content-Security-Policy differs from content/csp.txt')
         print('  live: ' + norm(got)); print('  repo: ' + norm(CSP))

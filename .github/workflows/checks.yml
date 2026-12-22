@@ -9,10 +9,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Read only. The guards and browser jobs install outside packages, so the right
+# to publish belongs to the deploy job alone.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
   # Runners are pinned to ubuntu-24.04 (pinned on 2026-09-19): ubuntu-latest
@@ -31,6 +31,9 @@ jobs:
 
       - name: Market-data fetcher logic holds
         run: python3 scripts/fetch_fundamentals.py --selftest
+
+      - name: Atlas editor saves without losing anything
+        run: python3 scripts/atlas-editor-server.py --selftest
 
       - name: Atlas layout is sound
         run: python3 scripts/check-atlas.py
@@ -113,6 +116,10 @@ jobs:
     needs: [guards, browsers]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     # One deploy at a time, and never cancel one half-way. The queue is on this
     # job alone: GitHub cancels a waiting run when a newer one joins the queue,
     # so a pull request's checks sharing it could cancel a waiting deploy.

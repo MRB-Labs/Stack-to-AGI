@@ -15,8 +15,7 @@ So it was measured, not read.
    page's `<head>`.
 2. Load each page in an iframe and let it settle.
 3. **Exercise it**: click every button and every `[role="tab"]`, and dispatch
-   `mouseenter` and `focusin` on every `#mapsvg [data-node]`, `#loopsvg
-   .loop-node` and `.mx-pt`. This step is what makes the result trustworthy —
+   `mouseenter` and `focusin` on every `#loopsvg .loop-node` and `.mx-pt`. This step is what makes the result trustworthy —
    `MOATWHY` and `LOOPWHY` are used by the overview only on hover, and without
    it both looked unused.
 4. Fingerprint the result: the length of `body.innerText` with digits stripped,

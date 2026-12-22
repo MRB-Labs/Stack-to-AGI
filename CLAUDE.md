@@ -55,6 +55,7 @@ to catch.
 ```bash
 python3 build-content.py --check          # the per-page content files are current
 python3 scripts/check-atlas.py            # the atlas layout is sound
+python3 scripts/atlas-editor-server.py --selftest  # an editor save loses nothing
 python3 brand/build-companies.py --check  # the company map matches its database
 python3 check-content.py                  # wording matches the approved baseline
 python3 scripts/check-figures.py          # no new figure lacks a date

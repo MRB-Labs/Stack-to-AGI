@@ -10,7 +10,9 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 from datetime import datetime
 from http import HTTPStatus
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -137,30 +139,18 @@ def _replace_const_block(src: str, name: str, new_block: str) -> tuple[str, int]
 
 def _format_cards(cards: dict) -> str:
     lines = ["const ATLAS_CARDS={"]
-    for node in [
-        "l1", "l2", "l3", "l1p", "l5", "l4", "l7", "l8", "l9", "l6",
-        "l10", "sens", "l4e", "l8e", "l9e", "act", "l1b",
-    ]:
-        c = cards.get(node)
-        if not c:
-            continue
+    for node, c in cards.items():
         lines.append(f" {node.ljust(6)}:{{t:{_js_string(c.get('t', ''))},s:{_js_array(c.get('s', []))}}},")
     lines.append("};")
     return "\n".join(lines) + "\n"
 
 
 def _format_regions(regions: dict) -> str:
-    order = ["foundations", "silicon", "compute", "intelligence", "network", "embodied"]
-    pad = {"foundations":"foundations ", "silicon":"silicon     ", "compute":"compute     ",
-           "intelligence":"intelligence", "network":"network     ", "embodied":"embodied    "}
     lines = ["const ATLAS_REGIONS_TEXT={"]
-    for key in order:
-        r = regions.get(key)
-        if not r:
-            continue
+    for key, r in regions.items():
         title = _js_string(r.get("t", ""))
         spaces = " " * max(1, 15 - len(title))
-        lines.append(f" {pad[key]}:{{t:{title},{spaces}s:{_js_array(r.get('s', []))}}},")
+        lines.append(f" {key.ljust(12)}:{{t:{title},{spaces}s:{_js_array(r.get('s', []))}}},")
     lines.append("};")
     return "\n".join(lines) + "\n"
 
@@ -310,10 +300,12 @@ def commit_and_push() -> dict:
         raise ValueError(message)
 
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-    _git(["commit", "-m", f"Update atlas layout from visual editor ({stamp})"])
+    # Name the files: a bare commit also takes whatever else was already staged.
+    _git(["commit", "-m", f"Update atlas layout from visual editor ({stamp})", "--", *COMMIT_FILES])
     # The fundamentals job commits to main every morning, so this copy is
     # usually behind and a bare push is refused. Replay the save on top first.
-    pull = _git(["pull", "--rebase"], check=False)
+    # --autostash: without it, any other unsaved edit makes git refuse the pull.
+    pull = _git(["pull", "--rebase", "--autostash"], check=False)
     if pull.returncode:
         _git(["rebase", "--abort"], check=False)
         message = pull.stderr.strip() or pull.stdout.strip() or "git pull failed"
@@ -368,10 +360,55 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(body)
 
 
+def _read_const(src: str, name: str) -> dict:
+    """One of the ATLAS_* text tables as Python data, for the self-test."""
+    body = re.search(rf"const {name}=(.*?);\n", src, re.S).group(1)
+    out = []
+    for text, bare in re.findall(r"'((?:\\.|[^'\\])*)'|([^']+)", body):
+        if bare:
+            bare = re.sub(r"(\w+)\s*:", r'"\1":', bare)
+            out.append(re.sub(r",(\s*[}\]])", r"\1", bare))
+        else:
+            out.append(json.dumps(re.sub(r"\\(.)", r"\1", text)))
+    return json.loads("".join(out))
+
+
+def selftest() -> None:
+    """Saving what is already there must change nothing, and a card nobody
+    listed anywhere must survive a save. Works on copies."""
+    global LAYOUT, CONTENT
+    real = LAYOUT, CONTENT
+    text = {key: _read_const(CONTENT.read_text(encoding="utf-8"), name) for key, name in (
+        ("cards", "ATLAS_CARDS"), ("regions", "ATLAS_REGIONS_TEXT"),
+        ("world", "ATLAS_WORLD_TEXT"), ("routes", "ATLAS_ROUTE_TEXT"))}
+    src = LAYOUT.read_text(encoding="utf-8")
+    boxes = lambda ident: [
+        {ident: name, **{k: int(v) for k, v in re.findall(r"\b(x|y|w|h|ix|iy|iz):\s*(-?\d+)", rest)}}
+        for name, rest in re.findall(rf"\{{{ident}:'([^']+)'([^{{}}]*)\}}", src)]
+    layout = {"nodes": boxes("id"), "regions": boxes("key")}
+    assert len(layout["nodes"]) == len(text["cards"]), "cards and boxes differ in number"
+    assert len(layout["regions"]) == len(text["regions"]), "regions and boxes differ in number"
+    with tempfile.TemporaryDirectory() as tmp:
+        LAYOUT, CONTENT = (Path(shutil.copy(p, tmp)) for p in real)
+        try:
+            assert save_content(text) == 0, "an unchanged text save rewrote content.js"
+            assert save_layout(layout) == 0, "an unchanged layout save moved something"
+            assert (LAYOUT.read_bytes(), CONTENT.read_bytes()) == tuple(p.read_bytes() for p in real)
+        finally:
+            LAYOUT, CONTENT = real
+    cards = {**text["cards"], "brandnew": {"t": "Mark's \\ card", "s": ["one", "two"]}}
+    assert _read_const(_format_cards(cards), "ATLAS_CARDS") == cards, "a save lost or changed a card"
+    print(f"selftest ok — {len(cards) - 1} cards and {len(text['regions'])} regions save unchanged")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Serve the atlas visual editor.")
     parser.add_argument("--port", type=int, default=8766)
+    parser.add_argument("--selftest", action="store_true")
     args = parser.parse_args()
+    if args.selftest:
+        selftest()
+        return 0
     server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
     print(f"Atlas editor: http://127.0.0.1:{args.port}/atlas-editor.html")
     try:

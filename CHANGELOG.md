@@ -9,6 +9,10 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Company windows.** Where no price or results are stored for a company, its
+  window now says so, instead of showing a single undated beta. The P/E row is
+  gone, because the data source does not supply it; EPS now sits with the annual
+  results.
 - **Logos and a photo.** Cerebras and Fluidstack now show their logos, and a new
   MTIA photo fills its frame on the AI accelerators page.
 - **Race to AGI: SpaceX brought up to date.** From its October 2026 call:

@@ -40,7 +40,12 @@ jobs:
       - name: Fetch from Financial Modeling Prep
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: python3 scripts/fetch_fundamentals.py --budget "${{ github.event.inputs.budget || 200 }}" ${{ github.event.inputs.retry_all == 'true' && '--retry-all' || '' }}
+          RETRY_ALL: ${{ github.event.inputs.retry_all }}
+        # Companies that keep coming back empty are skipped to save calls, but
+        # asked again every Monday, so a gap at FMP cannot drop one for good.
+        run: |
+          if [ "$RETRY_ALL" = true ] || [ "$(date -u +%u)" = 1 ]; then retry=--retry-all; fi
+          python3 scripts/fetch_fundamentals.py --budget "${{ github.event.inputs.budget || 200 }}" ${retry:-}
 
       - name: Commit if anything changed
         id: commit
