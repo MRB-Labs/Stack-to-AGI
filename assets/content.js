@@ -3757,22 +3757,32 @@ const DCMAP={
 };
 
 const LOOPWHY={
-observe:{t:'Observe',l:'Layer 10 · sensors',
-  w:'Cameras, lidar, radar, force-torque sensors at the joints, encoders reporting where each limb actually is, and microphones. For an embodied system this is not data collection in the web sense — it is measurement of a physical state that nobody wrote down.',
-  h:'A robot samples its own sensors on a control loop running in milliseconds, and almost all of that is discarded on board. What gets kept is what surprised the system: a grasp that slipped, a surface that was not where the model said it was, an intervention by a human operator. Selecting on board which data is worth transmitting is itself a hard problem, because bandwidth off a fleet is finite.',
-  k:'The output is an error signal reality generated, not a description of reality someone wrote.'},
-learn:{t:'Learn',l:'Layers 7 and 8 · data and models',
-  w:'The captured experience is cleaned, labelled, aggregated across a fleet and turned into weights. This is where a data centre earns its place in a robotics thesis: the training run is the step that converts observation into capability.',
-  h:'Raw sensor logs are time-aligned with the actions taken and the outcome, which is what makes them supervised data without anyone labelling them by hand. Vision-language-action models are then trained to map an observation and an instruction onto a motor command. The run is one long synchronous computation across tens of thousands of accelerators, so the fabric and the power behind it sit in the critical path.',
-  k:'Fleet-scale experience cannot be bought, scraped or licensed — which is why it is the one genuinely non-replicable data asset in this report.'},
-act:{t:'Act',l:'Layers 9 and 10 · agents and actuators',
-  w:'The trained model is deployed back onto the machine and drives actuators — motors through precision reducers, grippers, wheels — or, in software, takes actions in a system of record. This is the step that touches something.',
-  h:'Inference has to close the control loop faster than the world moves, which for manipulation means milliseconds. That forces the model on board rather than in a data centre, which constrains how large it can be and how much power it can draw. Torque comes from a motor and a harmonic or cycloidal reducer, which is why the binding constraint on this step is mechanical rather than computational.',
-  k:'Reliability compounds against you: a task with many sequential steps needs per-step reliability close to one to work end to end.'},
-change:{t:'Change',l:'The physical world',
-  w:'The world is now in a state it would not otherwise have been in, and that new state is observable. This is the step that makes the loop a flywheel rather than a pipeline.',
-  h:'Every action produces consequences the previous model had not seen — including its own mistakes, which are the most informative observations available. A fleet that has acted a billion times has generated a billion states no competitor can reconstruct, because they were caused by that fleet’s particular actions at that particular time.',
-  k:'Each turn generates data that could not have existed before that turn. That is the whole compounding argument.'},
+steps:[
+ {k:'act',t:'Act',s:'Robots work',l:'Layers 8 and 10 · agents and robots',
+  w:'A robot runs the model on board and does real work: it grips, drives, walks and carries. Its sensors record what it did and what happened next.',
+  h:'The model has to answer faster than the world moves, within milliseconds, so it cannot wait for a data centre. Every action leaves the world in a new state, including the robot’s own mistakes, and mistakes are the most useful thing it can observe.',
+  p:'The robot collects experience here. Most of the learning happens later, in the data centre.'},
+ {k:'send',t:'Send',s:'Only the surprises',l:'Layers 6 and 9 · data and connectivity',
+  w:'The useful part of that experience travels back: a grasp that slipped, a surface that was not where the model expected it, a moment when a person had to step in.',
+  h:'A robot records far more than a network can carry, so most of it is dropped on board. Choosing what is worth sending is a hard problem of its own.',
+  p:'This is a record of what really happened, not a description someone wrote. It cannot be scraped from the web.'},
+ {k:'train',t:'Train',s:'One model, all robots',l:'Layers 4 to 7 · compute, data centre, data and models',
+  w:'Experience from the whole fleet is cleaned, matched to the actions that caused it, and used to train the next model.',
+  h:'Each recording holds what the robot saw, what it did and how it ended, so much of it needs no labelling by hand. The training then runs over many accelerators at once, together with practice in simulation.',
+  p:'One robot’s mistake can teach every robot.'},
+ {k:'optimise',t:'Optimise',s:'Test it, shrink it',l:'Layer 7 · models',
+  w:'The new model is too large for a robot. It is made smaller and faster, then tested before it is allowed out.',
+  h:'A large model can teach a small one, and its numbers can be stored with fewer bits. The result has to fit the robot’s chip and its battery. It must also beat the old version on tasks it has not seen, and pass the safety checks.',
+  p:'A model that is not better does not ship. The loop only turns forward if this step is honest.'},
+ {k:'update',t:'Update',s:'Every robot improves',l:'Layers 9 and 10 · connectivity and robots',
+  w:'The better model goes to every robot at once, usually to a few first and then to the rest.',
+  h:'Robots that can do more are worth using in more places. More robots in more places meet new situations, and those become the next round of experience.',
+  p:'More robots, more experience, a better model, more useful robots. That is the positive loop.'}],
+ui:{eye:'The positive loop',t:'Every turn starts from a better model',
+ w:'More robots bring back more experience. More experience trains a better model. A better model makes robots useful in more places, so there are more robots.',
+ hint:'Click a step to stop there and read it. Click it again to let the loop run.',
+ up:'Experience: what surprised the robots',down:'A better model, for every robot',a:'Robots',b:'Data centre',
+ v:'Model version',can:'Tasks it can do',note:'Illustration, not measured data',pause:'Pause',play:'Play'}
 };
 
 /* ══════════════════════════════════════════════════════════════════════════

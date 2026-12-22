@@ -1401,7 +1401,43 @@ function campus(k){
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
 
+/* ── the loop: robots on one plate, the data centre on the other, two roads
+   between them. The plates lie level with each other, so a packet moves evenly
+   across while a second group lifts it along the arc. data-s names the step a
+   part belongs to; data-v the model version at which a robot joins. ─────── */
+function loop(k){
+  const D=17, parts=[], n1=v=>v.toFixed(1), g=(s,l,b,x)=>parts.push(`<g${s?` class="lp-part" data-s="${s}"`:''}${x||''} style="--c:var(--${l})">${b}</g>`);
+  const robot=(v,b)=>`<g class="lp-bot" data-v="${v}">${b}</g>`;
+  /* one road from a to b, bulging by h, with what travels on it */
+  const road=(s,l,a,b,h,cargo)=>{
+    const A=k.pt(...a), B=k.pt(...b), sx=B[0]>A[0]?1:-1, m=[(A[0]+B[0])/2,A[1]+h];
+    /* the frame takes in the top of the arc, not the curve's control point */
+    k.pt((a[0]+b[0])/2,(a[1]+b[1])/2,a[2]-(h+Math.sign(h)*8)/U);
+    g(s,'l9',k.free(()=>k.curve(a,b,2*h/U,'lp-road'))+`<path class="lp-tip" d="M${n1(m[0]-5*sx)} ${n1(m[1]-7)} l${10*sx} 7 l${-10*sx} 7"/>`);
+    parts.push(`<g class="lp-part lp-cargo" data-s="${s}" style="--c:var(--${l});--mx:${n1(B[0]-A[0])}px;--my:${n1(h)}px">${cargo.map((c,i)=>
+      `<g class="lp-x" style="animation-delay:-${(i*3.6/cargo.length).toFixed(2)}s"><g class="lp-y" style="animation-delay:-${(i*3.6/cargo.length).toFixed(2)}s">${c}</g></g>`).join('')}</g>`);};
+  k.at(0,D); g('','muted',k.plate(10,10));
+  /* robots: one at first, one more with every version of the model */
+  g('act','l10',robot(3,arm(k,7.6,2,0,1.15,1.5))+robot(1,humanoid(k,2.9,3.2,0,1.75)+k.box(4.1,3.2,0,1,1,.9))+
+    robot(2,car(k,3.6,6.9,1.25))+robot(4,k.ellipse(8.2,5.6,.01,.8,'l f')+drone(k,8.2,5.6,3,1)));
+  k.at(D,0); g('','muted',k.plate(10,10)+k.box(.4,.4,0,9.2,.25,.8)+k.box(.4,.65,0,.25,5.2,.8));
+  g('train','l4',[1.3,3.5].map(y=>[0,1,2,3,4,5].map(i=>k.box(1.5+i*1.15,y,0,.95,1,2.5)+k.rowsY(1.5+i*1.15,y+1,0,.95,2.5,5)).join('')).join(''));
+  /* the model in training: a network standing over the racks */
+  g('train','l7',k.panel(1.6,2.4,3,6.6,3.3,'y','s1 glass')+(()=>{const C=[[2.4,[.8,1.7,2.6]],[4,[.4,1.2,2,2.9]],[5.8,[.4,1.2,2,2.9]],[7.4,[1.1,2.2]]];let o='';
+    for(let i=0;i<3;i++) C[i][1].forEach(p=>C[i+1][1].forEach(q=>{o+=k.line([[C[i][0],2.4,3+p],[C[i+1][0],2.4,3+q]],'w');}));
+    C.forEach((c,i)=>c[1].forEach(z=>{o+=k.vcircle(c[0],2.4,3+z,.22,'y',`t mv-node mv-n${i}`);}));return o;})());
+  /* optimised: the large model pressed into one small enough to carry */
+  g('optimise','l7',k.box(1.2,6.3,0,2.4,2.4,2)+[1,2].map(i=>k.line([[1.2,8.7,i*.67],[3.6,8.7,i*.67],[3.6,6.3,i*.67]],'l f')+k.line([[1.2+i*.8,8.7,0],[1.2+i*.8,8.7,2],[1.2+i*.8,6.3,2]],'l f')).join('')+
+    k.line([[4,7.6,.05],[6.6,7.6,.05]],'flow')+k.line([[6.1,7.2,.05],[6.7,7.6,.05],[6.1,8,.05]],'flow')+k.box(7.2,7.1,0,1,1,.9,'lit'));
+  k.at(0,0);
+  const up=[[5,D+5,5.4],[D+5,5,5.4]], down=[[D+10,10,-.6],[10,D+10,-.6]];
+  road('send','l10',...up,-66,[0,1,2].map(()=>k.ball(...up[0],.36,'lit')));
+  road('update','l7',...down,58,[k.box(down[0][0]-.5,down[0][1]-.5,-1,1,1,.9,'lit')]);
+  return parts.join('');
+}
+
 window.ISO={
+  loop:()=>draw(loop).replace('class="iso"','class="iso lp-svg"'),
   layer:n=>LAYER[n]?draw(LAYER[n]):'',
   sub:(n,bi)=>SUB[n]&&SUB[n][bi]?draw(SUB[n][bi]):'',
   fig:key=>FIG[key]?draw(FIG[key]):'',

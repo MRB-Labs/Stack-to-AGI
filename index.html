@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=ce60eafe">
+<link rel="stylesheet" href="style.css?v=30169510">
 <link rel="stylesheet" href="assets/atlas/atlas.css?v=02503e23">
 </head>
 <body>
@@ -83,66 +83,10 @@
 
       <figure class="dia" style="margin:0">
         <h3>The loop</h3>
-        <p class="d-sub">Read as a chain, the infrastructure stack is a value chain. Close it — actuators change the world, sensors observe the change — and it becomes a flywheel. That is the road to AGI, and it is what makes the thesis compound rather than merely grow.</p>
+        <p class="d-sub">Robots send back what surprised them. The data centre trains a better model on it, and every robot receives the update. Then it starts again from a stronger place. This turns the stack from a chain into a flywheel, and it is the road to AGI.</p>
         <div class="dia-shell is-loop">
-        <div class="dia-chart">
-        <div id="loopsvg" class="loop-flow" role="group" aria-labelledby="d2t" aria-describedby="d2d">
-          <span class="loop-sr" id="d2t">The compounding loop</span>
-          <span class="loop-sr" id="d2d">A four-stage cycle: observe, learn, act, change, returning to observe.</span>
-          <div class="loop-row">
-          <div class="loop-node b-observe" data-stage="observe" tabindex="0" role="button" aria-label="Observe">
-            <svg class="ld" viewBox="0 0 160 80" aria-hidden="true">
-              <path class="m" d="M6 70 H154"/>
-              <path class="f ld-fan" d="M42 38 L122 44 L122 70 Z"/>
-              <path class="s ld-dash" d="M42 38 L122 44 M42 38 L122 70"/>
-              <rect class="s" x="10" y="24" width="34" height="28" rx="8"/>
-              <circle class="s" cx="30" cy="38" r="7"/><circle class="dot" cx="30" cy="38" r="2.6"/>
-              <path class="s" d="M27 52 V70 M20 70 H34"/>
-              <rect class="s" x="122" y="44" width="26" height="26" rx="3"/>
-              <path class="s ld-scan" d="M125 48 V66"/>
-              <circle class="dot" cx="122" cy="44" r="2"/><circle class="dot" cx="148" cy="44" r="2"/><circle class="dot" cx="122" cy="70" r="2"/>
-            </svg><span class="bt">Observe</span><span class="bs">Sensors capture reality</span>
-          </div>
-          <div class="loop-node b-learn" data-stage="learn" tabindex="0" role="button" aria-label="Learn">
-            <svg class="ld" viewBox="0 0 160 80" aria-hidden="true">
-              <path class="s" d="M8 20 H36 M8 32 H30 M8 44 H36 M8 56 H26"/>
-              <path class="m" d="M42 38 H56"/><path class="m" d="M52 34 L56 38 L52 42"/>
-              <path class="m" d="M70 22 L104 16 M70 22 L104 32 M70 22 L104 48 M70 22 L104 64 M70 40 L104 16 M70 40 L104 32 M70 40 L104 48 M70 40 L104 64 M70 58 L104 16 M70 58 L104 32 M70 58 L104 48 M70 58 L104 64 M104 16 L140 40 M104 32 L140 40 M104 48 L140 40 M104 64 L140 40"/>
-              <circle class="s nd" cx="70" cy="22" r="5"/><circle class="s nd" cx="70" cy="40" r="5"/><circle class="s nd" cx="70" cy="58" r="5"/>
-              <circle class="s nd n2" cx="104" cy="16" r="5"/><circle class="s nd n2" cx="104" cy="32" r="5"/><circle class="s nd n2" cx="104" cy="48" r="5"/><circle class="s nd n2" cx="104" cy="64" r="5"/>
-              <circle class="s nd n3" cx="140" cy="40" r="6.5"/>
-            </svg><span class="bt">Learn</span><span class="bs">Data becomes models</span>
-          </div>
-          <div class="loop-node b-act" data-stage="act" tabindex="0" role="button" aria-label="Act">
-            <svg class="ld" viewBox="0 0 160 80" aria-hidden="true">
-              <path class="m" d="M6 70 H154"/>
-              <rect class="s" x="20" y="60" width="32" height="10" rx="2"/>
-              <path class="s" d="M36 60 L58 26"/><circle class="s" cx="36" cy="58" r="4"/>
-              <g class="ld-arm">
-                <path class="s" d="M58 26 L94 34 M94 34 V40 M86 40 H102 M86 40 V50 M102 40 V50"/>
-                <rect class="f s" x="88" y="46" width="12" height="14" rx="2"/>
-              </g>
-              <circle class="s" cx="58" cy="26" r="4"/>
-              <rect class="s" x="118" y="18" width="34" height="26" rx="3"/>
-              <path class="m" d="M123 26 H140 M123 32 H134"/>
-              <path class="s" d="M138 36 L142 40 L148 31"/>
-              <path class="m" d="M135 44 V52 M126 52 H144"/>
-            </svg><span class="bt">Act</span><span class="bs">Robots and agents work</span>
-          </div>
-          <div class="loop-node b-change" data-stage="change" tabindex="0" role="button" aria-label="Change">
-            <svg class="ld" viewBox="0 0 160 80" aria-hidden="true">
-              <path class="m" d="M6 70 H154"/>
-              <rect class="m ld-ghost" x="20" y="44" width="26" height="26" rx="3" stroke-dasharray="4 4"/>
-              <path class="s" d="M34 38 Q68 4 102 34"/><path class="s" d="M95 33 L102 34 L101 27"/>
-              <rect class="f s" x="100" y="44" width="26" height="26" rx="3"/>
-              <circle class="dot sp sp1" cx="136" cy="38" r="2.4"/><circle class="dot sp sp2" cx="146" cy="26" r="2"/><circle class="dot sp sp3" cx="134" cy="18" r="1.8"/>
-            </svg><span class="bt">Change</span><span class="bs">New state, new data</span>
-          </div>
-          </div>
-          <div class="loop-back" aria-hidden="true"></div>
-        </div>
-        </div>
-        <div class="dia-info" id="loopinfo" aria-live="polite"></div>
+          <div class="dia-chart"><div id="loopsvg" class="lp" role="group" aria-label="The loop between robots and the data centre"></div></div>
+          <div class="dia-info" id="loopinfo" aria-live="polite"></div>
         </div>
         <p class="d-cap"><b>Each cycle of the loop generates new, proprietary data.</b> Text-only models learn descriptions of physics, not physics itself. Sensors and actuators close that gap by returning real-world error signals, creating datasets (like a decade of fleet driving) that competitors cannot buy or license.</p>
       </figure>
@@ -183,12 +127,12 @@
 <!-- END no-script-summary -->
 </main>
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-index.js?v=45d984ac"></script>
+<script src="assets/content-index.js?v=3d1b369d"></script>
 <script src="assets/atlas/atlas-layout.js?v=fa468b57"></script>
 <script src="assets/atlas/atlas-geometry.js?v=b8a93ce7"></script>
 <script src="assets/atlas/atlas-data.js?v=6d7c9381"></script>
-<script src="assets/iso.js?v=997b7744"></script>
-<script src="script.js?v=56ebe56b"></script>
+<script src="assets/iso.js?v=ebd192c8"></script>
+<script src="script.js?v=0c85ce60"></script>
 <script src="assets/atlas/atlas.js?v=e23dadcb"></script>
 </body>
 </html>

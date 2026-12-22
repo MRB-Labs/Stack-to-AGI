@@ -15,7 +15,7 @@ INDEX = (ROOT / 'index.html').read_text(encoding='utf-8')
 
 REQUIRED_STYLE = [
     ':root{', '[data-theme="dark"]', '.skip-link', '.theme-toggle',
-    '.main-view', '.dia-shell.is-loop', '#loopsvg', '.layer-pane',
+    '.main-view', '.dia-shell.is-loop', '.lp-fig', '.layer-pane',
 ]
 REQUIRED_ATLAS = [
     '.atlas{', '--atlas-l1:', '--atlas-l10:', '.atlas-bg-photo',

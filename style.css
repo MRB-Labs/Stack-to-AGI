@@ -1262,21 +1262,14 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   color:var(--ink); line-height:1.28}
 .dia-info h4{font-size:17px; font-weight:600; letter-spacing:0; margin:0 0 9px; color:var(--ink)}
 
-/* The loop: same highlight grammar as the moat scatter */
-#loopsvg .loop-node{cursor:pointer}
-#loopsvg .loop-node:focus{outline:none}
-
 @media (max-width:1000px){
   .dia-shell{grid-template-columns:1fr}
   .dia-info{min-height:0}
 }
-@media (prefers-reduced-motion:reduce){
-  #loopsvg .loop-node,#loopsvg .loop-route{transition:none}
-}
 
 /* ──────────────────────────────────────────────────────────────────────────
    PER-FIGURE PROPORTIONS
-   Shared format, not shared size. The loop is a row of four boxes, so its explanation sits below it.
+   Shared format, not shared size. The loop is wide, so its explanation sits below it.
    ────────────────────────────────────────────────────────────────────────── */
 .dia-shell.is-loop{
   grid-template-columns:minmax(560px,.92fr) minmax(320px,1fr);
@@ -1287,85 +1280,63 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   background:var(--surface);
   box-shadow:var(--shadow-sm); overflow:hidden;
 }
-/* The loop, drawn like the flywheel card: four stages in a row, each edged
-   in a colour of its own, grey arrows between them and one grey line running
-   back underneath from the last stage to the first. HTML rather than SVG so it
-   reflows: a row across the figure, a column on a phone. */
+/* The loop: robots and the data centre with a road each way (ISO.loop), the
+   model's version between them, and the five steps in a row underneath. */
 .dia-shell.is-loop{grid-template-columns:1fr}
-.dia-shell.is-loop .dia-chart{padding:28px 28px 20px}
-.loop-sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
-.loop-flow{--g:48px; position:relative}
-.loop-row{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--g)}
-#loopsvg .loop-node{
-  --c:var(--accent); position:relative; display:flex; flex-direction:column; gap:6px;
-  padding:16px 18px 18px; border:1.5px solid var(--c); border-radius:12px;
-  background:color-mix(in srgb,var(--c) 7%,var(--surface));
-  transition:opacity .16s var(--ease), box-shadow .16s var(--ease);
-}
-#loopsvg .b-observe{--c:var(--l9)}
-#loopsvg .b-learn{--c:var(--l4)}
-#loopsvg .b-act{--c:var(--l2)}
-#loopsvg .b-change{--c:var(--l1)}
-/* a drawing of what each stage does, in the stage's colour */
-#loopsvg .ld{display:block; width:100%; max-width:220px; height:auto; aspect-ratio:2/1; margin:0 0 8px; overflow:visible}
-#loopsvg .ld .s{fill:none; stroke:var(--c); stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
-#loopsvg .ld .m{fill:none; stroke:var(--muted); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round}
-#loopsvg .ld .f{fill:color-mix(in srgb,var(--c) 16%,transparent)}
-#loopsvg .ld .s.f{fill:color-mix(in srgb,var(--c) 16%,transparent)}
-#loopsvg .ld .dot{fill:var(--c)}
-#loopsvg .ld .nd{fill:var(--surface)}
-#loopsvg .ld-dash{stroke-dasharray:3 4}
+.dia-shell.is-loop .dia-chart{padding:22px 24px 20px}
+.lp{--up:var(--l10); --down:var(--l7); position:relative}
+.lp-fig{position:relative; max-width:1000px; margin:0 auto}
+.lp-lab{margin:0; text-align:center; font-size:14px; font-weight:600; color:var(--ink)}
+.lp-lab::before{content:''; display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:var(--up)}
+.lp-down::before{border-radius:2px; background:var(--down)}
+.lp-place{position:absolute; bottom:7%; font-size:15px; font-weight:600; color:var(--ink)}
+.lp-a{left:3%} .lp-b{right:3%}
+.lp-mid{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; justify-items:center; gap:3px; width:180px;
+  text-align:center; font-size:12.5px; line-height:1.35; color:var(--ink2)}
+.lp-mid b{font-size:38px; font-weight:600; line-height:1; color:var(--ink)}
+.lp-mid small{font-size:11px; color:var(--ink2)}
+.lp-bars{display:flex; align-items:flex-end; gap:5px; height:38px; margin-top:6px}
+.lp-bars i{width:14px; height:25%; border-radius:3px 3px 0 0; background:var(--l10); opacity:.2; transition:opacity .4s var(--ease)}
+.lp-bars i:nth-child(2){height:45%} .lp-bars i:nth-child(3){height:70%} .lp-bars i:nth-child(4){height:100%}
+.lp-bars i.in{opacity:1}
+.lp-part{cursor:pointer; opacity:.72; transition:opacity .35s var(--ease)}
+.lp-part.on{opacity:1}
+.is-pinned .lp-part:not(.on){opacity:.2}
+.lp-bot{opacity:.13; transition:opacity .6s var(--ease)}
+.lp-bot.in{opacity:1}
+.iso .lp-road{fill:none; stroke-width:2; stroke-dasharray:2 5}
+.iso .on .lp-road,.iso .on .lp-tip{stroke-width:2.8}
+.iso .lp-tip{fill:none; stroke-width:2}
+.lp-steps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:16px}
+.lp-step{--c:var(--l10); display:flex; align-items:center; gap:10px; padding:9px 12px; text-align:left; font:400 12.5px/1.35 var(--f); color:var(--ink2);
+  background:var(--surface); border:1px solid var(--line); border-radius:12px; cursor:pointer; transition:border-color .25s var(--ease), background-color .25s var(--ease)}
+.lp-step:is([data-s=send],[data-s=update]){--c:var(--l9)} .lp-step[data-s=train]{--c:var(--l4)} .lp-step[data-s=optimise]{--c:var(--l7)}
+.lp-step b{display:block; font-size:14.5px; font-weight:600; color:var(--ink)}
+.lp-step i{flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; font:600 11.5px var(--f); background:var(--c); color:var(--on-layer)}
+.lp-step.on{border-color:var(--c); background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+.lp-step:hover{border-color:var(--c)}
+:is(.lp-step,.lp-play):focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.lp-play{position:absolute; top:-4px; right:0; padding:5px 13px; font:500 12.5px var(--f); color:var(--ink2); background:var(--surface);
+  border:1px solid var(--line); border-radius:999px; cursor:pointer}
+.lp-x{transform:translateX(calc(var(--mx) * .5))} .lp-y{transform:translateY(var(--my))}
 @media (prefers-reduced-motion:no-preference){
-  #loopsvg .ld-scan{animation:ld-scan 2.6s ease-in-out infinite alternate}
-  #loopsvg .ld-fan{animation:ld-fade 2.6s ease-in-out infinite alternate}
-  #loopsvg .ld .nd{animation:ld-node 2.4s ease-in-out infinite}
-  #loopsvg .ld .n2{animation-delay:.4s}
-  #loopsvg .ld .n3{animation-delay:.8s}
-  #loopsvg .ld-arm{transform-box:view-box; transform-origin:58px 26px; animation:ld-arm 3s ease-in-out infinite alternate}
-  #loopsvg .ld-ghost{animation:ld-fade 3s ease-in-out infinite alternate}
-  #loopsvg .ld .sp{animation:ld-rise 2.4s ease-out infinite}
-  #loopsvg .ld .sp2{animation-delay:.8s}
-  #loopsvg .ld .sp3{animation-delay:1.6s}
+  .lp-x{animation:lp-x 3.6s linear infinite}
+  .lp-y{animation:lp-y 3.6s linear infinite}
+  .lp-svg .mv-node{animation:mv-node 2.4s ease-in-out infinite}
+  .lp-svg .mv-n1{animation-delay:.3s} .lp-svg .mv-n2{animation-delay:.6s} .lp-svg .mv-n3{animation-delay:.9s}
+  .is-paused :is(.lp-x,.lp-y,.mv-node){animation-play-state:paused}
 }
-@keyframes ld-scan{to{transform:translateX(20px)}}
-@keyframes ld-fade{from{opacity:.35}to{opacity:1}}
-@keyframes ld-node{0%,100%{fill:var(--surface)}40%{fill:var(--c)}}
-@keyframes ld-arm{from{transform:rotate(-6deg)}to{transform:rotate(4deg)}}
-@keyframes ld-rise{from{transform:translateY(6px); opacity:0}30%{opacity:1}to{transform:translateY(-10px); opacity:0}}
-#loopsvg .bt{color:var(--ink); font-size:17px; font-weight:600; line-height:1.2}
-#loopsvg .bs{color:var(--ink2); font-size:13px; line-height:1.4}
-/* the arrow to the next stage, in the gap after each box */
-#loopsvg .loop-node:not(:last-child)::after{
-  content:''; position:absolute; top:50%; left:calc(100% + 9px); width:calc(var(--g) - 18px); height:1.5px;
-  background:var(--muted);
-}
-#loopsvg .loop-node:not(:last-child)::before{
-  content:''; position:absolute; top:calc(50% - 4px); left:calc(100% + var(--g) - 16px);
-  border:4.5px solid transparent; border-left:7px solid var(--muted); border-right:0;
-}
-/* the return: down from the last stage, back along the bottom, up into the first */
-.loop-back{
-  position:relative; height:30px; margin:0 calc((100% - 3 * var(--g)) / 8);
-  border:1.5px solid var(--muted); border-top:0; border-radius:0 0 14px 14px;
-}
-.loop-back::before{
-  content:''; position:absolute; left:-6px; top:-2px;
-  border:5.5px solid transparent; border-bottom:8px solid var(--muted); border-top:0;
-}
-#loopsvg.mx-hl .loop-node:not(.on),#loopsvg.mx-hl .loop-back{opacity:.35}
-#loopsvg .loop-node.on{box-shadow:0 0 0 1.5px var(--c)}
-#loopsvg .loop-node:focus{outline:none}
-#loopsvg .loop-node:focus-visible{box-shadow:0 0 0 3px var(--accent)}
+/* even across, and up and down as a parabola: together they follow the arc */
+@keyframes lp-x{0%{transform:none; opacity:0} 8%,92%{opacity:1} 100%{transform:translateX(var(--mx)); opacity:0}}
+@keyframes lp-y{0%{transform:none; animation-timing-function:cubic-bezier(.333,.667,.667,1)} 50%{transform:translateY(var(--my)); animation-timing-function:cubic-bezier(.333,0,.667,.333)} 100%{transform:none}}
 @media (max-width:760px){
-  .dia-shell.is-loop .dia-chart{padding:20px 52px 20px 18px}
-  .loop-flow{--g:30px}
-  .loop-row{grid-template-columns:1fr}
-  #loopsvg .loop-node:not(:last-child)::after{top:calc(100% + 6px); left:50%; width:1.5px; height:calc(var(--g) - 14px)}
-  #loopsvg .loop-node:not(:last-child)::before{top:calc(100% + var(--g) - 11px); left:calc(50% - 4px);
-    border:4.5px solid transparent; border-top:7px solid var(--muted); border-bottom:0}
-  .loop-back{position:absolute; top:38px; bottom:38px; right:-30px; width:22px; height:auto; margin:0;
-    border:1.5px solid var(--muted); border-left:0; border-radius:0 14px 14px 0}
-  .loop-back::before{left:-3px; top:-6px; border:5.5px solid transparent; border-right:8px solid var(--muted); border-left:0}
+  .dia-shell.is-loop .dia-chart{padding:52px 14px 16px}
+  .lp-play{top:-40px}
+  .lp{display:flex; flex-direction:column}
+  .lp-fig{display:contents}
+  .lp-place{font-size:13px; bottom:auto; top:calc(18px + 34vw)}
+  .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:16px 0 0} .lp-steps{order:3; grid-template-columns:1fr 1fr}
+  .lp-step:last-child{grid-column:1/-1}
 }
 :root[data-theme="dark"] .dia-shell.is-loop .dia-chart{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 0 34px rgba(85,186,210,.08);

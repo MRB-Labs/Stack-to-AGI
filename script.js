@@ -2185,34 +2185,47 @@ function lockPanelHeight(panel, states){
 }
 
 
+/* The loop: the drawing from ISO.loop, the five steps under it, and the model's
+   version in the middle. It walks through the steps by itself; each full turn
+   raises the version, and a robot joins. A click on a step, in the drawing or
+   the row, stops there and explains it. Reduced motion: it stands still, with
+   every robot in place. */
 (function(){
-  const svg=document.getElementById('loopsvg'), info=document.getElementById('loopinfo');
-  if(!svg||!info) return;
-  const REST='<p class="mx-eyebrow">The compounding loop</p>'+
-    '<h5>Four steps, and the third one is why this is not just software</h5>'+
-    '<p class="mx-lede">Read as a chain, the stack is a value chain. Close it &mdash; actuators change the world, '+
-    'sensors observe the change &mdash; and it becomes a flywheel. Each turn produces training data that could not '+
-    'have existed before that turn, which is what makes the thesis compound rather than merely grow.</p>'+
-    '<p class="mx-hint">Point at any step to read what it means and how it works.</p>';
-  const card=k=>{const d=LOOPWHY[k]; if(!d) return REST;
-    return `<p class="mx-eyebrow">${d.l}</p><h5>${d.t}</h5>`+
-      `<p class="mx-why"><b>What it means.</b> ${d.w}</p>`+
-      `<p class="mx-why"><b>How it works.</b> ${d.h}</p>`+
-      `<p class="mx-watch">${d.k}</p>`;};
-  let pinned=null;
-  const show=k=>{info.innerHTML=card(k); svg.classList.add('mx-hl');
-    svg.querySelectorAll('.loop-node').forEach(n=>n.classList.toggle('on',n.dataset.stage===k));};
-  const clear=()=>{if(pinned)return; info.innerHTML=REST; svg.classList.remove('mx-hl');
-    svg.querySelectorAll('.loop-node').forEach(n=>n.classList.remove('on'));};
-  svg.querySelectorAll('.loop-node').forEach(n=>{
-    const k=n.dataset.stage;
-    n.addEventListener('mouseenter',()=>show(k));
-    n.addEventListener('mouseleave',clear);
-    n.addEventListener('focusin',()=>{pinned=k;show(k);});
-    n.addEventListener('focusout',()=>{pinned=null;clear();});
-  });
-  info.innerHTML=REST;
-  lockPanelHeight(info,[REST,...Object.keys(LOOPWHY).map(k=>card(k))]);
+  const root=document.getElementById('loopsvg'), info=document.getElementById('loopinfo');
+  if(!root||!info||typeof ISO==='undefined'||!ISO.loop||!LOOPWHY.steps) return;
+  const S=LOOPWHY.steps, T=LOOPWHY.ui, MAX=4, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  root.innerHTML=`<p class="lp-lab lp-up">${T.up}</p><div class="lp-fig"><div aria-hidden="true">${ISO.loop()}</div>`+
+    `<span class="lp-place lp-a">${T.a}</span><span class="lp-place lp-b">${T.b}</span>`+
+    `<div class="lp-mid"><span>${T.v}</span><b class="num"></b><div class="lp-bars" aria-hidden="true">${'<i></i>'.repeat(MAX)}</div><span>${T.can}</span><small>${T.note}</small></div></div>`+
+    `<p class="lp-lab lp-down">${T.down}</p>`+
+    `<div class="lp-steps">${S.map((d,i)=>`<button type="button" class="lp-step" data-s="${d.k}" aria-pressed="false"><i>${i+1}</i><span><b>${d.t}</b>${d.s}</span></button>`).join('')}</div>`+
+    (still?'':`<button type="button" class="lp-play">${T.pause}</button>`);
+  const rest=`<p class="mx-eyebrow">${T.eye}</p><h5>${T.t}</h5><p class="mx-lede">${T.w}</p><p class="mx-hint">${T.hint}</p>`;
+  const card=d=>`<p class="mx-eyebrow">${d.l}</p><h5>${d.t}</h5><p class="mx-why"><b>What it means.</b> ${d.w}</p>`+
+    `<p class="mx-why"><b>How it works.</b> ${d.h}</p><p class="mx-watch">${d.p}</p>`;
+  const num=root.querySelector('.lp-mid b'), play=root.querySelector('.lp-play'), steps=[...root.querySelectorAll('.lp-step')];
+  let at=0, v=still?MAX:1, pinned='', paused=still, seen=false;
+  const paint=()=>{
+    const k=pinned||(still?'':S[at].k);
+    root.classList.toggle('is-pinned',!!pinned); root.classList.toggle('is-paused',paused);
+    root.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',e.dataset.s===k));
+    steps.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===pinned)));
+    root.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('in',+e.dataset.v<=v));
+    root.querySelectorAll('.lp-bars i').forEach((e,i)=>e.classList.toggle('in',i<v));
+    num.textContent=v; if(play) play.textContent=paused?T.play:T.pause;
+  };
+  const pin=k=>{pinned=pinned===k?'':k; const i=S.findIndex(d=>d.k===pinned); if(i>=0) at=i;
+    info.innerHTML=i>=0?card(S[i]):rest; paint();};
+  root.addEventListener('click',e=>{
+    if(e.target.closest('.lp-play')){ paused=!paused; paint(); return; }
+    const p=e.target.closest('[data-s]'); if(p) pin(p.dataset.s);});
+  if(!still){
+    new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;}).observe(root);
+    setInterval(()=>{ if(!seen||paused||pinned||document.hidden) return;
+      at=(at+1)%S.length; if(!at) v=v%MAX+1; paint(); },2400);
+  }
+  info.innerHTML=rest; paint();
+  lockPanelHeight(info,[rest,...S.map(card)]);
 })();
 
 /* The data centre on the overview: the drawing from assets/iso.js and a list
