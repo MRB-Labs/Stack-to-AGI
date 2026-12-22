@@ -186,7 +186,7 @@ Written down because each cost real time.
   unique. Change `CHAIN[n]` and check its story still follows it; a new branch
   also needs its `SUB` drawing in `iso.js`.
 - **`HOWTO` and `LAYER_METRICS` are shown on Technology & Physics**, not on the
-  layer pages (`HOWTO[n].money` on Investor space). A point or a
+  layer pages (`HOWTO[n].money` and `.econ` on Investor space). A point or a
   technology names its drawing in `FIG` (fourth item in `HOWTO`, `f:` in `TECH`);
   those without a name take the next one in `HOWFIG` or `TECHFIG`, in order.
 - **A `backdrop-filter` (or `filter`, `transform`) makes an element the

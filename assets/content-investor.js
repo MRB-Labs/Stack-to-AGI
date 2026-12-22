@@ -905,10 +905,7 @@ const HOWTO={
   ['A heat engine is limited by its two temperatures','Gas, nuclear and geothermal plants all turn heat into motion, and part of that heat must always be thrown away on the cold side. The hotter the inlet, the smaller that part. This is why turbine makers fight for every extra degree, and why a reactor running cooler steam turns less of its heat into electricity than a gas plant does.',null,'p-carnot'],
   ['Supply and demand must match every second','A grid stores almost nothing in its wires. If demand runs ahead, every spinning generator slows and the frequency falls; heavy rotors buy a few seconds to react. Solar panels and batteries have no such rotor, so their electronics have to imitate one. A large training cluster that starts or stops at once is felt by the whole region.','2H/f<sub>0</sub> · df/dt = P<sub>supply</sub> − P<sub>demand</sub>','p-balance']
  ],
- econ:[['~60%','of a data centre’s lifetime non-IT cost is electricity and the plant to deliver it'],
-  ['128 wk','quoted lead time for large power transformers'],
-  ['5–7 yr','typical grid interconnection queue in constrained US markets'],
-  ['2031','forward sold-out date for heavy-duty gas turbine slots']],
+ econ:[['~60%','Of a data centre’s lifetime non-IT cost is electricity and the plant to deliver it']],
  money:'The economics are those of a regulated-ish utility bolted to a manufacturing bottleneck. Returns do not come from generating electrons, which are close to a commodity, but from owning the equipment that conditions and moves them — turbines, transformers, switchgear, UPS and cooling — where order books are years deep and pricing has been re-rated. The binding scarcity is calendar time, not capital.'},
 
 2:{
@@ -916,18 +913,18 @@ const HOWTO={
   ['Separation cost rises as concentration falls','Pulling a dilute element out of a mixed ore is governed by the entropy of mixing: the more dilute the target, the more energy and the more stages are needed. This is why refining, not mining, is the concentrated step almost everywhere in this report.'],
   ['Rare earths are chemically almost identical','The lanthanides differ mainly in the filling of an inner 4f shell, which barely changes their outer chemistry. Separating neodymium from praseodymium therefore needs hundreds of sequential solvent-extraction stages, each with a separation factor barely above one. The difficulty is intrinsic, not political.'],
   ['Purity requirements are logarithmic','Electronic-grade polysilicon is specified at eleven nines — one impurity atom in 10¹¹. Each additional nine costs disproportionately more energy and process control, which is why a handful of plants worldwide can hit the top grades.'],
+  ['One stray atom in a hundred billion','A chip works because a few chosen atoms are placed in very pure silicon. A single stray boron or phosphorus atom conducts in the same way as a chosen one, so it has to be kept out. Silicon smelted for aluminium alloys is about 99% pure; the silicon a chip is grown from has eleven nines, about a billion times fewer strangers.','impurity = 10<sup>−n</sup> for n nines','p-stray'],
   ['Crystal structure is the product','Grain-oriented electrical steel, single-crystal turbine blades and semiconductor wafers are all sold on the arrangement of their atoms rather than their composition. That arrangement is produced by heat treatment schedules that are process knowledge, and process knowledge does not transfer with a licence.'],
   ['Pulling oxygen off a metal has a minimum price','Most metals are found bound to oxygen or sulphur, and breaking that bond takes a fixed amount of energy that no process can avoid. Iron gives its oxygen to carbon in a furnace. Aluminium holds on so tightly that it is split with electricity instead, which is why smelters are built beside cheap power.','ΔG = ΔH − TΔS','p-oxide'],
   ['The poorer the ore, the more rock has to move','The rock to be dug, crushed and ground grows as one over the grade. At half a part of copper in a hundred, two hundred parts of rock are handled for each part of metal. As the rich deposits run out, energy, water and waste per tonne of metal all rise together.','rock moved = 1 / (grade × recovery)','p-grade'],
   ['Every magnet has a temperature where it stops','A magnet works because its atoms point the same way. Heat shakes them, and above the <b>Curie temperature</b> the order is gone: about 310 °C for neodymium magnets. They weaken well before that, so those in hot motors get a little dysprosium or terbium, the scarcest of the rare earths they use.',null,'p-curie']
  ],
- econ:[['86–90%','China share of rare earth refining'],['~48%','China share of copper smelting'],
-  ['1','US producer of grain-oriented electrical steel'],['3–8 yr','to replicate a refinery, versus decades for a fab']],
  money:'Margins sit at the refining and qualification steps, not at the mine. A mine sells a commodity into a liquid market; a separation plant sells a qualified input into a supply chain that cannot switch without requalifying a whole product line. That switching cost, not the ore body, is the moat — and it is why an export ban on separation technology is far more consequential than a tariff on the metal.'},
 
 3:{
  physics:[
   ['Resolution is set by wavelength and aperture','Printable feature size follows the Rayleigh criterion, CD = k₁·λ/NA. Getting smaller means shorter wavelength or a larger numerical aperture. The move from 193 nm deep ultraviolet to 13.5 nm extreme ultraviolet is the reason a single company sells the machine that defines the leading edge.'],
+  ['Each new light source printed finer lines','Chips were first printed with a mercury lamp at 365 nm, then with lasers at 248 and 193 nm, and now with a tin plasma at 13.5 nm. That last step made the light fourteen times shorter at once. It is so short that air and glass absorb it, so the whole machine is a vacuum full of mirrors.','365 → 248 → 193 → 13.5 nm','p-shorter'],
   ['EUV is absorbed by everything, including air','At 13.5 nm there is no transmissive lens material and no atmosphere to print through. The whole optical path is mirrors — multilayer molybdenum-silicon stacks — in vacuum, with the light generated by vaporising tin droplets with a laser. Every element of that is a separate near-monopoly.'],
   ['Chips are built one layer at a time','Deposit, coat with photoresist, expose, etch, implant, clean and polish, then repeat. A leading-edge die runs this cycle upwards of eighty times. The early layers are the critical ones, needing the most advanced machines; later layers do not, which is why mature-node equipment is a different market.'],
   ['Yield falls exponentially with defect density','Die yield goes roughly as e^(−D·A) with defect density D and die area A. Since accelerators are very large dies, tiny changes in particle contamination move economics sharply — which is why process control and metrology is its own multi-billion dollar segment.'],
@@ -936,14 +933,14 @@ const HOWTO={
   ['A transistor cannot switch off more sharply than heat allows','At room temperature a few electrons always have enough energy to hop the barrier. Cutting the leakage tenfold takes at least 60 millivolts at the gate. That is why supply voltage has stayed near one volt while everything else shrank, and why idle chips still draw power.','S ≥ (kT/q) · ln 10 ≈ 60 mV','p-switch'],
   ['Light arrives in grains','Each extreme-ultraviolet photon carries about fourteen times the energy of the light used before, so the same dose brings fourteen times fewer of them. With so few, chance decides where they land and edges come out ragged. More light smooths them, at the cost of wafers per hour.','noise / signal = 1 / √N','p-shot']
  ],
- econ:[['100%','ASML share of EUV lithography'],['>90%','TSMC share of leading-edge logic'],
-  ['~$400m','list price of a High-NA EUV scanner'],['~80+','mask layers on a leading-edge die']],
+ econ:[['>90%','TSMC share of leading-edge logic']],
  money:'Every segment here is a duopoly or a monopoly, and each one sells a tool or a service that its customer cannot design around inside a decade. Equipment vendors earn on installed base and service as much as on new tools, which smooths the cycle. The fab itself is the most capital-hungry business in the stack and the one with the least pricing freedom relative to its supplier — which is exactly why its suppliers are the better businesses.',
  src:'Process sequence and equipment positions follow Generative Value, “A Primer on Semiconductor Capital Equipment” and “An Overview of the Semiconductor Industry”.'},
 
 4:{
  physics:[
   ['Compute is now limited by data movement, not arithmetic','Moving a number from memory costs orders of magnitude more energy than the multiply it feeds. Modern accelerator design is therefore mostly memory and interconnect design; the arithmetic units are the easy part.'],
+  ['The further away the number, the more energy it takes','On a 45 nm chip, by figures published in 2014, adding two small integers took 0.03 picojoules and multiplying two 32-bit numbers 3.7. Reading one number from memory on the chip took 5, and from memory off the chip 640: over a hundred times the sum itself. It is why memory is stacked millimetres from the processor, and why lower precision saves so much.','E<sub>off-chip</sub> ≈ 170 × E<sub>multiply</sub>','p-fetch'],
   ['That is what high-bandwidth memory is for','HBM stacks DRAM dies vertically and connects them to the logic die through a very wide, very short bus on a silicon interposer. Width substitutes for clock speed, which is what keeps the power per bit tolerable.'],
   ['Training does not fit on one chip','A frontier run is split across tens of thousands of accelerators, so the fabric between them sits in the critical path. This is why scale-up links inside a rack and scale-out switching between racks are part of the compute purchase rather than an afterthought.'],
   ['Power density drives the physical design','Accelerator racks now draw an order of magnitude more than a traditional server rack, which is what pulls liquid cooling, busway and on-site electrical plant into the same buying decision.'],
@@ -951,8 +948,7 @@ const HOWTO={
   ['A wire gets slower with the square of its length','Making a wire thinner raises its resistance, and its delay grows with resistance times capacitance, both of which grow with length. Transistors became faster while the wires between them did not, so distance on a chip costs time and energy. Good designs keep the data next to the arithmetic.','delay ∝ R C ∝ length<sup>2</sup>','p-rc'],
   ['The part that cannot be shared sets the ceiling','Adding processors speeds up only the work that can be divided. If one part in twenty has to run alone, no number of machines makes the job more than twenty times faster. In a training run that part is mostly the waiting while every machine swaps results.','speed-up = 1 / ((1 − p) + p/N)','p-amdahl']
  ],
- econ:[['85–90%','accelerator share held by the leading vendor'],['~50–60%','HBM share held by the leading supplier'],
-  ['3','credible suppliers of high-bandwidth memory'],['~$3–4bn','cost of the silicon in a gigawatt-class build']],
+ econ:[['85–90%','Accelerator share held by the leading vendor'],['~$3–4bn','Cost of the silicon in a gigawatt-class build']],
  money:'The highest growth in the stack and the shortest moat half-life. The defensible asset is the software ecosystem rather than the transistor, because a buyer switching vendor rewrites its kernels. Memory is a genuine oligopoly with real pricing power while HBM is tight, but it is still a cyclical commodity business underneath. Custom silicon is the structural threat: every hyperscaler large enough to amortise a design team has started one.',
  src:'Market structure follows Generative Value, “A Primer on Data Centers”.'},
 
@@ -966,8 +962,7 @@ const HOWTO={
   ['Queues explode near full load','Requests arrive at random. At half load a new one waits about as long as one job takes. At nine tenths it waits nine times that, and the last few steps to full are worse still. A hall that has to answer people quickly cannot be run completely full.','wait ∝ ρ / (1 − ρ)','p-queue'],
   ['With enough machines, something is always broken','A part that fails once in five years sounds reliable. Put a hundred thousand of them in one hall and more than fifty fail every day. At that size, failure is not an accident to be prevented but a condition to be designed for.','time between failures = life of one / N','p-many']
  ],
- econ:[['~$30–35m','all-in capital cost per MW of critical IT load'],['~60%','of lifetime cost that is power-related'],
-  ['1.1–1.3','achievable PUE for a modern liquid-cooled hall'],['5–7 yr','from land to energised at grid-constrained sites']],
+ econ:[['~$30–35m','All-in capital cost per MW of critical IT load'],['~60%','Of lifetime cost that is power-related']],
  money:'Weak moats, heavy capital, and returns that depend on the contract rather than the technology. What is genuinely scarce is not the building but the interconnection agreement and the power contract behind it — a signed grid connection in a constrained market is the real asset. The operators earning best are those who secured power years before the demand arrived.',
  src:'Cost composition follows Generative Value, “A Primer on Data Centers”.'},
 
@@ -980,8 +975,6 @@ const HOWTO={
   ['In many dimensions, everything is far from everything','Meaning is stored as points with hundreds or thousands of coordinates. In such a space the nearest and the farthest neighbour are almost equally distant, so tidy ways of dividing the space stop helping. Search gives up exactness, and accepts neighbours that are very probably the nearest.',null,'p-dims'],
   ['Stored bits fade','A bit is a little charge or magnetism, and it leaks away. Memory has to be refreshed many times a second, flash forgets over years, disks fail outright. Keeping data means reading it, checking it and writing it again, for as long as it matters.','charge = Q<sub>0</sub> e<sup>−t/τ</sup>','p-decay']
  ],
- econ:[['4','distinct data products on one infrastructure'],['5','fields tracked per record — origin, licence, consent, purpose, retention'],
-  ['0','evaluation data that may enter training'],['rights','not volume, is what makes a corpus defensible']],
  money:'Three businesses with different economics. Platform and storage vendors are levered to cluster build-out and cycle with it. Annotation is a labour business with real scale and modest structural margins, exposed to how much of post-training stays human. Rights holders own the one asset here that appreciates as models improve — provided the courts leave the rights intact, which is the layer’s single largest open question.'},
 7:{
  physics:[
@@ -991,11 +984,10 @@ const HOWTO={
   ['Open weights put a floor under price','Once a competent model can be downloaded, the price of an equivalent API call cannot stay far above the cost of serving it. This is the single most important economic fact about the layer.'],
   ['Attention grows with the square of the text','Every token is compared with every other, so twice the text means four times the comparisons. This is what makes long documents expensive, and why so much research goes into comparing less, or comparing more cheaply.','cost ∝ N<sup>2</sup>','p-square'],
   ['A model can speak only as fast as it can be read','To produce one token, the chip has to read nearly every active weight from memory. The speed for one user is therefore memory bandwidth divided by the size of the model, however fast the arithmetic is. It is the reason inference chips are sold on memory.','tokens/s ≤ bandwidth / bytes read per token','p-pipe'],
+  ['A chip runs into its memory or its arithmetic, whichever is lower','Plot speed against the work done on each byte read, and it climbs along a slope set by memory until it meets a flat roof set by arithmetic. Writing one token at a time sits on the slope; reading a whole prompt at once sits under the roof. Serving many users together moves the work to the right, towards the roof.','speed = min(compute, bandwidth × work per byte)','p-roof'],
   ['Training feels its way downhill','The error is a landscape with billions of directions, and the only thing known is the slope at the current point. Each step moves a little way down. Too large a step overshoots, too small a one wastes the cluster, and nothing guarantees the lowest valley, only a good one.','w ← w − η ∇L','p-slope']
  ],
- econ:[['power law','capability versus compute — each step costs multiplicatively more'],
-  ['~0','marginal cost of copying a trained weight file'],
-  ['months','useful commercial life of a frontier lead'],['open','the pricing floor, and it is falling']],
+ econ:[['~0','Marginal cost of copying a trained weight file'],['months','Useful commercial life of a frontier lead']],
  money:'The weakest durable moat in the stack relative to the capital consumed. Weights depreciate fast, switching cost for a buyer is a prompt rewrite, and the open-weight floor keeps compressing price. What is defensible is distribution, proprietary data and the integration into a workflow — none of which is the model itself. This layer is where the most money is spent and the least of it is likely to be kept.'},
 8:{
  physics:[
@@ -1008,21 +1000,18 @@ const HOWTO={
   ['A lost answer looks the same as lost work','When an agent asks another system to act and hears nothing, it cannot know whether the action happened. No protocol removes that doubt. The remedy is to make actions safe to repeat, so that asking twice does not pay twice.',null,'p-lost'],
   ['The slowest step sets the pace','An agent works in turns, and each one waits for the last. Making the model twice as fast changes little if most of the time goes on slow tools, web pages and people. The gains come from doing independent steps side by side.','time = Σ steps in sequence','p-wait']
  ],
- econ:[['0','material inputs and lead times in this layer'],['seats → usage','the repricing that decides who wins'],
-  ['high','gross margin, and correspondingly low barrier to entry'],['the data','not the model, is the defensible asset']],
  money:'The layer where AI most plausibly destroys incumbent value rather than creating it. The bull case is that owning workflow and data makes an incumbent the natural agent vendor; the bear case is that agents collapse the seat count that the incumbent’s revenue is calculated from. Both can be true for different companies in the same category, which is why this layer resists a single directional view.'},
 9:{
  physics:[
   ['Distance sets the medium, not fashion','Copper carries a high-rate signal for roughly a metre or two before loss and distortion make it uneconomic; optics take over beyond that. Both are current engineering, and copper has not been displaced — it owns the short reach inside a rack.'],
   ['Light does not go faster for being important','Round-trip latency is bounded by the speed of light in glass, roughly two thirds of c. A round trip to a data centre a thousand kilometres away costs about ten milliseconds before any equipment is involved, which is why a real-time control loop cannot live there.'],
+  ['Glass slows light by a third','From New York to London is about 5,570 km in a straight line. Light crosses it in 18.6 milliseconds in a vacuum and in 27.3 through ordinary glass fibre. Hollow-core fibre, which carries light through air, and lasers between satellites win that third back. Real cables are longer than the straight line, and every switch adds a delay of its own.','t = n d / c, with n ≈ 1.47 in glass','p-glass'],
   ['Link rate is not application throughput','Topology, congestion, protocol overhead, retransmission and the traffic pattern of the workload all sit between the headline number and what the application sees. Collective operations in training are especially sensitive to the slowest path, not the average one.'],
   ['The route is the asset, not the glass','Fibre is a manufactured commodity. The right of way it sits in was granted once, under permitting conditions that no longer apply, and cannot be reproduced by spending more.'],
   ['Light fades by the same share every kilometre','The best glass loses about 0.2 decibels per kilometre, which means half the light is gone after some fifteen kilometres. The loss is exponential, so a stronger laser buys little extra distance. Amplifiers along the way are what let a cable cross an ocean.','P(L) = P<sub>0</sub> · 10<sup>−αL/10</sup>','p-fade'],
   ['Noise sets how much a channel can carry','Data is sent as distinguishable levels, and noise blurs them together. Shannon showed in 1948 that every channel has a hard ceiling, set by its width and by how far the signal stands above the noise. Modern fibre links already run close to it, so growth comes from more fibres and more colours.','C = B log<sub>2</sub>(1 + S/N)','p-noise'],
   ['Radio thins out with the square of the distance','A signal spreads over a growing sphere, so at twice the distance it is four times weaker. Higher frequencies have room for more data but are stopped by walls and rain. Fast wireless therefore means many small cells close to the user, each with its own fibre.','P ∝ 1 / d<sup>2</sup>','p-spread']
  ],
- econ:[['3','non-Chinese suppliers of transoceanic cable systems'],['3–4 yrs','contract to service for a subsea build'],
-  ['~10 ms','round trip per 1,000 km, before equipment'],['0','safety loops that may depend on this layer']],
  money:'Two businesses wearing one name. Route and facility owners — metro conduit, interconnection sites, subsea systems — are scarce infrastructure assets with long contracts and slow growth. The component and equipment tier is a cyclical hardware business where volumes rise at every speed transition and unit prices fall just as reliably. The common error is buying the second on the story of the first.'},
 10:{
  physics:[
@@ -1035,8 +1024,7 @@ const HOWTO={
   ['Standing up is a fall that is always being corrected','A two-legged machine is an upside-down pendulum. Left alone, a small lean grows exponentially, and doubles in a fraction of a second. The controller has to see it and push back before that, many times over, for as long as the machine is on its feet.','θ̈ = (g/l) sin θ','p-pendulum'],
   ['Stopping distance grows with the square of speed','Energy of motion goes with the square of speed, and the brakes have to remove all of it. At twice the speed a vehicle needs four times the road, plus the distance covered while it is still deciding. This sets how far a sensor must see.','d = v<sup>2</sup> / (2 μ g)','p-brake']
  ],
- econ:[['~2–3','credible suppliers of precision reducers at volume'],['China','where the magnet supply chain terminates'],
-  ['ms','the control latency budget that forces on-board inference'],['fleet-years','the data asset that cannot be bought']],
+ econ:[['~2–3','Credible suppliers of precision reducers at volume']],
  money:'Structurally the most interesting and the least investable from a Western listing. The chokepoints are real — reducers, magnets, sensors — but they sit with Japanese component makers and Chinese material processors rather than with the humanoid developers attracting the capital. Treat this layer as a diagnostic for where the physical constraints bind, not as an allocation.'},
 };const METRIC_FRAME={};
 const LAYER_METRICS={};

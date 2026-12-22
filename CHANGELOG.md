@@ -22,8 +22,13 @@ step in `docs/RELEASE.md`.
   turbines and heat engines, grid batteries, chillers, magnets, electrical
   steel, chiplets, optical switches, subsea cables, robot hands and more, on all
   ten layers. Each layer also shows how it is measured: three typeset formulas,
-  every symbol named, each worked through once. What it means for the money is on
-  Investor space.
+  every symbol named, each worked through once. The charts that stood at the top
+  are now cards among the others. What it means for the money, with the costs and
+  market shares, is on Investor space.
+- **The drawings.** Cars, humanoids, cell towers, dishes and satellites are
+  redrawn once and look the same everywhere. Connectivity now shows a tower, a
+  dish with its satellite and a cut fibre cable, and every chiller's pipes run
+  to its machine indoors. The layer names beside the data centre are compact.
 - **The map on the Overview** has its layer names and search on one compact row.
   A second click on a layer closes it, and its window opens at the top right with
   more room.

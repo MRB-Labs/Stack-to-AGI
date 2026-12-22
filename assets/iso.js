@@ -92,20 +92,24 @@ function kit(){
 }
 
 /* ── machines: drawn once, placed anywhere, s scales them ─────────────── */
-/* A humanoid facing the viewer's left: far limbs first, then the body, then
-   the near arm. */
-function humanoid(k,x,y,z,s){s=s||1; const q=v=>v*s, T=(a,b,w)=>k.tube(a,b,w*U*s);
-  const at=(dx,dy,dz)=>[x+q(dx),y+q(dy),z+q(dz)];
-  return T(at(-.46,0,1.82),at(-.55,.12,1.42),.16)+T(at(-.55,.12,1.42),at(-.5,.38,1.16),.14)+
-    T(at(-.17,0,1.02),at(-.2,.04,.16),.2)+k.box(x-q(.33),y-q(.12),z,q(.27),q(.46),q(.14))+
-    T(at(.17,0,1.02),at(.2,.04,.16),.2)+k.box(x+q(.06),y-q(.12),z,q(.27),q(.46),q(.14))+
-    k.box(x-q(.3),y-q(.17),z+q(.92),q(.6),q(.34),q(.24))+
-    k.box(x-q(.37),y-q(.21),z+q(1.14),q(.74),q(.42),q(.76))+k.line([at(-.2,.21,1.62),at(.2,.21,1.62)],'l f')+
-    k.vcircle(x,y+q(.215),z+q(1.42),q(.1),'y','t')+
-    k.cyl(x,y,z+q(1.9),q(.08),q(.1))+k.box(x-q(.17),y-q(.16),z+q(2),q(.34),q(.32),q(.36))+
-    k.panel(x-q(.13),y+q(.16),z+q(2.12),q(.26),q(.12),'y','t')+
-    T(at(.46,0,1.82),at(.56,.14,1.42),.16)+T(at(.56,.14,1.42),at(.52,.42,1.14),.14)+
-    k.box(x+q(.44),y+q(.36),z+q(1.02),q(.16),q(.14),q(.14));}
+/* A humanoid facing the viewer's left: slim limbs with round joints, a smooth
+   body that narrows to the waist, and a dark visor across the head. Far limbs
+   first, then the body, then the near arm. */
+function humanoid(k,x,y,z,s){s=s||1; const q=v=>v*s, at=(dx,dy,dz)=>[x+q(dx),y+q(dy),z+q(dz)];
+  const T=(a,b,w)=>k.tube(at(...a),at(...b),w*U*s), J=(p,r)=>k.ball(...at(...p),q(r),'s2');
+  const leg=d=>T([d*.13,0,1.06],[d*.17,.05,.6],.17)+T([d*.17,.05,.56],[d*.17,0,.12],.12)+J([d*.17,.06,.58],.085)+
+    k.frustum(x+q(d*.17-.1),y-q(.12),z,q(.2),q(.42),q(.12),q(.03));
+  const arm=(d,hand)=>T([d*.4,0,1.76],[d*.47,.08,1.38],.13)+T([d*.47,.08,1.36],hand,.1)+J([d*.4,0,1.76],.12)+J([d*.47,.08,1.37],.07)+J(hand,.075);
+  /* an arc round the head or chest, on the side it faces */
+  const bow=(r,h,a,b)=>[...Array(9)].map((_,i)=>{const t=(a+(b-a)*i/8)*Math.PI/180; return at(r*Math.cos(t),r*Math.sin(t),h);});
+  return arm(-1,[-.4,.4,1.2])+leg(-1)+leg(1)+
+    k.lathe(x,y,[[z+q(.98),q(.14)],[z+q(1.08),q(.22)],[z+q(1.18),q(.17)]])+
+    k.lathe(x,y,[[z+q(1.18),q(.15)],[z+q(1.36),q(.21)],[z+q(1.6),q(.31)],[z+q(1.78),q(.32)],[z+q(1.88),q(.22)],[z+q(1.92),q(.09)]])+
+    k.line(bow(.31,1.62,30,120),'l f')+k.vcircle(x+q(.02),y+q(.3),z+q(1.56),q(.055),'y','t')+
+    k.cyl(x,y,z+q(1.9),q(.07),q(.12))+
+    k.lathe(x,y,[[z+q(2),q(.09)],[z+q(2.06),q(.16)],[z+q(2.18),q(.195)],[z+q(2.3),q(.18)],[z+q(2.38),q(.12)],[z+q(2.41),q(.03)]])+
+    k.face([...bow(.19,2.13,25,135),...bow(.185,2.27,135,25)],'visor')+
+    arm(1,[.42,.44,1.18]);}
 /* A quadcopter: far rotors, body and gimbal, near rotors. */
 function drone(k,x,y,z,s){s=s||1; const r=.95*s, rot=(dx,dy)=>k.line([[x,y,z+.18*s],[x+dx*r,y+dy*r,z+.18*s]])+
     k.cyl(x+dx*r,y+dy*r,z+.1*s,.11*s,.2*s)+k.ellipse(x+dx*r,y+dy*r,z+.32*s,.52*s,'s1 glass')+k.ellipse(x+dx*r,y+dy*r,z+.32*s,.07*s,'t');
@@ -113,25 +117,71 @@ function drone(k,x,y,z,s){s=s||1; const r=.95*s, rot=(dx,dy)=>k.line([[x,y,z+.18
     k.line([[x-.3*s,y,z-.05*s],[x-.3*s,y,z-.4*s]])+k.line([[x+.3*s,y,z-.05*s],[x+.3*s,y,z-.4*s]])+
     k.line([[x-.3*s,y-.35*s,z-.4*s],[x-.3*s,y+.35*s,z-.4*s]])+k.line([[x+.3*s,y-.35*s,z-.4*s],[x+.3*s,y+.35*s,z-.4*s]])+
     k.frustum(x-.38*s,y-.32*s,z,.76*s,.64*s,.28*s,.1*s)+k.cyl(x,y+.1*s,z-.22*s,.13*s,.22*s)+rot(.7,.7);}
-/* A low autonomous car along x, its near side facing the viewer's left:
-   a wedge body, one sweep of glass from nose to tail, a lidar dome, light
-   bars front and back, and wheels half hidden under the body. */
-function car(k,x,y,s){s=s||1; const q=v=>v*s, X=v=>x+q(v), Y=v=>y+q(v), Z=v=>q(v);
-  const wh=dx=>k.vcircle(X(dx),Y(1.5),Z(.3),Z(.3),'y','s2')+k.vcircle(X(dx),Y(1.51),Z(.3),Z(.12),'y','t');
-  return wh(.8)+wh(2.75)+k.frustum(x,y,Z(.28),q(3.6),q(1.5),Z(.36),q(.05))+
-    k.face([[X(.35),Y(.12),Z(.64)],[X(3.45),Y(.12),Z(.64)],[X(3.45),Y(1.38),Z(.64)],[X(.35),Y(1.38),Z(.64)]],'t')+
-    k.face([[X(.5),Y(1.3),Z(.64)],[X(3.2),Y(1.3),Z(.64)],[X(2.3),Y(1.2),Z(1.06)],[X(1.15),Y(1.2),Z(1.06)]],'s1 glass')+
-    k.face([[X(3.2),Y(.2),Z(.64)],[X(3.2),Y(1.3),Z(.64)],[X(2.3),Y(1.2),Z(1.06)],[X(2.3),Y(.3),Z(1.06)]],'s2 glass')+
-    k.face([[X(1.15),Y(.3),Z(1.06)],[X(2.3),Y(.3),Z(1.06)],[X(2.3),Y(1.2),Z(1.06)],[X(1.15),Y(1.2),Z(1.06)]],'t glass')+
-    k.cyl(X(1.72),Y(.75),Z(1.06),Z(.17),Z(.12))+k.ellipse(X(1.72),Y(.75),Z(1.18),Z(.17),'s2')+
-    k.line([[X(3.6),Y(.15),Z(.5)],[X(3.6),Y(1.35),Z(.5)]],'w')+k.line([[X(0),Y(.15),Z(.5)],[X(0),Y(1.35),Z(.5)]],'w')+
-    k.line([[X(.2),Y(1.5),Z(.5)],[X(3.4),Y(1.5),Z(.5)]],'l f');}
+/* A driverless car along x, its near side facing the viewer's left: one smooth
+   curve from nose to tail, a glass canopy, closed wheel discs, a light bar
+   across each end and a flat sensor on the roof. */
+function car(k,x,y,s){s=s||1; const V=(a,b,c)=>[x+a*s,y+b*s,c*s];
+  const bz=(a,b,c,n)=>[...Array(n+1)].map((_,i)=>{const t=i/n,u=1-t; return [0,1].map(j=>u*u*a[j]+2*u*t*b[j]+t*t*c[j]);});
+  /* the roof line from tail to nose as [x, z]; the canopy stands on the waist */
+  const roof=[...bz([.12,.7],[.75,1.16],[1.65,1.16],7),...bz([1.65,1.16],[2.65,1.14],[3.4,.58],8).slice(1)];
+  const waist=X=>.7-.12*(X-.12)/3.28, inset=(X,Z)=>.05+.3*Math.max(0,Z-waist(X))/.5;
+  const n=roof.length, near=roof.map(q=>V(q[0],1.5-inset(...q),q[1])), far=roof.map(q=>V(q[0],inset(...q),q[1]));
+  const wheel=X=>k.vcircle(...V(X,1.5,.33),.33*s,'y','s2')+k.vcircle(...V(X,1.51,.33),.24*s,'y','t')+k.vcircle(...V(X,1.52,.33),.07*s,'y','s2');
+  let o=k.face([V(0,.05,.58),V(0,1.5,.58),V(.12,1.45,.7),V(.12,.05,.7)],'t')+
+    k.face([...near,...far.slice().reverse()],'t');
+  o+=k.face([...near.slice(8),...far.slice(8).reverse()],'glass-d')+
+    k.face([V(3.4,.05,.58),V(3.4,1.45,.58),V(3.6,1.4,.44),V(3.6,.1,.44)],'t');
+  o+=k.face([V(3.6,.1,.44),V(3.6,1.4,.44),V(3.56,1.44,.2),V(3.56,.06,.2)],'s2');
+  o+=k.face([V(0,1.5,.22),V(0,1.5,.58),V(.12,1.45,.7),V(3.4,1.45,.58),V(3.6,1.4,.44),V(3.56,1.44,.2)],'s1');
+  /* the side window: the canopy's edge a little inside the roof line */
+  const win=roof.slice(2,n-2); o+=k.face([V(.5,1.44,.72),...win.map(q=>V(q[0],1.5-inset(q[0],q[1])+.01,q[1]-.05)),V(3.05,1.44,.64)],'glass-d')+
+    k.line([V(1.72,1.44,.68),V(1.72,1.22,1.1)],'l f');
+  return o+wheel(.78)+wheel(2.82)+k.line([V(1.2,1.5,.32),V(2.4,1.5,.31)],'l f')+
+    k.ellipse(...V(1.6,.75,1.17),.2*s,'s2')+k.ellipse(...V(1.6,.75,1.22),.13*s,'t')+
+    k.line([V(3.61,.14,.42),V(3.61,1.38,.42)],'lamp')+k.line([V(0,1.5,.52),V(.3,1.5,.54)],'lamp');}
 /* A six-axis arm on a round base, reaching towards +x. */
 function arm(k,x,y,z,s,reach){s=s||1; reach=reach||2; const q=v=>v*s;
   return k.cyl(x,y,z,q(.75),q(.28))+k.cyl(x,y,z+q(.28),q(.5),q(.45))+k.vcircle(x,y+q(.3),z+q(.6),q(.2),'y','s2')+
     k.tube([x,y,z+q(.6)],[x+q(.4),y,z+q(2.4)],.34*U*s)+k.vcircle(x+q(.4),y+q(.18),z+q(2.4),q(.17),'y','s2')+
     k.tube([x+q(.4),y,z+q(2.4)],[x+q(reach),y,z+q(1.7)],.26*U*s)+
     k.line([[x+q(reach),y,z+q(1.7)],[x+q(reach+.15),y-q(.15),z+q(1.25)]])+k.line([[x+q(reach),y,z+q(1.7)],[x+q(reach+.15),y+q(.18),z+q(1.25)]]);}
+
+/* A cell tower: a tapering lattice, a round platform, three panel antennas and
+   the radio leaving it as arcs on both sides (waves=false where something else
+   already shows the signal). */
+function mast(k,x,y,h,waves){const b=.13*h, t=.05*h, top=h*.8, r=z=>b+(t-b)*z/top, u=h/4;
+  const C=[[-1,-1],[1,-1],[1,1],[-1,1]], at=(q,z)=>[x+q[0]*r(z)*.7,y+q[1]*r(z)*.7,z];
+  let s=C.map(q=>k.line([at(q,0),at(q,top)])).join('');
+  for(let i=0;i<4;i++){const z=top*i/4,z2=top*(i+1)/4; [[1,2],[2,3]].forEach(e=>{
+    s+=k.line([at(C[e[0]],z),at(C[e[1]],z2)],'l f')+k.line([at(C[e[1]],z),at(C[e[0]],z2)],'l f')+k.line([at(C[e[0]],z2),at(C[e[1]],z2)],'l f');});}
+  const p=(dx,dy)=>k.box(x+dx*u-.07*u,y+dy*u-.07*u,top-.1*u,.17*u,.17*u,.85*u);
+  s+=p(-.3,-.3)+k.cyl(x,y,top,.34*u,.07*u)+k.line([[x,y,top],[x,y,h*1.12]])+p(.34,-.1)+p(-.1,.34)+k.ball(x,y,h*1.12,.06*u,'t');
+  if(waves!==false) [.55,.95,1.35].forEach(R=>[[-40,40],[140,220]].forEach(a=>{const o=[];
+    for(let i=0;i<=10;i++){const g=(a[0]+(a[1]-a[0])*i/10)*Math.PI/180; o.push([x+R*u*Math.cos(g)*.8,y-R*u*Math.cos(g)*.8,h+R*u*Math.sin(g)*1.1]);}
+    s+=k.line(o,'wv');}));
+  return s;}
+/* A ground station: a wide dish on a pedestal, tilted up at the sky so its
+   bowl, ribs and the feed on its three struts all show. */
+function dish(k,x,y,z,s){s=s||1; const n=[.42,.3,.857], c=[x,y,z+1.75*s];
+  const u=[.581,-.814,0], v=[n[1]*u[2]-n[2]*u[1],n[2]*u[0]-n[0]*u[2],n[0]*u[1]-n[1]*u[0]];
+  const P=(r,a,d)=>[0,1,2].map(i=>c[i]+s*(r*(Math.cos(a)*u[i]+Math.sin(a)*v[i])+d*n[i]));
+  const ring=(r,d)=>[...Array(29)].map((_,i)=>P(r,i/28*2*Math.PI,d)), F=P(0,0,1.05);
+  return k.cyl(x,y,z,.55*s,.2*s)+k.cyl(x,y,z+.2*s,.26*s,.95*s)+k.box(x-.34*s,y-.34*s,z+1.05*s,.68*s,.68*s,.35*s)+
+    k.face(ring(.75,-.32),'s2')+k.face(ring(1.15,-.12),'s2')+k.face(ring(1.4,0),'s1')+k.face(ring(1.3,-.03),'t')+k.line(ring(.75,-.2),'l f')+
+    [0,1,2,3,4,5,6,7].map(i=>k.line([P(.12,i*Math.PI/4,-.3),P(1.3,i*Math.PI/4,-.03)],'l f')).join('')+
+    [.5,2.6,4.7].map(a=>k.line([P(1.32,a,0),F])).join('')+k.ball(...F,.13*s,'t');}
+/* A satellite: a body, its dish looking down, and two long wings of cells. */
+function sat(k,x,y,z,s){s=s||1; const wing=y0=>k.box(x+.12*s,y0,z+.32*s,.5*s,1.35*s,.05*s)+
+    [1,2,3].map(i=>k.line([[x+.12*s,y0+i*.34*s,z+.37*s],[x+.62*s,y0+i*.34*s,z+.37*s]],'l f')).join('')+k.line([[x+.37*s,y0,z+.37*s],[x+.37*s,y0+1.35*s,z+.37*s]],'l f');
+  return wing(y-1.5*s)+k.box(x,y,z,.74*s,.74*s,.74*s)+k.ellipse(x+.37*s,y+.37*s,z+.75*s,.22*s,'s2')+wing(y+.89*s)+
+    k.cyl(x+.37*s,y+.37*s,z-.2*s,.26*s,.16*s);}
+/* A fibre cable cut open along x: jacket, armour, inner tube, and the strands
+   fanning out with light at every end. */
+function fibre(k,x,y,z,s,len){s=s||1; len=len||3; const w=v=>v*U*s;
+  return k.tube([x,y,z],[x+len,y,z],w(.9))+k.tube([x+len,y,z],[x+len+.6*s,y,z],w(.62))+
+    k.tube([x+len+.6*s,y,z],[x+len+1.1*s,y,z],w(.38))+
+    [-2,-1,0,1,2].map(i=>{const a=[x+len+1.1*s,y-i*.05*s,z+i*.04*s],b=[x+len+2.5*s,y-i*.42*s,z+(.35-Math.abs(i)*.1)*s];
+      return k.curve(a,b,.12*s,'l')+k.ball(...b,.1*s,'lit');}).join('');}
 
 /* ── the ten layer scenes ─────────────────────────────────────────────── */
 const LAYER={
@@ -194,16 +244,14 @@ const LAYER={
   k.cyl(4.6,6.2,0,1,.4)+k.ellipse(4.6,6.2,.4,.55,'l f')+
   k.box(2.6,6.9,0,1.4,1.4,1.3)+k.line([[3.3,7.6,1.3],[3.3,7.6,1.9]])+k.ellipse(3.3,7.6,1.95,.1,'t')+k.slotsY(2.9,8.3,.5,.8,.25,1)+
   k.box(5.8,6.2,0,1.4,1.4,1.3)+k.line([[6.5,6.9,1.3],[6.5,6.9,1.9]])+k.ellipse(6.5,6.9,1.95,.1,'t')+k.slotsY(6.1,7.6,.5,.8,.25,1),
-9:k=>k.plate(11,10)+
-  k.cyl(2.4,3.2,0,.4,.8)+k.vcircle(2.4,3.2,1.9,1.15,'x','s1')+k.line([[2.4,3.2,1.9],[2.9,2.8,2.6]])+
-  k.curve([2.9,2.8,2.6],[6.2,1.2,5.2],-1.2,'d')+k.curve([6.2,1.2,5.2],[7.8,4.6,2.6],-.8,'d')+
-  k.box(3.2,.55,5.45,2.2,.9,.06)+[1,2,3].map(i=>k.line([[3.2+i*.55,.55,5.51],[3.2+i*.55,1.45,5.51]],'l f')).join('')+
-  k.box(5.4,.2,4.8,1.4,1.4,1.4)+k.cyl(6.1,.9,6.2,.55,.25)+
-  k.box(6.8,.55,5.45,2.2,.9,.06)+[1,2,3].map(i=>k.line([[6.8+i*.55,.55,5.51],[6.8+i*.55,1.45,5.51]],'l f')).join('')+
-  k.cyl(3.8,6.8,0,1.6,.25)+k.cyl(3.8,6.8,.25,1.25,.9)+k.cyl(3.8,6.8,1.15,1.6,.25)+k.ellipse(3.8,6.8,1.4,.35,'l f')+
-  (()=>{let s='';const x=7.8,y=5.6,h=3.4;[[-1,0],[1,0],[0,-1],[0,1]].forEach(q=>{s+=k.line([[x+q[0]*.45,y+q[1]*.45,0],[x,y,h]]);});
-    [1,1.9,2.7].forEach(z=>{const r=.45*(1-z/h);s+=k.line([[x-r,y,z],[x,y+r,z],[x+r,y,z]]);});
-    s+=k.box(x-.35,y-.12,h-.5,.18,.24,.5)+k.box(x+.17,y-.12,h-.5,.18,.24,.5);return s;})(),
+/* the three ways a signal travels: glass in the ground, radio from the tower, a satellite overhead */
+9:k=>k.plate(12,10)+
+  sat(k,9.4,.6,6.4,1.15)+k.curve([3.4,3.2,3.4],[9.4,1.1,6.7],-.7,'d')+
+  dish(k,2.8,2.8,0,1.15)+k.line([[3.6,3.4,.03],[5.2,3.4,.03]],'flow')+
+  k.box(5.2,2.4,0,2,1.7,1.5)+k.slotsY(5.4,4.1,.35,1.6,.8,4)+k.line([[7.2,3.4,.03],[8.6,3.4,.03]],'flow')+
+  mast(k,9.2,3.6,4.6)+k.line([[6.2,4.1,.03],[6.2,5.6,.03],[1.3,5.6,.03],[1.3,7.4,.03]],'flow')+
+  fibre(k,1.2,7.6,.5,1.25,3.6)+
+  k.box(9.8,7,0,.95,.14,1.75)+k.panel(9.89,7.14,.14,.77,1.47,'y','glass'),
 10:k=>k.plate(12,10)+arm(k,2.4,2.2,0,1.3,2.4)+drone(k,9.4,2.4,3.4,1.15)+humanoid(k,9.2,6,0,1.5)+car(k,2.2,6.4,1.25)
 };
 
@@ -220,9 +268,6 @@ const xfmr=(k,x,y,s)=>{s=s||1;const q=v=>v*s;return k.box(x,y,0,q(1.6),q(1.2),q(
   [0,1,2].map(i=>k.cyl(x+q(.35+i*.45),y+q(.6),q(1.2),q(.1),q(.45))).join('');};
 const cell=(k,x,y,z,h)=>k.cyl(x,y,z,.18,h)+k.ellipse(x,y,z+h,.08,'s2');
 const tray=(k,x0,x1,y,z)=>k.box(x0,y,z,x1-x0,.3,.06)+k.line([[x0,y,z],[x0,y,z-.3]],'l f')+k.line([[x1,y,z],[x1,y,z-.3]],'l f');
-const mast=(k,x,y,h)=>{let s='';[[-1,0],[1,0],[0,-1],[0,1]].forEach(q=>{s+=k.line([[x+q[0]*.4,y+q[1]*.4,0],[x,y,h]]);});
-  [h*.3,h*.55,h*.8].forEach(z=>{const r=.4*(1-z/h);s+=k.line([[x-r,y,z],[x,y+r,z],[x+r,y,z]]);});
-  return s+k.box(x-.3,y-.1,h-.6,.16,.2,.5)+k.box(x+.14,y-.1,h-.6,.16,.2,.5);};
 const SUB={
 1:[/* fuel and flow to an energised connection: a plant, a wind turbine, the line, the substation */
    k=>k.plate(8,6.5)+tower(k,1.4,1.4)+k.box(2.8,.4,0,1.6,1.2,1.5)+k.slotsY(2.9,1.6,.45,1.4,.55,4)+k.cyl(4,.7,1.5,.18,1.4)+
@@ -398,7 +443,7 @@ const SUB={
      k.box(5.4,5,0,.6,.08,1.1)+k.panel(5.44,5.08,.1,.52,.9,'y','glass'),
    /* what flows: telemetry up, weights down, supervision both ways, by fibre, radio and satellite */
    k=>k.plate(9,7)+rack(k,.8,1,2.6)+rack(k,1.7,1,2.6)+sat(k,6.2,.4,4.4)+
-     k.cyl(1.6,4.6,0,.35,.7)+k.vcircle(1.6,4.6,1.6,.9,'x','s1')+k.line([[1.6,4.6,1.6],[2,4.2,2.2]])+
+     dish(k,1.6,4.6,0,.72)+
      k.curve([2,4.2,2.2],[6.55,1.1,4.4],-.6,'d')+k.curve([6.55,1.4,4.4],[7,5.4,1.3],-.4,'d')+
      k.line([[2.6,1.8,.05],[4.4,3.6,.05]],'flow')+mast(k,4.4,3.6,3.2)+k.line([[4.4,3.6,2.8],[6.5,5.3,1.2]],'d')+
      car(k,6,4.8,.8)],
@@ -511,6 +556,26 @@ const FIG={
   /* below the limit the atoms' magnets line up; heat shakes them out of line */
   'p-curie':k=>k.plate(10.4,5.4)+[0,5.3].map((o,b)=>k.box(.6+o,.9,0,4,3.6,.5)+grid2(4,3).map((q,i)=>{const x=1.1+o+q[0]*1,y=1.5+q[1]*1.15,a=b?i*2.4:0,dx=.34*Math.cos(a),dy=.34*Math.sin(a);return k.line([[x-dx,y-dy,.55],[x+dx,y+dy,.55]],'flow')+k.ball(x+dx,y+dy,.55,.1,'wf');}).join('')).join('')+[6.5,7.6,8.7].map(x=>k.curve([x,4.9,.1],[x+.1,4.9,2],-.1,'d')).join(''),
   /* a thick wall turns the electron back; a wall a few atoms thin lets some through */
+  /* a crystal of silicon atoms, and the one that does not belong */
+  'p-stray':k=>k.plate(9,7)+[.6,2.1].map(z=>[0,1,2,3].map(j=>k.line([[1.2,1+j*1.6,z],[7.6,1+j*1.6,z]],'l f')).join('')+
+    [0,1,2,3,4].map(i=>k.line([[1.2+i*1.6,1,z],[1.2+i*1.6,5.8,z]],'l f')+[0,1,2,3].map(j=>(z<1?'':k.line([[1.2+i*1.6,1+j*1.6,.6],[1.2+i*1.6,1+j*1.6,2.1]],'l f'))+
+      k.ball(1.2+i*1.6,1+j*1.6,z,i===3&&j===2&&z>1?.48:.27,i===3&&j===2&&z>1?'lit':'s1')).join('')).join('')).join(''),
+  /* four lights to one scale: lamp, two lasers, extreme ultraviolet */
+  'p-shorter':k=>k.plate(10,8)+[365,248,193,13.5].map((nm,i)=>{const L=nm/365*3.2,y=1.1+i*1.9,o=[],st=L/12;
+    for(let x=0;x<=8;x+=st) o.push([1+x,y,1+.62*Math.sin(x/L*2*Math.PI)]);
+    return k.panel(1,y,0,8,2,'y','glass')+k.line([[1,y,1],[9,y,1]],'l f')+k.line(o,i===3?'l f':'flow');}).join(''),
+  /* the sum and the small memory share a chip; the big memory is a journey away */
+  'p-fetch':k=>k.plate(12,6)+k.box(.7,1.2,0,3.4,3.4,.3)+k.box(1,1.6,.3,.7,.7,.3)+k.box(1,3,.3,.9,.9,.6)+k.box(2.6,1.7,.3,1.1,2.2,.35)+
+    k.line([[1.9,3.4,.35],[2.6,3.4,.35]],'flow')+[0,.35,.7].map(d=>k.line([[4.1,2.5+d,.06],[8.6,2.5+d,.06]],'flow')).join('')+
+    [0,1,2].map(i=>k.box(8.6+i*.9,.9,0,.25,4.2,1.9)+[0,1,2,3].map(j=>k.panel(8.86+i*.9,1.2+j,.4,.7,1.1,'x','s2')).join('')).join(''),
+  /* a roof over the chip's speed: a slope set by memory, a flat part set by arithmetic */
+  'p-roof':k=>k.plate(11,5.5)+k.face([[1,1.4,0],[5.6,1.4,3.4],[5.6,3.8,3.4],[1,3.8,0]],'t')+k.face([[5.6,1.4,3.4],[10,1.4,3.4],[10,3.8,3.4],[5.6,3.8,3.4]],'t')+
+    k.face([[10,1.4,0],[10,3.8,0],[10,3.8,3.4],[10,1.4,3.4]],'s2')+k.face([[1,3.8,0],[5.6,3.8,3.4],[10,3.8,3.4],[10,3.8,0]],'s1')+
+    k.line([[5.6,3.8,0],[5.6,3.8,3.4]],'d')+k.ball(2.7,2.6,1.5,.3,'lit')+k.ball(8.4,2.6,3.65,.3,'lit'),
+  /* two fibres, two pulses let go together: through air it has arrived, through glass it is two thirds there */
+  'p-glass':k=>k.plate(12,6)+[[1.7,8.8,1],[4.2,5.9,0]].map(q=>k.box(.5,q[0]-.5,0,.6,1,1.1)+k.box(10.6,q[0]-.5,0,.6,1,1.1)+
+    k.tube([1.1,q[0],.6],[10.6,q[0],.6],9)+(q[2]?k.line([[1.1,q[0],.6],[10.6,q[0],.6]],'d'):'')+
+    k.line([[1.3,q[0],.6],[q[2]?10.4:7.4,q[0],.6]],'flow')+k.ball(q[2]?10.4:7.4,q[0],.6,.36,'lit')).join(''),
   'p-tunnel':k=>k.plate(10,6)+k.box(4,.6,0,1.6,2,2.4)+k.ball(2.2,1.6,1.1,.3,'wf')+k.line([[.5,1.6,1.1],[1.9,1.6,1.1]],'flow')+k.curve([3.9,1.7,1.1],[1,2.3,.3],-.5,'d')+k.box(4.6,3.4,0,.3,2,2.4)+k.line([[.5,4.4,1.1],[3.3,4.4,1.1]],'flow')+k.ball(3.6,4.4,1.1,.3,'wf')+k.line([[4.9,4.4,1.1],[7,4.4,1.1]],'d')+k.ball(7.3,4.4,1.1,.3,'glass')+k.ball(8.6,4.4,1.1,.2,'glass'),
   /* heat gives a few electrons enough energy to hop the barrier, however well it is shut */
   'p-switch':k=>k.plate(9.6,5)+k.box(.5,1,0,3.4,2.8,.4)+k.box(3.9,1,0,1.6,2.8,2.7)+k.box(5.5,1,0,3.4,2.8,.4)+grid2(4,3).map(q=>k.ball(.95+q[0]*.8,1.5+q[1]*.9,.65,.24,'wf')).join('')+grid2(2,2).map(q=>k.ball(1.4+q[0]*1.1,1.8+q[1]*1.1,1.2,.24,'wf')).join('')+k.ball(2,2.4,2,.24,'wf')+k.curve([2.2,2.4,2.2],[6.8,2.4,.9],-2.4,'flow')+k.ball(7,2.4,.65,.24,'wf'),
@@ -679,7 +744,7 @@ const FIG={
   /* a duct in the ground: a drum of fibre, and air pushing the cable through */
   'conduit':k=>k.box(0,0,-1.8,10,3.6,1.8,'pl')+k.tube([.2,3.6,-.9],[9.8,3.6,-.9],14)+k.line([[.2,3.6,-.9],[6.4,3.6,-.9]],'flow')+k.ball(6.5,3.6,-.9,.16,'wf')+k.vcircle(1.7,1,1.2,1.1,'y','s2')+k.vcircle(1.7,2,1.2,1.1,'y','t')+k.vcircle(1.7,2.01,1.2,.3,'y','s2')+k.curve([2.8,2,1.2],[4,2.6,.3],.2,'flow')+k.box(3.8,2.2,0,.9,.8,.5)+k.box(5.4,.8,0,1.9,1.1,1)+k.slotsY(5.6,1.9,.25,1.5,.5,4)+k.curve([5.4,1.4,.5],[4.7,2.5,.4],.2,'w'),
   /* a network of one's own over a factory: small masts, every machine in reach */
-  'private5g':k=>k.plate(10,7)+k.box(.6,.7,0,8.4,5.2,.1,'pl')+mast(k,1.4,1.5,3.8)+mast(k,8.2,1.5,3.8)+[1.4,8.2].map(x=>[.7,1.3,1.9].map(r=>k.ellipse(x,1.5,3.4,r,'d')).join('')).join('')+car(k,2,3.9,.6)+arm(k,5.6,3.2,0,.7,1.8)+drone(k,7.6,4.4,1.6,.7),
+  'private5g':k=>k.plate(10,7)+k.box(.6,.7,0,8.4,5.2,.1,'pl')+mast(k,1.4,1.5,3.8,false)+mast(k,8.2,1.5,3.8,false)+[1.4,8.2].map(x=>[.7,1.3,1.9].map(r=>k.ellipse(x,1.5,3.4,r,'d')).join('')).join('')+car(k,2,3.9,.6)+arm(k,5.6,3.2,0,.7,1.8)+drone(k,7.6,4.4,1.6,.7),
   /* a planetary roller screw: threaded rollers round a screw turn spin into a straight push */
   'rollerscrew':k=>k.plate(9,5)+shaft(k,.8,8,2.5,1.5,Array(19).fill(.42))+[[-.62,.5],[.62,.5],[0,-.8]].map(q=>shaft(k,3,5.6,2.5+q[0],1.5+q[1],Array(8).fill(.26),'t')).join('')+k.vcircle(5.9,2.5,1.5,1.25,'x','glass')+k.vcircle(2.8,2.5,1.5,1.25,'x','glass')+k.line([[2.8,2.5,2.75],[5.9,2.5,2.75]])+k.line([[2.8,3.75,1.5],[5.9,3.75,1.5]])+k.line([[6.4,4.2,.6],[8.4,4.2,.6]],'flow'),
   /* a hand: tendons down every finger, a sensor at every tip */
@@ -708,7 +773,6 @@ const crystal=(k,x,y,z,r,h,tip)=>{const V=[0,1,2,3,4,5].map(i=>{const a=(i*60+30
   F.forEach(q=>{const a=V[q.i],b=V[(q.i+1)%6]; s+=k.face([[a[0],a[1],z+h],[b[0],b[1],z+h],[x,y,z+h+tip]],q.v>0?'t':'s1');}); return s;};
 const sheets=(k,x,y,n)=>{let s='';for(let i=0;i<n;i++) s+=k.box(x,y,i*.14,1,1.3,.08); return s;};
 const chip=(k,x,y,w,d)=>k.box(x,y,0,w,d,.16)+k.box(x+w*.25,y+d*.25,.16,w*.5,d*.5,.16);
-const sat=(k,x,y,z)=>k.box(x,y,z,.7,.7,.7)+k.box(x+.15,y-1.2,z+.3,.4,1.2,.05)+k.box(x+.15,y+.7,z+.3,.4,1.2,.05);
 const TECHFIG={
 1:[/* combined cycle: the gas turbine's stages, its exhaust boiling water, the steam turbine */
    k=>k.plate(7,5.6)+k.box(.7,1.2,0,2.9,.8,.7)+shaft(k,.5,3.6,1.6,1.5,[.62,.74,.66,.54,.46,.42,.44,.52,.66,.82,.94])+
@@ -1256,22 +1320,25 @@ function campus(k){
   [10,12.2,14.4].forEach(y=>put(1,11+y+1.5,k.box(11,y,F,1.1,1.5,1.9)+k.slotsY(11.1,y+1.5,F+.4,.9,1,2)));
   [11.2,12.4,13.6].forEach(x=>put(1,x+24,k.box(x,17.4,F,.8,6.4,1.1)+[0,1,2,3,4,5].map(j=>k.line([[x+.8,17.8+j*1,F+.25],[x+.8,17.8+j*1,F+.85]],'l f')).join('')));
 
-  /* 9 · fibre arrives from the tower and the dish, through a vault, to the network racks */
-  put(9,40,(()=>{const x=40.5,y=3,h=6;let o='';[[-1,0],[1,0],[0,-1],[0,1]].forEach(q=>{o+=k.line([[x+q[0]*.6,y+q[1]*.6,0],[x,y,h]]);});
-    [1.4,2.8,4.2].forEach(z=>{const r=.6*(1-z/h);o+=k.line([[x-r,y,z],[x,y+r,z],[x+r,y,z]]);});
-    return o+k.box(x-.45,y-.15,h-.9,.22,.3,.7)+k.box(x+.23,y-.15,h-.9,.22,.3,.7)+waves(x,y,h-.5);})());
-  put(9,39,k.cyl(36.6,2.6,0,.4,.8)+k.vcircle(36.6,2.6,2,1.2,'x','s1')+k.line([[36.6,2.6,2],[37.2,2.1,2.8]]));
-  put(9,38.5,k.cyl(33.2,5.2,0,.7,.18));
-  put(9,39.2,k.curve([40.5,3,4.6],[33.2,5.2,.2],-.6,'d')+k.curve([36.6,2.6,2],[33.2,5.2,.2],-.3,'d')+
-            k.line([[33.2,5.2,.05],[29.2,5.2,.05],[29.2,9.2,.05]],'d'));
+  /* 9 · a cell tower and a ground station dish under its satellite, the shelter
+     where they meet the fibre, and three strands from there to the network racks */
+  put(9,40,mast(k,40.6,3.4,6.6,false)+waves(40.6,3.4,7.2));
+  put(9,38,dish(k,35.4,2.8,0,1.25));
+  put(9,1000,sat(k,46.6,-1.4,7.4,1.5)+['w','mv-power'].map(c=>k.curve([36,3.2,3.5],[46.8,-.6,7.6],-.8,c)).join(''));
+  put(9,42.5,k.box(36,5.6,0,2.6,1.7,1.5)+k.slotsY(36.2,7.3,.35,1.4,.7,3)+k.panel(37.8,7.3,.05,.6,1.2,'y','s2')+k.box(36.3,5.9,1.5,.8,.8,.25));
+  put(9,39.2,[0,.3,.6].map(d=>['flow','mv-power'].map(c=>k.line([[36,6+d,.05],[29.5-d,6+d,.05],[29.5-d,9.2,.05]],c)).join('')).join('')+
+    k.line([[40.6,4.2,.05],[40.6,6.4,.05],[38.6,6.4,.05]],'flow')+k.line([[35.4,3.5,.05],[36.8,3.5,.05],[36.8,5.6,.05]],'flow'));
   [26.8,27.8,28.8].forEach(x=>put(9,x+10.1,rack(x,9.2,F,2.4,6)));
   put(9,1001,k.box(15.8,9.35,2.85,13.8,.3,.08)+[17,20,23,26].map(x=>k.line([[x,9.5,2.85],[x,9.5,2.55]],'l f')).join(''));
 
   /* 4 · the compute rows */
   [10.2,13.4,16.6].forEach(y=>{for(let i=0;i<10;i++){const x=15.9+i*1;put(4,x+y+1.7,rack(x,y,F,2.4));}});
 
-  /* 1 · air handlers on the far wall, the cooling plant outside it, the pipes between */
-  [11.8,15.8,19.8].forEach(y=>put(1,31.4+y+1.8,k.box(30.4,y,F,1,1.8,2)+k.rowsY(30.4,y+1.8,F,1,2,5)));
+  /* 1 · air handlers on the far wall, the cooling plant outside it, and one
+     cold and one warm pipe between each pair. A pipe is drawn in two parts, so
+     the pumps and the low wall cannot cover the end that goes indoors. */
+  const loops=[11.3,15.7,20.1];
+  loops.forEach(y=>put(1,31.4+y+1.3,k.box(30.4,y-.6,F,1,1.8,2)+k.rowsY(30.4,y+1.2,F,1,2,5)));
   const chiller=(x,y)=>{let o=k.box(x,y,0,5.6,2.6,.22)+k.box(x+.15,y+.15,.22,5.3,2.3,1.15);
     for(let i=0;i<=24;i++) o+=k.line([[x+.4+i*.2,y+2.45,.34],[x+.4+i*.2,y+2.45,1.26]],'l f');
     o+=k.box(x+5.45,y+.45,.3,.3,1.1,.85)+k.line([[x+5.75,y+.65,.95],[x+5.75,y+1.35,.95]],'l f');
@@ -1286,12 +1353,13 @@ function campus(k){
       o+=k.ellipse(cx,cy,z+.01,.14,'s2')+k.ellipse(cx,cy,z+.06,.68,'l f')+k.ellipse(cx,cy,z+.06,.42,'l f')+
         k.line([p(-.68,0),p(.68,0)].map(q=>[q[0],q[1],z+.06]),'l f')+k.line([[cx,cy-.68,z+.06],[cx,cy+.68,z+.06]],'l f');});
     return o;};
-  [10,14.4,18.8].forEach(y=>put(1,43.3+y+2.6,chiller(37.4,y)));
+  loops.forEach(y=>put(1,44.6+y,chiller(37.4,y-1.3)));
   /* the chilled-water pumps on the loop */
-  [11.3,15.7,20.1].forEach(y=>put(1,35.6+y+.4,k.cyl(35.6,y,0,.32,.42)+k.box(35.25,y-.2,.42,.7,.4,.3)));
-  /* chilled water in along the pipe drawn first, warm water back along a second */
-  put(1,46,[11.3,15.7,20.1].map(y=>k.line([[37.4,y,.55],[32.3,y,.55],[31.4,y+1.2,.55]],'flow')+k.line([[37.4,y,.55],[32.3,y,.55],[31.4,y+1.2,.55]],'mv-cold')+
-    k.line([[31.4,y+1.7,.55],[32.3,y+.6,.55],[37.4,y+.6,.55]],'flow')+k.line([[31.4,y+1.7,.55],[32.3,y+.6,.55],[37.4,y+.6,.55]],'mv-hot')).join(''));
+  loops.forEach(y=>put(1,36+y,k.cyl(35.6,y,0,.32,.42)+k.box(35.25,y-.2,.42,.7,.4,.3)));
+  loops.forEach(y=>[['mv-cold',y,1],['mv-hot',y+.6,0]].forEach(([c,Y,inward])=>{
+    const pipe=a=>{const p=inward?a:a.slice().reverse(); return k.line(p,'flow')+k.line(p,c);};
+    put(1,35+y,pipe([[37.4,Y,.55],[33,Y,.55]]));
+    put(1,58.6,pipe([[33,Y,.55],[33,Y,1],[31.4,Y,1]])+k.vcircle(31.41,Y,1,.17,'x','t'));}));
 
   /* 6 · storage cabinets and the databases on them */
   for(let i=0;i<7;i++){const x=15.9+i*1;put(6,x+21.6,rack(x,20.7,F,2.1,7));}
@@ -1329,7 +1397,7 @@ function campus(k){
 
   parts.sort((a,b)=>a[0]-b[0]);
   const pins=[[1,-13.2,14.9,2.3],[2,.2,-18.65,.2],[3,23.25,-20.75,3.6],[4,25,16.6,2.7],[5,12,26.2,.9],
-    [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,40.5,3,6.3],[10,21,23.8,2.9]];
+    [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,36,3.2,3.6],[10,21,23.8,2.9]];
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
 
