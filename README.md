@@ -27,7 +27,11 @@ python3 brand/build-companies.py     # company map, from brand/COMPANY_VALUE_CHA
 python3 build-content.py             # split the content per page, write the no-script summaries
 python3 bump-assets.py               # re-stamp cache-busting hashes — run this last, always
 python3 bump-assets.py --today       # …and move the footer's last-updated date
+python3 scripts/preview.py           # look at it, on http://127.0.0.1:8765/
 ```
+
+Links between pages carry no `.html`: GitHub Pages answers `/race` with
+`race.html`. Python's plain `http.server` does not, so use `scripts/preview.py`.
 
 ### Before pushing
 

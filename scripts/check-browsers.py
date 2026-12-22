@@ -32,6 +32,8 @@ import threading
 
 from playwright.sync_api import sync_playwright
 
+from preview import PagesHandler
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ['index.html', 'stack.html', 'technology.html', 'accelerators.html', 'race.html', 'environment.html',
          'investor.html', 'method.html', 'sources.html',
@@ -59,9 +61,14 @@ REPORT = ("document.addEventListener('securitypolicyviolation', e => console.err
           "'CSP blocked ' + e.violatedDirective + ' — ' + (e.blockedURI || 'inline')));")
 
 
+def address(name):
+    """The address readers use: no .html, and the front page is the root."""
+    return '' if name == 'index.html' else name[:-5]
+
+
 def serve():
     """The repository on a free local port, quietly."""
-    class Quiet(http.server.SimpleHTTPRequestHandler):
+    class Quiet(PagesHandler):
         def log_message(self, *a):
             pass
 
@@ -95,7 +102,7 @@ def visit(browser, base, page_name, viewport, bad, tag):
     page.on('response', lambda r: r.url.startswith(base) and r.status >= 400
             and say('%d for %s' % (r.status, r.url[len(base):])))
 
-    page.goto(base + page_name, wait_until='load')
+    page.goto(base + address(page_name), wait_until='load')
     page.wait_for_timeout(400)
 
     wide = page.evaluate('document.documentElement.scrollWidth - innerWidth')
@@ -156,7 +163,7 @@ def audit(browser, base):
     for name in PAGES:
         ctx = browser.new_context(viewport=DESKTOP)
         page = ctx.new_page()
-        page.goto(base + name, wait_until='load')
+        page.goto(base + address(name), wait_until='load')
         page.wait_for_timeout(400)
         res = axe.run(page).response
         found[name] = {v['id']: len(v['nodes']) for v in res.get('violations', [])}

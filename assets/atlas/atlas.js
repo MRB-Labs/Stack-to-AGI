@@ -443,7 +443,7 @@
         ${d.facts.length ? sec('Also measured',
           `<ul class="pn-chips">${d.facts.map(f =>
             `<li><b>${esc(f.value)}</b> &nbsp;${esc(f.label)}</li>`).join('')}</ul>`, true) : ''}
-        ${d.n ? `<p class="pn-more"><a href="stack.html#layer-${d.n}">Open layer ${d.n} in full &rarr;</a></p>` : ''}
+        ${d.n ? `<p class="pn-more"><a href="stack#layer-${d.n}">Open layer ${d.n} in full &rarr;</a></p>` : ''}
       </div>`;
   }
 

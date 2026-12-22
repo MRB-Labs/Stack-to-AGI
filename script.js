@@ -1410,7 +1410,7 @@ window.addEventListener('scroll',fill,{passive:true});
 window.addEventListener('resize',fill); fill();
 
 // Deep links into a single layer. The overview map links here as
-// stack.html#layer-4, and selecting a layer writes the hash back so the tab is
+// stack#layer-4, and selecting a layer writes the hash back so the tab is
 // shareable and survives a reload. Layer n sits at index n-1 in LAYERS.
 (function(){
   const tabs=[...document.querySelectorAll('#rail .tab')];
@@ -1853,7 +1853,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     const share=key==='total'?'':subK.includes(key)?` · ${(d.v/FAC*100).toFixed(1)}% ${I.ofFacility||''}`:` · ${(d.v/tot*100).toFixed(1)}% ${I.ofProject||''}`;
     info.innerHTML=`<p class="sk-h"><b>${d.l}</b><span>${key==='total'?'$37.9bn':bn(d.v)}${share}</span></p>`+
       `<p class="sk-p">${txt.t}</p>`+
-      `<a class="sk-go" href="stack.html#layer-${txt.l}" style="--c:var(--l${txt.l})"><i>${txt.l}</i>${layerName(txt.l)} →</a>`;
+      `<a class="sk-go" href="stack#layer-${txt.l}" style="--c:var(--l${txt.l})"><i>${txt.l}</i>${layerName(txt.l)} →</a>`;
   }
   function clear(){ if(pinned){show(pinned);return}
     svg.classList.remove('is-hl'); svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on')); info.innerHTML=rest}
@@ -1964,7 +1964,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     return `<div class="panel tp-panel${i?'':' on'}" id="tp-${L.n}" role="tabpanel" aria-labelledby="tpt-${L.n}"${i?' hidden':''} style="--c:var(--l${L.n})">`+
       `<div class="card tp-card"><div class="layer-head"><div class="layer-head-main">${layerIcon(L.n,'head-icon')}`+
         `<div><div class="layer-index">Layer ${L.n}</div><div class="layer-headline"><h2 id="tp-h-${L.n}">${name(L.n)}</h2></div></div></div>`+
-        `<a class="tp-open" href="stack.html#layer-${L.n}">${TECH.open} →</a></div>`+
+        `<a class="tp-open" href="stack#layer-${L.n}">${TECH.open} →</a></div>`+
       `<div class="layer-pane on"><div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
         `<div><p class="tp-k">${TECH.law}</p><p class="tp-law-t">${L.law}</p>`+
         (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
@@ -2382,7 +2382,7 @@ function lockPanelHeight(panel, states){
         `<ul class="eld-layers">${layers.map(n=>{
           const L=(typeof LAYERS!=='undefined')&&LAYERS.find(x=>x.n===n);
           const row=(LAYER_ELEMENTS[n].els||[]).find(r=>r[0]===sym);
-          return `<li style="--stage:var(--l${n})"><a href="stack.html#layer-${n}">`+
+          return `<li style="--stage:var(--l${n})"><a href="stack#layer-${n}">`+
             `<span class="eldl-n">${n}</span><b>${L?L.t:'Layer '+n}</b>`+
             `<span>${row?row[1]:''}</span></a></li>`;}).join('')}</ul></div>`:'')+
       (cons.length?`<div class="eld-uses"><p class="eld-h">Where its supply is constrained</p>`+
@@ -2512,7 +2512,7 @@ function tvTheme(){
       `Quote, chart and financials by <a href="https://www.tradingview.com/symbols/${_esc(sym.replace(':','-'))}/" target="_blank" rel="noopener noreferrer">TradingView</a>`+
       `${ct&&ct[1]?` &middot; <a href="${SA}${ct[1]}/" target="_blank" rel="noopener noreferrer">full profile on Stock Analysis</a>`:''}`+
       `${(FUNDA&&FUNDA[name]&&/^https?:\/\//.test(FUNDA[name].site||''))?` &middot; <a href="${_escAttr(FUNDA[name].site)}" target="_blank" rel="noopener noreferrer">investor site</a>`:''}`+
-      `<br>Market data is delayed and shown for reference. Nothing here is investment advice &mdash; see the <a href="disclaimer.html">disclaimer</a>.`;
+      `<br>Market data is delayed and shown for reference. Nothing here is investment advice &mdash; see the <a href="disclaimer">disclaimer</a>.`;
     dlg.setAttribute('aria-label', name+' — market information');
     dlg.showModal();
   }

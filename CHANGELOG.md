@@ -9,6 +9,8 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Shorter addresses.** Pages no longer show `.html`: the race is at
+  stacktoagi.com/race. Old links keep working.
 - **Corrections from an outside accuracy review.** Two break-even captions on
   the gigawatt data centre now match their charts. The Environmental page no
   longer says that no accelerator footprint has been published, nor that

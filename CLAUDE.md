@@ -83,6 +83,13 @@ asset-hash guard failed on a commit that had touched nothing.
 
 ---
 
+**Links between pages carry no `.html`** (since 2026-12-22): write `race`,
+`stack#layer-4`, `./` for the front page. GitHub Pages adds the ending, and so
+does `python3 scripts/preview.py`, the local preview; plain `http.server` does
+not. The files keep their names. `check-site-links.py` fails on a `.html` link.
+
+---
+
 ## Where things are decided
 
 | Question | Answer lives in |

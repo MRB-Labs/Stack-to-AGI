@@ -15,8 +15,10 @@ import subprocess
 import tempfile
 from datetime import datetime
 from http import HTTPStatus
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from http.server import ThreadingHTTPServer
 from pathlib import Path
+
+from preview import PagesHandler
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -318,7 +320,7 @@ def commit_and_push() -> dict:
     return {"committed": True, "pushed": True, "commit": head}
 
 
-class Handler(SimpleHTTPRequestHandler):
+class Handler(PagesHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 

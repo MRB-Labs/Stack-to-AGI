@@ -49,7 +49,10 @@ def local_path(base_file, parsed):
         path = path[1:]
     if not path:
         path = 'index.html'
-    return (base_file.parent / path).resolve()
+    # the host answers /race with race.html, and so does scripts/preview.py
+    target = (base_file.parent / path).resolve()
+    page = target.with_name(target.name + '.html')
+    return page if not target.exists() and page.is_file() else target
 
 
 def main():
@@ -67,6 +70,8 @@ def main():
             parsed = clean_url(raw)
             if not parsed:
                 continue
+            if tag in ('a', 'link') and parsed.path.endswith('.html'):
+                bad.append('%s: %s="%s" — page links carry no .html' % (html.name, attr, raw))
             target = local_path(html, parsed)
             if not target.exists():
                 bad.append('%s: %s %s="%s" is missing' % (html.name, tag, attr, raw))

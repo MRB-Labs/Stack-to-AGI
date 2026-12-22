@@ -53,7 +53,7 @@ class HeadParser(HTMLParser):
 
 
 def expected_canonical(name):
-    return BASE if name == 'index.html' else BASE + name
+    return BASE if name == 'index.html' else BASE + name[:-5]
 
 
 def png_size(path):

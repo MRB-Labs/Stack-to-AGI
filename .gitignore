@@ -12,3 +12,6 @@ NEW/
 
 # Obsidian vault: notes, never part of the site
 /STACK TO AGI/
+
+# scripts/preview.py is imported by two others
+__pycache__/

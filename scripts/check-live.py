@@ -16,9 +16,8 @@ from datetime import datetime, timezone
 BASE = 'https://stacktoagi.com/'
 STALE_DAYS = 4          # the fundamentals workflow runs daily; four days is a fault
 
-PAGES = ['', 'stack.html', 'technology.html', 'investor.html', 'accelerators.html', 'race.html',
-         'environment.html', 'method.html', 'sources.html',
-    'about.html', 'disclaimer.html', 'privacy.html']
+PAGES = ['', 'stack', 'technology', 'investor', 'accelerators', 'race', 'environment',
+         'method', 'sources', 'about', 'disclaimer', 'privacy']
 # No page links these. Scripts and styles are read off the pages themselves, so
 # a file added to a page is checked without anyone remembering to list it.
 ASSETS = ['robots.txt', 'sitemap.xml', 'assets/images/social-card.png']
@@ -27,10 +26,10 @@ LINKED = re.compile(r'<(?:script|link)\b[^>]*?\b(?:src|href)="(?!https?:|//)([^"
 CONTENT = [
     ('',            r'id="atlas"',                  'the atlas mount'),
     ('',            r'The physical infrastructure', 'the headline'),
-    ('stack.html',  r'id="rail"',                   'the layer rail'),
-    ('investor.html', r'<h1[ >]',                   'a top-level heading'),
-    ('method.html', r'<h1[ >]',                     'a top-level heading'),
-    ('stack.html',  r'<noscript>',                  'the no-script summary'),
+    ('stack',       r'id="rail"',                   'the layer rail'),
+    ('investor',    r'<h1[ >]',                   'a top-level heading'),
+    ('method',      r'<h1[ >]',                     'a top-level heading'),
+    ('stack',       r'<noscript>',                  'the no-script summary'),
 ]
 
 
