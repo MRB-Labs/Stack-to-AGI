@@ -2804,9 +2804,24 @@ footer{
 .tpd-ax{fill:none; stroke:var(--line2); stroke-width:1.5}
 .tpd-line{fill:none; stroke:var(--c); stroke-width:3; stroke-linejoin:round}
 .tpd-pt{fill:var(--surface); stroke:var(--c); stroke-width:3}
+.tpc{width:100%; max-width:1000px; height:auto; display:block}
+.tpc text{font-size:12.5px; fill:var(--ink2); font-variant-numeric:tabular-nums}
+.tpc .tpc-pt text{paint-order:stroke; stroke:var(--surface2); stroke-width:4px; stroke-linejoin:round}
+.tpc .tpd-pl{fill:var(--ink); font-weight:600; font-size:14px}
+.tpc-g{fill:none; stroke:var(--line); stroke-width:1}
+.tpc .tpd-line{stroke-width:2.5}
+.tpc .tpc-dc{stroke-dasharray:7 5}
+.tpc-pt:hover .tpd-pt{fill:var(--c)}
+.tpc-n,.tpc-names{display:none}
+.tpc-names{list-style:none; margin:10px 0; padding:0; font-size:12.5px; line-height:1.7; color:var(--ink2)}
+.tpc-names b{color:var(--ink); font-weight:600}
+.tpd-key .tpc-k{width:22px; height:0; border-radius:0; border-top:2.5px solid var(--c)}
+.tpd-key .tpc-kd{border-top-style:dashed}
 @media(max-width:760px){
   .tpd{padding:14px}
   .tpd .bar{grid-template-columns:1fr auto}
+  .tpc-w{display:none}
+  .tpc-n,.tpc-names{display:block}
   .tpd .bar .tr{grid-column:1/-1; order:3}
   .tpd-flow li:not(:last-child)::after{content:'↓'; right:auto; left:50%; top:auto; bottom:-20px; transform:translateX(-50%)}
   .tpd-flow{gap:22px}

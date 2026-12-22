@@ -100,9 +100,14 @@ law:'Governing physics',
 sources:'Key sources',
 open:'Open the layer',
 layers:[
-{n:1,dia:{k:'bars',log:true,u:'A',t:'Current needed to carry the same megawatt',sc:'amperes, log scale',b:[
- ['Long-distance line, 765 kV',1.3],['Sub-transmission, 138 kV',7.2],['Medium-voltage feeder, 13.8 kV',72],
- ['Building distribution, 480 V',2083],['Rack power from 2027, 800 V DC',1250],['Rack power today, 54 V DC',18519]],
+/* [name, voltage label, volts]. The currents are not typed in: the
+   chart works them out, so the points cannot drift from the formula. */
+{n:1,dia:{k:'curve',t:'Current needed to carry the same megawatt',
+ x:'Voltage',y:'Current per conductor, amperes',
+ sc:'Both axes are logarithmic. Three-phase AC: current = power ÷ (√3 × voltage between lines), at unity power factor. DC: current = power ÷ voltage.',
+ ac:{l:'Three-phase AC',p:[['Building distribution','480 V',480],['Medium-voltage feeder','13.8 kV',13800],
+  ['Sub-transmission','138 kV',138000],['Long-distance line','765 kV',765000]]},
+ dc:{l:'DC',p:[['Rack power today','54 V DC',54],['Rack power from 2027','800 V DC',800]]},
  cap:'Power is voltage times current, and the heat lost in a wire grows with the square of the current. So electricity travels at hundreds of kilovolts and is stepped down only at the last moment, and racks are moving from 54 V to 800 V: the same copper then carries fifteen times less current and loses a two-hundredth of the heat.'},
 law:'Conservation of energy and thermodynamics. An AI accelerator is fundamentally a machine that converts electrical potential energy into low-grade heat while performing irreversible bit erasures (Landauer’s principle).',eq:'η ≤ 1 − T<sub>C</sub> / T<sub>H</sub>',
 subs:[

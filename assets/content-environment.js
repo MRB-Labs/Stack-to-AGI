@@ -117,7 +117,7 @@ const DEPLOY={};
      poor       estimated, contested, or not disclosed at all
    ══════════════════════════════════════════════════════════════════════════ */
 const ENVIRO={
-lead:'Where the environmental cost of AI infrastructure actually falls, layer by layer. Most public discussion collapses it into one number for a data centre’s electricity, which is the part that is easiest to measure and far from the largest share of the total.',
+lead:'Where the environmental cost of AI infrastructure actually falls, layer by layer. Most public discussion collapses it into one number for a data centre’s electricity, which is the part that is easiest to measure. How much of the total it makes up depends on the grid, the hardware’s lifetime and how heavily it is used.',
 boundaries:[
   ['Operational versus embodied','Electricity used running a machine, against the energy and material cost of making it. For hardware on a four-to-six year replacement cycle, embodied impact is not a rounding error, and it sits in layers 2 and 3 rather than in the data centre.'],
   ['Site versus grid','A facility’s own emissions depend on the generation mix of the grid it draws from, at the hour it draws. Annual matching against renewable certificates and hourly matching against actual supply give very different answers for the same building.'],
@@ -179,7 +179,8 @@ layers:{
  },
 open:[
   ['Hourly carbon accounting','Whether large loads are matched to clean supply at the hour of use, or only annually against certificates. The distinction changes reported footprints by a large factor and is not yet standard practice.'],
-  ['Embodied footprint of accelerators','No credible published figure exists per accelerator on a stated boundary. Until one does, total lifecycle impact for AI hardware cannot be calculated, only guessed.'],
+  ['Embodied footprint of accelerators','Published studies exist, but few. Google’s, from 2025, follows five TPU generations from raw material to disposal: electricity is about 70% of lifetime emissions counting its clean-power purchases, and about 90% without them. For the H100 machines of France’s Jean Zay supercomputer, a 2026 study splits a year’s footprint almost equally between manufacturing and operation. Results shift with the device, the boundary and the grid.',
+   [['Google TPU study','https://arxiv.org/abs/2502.01671'],['Jean Zay study','https://arxiv.org/abs/2607.05408']]],
   ['Additionality of new generation','Whether power contracts fund new clean capacity or reallocate existing output. This is the single largest open question in layer 1 and it is a contracting question, not a technical one.'],
   ['Water at basin scale','Consumption figures mean little without local water stress. Facility-level disclosure exists; basin-level context usually does not.'],
   ['Inference against training','Lifetime energy for a widely deployed model is dominated by inference, and almost all published analysis measures training.'],

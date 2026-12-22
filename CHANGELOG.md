@@ -9,6 +9,15 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Corrections from an outside accuracy review.** Two break-even captions on
+  the gigawatt data centre now match their charts. The Environmental page no
+  longer says that no accelerator footprint has been published, nor that
+  electricity is far from the largest share: it cites two studies. Gaudi 3 shows
+  its 3.7 TB/s of memory bandwidth. Two sentences still used old layer numbers.
+- **Energy chart.** "Current needed to carry the same megawatt", on Technology
+  and Physics, is now a line chart. Its four alternating-current figures are
+  corrected: they had left out the √3 of three-phase power, so 480 V needs
+  1,203 A, not 2,083 A.
 - **Company windows.** Where no price or results are stored for a company, its
   window now says so, instead of showing a single undated beta. The P/E row is
   gone, because the data source does not supply it; EPS now sits with the annual

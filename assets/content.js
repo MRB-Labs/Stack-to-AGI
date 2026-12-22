@@ -2966,7 +2966,7 @@ chips:[
  {g:0,mk:'NVIDIA',tk:'NVDA',n:'Rubin',img:'assets/images/chips/rubin-chip.jpg',cap:'A rendering of the Rubin GPU',cr:'NVIDIA',ty:'GPU',st:'In production 2026, in Vera Rubin NVL72 racks',mem:'288 GB HBM4',bw:'19.2–22 TB/s',fl:'50 PF NVFP4 for inference',use:'The first HBM4 part. NVIDIA first quoted 22 TB/s; reports put the shipping figure lower.'},
  {g:0,mk:'AMD',tk:'AMD',n:'Instinct MI355X',img:'assets/images/chips/mi355x-module.jpg',cap:'An Instinct MI350-series module',cr:'AMD',ty:'GPU',st:'Shipping since mid-2025',mem:'288 GB HBM3E',bw:'8 TB/s',fl:'About 5 PF FP8',use:'Matches Blackwell Ultra on memory; the volume AMD part of 2025 and 2026.'},
  {g:0,mk:'AMD',tk:'AMD',n:'Instinct MI455X',img:'assets/images/chips/mi455x-die.jpg',cap:'An MI400-series package, shown half lidded',cr:'AMD',ty:'GPU',st:'Announced, for Helios racks in 2026',mem:'432 GB HBM4',bw:'19.6–23.3 TB/s',fl:'About 40 PF FP4',use:'The most memory of any announced GPU. AMD figures for its bandwidth have differed.'},
- {g:0,mk:'Intel',tk:'INTC',n:'Gaudi 3',img:'assets/images/chips/gaudi3-module.jpg',cap:'A Gaudi 3 accelerator module',cr:'Intel',ty:'Accelerator',st:'Shipping since 2024',mem:'128 GB HBM2e',bw:'—',fl:'—',use:'Made by TSMC at 5 nm, 900 W. Sold on price against the H100 generation.'},
+ {g:0,mk:'Intel',tk:'INTC',n:'Gaudi 3',img:'assets/images/chips/gaudi3-module.jpg',cap:'A Gaudi 3 accelerator module',cr:'Intel',ty:'Accelerator',st:'Shipping since 2024',mem:'128 GB HBM2e',bw:'3.7 TB/s',fl:'—',use:'Made by TSMC at 5 nm, 900 W. Sold on price against the H100 generation.'},
  {g:1,mk:'Google',tk:'GOOGL',n:'TPU7x (Ironwood)',img:'assets/images/chips/ironwood-chip.jpg',cap:'An Ironwood chip',cr:'Google',ty:'TPU',st:'In service on Google Cloud',mem:'192 GB HBM',bw:'7.37 TB/s',fl:'4.6 PF FP8',use:'Pods of up to 9,216 chips in a 3D torus, linked by optical switches.'},
  {g:1,mk:'Amazon (AWS)',tk:'AMZN',n:'Trainium3',img:'assets/images/chips/trainium3-chip-dark.jpg',cap:'A Trainium3 package',cr:'Amazon',ty:'ASIC',st:'Generally available since December 2025',mem:'144 GB HBM3e',bw:'4.9 TB/s',fl:'2.52 PF FP8',use:'AWS\u2019s first 3 nm chip; up to 144 chips per Trn3 UltraServer.'},
  {g:1,mk:'Microsoft',tk:'MSFT',n:'Maia 200',img:'assets/images/chips/maia200-chip.jpg',cap:'The Maia 200 chip',cr:'Microsoft',ty:'ASIC',st:'In Azure since January 2026',mem:'216 GB HBM3e, plus 272 MB of SRAM',bw:'7 TB/s',fl:'Over 10 PF FP4, over 5 PF FP8',use:'Built for inference, at 750 W, on TSMC 3 nm.'},
@@ -2999,7 +2999,7 @@ build:{h:['Chip','Designed by','Design partner','Made by','HBM from'],r:[
  ['Meta MTIA','Meta','Broadcom (AVGO)','TSMC','Not disclosed'],
  ['OpenAI accelerator','OpenAI','Broadcom (AVGO)','TSMC','Not disclosed'],
  ['Anthropic','No chip of its own','Rents custom TPUs that Google designs with Broadcom','TSMC','As for Google TPU'],
- ['Arm AGI CPU','Arm, with Meta','None; Arm\u2019s own design','TSMC, 3 nm','Ordinary DRAM; CPUs carry no HBM'],
+ ['Arm AGI CPU','Arm, with Meta','None; Arm\u2019s own design','TSMC, 3 nm','Ordinary DRAM, no HBM'],
  ['Cerebras WSE-3','Cerebras','None; designed in-house','TSMC','None; memory is on the wafer']]},
 buildnote:'Design partners turn a customer\u2019s design into a manufacturable chip: they supply the input-output circuits, the packaging and the links to HBM, and handle the foundry. Broadcom and Marvell do most of this work. Supplier names marked reported come from industry press, not from the companies.',
 hbm:{t:'HBM revenue share, April to June 2026',u:'per cent, Counterpoint Research',c:'var(--l3)',b:[['SK hynix',50],['Samsung',33],['Micron',18]],
@@ -3011,7 +3011,7 @@ arm:[
   'The AGI CPU, launched in March 2026, has 136 Neoverse V3 cores and is made by TSMC at 3 nm. <b>Meta is its first customer, with OpenAI, Cloudflare and SAP among the seven others committed.</b> It puts Arm in competition with the licensees who pay it royalties, which is the risk investors watch.']],
 cap:{t:'Memory per chip',u:'gigabytes',c:'var(--l4)',b:[['AMD MI455X',432],['NVIDIA B300',288],['NVIDIA Rubin',288],['AMD MI355X',288],['Microsoft Maia 200',216],['NVIDIA B200',192],['Google Ironwood',192],['AWS Trainium3',144],['Intel Gaudi 3',128]],
  note:'How large a model, and how long a context, fits on one chip.'},
-bw:{t:'Memory bandwidth per chip',u:'terabytes per second',c:'var(--l4)',b:[['AMD MI455X',19.6],['NVIDIA Rubin',19.2],['NVIDIA B300',8],['NVIDIA B200',8],['AMD MI355X',8],['Google Ironwood',7.37],['Microsoft Maia 200',7],['AWS Trainium3',4.9]],
+bw:{t:'Memory bandwidth per chip',u:'terabytes per second',c:'var(--l4)',b:[['AMD MI455X',19.6],['NVIDIA Rubin',19.2],['NVIDIA B300',8],['NVIDIA B200',8],['AMD MI355X',8],['Google Ironwood',7.37],['Microsoft Maia 200',7],['AWS Trainium3',4.9],['Intel Gaudi 3',3.7]],
  note:'How quickly it reads the model for each token. Where figures differ, the lower is shown. HBM4 more than doubles it.'},
 flops:{h:['Chip','Headline compute','Format','Note'],r:[
  ['NVIDIA Rubin','50 PF','NVFP4, inference','NVIDIA\u2019s own four-bit format; 35 PF for training'],
@@ -3066,7 +3066,7 @@ src:[
  ['NVIDIA — Groq 3 LPX','The LPX rack: LPU count, SRAM and bandwidth','https://www.nvidia.com/en-us/data-center/lpx/'],
  ['AMD — Instinct MI400 series','The Helios rack: memory, bandwidth and compute','https://www.amd.com/en/products/accelerators/instinct/mi400.html'],
  ['Cerebras — CS-4','The rack-scale CS-4 and WSE-3 Turbo','https://www.cerebras.ai/cs4'],
- ['Intel — Gaudi 3','Gaudi 3 memory, process and power','https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-gaudi-3-ai-accelerator.html'],
+ ['Intel — Gaudi 3','Gaudi 3 memory, bandwidth, process and power','https://www.intel.com/content/www/us/en/newsroom/news/vision-2024-gaudi-3-ai-accelerator.html'],
  ['TechCrunch — NVIDIA and Groq','The December 2025 licensing deal','https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/'],
  ['CNBC — Arm launches its own CPU','The AGI CPU and its first customers','https://www.cnbc.com/2026/03/24/arm-launches-its-own-cpu-with-meta-as-first-customer.html'],
  ['Anthropic — Google and Broadcom compute deal','Anthropic\u2019s TPU capacity from 2027','https://www.anthropic.com/news/google-broadcom-partnership-compute'],
@@ -3305,9 +3305,14 @@ law:'Governing physics',
 sources:'Key sources',
 open:'Open the layer',
 layers:[
-{n:1,dia:{k:'bars',log:true,u:'A',t:'Current needed to carry the same megawatt',sc:'amperes, log scale',b:[
- ['Long-distance line, 765 kV',1.3],['Sub-transmission, 138 kV',7.2],['Medium-voltage feeder, 13.8 kV',72],
- ['Building distribution, 480 V',2083],['Rack power from 2027, 800 V DC',1250],['Rack power today, 54 V DC',18519]],
+/* [name, voltage label, volts]. The currents are not typed in: the
+   chart works them out, so the points cannot drift from the formula. */
+{n:1,dia:{k:'curve',t:'Current needed to carry the same megawatt',
+ x:'Voltage',y:'Current per conductor, amperes',
+ sc:'Both axes are logarithmic. Three-phase AC: current = power ÷ (√3 × voltage between lines), at unity power factor. DC: current = power ÷ voltage.',
+ ac:{l:'Three-phase AC',p:[['Building distribution','480 V',480],['Medium-voltage feeder','13.8 kV',13800],
+  ['Sub-transmission','138 kV',138000],['Long-distance line','765 kV',765000]]},
+ dc:{l:'DC',p:[['Rack power today','54 V DC',54],['Rack power from 2027','800 V DC',800]]},
  cap:'Power is voltage times current, and the heat lost in a wire grows with the square of the current. So electricity travels at hundreds of kilovolts and is stepped down only at the last moment, and racks are moving from 54 V to 800 V: the same copper then carries fifteen times less current and loses a two-hundredth of the heat.'},
 law:'Conservation of energy and thermodynamics. An AI accelerator is fundamentally a machine that converts electrical potential energy into low-grade heat while performing irreversible bit erasures (Landauer’s principle).',eq:'η ≤ 1 − T<sub>C</sub> / T<sub>H</sub>',
 subs:[
@@ -3635,7 +3640,7 @@ const DEPLOY={
      poor       estimated, contested, or not disclosed at all
    ══════════════════════════════════════════════════════════════════════════ */
 const ENVIRO={
-lead:'Where the environmental cost of AI infrastructure actually falls, layer by layer. Most public discussion collapses it into one number for a data centre’s electricity, which is the part that is easiest to measure and far from the largest share of the total.',
+lead:'Where the environmental cost of AI infrastructure actually falls, layer by layer. Most public discussion collapses it into one number for a data centre’s electricity, which is the part that is easiest to measure. How much of the total it makes up depends on the grid, the hardware’s lifetime and how heavily it is used.',
 boundaries:[
   ['Operational versus embodied','Electricity used running a machine, against the energy and material cost of making it. For hardware on a four-to-six year replacement cycle, embodied impact is not a rounding error, and it sits in layers 2 and 3 rather than in the data centre.'],
   ['Site versus grid','A facility’s own emissions depend on the generation mix of the grid it draws from, at the hour it draws. Annual matching against renewable certificates and hourly matching against actual supply give very different answers for the same building.'],
@@ -3697,7 +3702,8 @@ layers:{
  },
 open:[
   ['Hourly carbon accounting','Whether large loads are matched to clean supply at the hour of use, or only annually against certificates. The distinction changes reported footprints by a large factor and is not yet standard practice.'],
-  ['Embodied footprint of accelerators','No credible published figure exists per accelerator on a stated boundary. Until one does, total lifecycle impact for AI hardware cannot be calculated, only guessed.'],
+  ['Embodied footprint of accelerators','Published studies exist, but few. Google’s, from 2025, follows five TPU generations from raw material to disposal: electricity is about 70% of lifetime emissions counting its clean-power purchases, and about 90% without them. For the H100 machines of France’s Jean Zay supercomputer, a 2026 study splits a year’s footprint almost equally between manufacturing and operation. Results shift with the device, the boundary and the grid.',
+   [['Google TPU study','https://arxiv.org/abs/2502.01671'],['Jean Zay study','https://arxiv.org/abs/2607.05408']]],
   ['Additionality of new generation','Whether power contracts fund new clean capacity or reallocate existing output. This is the single largest open question in layer 1 and it is a contracting question, not a technical one.'],
   ['Water at basin scale','Consumption figures mean little without local water stress. Facility-level disclosure exists; basin-level context usually does not.'],
   ['Inference against training','Lifetime energy for a widely deployed model is dominated by inference, and almost all published analysis measures training.'],

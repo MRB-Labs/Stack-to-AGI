@@ -759,7 +759,7 @@ function elementsPane(n,col){
   const d=(typeof LAYER_ELEMENTS!=='undefined')&&LAYER_ELEMENTS[n];
   if(!d) return '';
 
-  /* Layers 7, 8 and 9 are informational. The database forbids inventing an
+  /* Layers 6, 7 and 8 are informational. The database forbids inventing an
      element set for them, so they state what they depend on instead. */
   if(d.inherit){
     const from=d.inherit.from.map(k=>{
@@ -1688,7 +1688,7 @@ put('cx-tornado',CX.tornado({
     {l:'IT equipment life',sub:'7 years → 3 years',lo:2.70,hi:4.36,c:LC(4),loL:'$2.70',hiL:'$4.36'},
     {l:'Energy source',sub:'gas → nuclear',lo:3.13,hi:3.32,c:LC(8),loL:'$3.13',hiL:'$3.32'}],
   marks:[{x:3.49,label:'cheapest contract $3.49'},{x:4.26,label:'spot median $4.26'}],
-  note:'Depreciation swings the answer 8.7 times harder than the energy source. Stated honestly, utilisation across the range tested is wider still — and it is the variable that moves first if demand softens. The energy debate that dominates commentary is the narrowest bar on the chart. All three are drawn from the same model; 3-year and 5-year cases both sit above the cheapest contracted price.'
+  note:'Depreciation swings the answer 8.7 times harder than the energy source. Stated honestly, utilisation across the range tested is wider still — and it is the variable that moves first if demand softens. The energy debate that dominates commentary is the narrowest bar on the chart. All three are drawn from the same model; at 71% utilisation the 5-year case, $3.19, sits below the cheapest contracted price of $3.49 (B200, 1 September 2026) and the 3-year case, $4.36, above it.'
 }));
 
 put('cx-util-lines',CX.lines({
@@ -1701,7 +1701,7 @@ put('cx-util-lines',CX.lines({
     {n:'5-year life',v:[4.45,3.74,3.19,2.85,2.56],c:LC(4)},
     {n:'7-year life',v:[3.75,3.16,2.70,2.42,2.17],c:LC(8)}],
   marks:[{y:3.49,label:'cheapest custom contract, $3.49'},{y:4.26,label:'spot median, $4.26'}],
-  note:'The 3-year line never crosses below the contract floor at any plausible utilisation. The 5-year line clears it only above roughly 65% occupancy. Break-even includes a 12% return on capital; market reference prices are B200 rates at 1 September 2026.'
+  note:'The 3-year line only reaches the contract floor at 90% utilisation, at $3.48 against $3.49. The 5-year line clears it only above roughly 65% occupancy. Break-even includes a 12% return on capital; market reference prices are B200 rates at 1 September 2026.'
 }));
 
 put('cx-capstack',CX.stack100({
@@ -1883,9 +1883,10 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   const name=n=>{const t=TAXONOMY.find(x=>x.n===n); return t?t.name:''};
   rail.innerHTML=TECH.layers.map((L,i)=>`<button type="button" class="tab" role="tab" id="tpt-${L.n}" aria-controls="tp-${L.n}"`+
     ` aria-selected="${i===0}"${i?' tabindex="-1"':''} style="--c:var(--l${L.n})">${layerIcon(L.n,'rail-icon')}<span class="t">${L.n}. ${name(L.n)}</span></button>`).join('');
-  /* one explanatory diagram per layer, drawn from L.dia: bars, a stacked bar,
-     blocks, a loop of steps, or a roofline. HTML where it can be, so it
-     reflows on a phone; only the roofline needs SVG. */
+  /* one explanatory diagram per layer, drawn from L.dia: a log-log curve, bars,
+     a stacked bar, blocks, a loop of steps, or a roofline. HTML where it can be,
+     so it reflows on a phone. The curve is drawn twice, wide and narrow, and
+     style.css shows the one that fits: scaling one down makes its text unreadable. */
   const num=v=>v<0.1?String(v):v<10?String(+v.toFixed(1)):Math.round(v).toLocaleString('en-GB');
   function techDia(d){
     if(!d) return '';
@@ -1895,6 +1896,34 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       const w=v=>d.log?Math.max(2,(Math.log10(v)-lo)/(hi-lo)*100):Math.max(2,v/mx*100);
       body=d.b.map(([l,v])=>`<div class="bar"><span class="lb2">${l}</span><span class="tr"><i class="fl" style="width:${w(v).toFixed(1)}%;background:var(--c)"></i></span>`+
         `<span class="vl num">${num(v)}${d.u?' '+d.u:''}</span></div>`).join('')+`<p class="tpd-sc">${d.sc}</p>`;
+    }else if(d.k==='curve'){
+      const amps=(v,ac)=>1e6/(v*(ac?Math.sqrt(3):1));
+      const A=v=>(v<1?v.toFixed(2):v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB'))+' A';
+      const all=[...d.dc.p.map(p=>[...p,0]),...d.ac.p.map(p=>[...p,1])];
+      const said=d.t+'. '+all.map(([n,V,v,ac])=>`${n}, ${V}: ${A(amps(v,ac))}`).join('. ')+'.';
+      const plot=(W,H,cls)=>{
+        const nar=W<500, L=nar?52:64, R=nar?14:30, T=34, B=46;
+        const lx=[Math.log10(30),6], ly=[-1,4.6];
+        const px=v=>L+(Math.log10(v)-lx[0])/(lx[1]-lx[0])*(W-L-R), py=a=>T+(ly[1]-Math.log10(a))/(ly[1]-ly[0])*(H-T-B);
+        let g='';
+        [1,10,100,1000,10000].forEach(a=>{const y=py(a).toFixed(1);
+          g+=`<path d="M${L} ${y}H${W-R}" class="tpc-g"/><text x="${L-8}" y="${+y+4}" text-anchor="end">${a.toLocaleString('en-GB')}</text>`});
+        [[100,'100 V'],[1e3,'1 kV'],[1e4,'10 kV'],[1e5,'100 kV'],[1e6,'1 MV']].forEach(([v,l])=>{const x=px(v).toFixed(1);
+          g+=`<path d="M${x} ${H-B}v5" class="tpd-ax"/><text x="${x}" y="${H-B+19}" text-anchor="${v===1e6?'end':'middle'}">${l}</text>`});
+        g+=`<path d="M${L} ${T}V${H-B}H${W-R}" class="tpd-ax"/><text x="4" y="14">${d.y}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${d.x}</text>`;
+        [[d.ac.p,1],[d.dc.p,0]].forEach(([p,ac])=>{const v=p.map(q=>q[2]), a=Math.min(...v), b=Math.max(...v);
+          g+=`<path d="M${px(a).toFixed(1)} ${py(amps(a,ac)).toFixed(1)}L${px(b).toFixed(1)} ${py(amps(b,ac)).toFixed(1)}" class="tpd-line${ac?'':' tpc-dc'}"/>`});
+        all.forEach(([n,V,v,ac])=>{const x=px(v), y=py(amps(v,ac));
+          /* the lines fall to the right, so below-left and above-right are always clear */
+          const s=ac?[x-9,12,'end']:[x+10,-22,'start'];
+          g+=`<g class="tpc-pt"><title>${n}, ${V}: ${A(amps(v,ac))}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/>`+
+            `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="tpd-pt"/>`+
+            `<text x="${s[0].toFixed(1)}" y="${(y+s[1]).toFixed(1)}" text-anchor="${s[2]}"><tspan class="tpd-pl">${A(amps(v,ac))}</tspan>`+
+            `<tspan x="${s[0].toFixed(1)}" dy="15">${nar?V:n+', '+V}</tspan></text></g>`});
+        return `<svg class="tpc ${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${said}">${g}</svg>`};
+      body=`<p class="tpd-key"><i class="tpc-k"></i>${d.ac.l} <i class="tpc-k tpc-kd"></i>${d.dc.l}</p>`+
+        plot(860,380,'tpc-w')+plot(340,380,'tpc-n')+
+        `<ul class="tpc-names">${all.map(([n,V])=>`<li><b>${V}</b> ${n}</li>`).join('')}</ul>`+`<p class="tpd-sc">${d.sc}</p>`;
     }else if(d.k==='stack'){
       const mx=Math.max(...d.b.map(x=>x[1]+x[2]));
       body=`<p class="tpd-key"><i class="tpd-a"></i>${d.l[0]} <i class="tpd-b"></i>${d.l[1]}</p>`+
@@ -2650,8 +2679,8 @@ function fundamentalsBlock(name){
       </div>
     </details>`;}).join('');
 
-  M('env-open', ENVIRO.open.map(([t,w])=>
-    `<li><b>${e(t)}</b><span>${e(w)}</span></li>`).join(''));
+  M('env-open', ENVIRO.open.map(([t,w,src])=>
+    `<li><b>${e(t)}</b><span>${e(w)}${(src||[]).map(([l,u])=>` <a href="${_escAttr(u)}" target="_blank" rel="noopener noreferrer">${e(l)}</a>`).join(' ·')}</span></li>`).join(''));
 })();
 
 /* A specimen photograph that fails to load removes itself. This was an onerror
