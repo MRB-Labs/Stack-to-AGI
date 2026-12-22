@@ -187,8 +187,27 @@ def selftest():
     assert strings_in(src, src.index("'after")) == [('_', 'after it')]
 
 
+def check_layers(src=None):
+    """Layers 6-9 were renumbered in September 2026 and five tables kept the old
+       numbers until December, so each of the four pages described another
+       layer. Every table keyed by layer must talk about its own."""
+    word = {'HOWTO': ['ingestion', 'weights', 'frameworks', 'communications'],
+            'SOURCES': ['annotation', 'Frontier models', 'Enterprise software', 'Connectivity'],
+            'LAYER_METRICS': ['retriev', 'tokens', 'workflow', 'fibre'],
+            'ENVIRO': ['Data has no', 'Training runs', 'Agent software', 'Network equipment']}
+    src = src or (ROOT / 'assets' / 'content.js').read_text()
+    for name, words in word.items():
+        body = src[src.index('const %s=' % name):]
+        if name == 'ENVIRO':
+            body = body[body.index('\nlayers:{'):]
+        for n, w in zip((6, 7, 8, 9), words):
+            entry = re.search(r'(?ms)^ ?%d:\{.*?(?=^ ?\d+:\{)' % n, body).group(0)
+            assert w in entry, '%s[%d] does not read like layer %d: no "%s"' % (name, n, n, w)
+
+
 def main():
     selftest()
+    check_layers()
     now = collect()
     # Accept only the strings under the given group prefixes, and leave every
     # other string held to the old baseline. The atlas editor uses this: a

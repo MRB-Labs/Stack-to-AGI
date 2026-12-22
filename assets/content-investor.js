@@ -924,23 +924,24 @@ const LAYER_ICONS={
  3:'<circle cx="22" cy="22" r="15"/><g clip-path="url(#waferClip)"><path d="M6 15 H38"/><path d="M6 22 H38"/><path d="M6 29 H38"/><path d="M15 6 V38"/><path d="M22 6 V38"/><path d="M29 6 V38"/></g><path d="M19.4 7.5 L22 12.2 L24.6 7.5"/>',
  4:'<rect x="12" y="12" width="20" height="20" rx="3"/><rect x="18" y="18" width="8" height="8" rx="1.5"/><path d="M17 12 V6"/><path d="M22 12 V6"/><path d="M27 12 V6"/><path d="M17 32 V38"/><path d="M22 32 V38"/><path d="M27 32 V38"/><path d="M12 17 H6"/><path d="M12 22 H6"/><path d="M12 27 H6"/><path d="M32 17 H38"/><path d="M32 22 H38"/><path d="M32 27 H38"/>',
  5:'<rect x="6" y="8" width="32" height="7.5" rx="2.2"/><rect x="6" y="18.3" width="32" height="7.5" rx="2.2"/><rect x="6" y="28.6" width="32" height="7.5" rx="2.2"/><circle cx="11" cy="11.75" r="1.4"/><circle cx="11" cy="22.05" r="1.4"/><circle cx="11" cy="32.35" r="1.4"/><path d="M30 11.75 H34"/><path d="M30 22.05 H34"/><path d="M30 32.35 H34"/>',
- 6:'<circle cx="10" cy="22" r="4"/><circle cx="34" cy="22" r="4"/><path d="M14 22 H30"/><path d="M11.6 18.1 Q22 7.5 32.4 18.1"/><path d="M11.6 25.9 Q22 36.5 32.4 25.9"/>',
- 7:'<ellipse cx="22" cy="12" rx="13" ry="5"/><path d="M9 12 V32 A13 5 0 0 0 35 32 V12"/><path d="M9 22 A13 5 0 0 0 35 22"/>',
- 8:'<path d="M14.6 12.8 L29.4 16.2"/><path d="M14.1 14.1 L29.9 24.9"/><path d="M14.6 21.2 L29.4 17.8"/><path d="M14.6 22.8 L29.4 26.2"/><path d="M14.1 29.9 L29.9 19.1"/><path d="M14.6 31.2 L29.4 27.8"/><circle cx="11" cy="12" r="2.9"/><circle cx="11" cy="22" r="2.9"/><circle cx="11" cy="32" r="2.9"/><circle cx="33" cy="17" r="2.9"/><circle cx="33" cy="27" r="2.9"/>',
- 9:'<rect x="6" y="10" width="32" height="24" rx="3.2"/><path d="M6 17 H38"/><circle cx="10.6" cy="13.5" r="1.3"/><circle cx="14.8" cy="13.5" r="1.3"/><path d="M12 22.5 L16.5 26.5 L12 30.5"/><path d="M20 30.5 H30"/>',
+ 6:'<ellipse cx="22" cy="12" rx="13" ry="5"/><path d="M9 12 V32 A13 5 0 0 0 35 32 V12"/><path d="M9 22 A13 5 0 0 0 35 22"/>',
+ 7:'<path d="M14.6 12.8 L29.4 16.2"/><path d="M14.1 14.1 L29.9 24.9"/><path d="M14.6 21.2 L29.4 17.8"/><path d="M14.6 22.8 L29.4 26.2"/><path d="M14.1 29.9 L29.9 19.1"/><path d="M14.6 31.2 L29.4 27.8"/><circle cx="11" cy="12" r="2.9"/><circle cx="11" cy="22" r="2.9"/><circle cx="11" cy="32" r="2.9"/><circle cx="33" cy="17" r="2.9"/><circle cx="33" cy="27" r="2.9"/>',
+ 8:'<rect x="6" y="10" width="32" height="24" rx="3.2"/><path d="M6 17 H38"/><circle cx="10.6" cy="13.5" r="1.3"/><circle cx="14.8" cy="13.5" r="1.3"/><path d="M12 22.5 L16.5 26.5 L12 30.5"/><path d="M20 30.5 H30"/>',
+ 9:'<circle cx="10" cy="22" r="4"/><circle cx="34" cy="22" r="4"/><path d="M14 22 H30"/><path d="M11.6 18.1 Q22 7.5 32.4 18.1"/><path d="M11.6 25.9 Q22 36.5 32.4 25.9"/>',
  10:'<rect x="16" y="4.5" width="12" height="9.5" rx="3.2"/><circle cx="19.6" cy="9.3" r="1.3"/><circle cx="24.4" cy="9.3" r="1.3"/><path d="M22 14 V16.5"/><rect x="14" y="16.5" width="16" height="12" rx="3.2"/><path d="M14 19.5 H9.5 V26.5"/><path d="M30 19.5 H34.5 V26.5"/><path d="M18.5 28.5 V30.7"/><circle cx="18.5" cy="32.2" r="1.5"/><path d="M18.5 33.7 V36.5"/><path d="M16.2 36.5 H20.8"/><path d="M25.5 28.5 V30.7"/><circle cx="25.5" cy="32.2" r="1.5"/><path d="M25.5 33.7 V36.5"/><path d="M23.2 36.5 H27.8"/>'
 };
 
 /* The per-layer content. Names are asserted against assets/taxonomy.js below,
    so the two cannot drift apart silently. */
+/* `sub` says where each sub-layer binds: one line per branch of CHAIN[n], in the
+   same order. The sub-layers themselves, their steps and companies come from CHAIN. */
 const LAYERS=[
 {n:1,t:'Energy, power and utilities',moat:'Strong moat',mk:'good',
- sub:{h:['Sub-layer','Function','Where the chokepoint sits'],r:[
- ['Generation','Firm, dispatchable 24/7 output','Existing interconnected capacity, not new build'],
- ['Transmission and interconnection','Grid connection, substations, lines','Five to seven year queues — the binding constraint'],
- ['On-site electrical plant','Transformers, switchgear, UPS, busway','Grain-orientation annealing and MV switchgear capacity'],
- ['Thermal management','Cold plates, CDUs, chillers','Fragmented — top seven vendors hold only ~35%'],
- ['The rack','50–130 kW, versus 5–15 kW before','Density broke air cooling and made liquid mandatory']]},
+ sub:[
+ 'Grid connection. Queues run five to seven years, so capacity that is already interconnected is worth more than new build.',
+ 'Transformer cores, limited by grain-orientation annealing, and medium-voltage switchgear capacity.',
+ 'No single supplier: the top seven vendors hold only about 35%. Racks at 50–130 kW, against 5–15 kW before, broke air cooling and made liquid mandatory.',
+ 'Run time. No commercial humanoid runs a full shift on one charge.'],
  detail:[
  ['Why firmness, not cheapness, decides this layer',
   'US data centre electricity demand rose from roughly 23 GW in 2023 to about 42 GW in 2026, with interconnection queues running five to seven years. Gas-fired capacity in development to serve US data centres reached 189 GW in the first half of 2026 alone. Hyperscalers have committed over 9.8 GW of nuclear across thirteen deals, but as of July 2026 only 19.6% of that committed power was actually flowing, and Western SMR deployments realistically begin between 2029 and 2035 at first-of-a-kind costs of $80–150/MWh against vendor targets of $60–80. <b>The SMR narrative runs roughly five years ahead of SMR revenue.</b> The near-term winners own firm generation that already exists and is already connected — a reactor that might exist in 2032 is not the scarce good.'],
@@ -974,12 +975,9 @@ const LAYERS=[
  ['Quanta Services','Builds and upgrades transmission lines, substations and grid connections','Backlog driven by utility grid spending and large-load interconnections','Largest US specialty contractor for electric power infrastructure','Owns the scarce input on the grid side, skilled linemen and electricians, and is paid whether the new load is AI or reshoring','Labour-intensive, with fixed-price risk on large projects; tied to utility capital plans and permitting']],
  wrong:'Backlogs are booked at today\u2019s prices, not future prices. If castings, copper, electrical steel and skilled labour rise faster than contracted prices, a record order book converts into revenue growth with margin compression — the commonest way great backlogs produce mediocre returns.'},
 {n:2,t:'Raw and processed materials',moat:'Strong moat',mk:'good',
- sub:{h:['Sub-layer','Function','Where the chokepoint sits'],r:[
- ['Extraction','Ore bodies, brines and by-product streams','The least concentrated step — mining is geographically diverse'],
- ['Refining and separation','Concentrate into purified metal or oxide','Where the leverage actually sits; China holds 86–90% of rare earth separation'],
- ['Purification','Electronic-grade purity, six to eleven nines','Four producers of electronic-grade polysilicon worldwide'],
- ['Transformation','Annealing, casting, alloying, magnet sintering','Tacit process knowledge, not equipment that can be bought'],
- ['Qualification','Certification into a customer process','Requalifying a wafer line or a transformer core takes years']]},
+ sub:[
+ 'Refining and separation. China holds 86–90% of rare earth separation, and electronic-grade polysilicon has four producers worldwide. Mining is the least concentrated step.',
+ 'Qualification. Requalifying a wafer line or a transformer core takes years, and annealing, casting and magnet sintering are process knowledge, not equipment that can be bought.'],
  detail:[
  ['Refining beats mining, and it is not close',
   'The instinct is to focus on the mine. That instinct is wrong almost everywhere in this stack. China holds roughly <b>8% of copper concentrate production but 48% of smelting capacity</b>. It mines a minority of the world\u2019s rare earths but processes an estimated 86–90% of them. Reserves take a decade to develop; refineries take three to five years and require process knowledge that cannot be purchased. <b>Across every material in this layer, mining is more diversified and lower-margin than refining, separation or conversion.</b> Where listed exposure to the refining step exists — Aurubis in copper, Lynas in rare earths, Wacker in polysilicon, Linde and Air Liquide in gases — it is generally the higher-quality position.'],
@@ -1018,13 +1016,11 @@ const LAYERS=[
  ['Rio Tinto','Iron ore, aluminium, copper and lithium','Copper growth from Oyu Tolgoi; aluminium and lithium positions','Top-tier diversified miner','Aluminium and copper both feed power and cooling equipment, from long-life assets','Iron ore dependence on China; large projects carry execution and political risk']],
  wrong:'Material chokepoints are the most reversible kind in this report. A refining monopoly can be replicated with capital, permitting and political will in three to eight years, and Western governments are actively funding exactly that. If separation capacity outside China arrives faster than expected, or if the November 2026 controls lapse quietly, the scarcity premium in this layer compresses well before the AI build-out does. Sizing this as a hedge against the rest of the thesis is defensible; sizing it as growth is not.'},
 {n:3,t:'Semiconductor production ecosystem',moat:'Very strong moat',mk:'good',
- sub:{h:['Sub-layer','Function','Where the chokepoint sits'],r:[
- ['Design tools and IP','EDA software, reusable circuit blocks','Three vendors hold ~75% globally and ~80% of China'],
- ['Equipment','Lithography, etch, deposition, metrology','ASML sole EUV supplier; Zeiss its sole optics supplier'],
- ['Materials','Wafers, gases, photoresists, CMP slurries','High-purity quartz; Japanese resist chemistry'],
- ['Wafer fabrication','Leading-edge logic and memory dies','TSMC at the leading edge; scale now insurmountable'],
- ['Advanced packaging','CoWoS, SoIC, silicon interposers','Over 90% TSMC — the current binding constraint'],
- ['Test and assembly','OSAT, burn-in, final test','ASE and Amkor absorbing constrained-line overflow']]},
+ sub:[
+ 'Design software: three vendors hold about 75% globally and about 80% of China.',
+ 'Lithography. ASML is the sole EUV supplier and Zeiss its sole optics supplier; high-purity quartz and Japanese resist chemistry come next.',
+ 'Advanced packaging, over 90% TSMC and the current binding constraint. ASE and Amkor absorb the overflow.',
+ 'High-bandwidth memory, which has three suppliers.'],
  detail:[
  ['EDA — the highest-quality business model in the infrastructure stack',
   'Per TrendForce estimates, Synopsys holds roughly 32% share, Cadence 30% and Siemens EDA 13% — about three-quarters of the global market and roughly 80% of China\u2019s. Every advanced chip in the world is designed in this software, by engineers trained on it, using IP libraries qualified against specific foundry process design kits. Switching means requalifying an entire design flow with a multi-year gap in which you ship nothing. In May 2025 the US Commerce Department required licences for EDA exports to China and Synopsys suspended guidance; the controls were rescinded roughly five weeks later. Synopsys had generated approximately $989.5m from China in FY2024, about 16% of revenue. <b>That episode is the instructive one: it demonstrated both the political fragility of the China line and how quickly the risk can reverse. Neither direction should be extrapolated.</b>'],
@@ -1062,12 +1058,10 @@ const LAYERS=[
  ['Advantest','Automated test equipment for processors and memory','The leading tester supplier for AI accelerators and HBM','Largest maker of chip test equipment, ahead of Teradyne','Test time grows with chip complexity and HBM stack height, so test spend rises faster than unit volume','A concentrated customer base, and test spend is cut early in a downturn']],
  wrong:'This is still a cyclical industry wearing a secular costume. Wafer fab equipment growth of roughly 7% in 2026 and 14% in 2027 is healthy but nothing like the rates embedded in some valuations. Semiconductor equipment has had around a dozen down-cycles in forty years; the AI cycle changed the amplitude of demand, not the existence of cyclicality.'},
 {n:4,t:'Compute, memory and networking',moat:'Moderate, eroding',mk:'',
- sub:{h:['Sub-layer','Function','Where the chokepoint sits'],r:[
- ['On-package','Logic die plus HBM on a silicon interposer','Terabytes per second — fastest, costliest, most constrained'],
- ['Rack scale-up','NVLink and equivalents, die to die','Proprietary interconnect — the architectural moat'],
- ['Cluster scale-out','Ethernet or InfiniBand, 800G moving to 1.6T','An open standard beat a proprietary one in under three years'],
- ['Memory','HBM3E and HBM4 stacks','Three suppliers, sold out, extracting rent upward'],
- ['Accelerators','Merchant GPUs and custom ASICs','Bifurcating into two tracks growing at very different speeds']]},
+ sub:[
+ 'Memory. Three suppliers of HBM, sold out, extracting rent upward. Accelerators are splitting into merchant GPUs and custom chips, growing at very different speeds.',
+ 'The links inside the rack, which are proprietary and the architectural moat. Between racks, an open standard beat a proprietary one in under three years.',
+ 'Power and cooling per rack in the hall; watts and weight in the machine.'],
  detail:[
  ['The scale, and the customer mix nobody registered',
   'Quarter ended 26 July 2026: revenue $96.2bn, up 106% year on year and 18% sequentially; data centre $89.0bn, up 117%, representing over 92% of company revenue; GAAP operating income $63.7bn and net income $59.7bn; Q3 guidance $108bn ±2% at roughly 74% gross margin, explicitly assuming no China data centre compute revenue. Vera Rubin has entered full production and is expected at roughly 20% of data centre revenue this quarter. Fourteen consecutive earnings beats. <b>The mix matters more than the headline:</b> hyperscale grew 101% to $48.7bn while AI clouds, industrial and enterprise grew 138% to $40.3bn and is on track to become the larger half. The standard bear argument — that four customers control its fate — is weakening on the evidence, not strengthening. But concentration risk is partly being exchanged for credit risk, since sovereign and neocloud buyers carry worse balance sheets than hyperscalers.'],
@@ -1104,12 +1098,10 @@ const LAYERS=[
  ['Foxconn','AI server and rack assembly, enclosures, components and contract manufacturing','AI servers are a fast-growing share of revenue','Largest assembler of NVIDIA rack-scale systems','Builds the racks hyperscalers order, with its own enclosures, cooling and power parts','Thin assembly margins, customer concentration and tariff exposure']],
  wrong:'The base case is not that NVIDIA loses share catastrophically, but that its share drifts down while the market grows — a good outcome for the business and a potentially poor one for a stock priced on share retention. Custom ASIC shipments are growing at nearly three times the GPU rate.'},
 {n:5,t:'Data centres, cloud and edge',moat:'Weak, capital-driven',mk:'warn',
- sub:{h:['Business model','What it owns','The risk it carries'],r:[
- ['Hyperscalers','Own compute and own buildings','Financed from operating cash flow — the strongest position'],
- ['Colocation REITs','Own buildings, lease space','Interconnection is the moat, not floor space'],
- ['Neoclouds','Own compute, lease buildings','Long debt, short contracts, depreciating collateral'],
- ['Site developers','Own land, power and permits','Hold the genuinely scarce asset in the whole layer'],
- ['Integrators and ODMs','Assemble racks and servers','Real volume, structurally thin margins']]},
+ sub:[
+ 'Land with power and permits. Whoever holds it owns the genuinely scarce asset in the whole layer.',
+ 'Financing. Hyperscalers build from operating cash flow, the strongest position. Neoclouds carry long debt against short contracts and depreciating collateral. In colocation, interconnection is the moat, not floor space.',
+ 'Nothing of its own: the building inherits the constraints of the layers running inside it.'],
  detail:[
  ['Demand is not the question — financing is',
   'Google Cloud reported $24.8bn in Q2 2026, up 82% and accelerating from 63% in Q1, with $8.8bn of operating income (roughly a 35.6% margin) and a $514bn backlog, while stating it remains supply constrained. Azure grew 43% in the quarter ended June 2026 and surpassed $100bn in annual revenue, with Microsoft first-half FY2026 capex of $72.4bn against reported commercial backlog in the $625–678bn range. AWS grew 36.7% to $42.2bn, its fastest in eighteen quarters, at roughly 39% operating margin with backlog up 150%. <b>These are not the numbers of a bubble in its final stage.</b> Revenue is accelerating at three companies simultaneously, at scale, with margins expanding and demand exceeding supply. Anyone arguing AI demand is imaginary has to explain them. The bear case here is about who finances the supply, and on what terms.'],
@@ -1143,12 +1135,9 @@ const LAYERS=[
  ['Digital Realty','Wholesale and colocation data centres','A global portfolio with powered land held for expansion','Second-largest listed data-centre owner','Owns powered capacity in markets where a new grid connection takes years','Hyperscalers increasingly self-build; the REIT structure limits retained capital']],
  wrong:'Depreciation assumptions are load-bearing for reported earnings. Hyperscalers use five to six years; critics including Burry, Chanos and Damodaran argue two to three. If useful lives compress from six years to four, the effect on hyperscaler profits is material and on neocloud viability is existential.'},
 {n:6,t:'Data and knowledge infrastructure',moat:'Conditional — rights, not volume',mk:'mixed',
- sub:{h:['Data product','What it is for','Why it cannot be substituted by the others'],r:[
- ['Training and post-training sets','Building capability','Mixture design and rights dominate; most collected data should never enter here'],
- ['Evaluation and safety sets','Measuring capability','Value depends entirely on never having been trained on'],
- ['Retrieval-time enterprise knowledge','Answering with the customer’s own facts','Belongs to the customer, governed by the customer’s permissions'],
- ['Operational sensor and experience data','Improving deployed systems','Generated by fleets, selected on the machine, returned selectively'],
- ['Governance and lineage','Proving any of the above is lawful','Cannot be retrofitted once the data is already mixed in']]},
+ sub:[
+ 'Rights and lineage, which cannot be added once the data is already mixed in.',
+ 'Keeping the four apart. Evaluation data is only worth something if no model was trained on it, and retrieval data belongs to the customer.'],
  detail:[
  ['Why data was understated as one card',
   'In the earlier map, data was a single box inside the model layer, positioned as a training input. That framing does three things wrong. It treats data as something consumed once, when in practice the same infrastructure serves evaluation, retrieval, monitoring, personalisation, simulation and post-incident investigation. It puts data downstream of compute, when the two are parallel inputs to model development and neither buys from the other. And it hides the part that actually decides whether a data position is worth anything, which is not the volume but <b>the rights, the lineage and the ability to use the same data repeatedly and lawfully.</b>'],
@@ -1185,12 +1174,9 @@ const LAYERS=[
  ['MongoDB','Operational document database with vector search','The Atlas cloud service is most of its revenue','Leading document database','Retrieval and agent memory sit in the operational database, which favours the store already holding the data','Hyperscaler and Postgres alternatives; consumption revenue moves with customer usage']],
  wrong:'The rights position could resolve in the models’ favour. If courts broadly permit training on publicly available content, the value of a clean licensable corpus falls sharply, and the rights holders in this layer reprice down rather than up. The governance and lineage tier would survive that outcome — enterprise buyers want it regardless — but the licensing thesis would not.'},
 {n:7,t:'AI models and inference',moat:'Weak moat',mk:'warn',
- sub:{h:['Sub-layer','Function','What it is worth'],r:[
- ['Pre-training','Frontier model training runs','Produces a depreciating asset — expensive, fast to obsolete'],
- ['Post-training','Alignment, RLHF, distillation','Expert human labour, largely private and underpriced'],
- ['Inference serving','Production token generation','Where the durable margin actually sits'],
- ['Data pipelines','Collection, curation, evaluation','The scarce input, as text runs out'],
- ['Distribution','Getting the model in front of users','Has compounded rather than eroded — but it is one candidate moat among performance, inference cost, proprietary feedback, ecosystem, trust and switching cost']]},
+ sub:[
+ 'Expert data and human judgement, as text runs out. The training run itself produces a depreciating asset, expensive and fast to obsolete.',
+ 'The cost of serving. Production token generation is where the durable margin sits.'],
  detail:[
  ['The pricing data says something more precise than "commoditisation"',
   'Over the twelve months to August 2026 the BenchLM Token Price Index shows frontier model prices up 36.4% while mid-tier prices fell 35.8%. Frontier prices remain roughly 88% below their March 2023 level, and open-weight models carry a median blended API price 82% below proprietary — $0.53 against $3.00 per million tokens. OpenAI cut API prices on 30 July 2026, with GPT-5.6 Luna reported at $0.20 / $1.20 per million tokens; DeepSeek prices near $0.14 / $0.28 for near-frontier reasoning. <b>Two markets are separating. Anything a capable open-weight model can do is racing toward marginal cost; anything only a frontier model can do commands a rising premium. The dangerous place to be is the middle, not the top.</b>'],
@@ -1224,12 +1210,9 @@ const LAYERS=[
  ['Amazon','Nova models, Bedrock, Trainium silicon and a stake in Anthropic','Bedrock hosts first-party and third-party models side by side','Largest cloud provider','Owns the silicon, the cloud and a large stake in a frontier lab','Its own models trail the frontier labs; heavy capital intensity']],
  wrong:'A five-to-tenfold dispersion in reported revenue for the same private company in the same quarter is not a rounding difference. Private valuations that reprice from $380bn to $965bn in three months are marks, not prices — they reflect terms a small number of buyers accepted, not a liquid market\u2019s judgment. An IPO would be the first point at which this layer becomes analysable rather than merely observable.'},
 {n:8,t:'Agentic software and applications',moat:'Contested',mk:'warn',
- sub:{h:['Sub-layer','Function','How the AI transition hits it'],r:[
- ['Orchestration and agents','Runtimes, frameworks, tool use','Fast-moving, largely open source, little defensibility'],
- ['Data platforms','Retrieval, governance, lineage, evaluation','Consumption-priced — structurally aligned with the shift'],
- ['Observability','Monitoring model and agent behaviour','Scales with monitored entities, which agents multiply'],
- ['Security and identity','Agent authorisation, delegation, audit','The clearest structural winner in the layer'],
- ['Applications','Systems of record and workflow','Contested — the seat-compression battleground']]},
+ sub:[
+ 'Systems of record and workflow, where the seat-based business is contested. Orchestration is largely open source, with little defensibility.',
+ 'Authorisation. Security and identity is the clearest structural winner in the layer, and observability scales with the things it monitors, which agents multiply.'],
  detail:[
  ['The seat compression mechanism, and the pricing transition it forces',
   'The threat is not that AI replaces software; it is that AI replaces <b>the humans who generate per-seat software revenue.</b> Software price-to-sales compressed from roughly 9x to 6x during 2026 — levels not seen since the mid-2010s — with estimates of value destroyed ranging from roughly $285bn in the early-2026 selloff to over $1tn across the full year, depending on index and window. Pure per-seat pricing fell below 20% of contracts. Deloitte projects the majority of new SaaS contracts will include usage or outcome components by 2027, and Bain analysis suggests vendors failing to transition within eighteen months of first experiencing compression face permanent revenue erosion. <b>But the transition is not a neutral repricing — it transfers risk from the customer to the vendor.</b> Seat revenue is predictable and recurring; consumption revenue is volatile and correlated with the customer\u2019s own business cycle. Even vendors who navigate it successfully emerge with lower-quality revenue that deserves lower multiples than 2021 — which means the compression from 9x to 6x may be partly correct rather than entirely an overreaction.'],
@@ -1263,13 +1246,9 @@ const LAYERS=[
  ['SAP','ERP system of record, with Joule agents across finance, supply chain and HR','Cloud backlog is the main growth driver','Largest enterprise application vendor','Agents that act on finance, supply chain and HR need the system that records them','Agent interfaces could commoditise the application layer that sits above the data']],
  wrong:'The bear case may be overstated and two credible banks say so; or it may be understated, since growth deceleration predates agents. The more likely outcome nobody weights properly is category contraction with winner concentration: if enterprises cut from 371 applications to 100, survivors gain share even as the category shrinks.'},
 {n:9,t:'Connectivity and communications',moat:'Mixed — strong in routes, weak in boxes',mk:'mixed',
- sub:{h:['Domain','What it carries','Where the leverage sits'],r:[
- ['Scale-up fabric','Traffic inside a rack or node','Owned by layer 4; an ecosystem lock, not a physical one'],
- ['Scale-out cluster network','Traffic between racks in one hall','Merchant switch silicon commoditised the box, not the software'],
- ['Data-centre interconnect','Traffic between halls and campuses','Coherent optics and, increasingly, dark fibre ownership'],
- ['Metro and long-haul','Traffic between cities','Rights of way and conduit — effectively unrepeatable'],
- ['Subsea','Traffic between continents','Three credible suppliers and a fleet of specialised ships'],
- ['Access and satellite','Traffic to users and machines in the field','Coverage, not capacity, decides whether a fleet can operate']]},
+ sub:[
+ 'Rights of way and conduit between cities, effectively unrepeatable. Under the sea, three credible suppliers and a fleet of specialised ships.',
+ 'Coverage, not capacity, decides whether a fleet of machines can operate.'],
  detail:[
  ['Why this is a layer and not a footnote',
   'The earlier map had no connectivity layer. Optics and switching sat inside compute silicon, carrier networks appeared nowhere, and the link between the data centre and a machine in the field was drawn as an arrow rather than as an industry. That understated something structural: <b>the stack has two enclosures, and everything that passes between them passes through this layer.</b> Training happens in one place, acting happens in another, and the traffic between them — telemetry up, weights and policies down, supervision both ways — is the mechanism by which the loop closes at all. A layer that carries the only path between the two halves of the thesis is not a footnote.'],
@@ -1306,15 +1285,10 @@ const LAYERS=[
  ['Lumentum','Datacom lasers, EMLs and optical circuit switches','Indium-phosphide laser capacity is the scarce input for faster transceivers','Leading supplier of datacom lasers','Every faster transceiver needs more and better lasers, and co-packaged optics needs external light sources','The telecom side is cyclical; Chinese laser makers are catching up']],
  wrong:'The equipment tier could be commoditised faster and further than the route tier is protected. If co-packaged optics move transceiver function onto the switch package, an entire component category compresses into the silicon supplier’s margin. That would be good for Broadcom and bad for the module makers, and the timing is genuinely uncertain.'},
 {n:10,t:'Embodied AI and autonomous systems',moat:'Moderate moat',mk:'mixed',
- sub:{h:['Segment','What it covers','Commercial maturity'],r:[
- ['Autonomous vehicles','Robotaxis and driver assistance','<span class="ok">Scaling commercially now</span> — the only segment with revenue at scale'],
- ['Industrial robotics','Arms, AGVs, structured automation','Mature, slow growth, defended installed base'],
- ['Humanoids','General-purpose bipedal platforms','<span class="hl">Pre-commercial</span> — narrative well ahead of deployment'],
- ['Actuation components','Reducers, roller screws, servo motors','Around 50% of BOM — the durable profit pool'],
- ['Perception and edge compute','Cameras, force sensors, inference modules','Sony, ATI and NVIDIA hold dominant shares'],
- ['Sensing','Cameras, lidar, force, tactile, IMU','Sony, Keyence, ATI hold dominant positions'],
- ['Data collection','Fleet telemetry, teleoperation, annotation','Almost entirely private — Scale, Surge, Mercor'],
- ['Evaluation','Knowing whether the model actually improved','The least mature discipline in the whole stack']]},
+ sub:[
+ 'Actuation. Reducers, roller screws and servo motors are around 50% of the bill of materials and the durable profit pool.',
+ 'Reliability in the field. Autonomous vehicles are the only segment with revenue at scale, industrial arms are mature, and humanoids are pre-commercial.',
+ 'Response time and power: the control loop has to close on board, inside the machine’s own battery budget.'],
  detail:[
  ['Autonomous vehicles — the segment that actually works',
   'Waymo operates approximately 3,000 robotaxis, providing roughly 500,000 paid rides and about 4 million rider-only miles per week. It has passed 100 million fully autonomous miles, doubling that in roughly six months, and targets around 1 million paid rides weekly plus twenty-plus new cities including Tokyo and London. By contrast, independent counts of Tesla\u2019s robotaxi fleet through mid-2026 span roughly 20 to 59 vehicles, with Bloomberg putting the Texas total at 59 as of 10 June 2026; Tesla expanded to seven metros in H1 2026 with approximately 44 active vehicles. Tesla\u2019s own Q2 2026 disclosure lists the San Francisco Bay Area status as "Safety Driver" under California charter-party carrier permit TCP0046782-A — a limousine and chauffeured-transport authorisation, <em>not</em> an autonomous vehicle deployment permit. <b>Tesla\u2019s entire cumulative unsupervised mileage is less than one day of Waymo driving.</b> This is not dismissive — Tesla has real capability and a genuinely different cost structure if camera-only scales — but an investor reading only headlines would form a materially wrong picture. And the most successful embodiment programme in the world sits inside Alphabet, unavailable as a pure play.'],

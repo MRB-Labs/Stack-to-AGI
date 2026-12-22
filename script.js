@@ -444,81 +444,71 @@ function tabIntro(mode,col,layerTitle){
     <h4>${_esc(t[0])}</h4><p>${_esc(t[1])}</p></div>`;
 }
 
-function didacticFormula(f){
-  const pieces=String(f).split(/\s*&nbsp;·&nbsp;\s*/);
-  return pieces.map((piece,i)=>{
-    const parts=piece.split(/\s*÷\s*/);
-    if(parts.length<2) return `<div class="eq-card"><p class="eq-label">${i?'Related formula':'Equation'}</p><code>${piece}</code></div>`;
-    return `<div class="eq-card">
-      <p class="eq-label">${i?'Related formula':'Read the equation'}</p>
-      <div class="eq-frac">
-        <div><span>What counts as useful output</span><code>${parts[0]}</code></div>
-        <b>divided by</b>
-        <div><span>What it consumed or cost</span><code>${parts.slice(1).join(' ÷ ')}</code></div>
-      </div>
-    </div>`;
-  }).join('');
-}
+/* {a|b} in a formula is a fraction; everything else passes through. */
+const fx=f=>`<span class="fx">${f.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,
+  '<span class="fr"><span class="fr-n">$1</span><span class="sr-only"> ÷ </span><span class="fr-d">$2</span></span>')}</span>`;
+/* an indicator written "a ÷ b" in the content, drawn as the same fraction */
+const kpiFx=t=>t.split(/;\s*/).map(p=>fx(p.split(' = ').map(q=>{const m=q.split(' ÷ ');
+  return m.length===2?`{${m[0]}|${m[1].replace(/^\((.*)\)$/,'$1')}}`:q;}).join(' = '))).join('');
 
-function workedSteps(w){
-  if(!w) return '';
-  const inputs = w.s&&w.s.length ? `<div class="calc-inputs">
-    <p class="mtr-eyebrow">Inputs</p>
-    <ul>${w.s.map(x=>`<li>${_esc(x)}</li>`).join('')}</ul>
-  </div>` : '';
-  const calc = w.calc&&w.calc.length ? `<ol class="calc-steps">
-    ${w.calc.map(x=>`<li><span>${_esc(x[0])}</span><code>${x[1]}</code>${x[2]?`<em>${_esc(x[2])}</em>`:''}</li>`).join('')}
-  </ol>` : '';
-  return `${inputs}${calc}`;
-}
-
-/* How a layer is measured: the ratio that matters, the formula behind it, the
-   KPIs that diagnose it, and a worked number. The framework is the same for
-   all ten — accepted useful output over what it cost — so it is stated once,
-   collapsed, and the layer-specific part is open by default. */
+/* How a layer is measured: three formulas, each with the question it answers,
+   its symbols named and one set of numbers put through it, then the indicators
+   that explain a change. The framework all ten share is stated once, collapsed. */
 function metricsBlock(n, col){
   const m=(typeof LAYER_METRICS!=='undefined')&&LAYER_METRICS[n];
   if(!m) return '';
   const F=(typeof METRIC_FRAME!=='undefined')&&METRIC_FRAME;
+  const slash=t=>fx(t.replace(/^(\S+(?: \S+)*?) \/ (.+)$/,'{$1|$2}'));
 
   const frame = F ? `<details class="mfr">
     <summary>The measurement framework these all share</summary>
     <div class="mfr-body">
       <p class="sub">${_esc(F.lead)}</p>
-      <div class="fml"><span class="fml-t">${_esc(F.accepted.t)}</span><code>${F.accepted.f}</code></div>
+      <p class="mfr-h">${_esc(F.accepted.t)}</p><div class="fml">${fx(F.accepted.f)}</div>
       <p class="mfr-w">${F.accepted.w}</p>
       <div class="tw"><table class="dat"><thead><tr><th>Question it answers</th><th>Ratio</th><th>What it tells you</th><th>Direction</th></tr></thead><tbody>
-        ${F.ratios.map(r=>`<tr><td>${_esc(r[2])}</td><td><code>${r[1]}</code></td><td>${_esc(r[0])}</td><td>${r[3]==='higher'?'higher is better':'lower is better'}</td></tr>`).join('')}
+        ${F.ratios.map(r=>`<tr><td>${_esc(r[2])}</td><td>${slash(r[1])}</td><td>${_esc(r[0])}</td><td>${r[3]==='higher'?'higher is better':'lower is better'}</td></tr>`).join('')}
       </tbody></table></div>
-      ${[F.chain,F.bottleneck].map(x=>`<div class="fml"><span class="fml-t">${_esc(x.t)}</span><code>${x.f}</code></div><p class="mfr-w">${_esc(x.w)}</p>`).join('')}
+      ${[F.chain,F.bottleneck].map(x=>`<p class="mfr-h">${_esc(x.t)}</p><div class="fml">${fx(x.f)}</div><p class="mfr-w">${_esc(x.w)}</p>`).join('')}
       <p class="mfr-h">No ratio is publishable without all six</p>
       <ul class="mfr-guards">${F.guards.map(g=>`<li>${_esc(g)}</li>`).join('')}</ul>
       <p class="mfr-warn">${_esc(F.warn)}</p>
     </div>
   </details>` : '';
 
-  return `<section class="mtr">
+  return `<section class="mtr" style="--stage:${col}">
     <h4 class="mini-h">How this layer is measured</h4>
-    <p class="sub">Read the metric as a sentence: useful output on top, full cost or input underneath. The layer improves when the same boundary produces more accepted output for the same money, energy, time or material. Every figure below still needs its functional unit, boundary, quality threshold, workload, geography and period stated with it — a ratio without those is not a measurement.</p>
-    <div class="mtr-primary" style="--stage:${col}">
-      <p class="mtr-eyebrow">Primary metric</p>
-      <h5>${_esc(m.primary.n)}</h5>
-      <div class="fml is-lead"><code>${m.primary.f}</code><span class="fml-u">${_esc(m.primary.u)}</span></div>
-      <div class="eq-read">${didacticFormula(m.primary.f)}</div>
-      <p class="mtr-w">${m.primary.w}</p>
-    </div>
-    <h5 class="mtr-h">What diagnoses it</h5>
-    <div class="tw"><table class="dat"><thead><tr><th>Indicator</th><th>How it is computed</th><th>What it tells you</th></tr></thead><tbody>
-      ${m.kpis.map(k=>`<tr><td><b>${_esc(k[0])}</b></td><td><code>${k[1]}</code></td><td>${_esc(k[2])}</td></tr>`).join('')}
+    <p class="sub">Three formulas carry most of the layer. Each one names its symbols and is worked through once with round numbers, to show how it behaves; the numbers are examples, not measurements.</p>
+    <div class="mf-list">${m.f.map((x,i)=>`<article class="mf">
+      <div class="mf-say"><h5><span>${n}.${i+1}</span>${_esc(x.n)}</h5><p>${x.w}</p></div>
+      <div class="mf-eq">${fx(x.f)}</div>
+      <dl class="mf-key">${x.k.map(([s,t])=>`<div><dt>${s}</dt><dd>${_esc(t)}</dd></div>`).join('')}</dl>
+      <div class="mf-ex"><p>${_esc(x.x)}</p><div>${fx(x.r)}</div></div>
+    </article>`).join('')}</div>
+    <h5 class="mtr-h">What explains a change</h5>
+    <div class="tw"><table class="dat mf-kpi"><thead><tr><th>Indicator</th><th>How it is computed</th><th>What it tells you</th></tr></thead><tbody>
+      ${m.kpis.map(k=>`<tr><td><b>${_esc(k[0])}</b></td><td>${kpiFx(k[1])}</td><td>${_esc(k[2])}</td></tr>`).join('')}
     </tbody></table></div>
-    <div class="mtr-worked" style="--stage:${col}">
-      <p class="mtr-eyebrow">Worked example</p>
-      <h5>${_esc(m.worked.t||'One complete calculation')}${m.worked.as_of?` <span>${_esc(m.worked.as_of)}</span>`:''}</h5>
-      ${workedSteps(m.worked)}
-      <p class="mtr-r">${m.worked.r}</p>
-    </div>
     ${frame}
   </section>`;
+}
+
+/* The layer's sub-layers are the branches of its value chain: same names, same
+   steps, same companies, read from CHAIN so the two tabs cannot disagree. */
+function breakdown(L){
+  const d=(typeof CHAIN!=='undefined')&&CHAIN[L.n];
+  if(!d||!L.sub) return '';
+  return `<h4 class="mini-h">How the layer breaks down</h4>
+    <p class="sub">The same sub-layers as the value chain tab, at a glance. Open one there to see what each company supplies.</p>
+    <div class="bd-list" style="--stage:var(--l${L.n})">${chainBranches(d).map((b,bi)=>`<article class="bd">
+      <div class="bd-fig" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.sub(L.n,bi):''}</div>
+      <div class="bd-main"><h5><span>${L.n}.${bi+1}</span>${_esc(b.t)}</h5>
+        <p>${_esc(b.w||'')}</p>
+        <ol class="bd-steps">${b.stages.map(st=>`<li${st.c?' class="c"':''}>${_esc(st.t)}${st.c?'<span class="sr-only"> (chokepoint)</span>':''}</li>`).join('')}</ol>
+        <p class="bd-bind"><b>Where it binds</b> ${_esc(L.sub[bi])}</p>
+        <div class="bd-cos vt-cos">${[...new Set(b.stages.flatMap(st=>st.n))].map(x=>chainChip(x)).join('')}</div>
+        <button type="button" class="bd-go" data-chain="vc-${L.n}-${bi}-tab">Open in the value chain</button>
+      </div></article>`).join('')}</div>`;
 }
 
 function howPane(L,col){
@@ -532,10 +522,9 @@ function howPane(L,col){
     <p class="sub">Each of these is a physical constraint, not a market condition. They are why the layer has the shape it has.</p>
     <ol class="how-list">${d.physics.map((p,i)=>`<li style="--stage:${col}">
       <span class="how-n">${i+1}</span>
-      <div><h5>${_esc(p[0])}</h5><p>${_esc(p[1])}</p></div></li>`).join('')}</ol>
-    ${L.sub?`<h4 class="mini-h">How the layer breaks down</h4>
-    <p class="sub">A structural view of the layer itself. The value chain tab shows the same layer as a supply flow, which is a different cut.</p>
-    <div class="tw"><table class="dat">${tbl(L.sub)}</table></div>`:''}
+      <div><h5>${_esc(p[0])}</h5><p>${_esc(p[1])}</p></div>
+      <div class="how-fig" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.how(L.n,i):''}</div></li>`).join('')}</ol>
+    ${breakdown(L)}
     <div class="how-money" style="border-left-color:${col}">
       <h5>What that means for the money</h5><p>${_esc(d.money)}</p></div>
     ${metricsBlock(L.n,col)}
@@ -1178,6 +1167,9 @@ function toggleStep(step){
 document.addEventListener('click',e=>{
   const tab=e.target.closest('.vc-tab');
   if(tab){ showChainTab(tab); return; }
+  const go=e.target.closest('.bd-go');
+  if(go){ const t=document.getElementById(go.dataset.chain), p=go.closest('.panel');
+    if(t&&p){ selectLayerMode(p,'chain'); showChainTab(t); t.focus({preventScroll:true}); t.scrollIntoView({block:'center'}); } return; }
   /* a press anywhere on a row opens it, except on a company, which opens its own */
   const row=e.target.closest('.vt-row');
   if(!row||e.target.closest('[data-co],a')) return;
@@ -1902,12 +1894,12 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       const all=[...d.dc.p.map(p=>[...p,0]),...d.ac.p.map(p=>[...p,1])];
       const said=d.t+'. '+all.map(([n,V,v,ac])=>`${n}, ${V}: ${A(amps(v,ac))}`).join('. ')+'.';
       const plot=(W,H,cls)=>{
-        const nar=W<500, L=nar?52:64, R=nar?14:30, T=34, B=46;
-        const lx=[Math.log10(30),6], ly=[-1,4.6];
+        const nar=W<500, L=nar?62:80, R=nar?14:30, T=44, B=54;
+        const lx=[Math.log10(30),6], ly=[-1,4.75];
         const px=v=>L+(Math.log10(v)-lx[0])/(lx[1]-lx[0])*(W-L-R), py=a=>T+(ly[1]-Math.log10(a))/(ly[1]-ly[0])*(H-T-B);
         let g='';
         [1,10,100,1000,10000].forEach(a=>{const y=py(a).toFixed(1);
-          g+=`<path d="M${L} ${y}H${W-R}" class="tpc-g"/><text x="${L-8}" y="${+y+4}" text-anchor="end">${a.toLocaleString('en-GB')}</text>`});
+          g+=`<path d="M${L} ${y}H${W-R}" class="tpc-g"/><text x="${L-8}" y="${+y+4}" text-anchor="end">${a.toLocaleString('en-GB')} A</text>`});
         [[100,'100 V'],[1e3,'1 kV'],[1e4,'10 kV'],[1e5,'100 kV'],[1e6,'1 MV']].forEach(([v,l])=>{const x=px(v).toFixed(1);
           g+=`<path d="M${x} ${H-B}v5" class="tpd-ax"/><text x="${x}" y="${H-B+19}" text-anchor="${v===1e6?'end':'middle'}">${l}</text>`});
         g+=`<path d="M${L} ${T}V${H-B}H${W-R}" class="tpd-ax"/><text x="4" y="14">${d.y}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${d.x}</text>`;
@@ -1922,7 +1914,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
             `<tspan x="${s[0].toFixed(1)}" dy="15">${nar?V:n+', '+V}</tspan></text></g>`});
         return `<svg class="tpc ${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${said}">${g}</svg>`};
       body=`<p class="tpd-key"><i class="tpc-k"></i>${d.ac.l} <i class="tpc-k tpc-kd"></i>${d.dc.l}</p>`+
-        plot(860,380,'tpc-w')+plot(340,380,'tpc-n')+
+        plot(860,500,'tpc-w')+plot(340,440,'tpc-n')+
         `<ul class="tpc-names">${all.map(([n,V])=>`<li><b>${V}</b> ${n}</li>`).join('')}</ul>`+`<p class="tpd-sc">${d.sc}</p>`;
     }else if(d.k==='stack'){
       const mx=Math.max(...d.b.map(x=>x[1]+x[2]));
@@ -2045,13 +2037,15 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     return `<h3 class="cb-t">${M.t}</h3>`+M.r.map(row).join('')+key(used)+note(M.u,M.note);
   }
   // lines by year; points are [year,value,reported]; reported solid, targets dashed
+  // drawn twice, for a desktop and for a phone, so a phone sees every year without scrolling
   function lines(L,h){
+   const draw=(w,x0,room,step)=>{
     const Y=L.years, S=L.s.map(s=>[s[0],s[1],s.length>3?s[2]:s[0],(s.length>3?s[3]:s[2]).map((v,i)=>Array.isArray(v)?v:[Y[i],v,1])]);
     const vals=S.flatMap(s=>s[3].map(p=>p[1])), lo=L.log?Math.pow(10,Math.floor(Math.log10(Math.min(...vals)))):0;
     const t=L.log?Array.from({length:Math.ceil(Math.log10(Math.max(...vals)/lo))+1},(_,i)=>+(lo*Math.pow(10,i)).toPrecision(1)):ticks(L.max||Math.max(...vals),5), top=t[t.length-1];
-    const x0=56,x1=W-170,y0=16,y1=h-30, x=yr=>x0+(x1-x0)*(yr-Y[0])/(Y[Y.length-1]-Y[0]),
+    const x1=w-room,y0=16,y1=h-30, x=yr=>x0+(x1-x0)*(yr-Y[0])/(Y[Y.length-1]-Y[0]),
       y=L.log?v=>y1-(Math.log10(v/lo)/Math.log10(top/lo))*(y1-y0):v=>y1-(v/top)*(y1-y0);
-    let g=grid(t,x0,x1,y); Y.forEach(yr=>g+=`<text x="${x(yr)}" y="${y1+18}" text-anchor="middle" class="race-ax">${yr}</text>`);
+    let g=grid(t,x0,x1,y); Y.filter((_,i)=>i%step===0).forEach(yr=>g+=`<text x="${x(yr)}" y="${y1+18}" text-anchor="middle" class="race-ax">${yr}</text>`);
     const ends=[], cid='rc'+(++__icn);
     // a line that runs above L.max is cut at the top edge and labelled with where it ends
     g+=`<clipPath id="${cid}"><rect x="${x0-6}" y="${y0-6}" width="${x1-x0+12}" height="${y1-y0+12}"/></clipPath><g clip-path="url(#${cid})">`;
@@ -2061,7 +2055,10 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     g+='</g>';
     ends.sort((a,b)=>b[0]-a[0]); let last=y1+4;
     ends.forEach(e=>{ const yy=Math.min(e[0],last-15); last=yy; g+=`<text x="${x1+10}" y="${(yy+4).toFixed(1)}" class="race-end" fill="${e[1]}">${e[3]} ${e[2]}</text>`; });
-    return `<h3 class="cb-t">${L.t}</h3>`+svg(h,g,L.t)+key(S.map(s=>[s[0],s[1]]))+note(L.u,L.note);
+    return g; };
+    return `<h3 class="cb-t">${L.t}</h3><div class="race-w">${svg(h,draw(W,56,170,1),L.t)}</div>`+
+      `<div class="race-n"><svg class="race-svg" viewBox="0 0 360 ${h}" role="img" aria-label="${_escAttr(L.t)}">${draw(360,32,142,3)}</svg></div>`+
+      key(L.s.map(s=>[s[0],s[1]]))+note(L.u,L.note);
   }
   // grouped bars, one group per lab
   function grouped(G){
@@ -2093,7 +2090,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   put('race-rent',mix(R.rent,v=>'$'+Math.round(v)+'bn'));
   put('race-spend',hrows(R.spend,v=>'$'+Math.round(v).toLocaleString('en-US')+'bn'));
   put('race-gwc',hrows(R.gwc,v=>f(v)+' GW'));
-  put('race-proj',lines(R.proj,460));
+  put('race-proj',lines(R.proj,400));
   put('race-big',chart(R.sites));
   put('race-sites',tblL(rows(R.sitetbl),[1]));
   put('race-deals',tblL(rows(R.deals),[1,2])); put('race-dealnote',R.deals.note);

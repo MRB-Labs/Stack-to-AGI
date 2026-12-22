@@ -177,7 +177,13 @@ Written down because each cost real time.
   company mapping all moved with them. The atlas card ids did not: `l6` is layer
   9, `l7` is layer 6, `l8e` is 7 and `l9e` is 8. Go by a card's `layer:`, never
   by its id. Charts in `script.js` that pick a colour with `LC(n)` now draw the
-  new layer's colour.
+  new layer's colour. Five tables (`HOWTO`, `LAYER_METRICS`, `SOURCES`,
+  `LAYER_ICONS`, `ENVIRO.layers`) were missed and showed 6–9 the wrong text until
+  2026-12-22; `check-content.py` now fails if one slips again.
+- **"How the layer breaks down" is drawn from `CHAIN`**, the value chain's own
+  table. `LAYERS[n].sub` is one line per branch of `CHAIN[n]`, in the same order;
+  add a branch and you must add its line, its `SUB` drawing in `iso.js` too.
+  The drawings beside the engineering points are `HOWFIG`, in `HOWTO`'s order.
 - **A `backdrop-filter` (or `filter`, `transform`) makes an element the
   containing block for its `position:fixed` descendants.** The phone menu is
   fixed to the bottom of the screen but lives inside the top bar; once the bar

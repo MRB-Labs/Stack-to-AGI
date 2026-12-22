@@ -9,6 +9,17 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Layers 6 to 9 now carry their own text.** Since the layers were renumbered in
+  September, the layer description, measurement, sources, environmental notes and
+  small icons of Data, Models, Agents and Connectivity had been showing one
+  another's. Each is back under its own layer.
+- **The infrastructure.** Every engineering point has its own drawing. "How the
+  layer breaks down" now lists the same sub-layers as the value chain, with
+  their steps and companies. "How this layer is measured" is rewritten: three
+  typeset formulas a layer, every symbol named, each worked through once.
+- **AI Accelerators** sets each section in its own frame.
+- **Charts.** The Race to AGI projection shows every line in full, and the
+  energy chart on Technology and Physics is taller, with amps on its axis.
 - **Shorter addresses.** Pages no longer show `.html`: the race is at
   stacktoagi.com/race. Old links keep working.
 - **Corrections from an outside accuracy review.** Two break-even captions on

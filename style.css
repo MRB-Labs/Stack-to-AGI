@@ -1158,12 +1158,15 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
 .how-stats b{display:block; font-size:21px; letter-spacing:-.024em; color:var(--ink)}
 .how-stats span{display:block; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45}
 .how-list{list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:2px}
-.how-list li{display:grid; grid-template-columns:34px minmax(0,1fr); gap:14px; align-items:start;
-  padding:16px 0; border-top:1px solid var(--line)}
-.how-n{width:28px; height:28px; border-radius:8px; background:var(--stage,var(--accent)); color:#fff;
+.how-list li{display:grid; grid-template-columns:34px minmax(0,1fr) minmax(200px,300px); gap:14px 28px; align-items:start;
+  padding:18px 0; border-top:1px solid var(--line)}
+.how-n{align-self:start; width:28px; height:28px; border-radius:8px; background:var(--stage,var(--accent)); color:#fff;
   font:600 12px var(--f-mono); display:flex; align-items:center; justify-content:center; opacity:.92}
 .how-list h5{font-size:15px; font-weight:600; letter-spacing:0; margin:2px 0 6px; color:var(--ink)}
 .how-list p{font-size:14px; line-height:1.65; color:var(--ink2); margin:0; max-width:88ch}
+.how-fig{--iso-bg:var(--surface); --c:var(--stage)}
+.how-fig .iso .wf{fill:var(--c)}
+@media(max-width:720px){ .how-list li{grid-template-columns:34px minmax(0,1fr)} .how-fig{grid-column:1 / -1; max-width:280px; margin:0 auto; width:100%} }
 .how-money{border-left:3px solid var(--accent); background:var(--surface2);
   border-radius:0 10px 10px 0; padding:16px 20px; margin:0 0 6px}
 .how-money h5{font-size:14px; font-weight:600; margin:0 0 6px; color:var(--ink)}
@@ -1829,70 +1832,65 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
    to render at all. Monospace, generous line height, wraps on narrow screens.
    ────────────────────────────────────────────────────────────────────────── */
 .mtr{margin:28px 0 0}
-.mtr-primary{background:var(--surface); border:1px solid var(--line);
-  border-left:3px solid var(--stage); border-radius:10px; padding:15px 17px; margin:14px 0 0}
-.mtr-eyebrow{font:600 10px var(--f-mono); letter-spacing:0;
-  color:var(--muted); margin:0 0 6px}
-.mtr-primary h5{font-size:15.5px; font-weight:600; letter-spacing:0; margin:0 0 11px; color:var(--ink)}
-.mtr-w{margin:11px 0 0; font-size:13.5px; line-height:1.62; color:var(--ink2)}
-.mtr-w b{color:var(--ink)}
 .mtr-h{font-size:13px; font-weight:600; letter-spacing:0; color:var(--ink2); margin:20px 0 8px}
 
-.fml{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 12px; margin:10px 0}
-.fml-t{font:600 10.5px var(--f-mono); letter-spacing:0;
-  color:var(--muted); flex:none}
-.fml code,.dat code{font:500 12.5px var(--f-mono); color:var(--ink); background:var(--surface2);
-  border:1px solid var(--line); border-radius:6px; padding:7px 10px; line-height:1.75;
-  display:inline-block; max-width:100%; overflow-wrap:anywhere}
-.dat code{font-size:11.5px; padding:3px 6px; line-height:1.5; background:none; border:0}
-.fml.is-lead code{font-size:13px; display:block}
-.fml-u{font:500 11.5px var(--f-mono); color:var(--accent); flex:none}
-.fml code sub{font-size:.72em; opacity:.85}
+.fml{margin:10px 0; font-size:15px}
+/* a formula: {a|b} in the content becomes a real fraction (fx in script.js) */
+.fx{font-family:"STIX Two Text","Cambria Math",Cambria,Georgia,"Times New Roman",serif; color:var(--ink);
+  line-height:1.5; font-variant-numeric:lining-nums tabular-nums}
+.fx sub,.fx sup{font-size:.68em; line-height:0}
+.fr{display:inline-flex; flex-direction:column; align-items:stretch; vertical-align:middle; margin:0 .2em; text-align:center}
+.fr-n{padding:0 .4em .16em; border-bottom:1.3px solid currentColor}
+.fr-d{padding:.2em .4em 0}
 
-.eq-read{display:grid; gap:10px; margin:12px 0 0}
-.eq-card{border:1px solid color-mix(in srgb,var(--stage) 34%,var(--line));
-  border-radius:10px; background:linear-gradient(180deg,
-  color-mix(in srgb,var(--stage) 8%,var(--surface2)),var(--surface2));
-  padding:11px 12px}
-.eq-label{margin:0 0 8px; font:500 10.5px var(--f-mono); letter-spacing:0; color:var(--stage)}
-.eq-frac{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
-  gap:10px; align-items:stretch}
-.eq-frac>div{border:1px solid var(--line); border-radius:8px; padding:9px 10px;
-  background:color-mix(in srgb,var(--surface) 78%,transparent)}
-.eq-frac span{display:block; margin:0 0 5px; font-size:11.5px; line-height:1.35;
-  color:var(--muted)}
-.eq-frac b{align-self:center; color:var(--ink2); font:600 11px var(--f-mono);
-  letter-spacing:0;}
-.eq-card code,.eq-frac code{font:500 12px var(--f-mono); color:var(--ink);
-  background:transparent; border:0; padding:0; line-height:1.55; overflow-wrap:anywhere}
+.mf-list{display:grid; gap:14px; margin:14px 0 0}
+.mf{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:0 28px; padding:18px 20px;
+  border:1px solid var(--line); border-top:2px solid var(--stage); border-radius:12px; background:var(--surface2)}
+.mf h5{display:flex; gap:9px; align-items:baseline; margin:0 0 6px; font-size:16px; font-weight:600; color:var(--ink)}
+.mf h5 span,.bd h5 span{font:500 12.5px var(--f); color:color-mix(in srgb,var(--stage) 70%,var(--ink)); font-variant-numeric:tabular-nums}
+.mf-say p{margin:0; font-size:14px; line-height:1.6; color:var(--ink2)}
+.mf-say b{color:var(--ink)}
+.mf-eq{grid-column:2; grid-row:1 / span 2; display:flex; align-items:center; justify-content:center; min-height:132px; padding:16px 12px;
+  border-radius:10px; background:color-mix(in srgb,var(--stage) 9%,var(--surface)); font-size:21px; overflow-x:auto}
+.mf-key{grid-column:1; margin:14px 0 0; display:grid; gap:3px}
+.mf-key>div{display:grid; grid-template-columns:92px minmax(0,1fr); gap:10px; font-size:13px; line-height:1.5}
+.mf-key dt{font-family:"STIX Two Text","Cambria Math",Cambria,Georgia,serif; font-size:15px; color:var(--ink)}
+.mf-key dt sub{font-size:.7em; line-height:0}
+.mf-key dd{margin:0; color:var(--ink2)}
+.mf-ex{grid-column:1 / -1; display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:0 28px; align-items:center;
+  margin:16px 0 0; padding:14px 0 0; border-top:1px solid var(--line)}
+.mf-ex p{margin:0; font-size:13px; line-height:1.55; color:var(--ink2)}
+.mf-ex>div{text-align:center; font-size:16px; overflow-x:auto}
+.mf-ex b{color:color-mix(in srgb,var(--stage) 70%,var(--ink)); font-weight:600; white-space:nowrap}
+.mf-kpi .fx{display:block; font-size:14px}
+.mf-kpi .fx+.fx{margin-top:8px}
+@media(max-width:860px){
+  .mf,.mf-ex{grid-template-columns:minmax(0,1fr)}
+  .mf{padding:16px 14px}
+  .mf-eq{grid-column:1; grid-row:auto; margin:14px 0 0; min-height:0; font-size:17px}
+  .mf-ex>div{margin-top:10px}
+}
 
-.mtr-worked{margin:16px 0 0; background:var(--surface2); border:1px solid var(--line);
-  border-left:3px solid var(--stage); border-radius:9px; padding:13px 16px}
-.mtr-worked h5{font-size:15px; font-weight:500; letter-spacing:0; color:var(--ink);
-  margin:0 0 12px}
-.mtr-worked h5 span{display:inline-flex; margin-left:8px; vertical-align:middle;
-  font:600 10px var(--f-mono); letter-spacing:0;
-  color:var(--stage); border:1px solid color-mix(in srgb,var(--stage) 38%,var(--line));
-  border-radius:999px; padding:3px 7px}
-.calc-inputs{border:1px solid var(--line); border-radius:9px; padding:10px 12px;
-  background:var(--surface); margin:0 0 12px}
-.mtr-worked ul{margin:0; padding-left:18px}
-.mtr-worked li{font-size:13px; line-height:1.55; color:var(--ink2); margin-bottom:3px}
-.calc-steps{list-style:none; counter-reset:calc; margin:0; padding:0; display:grid; gap:8px}
-.calc-steps li{counter-increment:calc; display:grid; grid-template-columns:auto minmax(0,1fr);
-  gap:6px 10px; align-items:start; border:1px solid var(--line); border-radius:9px;
-  background:color-mix(in srgb,var(--surface) 78%,transparent); padding:10px 11px}
-.calc-steps li::before{content:counter(calc); display:grid; place-items:center;
-  width:24px; height:24px; border-radius:999px; background:var(--stage); color:var(--bg);
-  font:600 12px var(--f-mono)}
-.calc-steps span{font-size:12.5px; font-weight:500; color:var(--ink)}
-.calc-steps code{grid-column:2; width:max-content; max-width:100%;
-  font:500 12.5px var(--f-mono); color:var(--ink); background:var(--surface2);
-  border:1px solid var(--line); border-radius:7px; padding:6px 8px; overflow-wrap:anywhere}
-.calc-steps em{grid-column:2; color:var(--muted); font-size:12.5px; line-height:1.45}
-.mtr-r{margin:10px 0 0; font:500 13px var(--f-mono); color:var(--ink);
-  background:var(--surface); border:1px solid var(--line); border-radius:7px;
-  padding:9px 12px; overflow-wrap:anywhere}
+/* the sub-layers: one row per branch of the value chain */
+.bd-list{display:grid; gap:14px; margin:14px 0 24px}
+.bd{display:grid; grid-template-columns:minmax(180px,260px) minmax(0,1fr); gap:24px; align-items:center; padding:18px 20px;
+  border:1px solid var(--line); border-radius:12px; background:var(--surface2)}
+.bd-fig{--iso-bg:var(--surface2); --c:var(--stage)}
+.bd-fig .iso,.how-fig .iso{max-height:210px}
+.bd h5{display:flex; gap:9px; align-items:baseline; margin:0 0 5px; font-size:16px; font-weight:600; color:var(--ink)}
+.bd p{margin:0; font-size:14px; line-height:1.6; color:var(--ink2)}
+.bd-steps{list-style:none; counter-reset:bd; display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; padding:0}
+.bd-steps li{counter-increment:bd; padding:4px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:12.5px; color:var(--ink)}
+.bd-steps li::before{content:counter(bd); margin-right:7px; color:var(--muted); font-variant-numeric:tabular-nums}
+.bd-steps li.c{border-color:var(--amber)}
+.bd-steps li.c::before{color:color-mix(in srgb,var(--amber) 70%,var(--ink))}
+.bd .bd-bind{font-size:13.5px}
+.bd-bind b{margin-right:4px; color:color-mix(in srgb,var(--amber) 70%,var(--ink)); font-weight:600}
+.bd-cos{margin:12px 0}
+.bd-cos .chip-tick{color:var(--ink2)}
+.bd-go{padding:0; border:0; background:none; font:500 13px var(--f); color:color-mix(in srgb,var(--accent) 70%,var(--ink)); cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.bd-go:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
+@media(max-width:720px){ .bd{grid-template-columns:minmax(0,1fr); padding:16px 14px; gap:12px} .bd-fig{max-width:240px; margin:0 auto} }
 
 .mfr{margin:18px 0 0; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
 .mfr>summary{cursor:pointer; list-style:none; padding:11px 14px; font-size:13px;
@@ -1911,8 +1909,6 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
   background:var(--surface); border:1px solid var(--line); border-left:3px solid var(--amber);
   border-radius:7px; padding:10px 13px}
 @media(max-width:720px){
-  .eq-frac{grid-template-columns:1fr}
-  .eq-frac b{text-align:left}
 }
 
 /* The headline is short enough to hold one line at any width the report is
@@ -2021,7 +2017,7 @@ nav{
 #overview .dia-grid{gap:22px}
 #overview .dia,.card,.project-chapters,#stack .rail,.tw,.cw,.figwrap,
 .block,.verdict,.material-hero,.risk-scorecard,.risk-item,.env-bd,.env-fc,
-.env-layer,.env-open li,.mkt,.mtr-primary,.mtr-worked,.mfr{
+.env-layer,.env-open li,.mkt,.mfr{
   border-color:var(--chrome-line);
   background:var(--surface);
   box-shadow:var(--shadow-sm);
@@ -2103,7 +2099,7 @@ nav{
 .layer-head{
   padding:22px 26px 16px; border-bottom:1px solid color-mix(in srgb,var(--line) 64%,transparent);
 }
-.layer-index,.mtr-eyebrow,.mfr>summary,.env-ch{letter-spacing:0.02em}
+.layer-index,.mfr>summary,.env-ch{letter-spacing:0.02em}
 .layer-headline h3{font-size:clamp(22px,2vw,30px); letter-spacing:-.02em}
 .layer-score{
   background:color-mix(in srgb,var(--surface2) 78%,transparent);
@@ -2376,7 +2372,7 @@ footer{
   }
   #overview .dia,.card,.project-chapters,#stack .rail,
   .tw,.cw,.figwrap,.block,.verdict,.material-hero,.risk-scorecard,.env-bd,
-  .env-fc,.env-layer,.mkt,.mtr-primary,.mtr-worked,.mfr{
+  .env-fc,.env-layer,.mkt,.mfr{
     border-radius:14px;
   }
   #overview .dia:first-child,#overview .dia{padding:14px}
@@ -2432,7 +2428,7 @@ footer{
   }
   .layer-pane:not(.on){display:none}
   .layer-pane.on{display:block}
-  .overview-lede,.mtr-grid,.env-grid,.project-grid{grid-template-columns:1fr}
+  .overview-lede,.env-grid,.project-grid{grid-template-columns:1fr}
 
   .facts,.material-stats{grid-template-columns:1fr 1fr}
   .facts b,.material-stats b{font-size:19px}
@@ -2855,6 +2851,7 @@ footer{
 /* AI accelerators page */
 .chartbox .cb-t{font-size:15px; margin:0 0 16px; letter-spacing:0}
 .acc-group{margin:0 0 26px}
+.acc-group>p{max-width:none}
 .acc-gd{margin:-4px 0 12px; font-size:13.5px; color:var(--ink2); max-width:80ch}
 .acc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px}
 .acc-card{display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:var(--surface2); overflow:hidden}
@@ -2895,6 +2892,8 @@ footer{
 .race-scroll{overflow-x:auto}
 @media (max-width:640px){ .race-mix-row{grid-template-columns:1fr; gap:4px; padding:8px 0} }
 .race-scroll .race-svg{min-width:680px}
+.race-n{display:none}
+@media (max-width:720px){ .race-w{display:none} .race-n{display:block} .co-icell{flex-wrap:wrap} .co-icell>span:last-child{flex:1 1 150px} }
 
 /* Company marks inline, on the accelerators and race pages */
 /* one size on both pages: 36 px tall, and wide wordmarks get up to 84 px so they stay legible */
@@ -2935,3 +2934,14 @@ footer{
 .material-hero p,.sk-p,.chain-lead,.landing-rail .lede,.cs-what,.vr-desc,.how-list p,.how-money p,
 .tab-intro p,.cb-sub,.ds-body p,.dc-body p,.el-lead,.el-none,.env-lede,.cx-intro,.tp-law-t,.tpd-cap,
 #overview .dia .d-sub,body.doc .sec-head p,.project-chapter .sec-head p{max-width:none!important}
+
+/* AI accelerators: each numbered section in its own frame, its title on a band */
+.sec-frame{margin:28px 0 0; padding:0 26px 26px; border:1px solid var(--line); border-radius:16px; background:var(--surface); overflow:clip}
+.sec-frame>.blockhead{margin:0 -26px; padding:18px 26px 4px; background:var(--surface2)}
+.sec-frame>.blocksub{margin:0 -26px 22px; padding:0 26px 18px; max-width:none; background:var(--surface2); border-bottom:1px solid var(--line)}
+.sec-frame>.blockhead:not(:has(+ .blocksub)){margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--line)}
+.sec-frame .split,.sec-frame .chartbox,.sec-frame .acc-group:last-child{margin-bottom:0}
+@media(max-width:720px){ .sec-frame{padding:0 14px 16px} .sec-frame>.blockhead,.sec-frame>.blocksub{max-width:none; margin-left:-14px; margin-right:-14px; padding-left:14px; padding-right:14px} }
+
+/* read aloud, not drawn */
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}

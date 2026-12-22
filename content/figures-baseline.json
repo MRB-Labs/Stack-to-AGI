@@ -1,5 +1,5 @@
 {
- "total": 343,
+ "total": 334,
  "undated": {
   "BREAKS": 1,
   "CHAIN": 1,
@@ -9,9 +9,9 @@
   "GW": 52,
   "HOWTO": 13,
   "HU": 56,
-  "LAYERS": 77,
+  "LAYERS": 76,
   "LAYER_MATERIALS": 19,
-  "LAYER_METRICS": 24,
+  "LAYER_METRICS": 16,
   "LAYER_RISKS": 2,
   "MATS": 3,
   "METRIC_FRAME": 1,
