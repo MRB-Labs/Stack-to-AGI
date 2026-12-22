@@ -1280,55 +1280,71 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   background:var(--surface);
   box-shadow:var(--shadow-sm); overflow:hidden;
 }
-/* The loop: robots and the data centre with a road each way (ISO.loop), the
-   model's version between them, and the five steps in a row underneath. */
+/* The loop: robots and the data centre with a road each way (ISO.loop), a
+   level-up sign between them, and the steps in a row underneath. The step that
+   is on is lit and moves; everything else is dimmed and stands still. */
 .dia-shell.is-loop{grid-template-columns:1fr}
 .dia-shell.is-loop .dia-chart{padding:22px 24px 20px}
-.lp{--up:var(--l10); --down:var(--l7); position:relative}
-.lp-fig{position:relative; max-width:1000px; margin:0 auto}
+.lp{position:relative}
+.lp-fig{position:relative; max-width:1120px; margin:0 auto}
 .lp-lab{margin:0; text-align:center; font-size:14px; font-weight:600; color:var(--ink)}
-.lp-lab::before{content:''; display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:var(--up)}
-.lp-down::before{border-radius:2px; background:var(--down)}
-.lp-place{position:absolute; bottom:7%; font-size:15px; font-weight:600; color:var(--ink)}
+.lp-lab::before{content:''; display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:var(--l10)}
+.lp-down::before{border-radius:2px; background:var(--l7)}
+.lp-place{position:absolute; bottom:3%; font-size:15px; font-weight:600; color:var(--ink)}
 .lp-a{left:3%} .lp-b{right:3%}
-.lp-mid{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); display:grid; justify-items:center; gap:3px; width:180px;
-  text-align:center; font-size:12.5px; line-height:1.35; color:var(--ink2)}
-.lp-mid b{font-size:38px; font-weight:600; line-height:1; color:var(--ink)}
-.lp-mid small{font-size:11px; color:var(--ink2)}
-.lp-bars{display:flex; align-items:flex-end; gap:5px; height:38px; margin-top:6px}
-.lp-bars i{width:14px; height:25%; border-radius:3px 3px 0 0; background:var(--l10); opacity:.2; transition:opacity .4s var(--ease)}
-.lp-bars i:nth-child(2){height:45%} .lp-bars i:nth-child(3){height:70%} .lp-bars i:nth-child(4){height:100%}
-.lp-bars i.in{opacity:1}
-.lp-part{cursor:pointer; opacity:.72; transition:opacity .35s var(--ease)}
-.lp-part.on{opacity:1}
-.is-pinned .lp-part:not(.on){opacity:.2}
+.lp-mid{--c:var(--l7); position:absolute; left:44%; top:56%; transform:translate(-50%,-50%); display:grid; justify-items:center; gap:3px; width:130px;
+  text-align:center; font-size:12.5px; line-height:1.35; color:var(--ink2); cursor:pointer}
+.lp-mid b{font-size:16px; font-weight:600; color:var(--ink)}
+.lp-mid svg{width:46px; height:50px; fill:none; stroke:var(--c); stroke-width:5; stroke-linecap:round; stroke-linejoin:round}
+.lp-part{cursor:pointer; transition:opacity .35s var(--ease)}
+.lp-ground{opacity:.5}
+.is-live .lp-part:not(.on){opacity:.3}
+.is-live .lp-mid:not(.on){visibility:hidden}
+.is-live .lp-only:not(.on),.lp:not(.is-live) .lp-only{opacity:0}
 .iso .lp-link{fill:none; stroke-width:1.2; stroke-dasharray:2 4; opacity:.7}
 .iso .lp-pulse{fill:none; stroke-width:4; stroke-linecap:round; stroke-dasharray:0 16}
-.lp-only,.is-pinned .lp-only:not(.on){opacity:0} .lp-only.on{opacity:1}
 .iso .lp-road{fill:none; stroke-width:2; stroke-dasharray:2 5}
+.iso .lp-tip{fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 .iso .on .lp-road,.iso .on .lp-tip{stroke-width:2.8}
-.iso .lp-tip{fill:none; stroke-width:2}
-.lp-steps{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; margin-top:16px}
-.lp-step{--c:var(--l10); display:flex; align-items:center; gap:10px; padding:9px 12px; text-align:left; font:400 12.5px/1.35 var(--f); color:var(--ink2);
-  background:var(--surface); border:1px solid var(--line); border-radius:12px; cursor:pointer; transition:border-color .25s var(--ease), background-color .25s var(--ease)}
-.lp-step:is([data-s=send],[data-s=update]){--c:var(--l9)} .lp-step[data-s=train]{--c:var(--l4)} .lp-step[data-s=optimise]{--c:var(--l7)}
+.iso .lp-chev{fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
+.lp-steps{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:16px}
+.lp-step{--c:var(--l10); padding:10px 13px; text-align:left; font:400 12.5px/1.35 var(--f); color:var(--ink2);
+  background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--c); border-radius:10px; cursor:pointer; transition:border-color .25s var(--ease), background-color .25s var(--ease)}
+.lp-step:is([data-s=send],[data-s=update]){--c:var(--l9)} .lp-step[data-s=store]{--c:var(--l6)} .lp-step[data-s=train]{--c:var(--l4)} .lp-step[data-s=optimise]{--c:var(--l7)}
 .lp-step b{display:block; font-size:14.5px; font-weight:600; color:var(--ink)}
-.lp-step i{flex:none; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; font:600 11.5px var(--f); background:var(--c); color:var(--on-layer)}
-.lp-step.on{border-color:var(--c); background:color-mix(in srgb,var(--c) 12%,var(--surface))}
+.lp-step.on{border-color:var(--c); background:color-mix(in srgb,var(--c) 14%,var(--surface))}
 .lp-step:hover{border-color:var(--c)}
 :is(.lp-step,.lp-play):focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .lp-play{position:absolute; top:-4px; right:0; padding:5px 13px; font:500 12.5px var(--f); color:var(--ink2); background:var(--surface);
   border:1px solid var(--line); border-radius:999px; cursor:pointer}
-.lp-x{transform:translate(calc(var(--mx) * .5),calc(var(--ey) * .5))} .lp-y{transform:translateY(var(--my))}
 @media (prefers-reduced-motion:no-preference){
-  .lp-x{animation:lp-x 3.6s linear infinite}
-  .lp-y{animation:lp-y 3.6s linear infinite}
-  .lp-svg .mv-node{animation:mv-node 2.4s ease-in-out infinite}
-  .lp-svg .mv-n1{animation-delay:.3s} .lp-svg .mv-n2{animation-delay:.6s} .lp-svg .mv-n3{animation-delay:.9s} .lp-svg .mv-n4{animation-delay:1.2s}
-  .lp-pulse{animation:lp-pulse .9s linear infinite}
-  .is-paused :is(.lp-x,.lp-y,.lp-pulse,.mv-node,.mv-led,.mv-wave){animation-play-state:paused}
+  .on .lp-x{animation:lp-x 2.8s linear infinite backwards}
+  .on .lp-y{animation:lp-y 2.8s linear infinite backwards}
+  /* the new model is sent once, then the tower passes it on */
+  .lp-part[data-s=update].on :is(.lp-x,.lp-y){animation-iteration-count:1; animation-fill-mode:both}
+  .on .lp-pulse{animation:lp-pulse .9s linear infinite}
+  .on .lp-drop{animation:lp-drop 1.4s ease-in infinite backwards}
+  .lp-late.on{animation:lp-in .4s 1.6s backwards}
+  .lp-late[data-s=update].on{animation-delay:2.2s}
+  .lp-last.on{animation:lp-in .4s 3s backwards}
+  .on .lp-rise{animation:lp-rise 1.4s ease-in-out infinite alternate}
+  .lp-mid.on{animation:lp-in .5s 2.4s backwards}
+  .lp-mid.on path{animation:lp-lit 1.5s 2.4s infinite backwards}
+  .lp-mid.on path:nth-child(2){animation-delay:2.2s} .lp-mid.on path:nth-child(3){animation-delay:2s}
+  .lp-svg .on .mv-led{animation:mv-blink 2.3s steps(1) infinite}
+  .lp-svg .on .mv-wave{transform-box:fill-box; transform-origin:center; animation:mv-wave 2.4s ease-out infinite}
+  .lp-svg .on .mv-arm{animation:mv-arm 1.6s ease-in-out infinite alternate}
+  .lp-svg .on .mv-truck{animation:mv-drive 2.1s ease-in-out infinite alternate}
+  .lp-svg .on .mv-hover{animation:mv-hover 1s ease-in-out infinite alternate}
+  .lp-svg .on .mv-node{animation:mv-node 1.8s ease-in-out infinite}
+  .lp-svg .on .mv-n1{animation-delay:.25s} .lp-svg .on .mv-n2{animation-delay:.5s} .lp-svg .on .mv-n3{animation-delay:.75s}
+  .is-paused .on,.is-paused .on *{animation-play-state:paused!important}
 }
 @keyframes lp-pulse{to{stroke-dashoffset:-16}}
+@keyframes lp-in{from{opacity:0}}
+@keyframes lp-drop{0%{transform:translateY(-18px); opacity:0} 25%{opacity:1} 80%{opacity:1} 100%{transform:translateY(8px); opacity:0}}
+@keyframes lp-rise{from{transform:translateY(3px)} to{transform:translateY(-4px)}}
+@keyframes lp-lit{0%,70%,100%{opacity:.25} 25%{opacity:1}}
 /* even across, and up and down as a parabola: together they follow the arc */
 @keyframes lp-x{0%{transform:none; opacity:0} 8%,92%{opacity:1} 100%{transform:translate(var(--mx),var(--ey)); opacity:0}}
 @keyframes lp-y{0%{transform:none; animation-timing-function:cubic-bezier(.333,.667,.667,1)} 50%{transform:translateY(var(--my)); animation-timing-function:cubic-bezier(.333,0,.667,.333)} 100%{transform:none}}
@@ -1337,9 +1353,8 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   .lp-play{top:-40px}
   .lp{display:flex; flex-direction:column}
   .lp-fig{display:contents}
-  .lp-place{font-size:13px; bottom:auto; top:calc(18px + 42vw)}
-  .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:16px 0 0} .lp-steps{order:3; grid-template-columns:1fr 1fr}
-  .lp-step:last-child{grid-column:1/-1}
+  .lp-place{font-size:13px; bottom:auto; top:calc(18px + 35vw)}
+  .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:12px 0 0} .lp-steps{order:3; grid-template-columns:1fr 1fr}
 }
 :root[data-theme="dark"] .dia-shell.is-loop .dia-chart{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 0 34px rgba(85,186,210,.08);
@@ -2669,9 +2684,9 @@ footer{
 #dcmap .mv-hot{stroke:#D6634C}
 @media (prefers-reduced-motion:no-preference){
   #dcmap .mv-power,#dcmap .mv-cold,#dcmap .mv-hot{animation:mv-flow 1.2s linear infinite}
-  #dcmap .mv-led,.lp-svg .mv-led{animation:mv-blink 2.3s steps(1) infinite}
+  #dcmap .mv-led{animation:mv-blink 2.3s steps(1) infinite}
   #dcmap .mv-steam{transform-box:fill-box; transform-origin:center; animation:mv-steam 5.5s ease-out infinite}
-  #dcmap .mv-wave,.lp-svg .mv-wave{transform-box:fill-box; transform-origin:center; animation:mv-wave 2.4s ease-out infinite}
+  #dcmap .mv-wave{transform-box:fill-box; transform-origin:center; animation:mv-wave 2.4s ease-out infinite}
   #dcmap .mv-fan{transform-origin:0 0; animation:mv-spin 1.6s linear infinite}
   #dcmap .mv-rotor{transform-origin:0 0; animation:mv-spin 5s linear infinite}
   #dcmap .mv-arm{animation:mv-arm 3s ease-in-out infinite alternate}

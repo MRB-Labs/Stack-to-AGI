@@ -3758,31 +3758,35 @@ const DCMAP={
 
 const LOOPWHY={
 steps:[
- {k:'act',t:'Act',s:'Robots work',l:'Layers 8 and 10 · agents and robots',
-  w:'A robot runs the model on board and does real work: it grips, drives, walks and carries. Its sensors record what it did and what happened next.',
+ {k:'act',t:'Act',s:'Sensors, edge compute, actuators',l:'Layer 10 · embodied AI and autonomous systems',
+  w:'Sensors see the world, a computer on board runs the model, and actuators move. The robot grips, drives, walks and carries, and its sensors record what happened next.',
   h:'The model has to answer faster than the world moves, within milliseconds, so it cannot wait for a data centre. Every action leaves the world in a new state, including the robot’s own mistakes, and mistakes are the most useful thing it can observe.',
   p:'The robot collects experience here. Most of the learning happens later, in the data centre.'},
- {k:'send',t:'Send',s:'Only the surprises',l:'Layers 6 and 9 · data and connectivity',
+ {k:'send',t:'Send',s:'Only the surprises, to L6',l:'Layer 9 · connectivity and communications',
   w:'The useful part of that experience travels back: a grasp that slipped, a surface that was not where the model expected it, a moment when a person had to step in.',
   h:'A robot records far more than a network can carry, so most of it is dropped on board. Choosing what is worth sending is a hard problem of its own.',
   p:'This is a record of what really happened, not a description someone wrote. It cannot be scraped from the web.'},
- {k:'train',t:'Train',s:'One model, all robots',l:'Layers 4 to 7 · compute, data centre, data and models',
-  w:'Experience from the whole fleet is cleaned, matched to the actions that caused it, and used to train the next model.',
-  h:'Each recording holds what the robot saw, what it did and how it ended, so much of it needs no labelling by hand. The training then runs over many accelerators at once, together with practice in simulation.',
+ {k:'store',t:'Stored data',s:'Kept on L6',l:'Layer 6 · data and knowledge infrastructure',
+  w:'What the robots sent is stored with everything the fleet sent before. Here it is cleaned and matched to the actions that caused it.',
+  h:'Each recording holds what the robot saw, what it did and how it ended, so much of it needs no labelling by hand. It is kept, so the next model can learn from all of it and not only from the latest day.',
+  p:'This store grows with every turn of the loop, and nobody else has it.'},
+ {k:'train',t:'Train',s:'Using L4',l:'Layer 4 · compute, memory and networking',
+  w:'The compute racks read the stored data and use it to train the next model.',
+  h:'The training runs over many accelerators at once, together with practice in simulation. They work as one machine, so the slowest link sets the pace.',
   p:'One robot’s mistake can teach every robot.'},
- {k:'optimise',t:'Optimise',s:'Test it, shrink it',l:'Layer 7 · models',
+ {k:'optimise',t:'Optimise',s:'Using L7',l:'Layer 7 · AI models and inference',
   w:'The new model is too large for a robot. It is made smaller and faster, then tested before it is allowed out.',
   h:'A large model can teach a small one, and its numbers can be stored with fewer bits. The result has to fit the robot’s chip and its battery. It must also beat the old version on tasks it has not seen, and pass the safety checks.',
   p:'A model that is not better does not ship. The loop only turns forward if this step is honest.'},
- {k:'update',t:'Update',s:'Every robot improves',l:'Layers 9 and 10 · connectivity and robots',
-  w:'The better model goes to every robot at once, usually to a few first and then to the rest.',
+ {k:'update',t:'Update',s:'Every autonomous system',l:'Layers 9 and 10 · connectivity and autonomous systems',
+  w:'The better model goes to every autonomous system, usually to a few first and then to the rest.',
   h:'Robots that can do more are worth using in more places. More robots in more places meet new situations, and those become the next round of experience.',
   p:'More robots, more experience, a better model, more useful robots. That is the positive loop.'}],
 ui:{eye:'The positive loop',t:'Every turn starts from a better model',
  w:'More robots bring back more experience. More experience trains a better model. A better model makes robots useful in more places, so there are more robots.',
  hint:'Click a step to stop there and read it. Click it again to let the loop run.',
  up:'Experience: what surprised the robots',down:'A better model, for every robot',a:'Robots',b:'Data centre',
- v:'Model version',can:'Tasks it can do',note:'Illustration, not measured data',pause:'Pause',play:'Play'}
+ up1:'Level up',up2:'The new model is better than the last',pause:'Pause',play:'Play'}
 };
 
 /* ══════════════════════════════════════════════════════════════════════════

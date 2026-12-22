@@ -1151,6 +1151,17 @@ const HOWFIG={
 };
 const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
 
+/* What stands in the data centre, for the campus and the loop alike: the tiled
+   floor, a cabinet with its lights, a database, and the model as a network on
+   glass (s scales it). */
+function floor(k,x,y,w,d,F){return k.box(x,y,0,w,d,F,'pl')+
+  [...Array(Math.floor(w/2)-1)].map((_,i)=>k.line([[x+(i+1)*2,y,F],[x+(i+1)*2,y+d,F]],'l f')).join('')+
+  [...Array(Math.ceil(d/2)-1)].map((_,i)=>k.line([[x,y+(i+1)*2,F],[x+w,y+(i+1)*2,F]],'l f')).join('');}
+function cabinet(k,leds,x,y,z,h,n){return k.box(x,y,z,.8,.9,h)+k.rowsY(x,y+.9,z,.8,h,n||4)+leds(x,y+.9,z,h);}
+function dbase(k,x,y,z,h,n){return k.lathe(x,y,[[z,.8],[z+h,.8]])+[...Array(n-1)].map((_,i)=>k.ellipse(x,y,z+h*(i+1)/n,.8,'l f')).join('');}
+function model(k,x,y,z,s){s=s||1; const C=[[.8,[.8,1.8,2.8]],[2.4,[.5,1.4,2.3,3.1]],[4,[.5,1.4,2.3,3.1]],[5.3,[1.2,2.2]]], at=(c,h)=>[x+c*s,y,z+h*s];
+  return k.panel(x,y,z,6*s,3.6*s,'y','s1 glass')+C.slice(1).map((c,i)=>C[i][1].map(a=>c[1].map(b=>k.line([at(C[i][0],a),at(c[0],b)],'w')).join('')).join('')).join('')+
+    C.map((c,i)=>c[1].map(h=>k.vcircle(...at(c[0],h),.2*s,'y','t mv-node mv-n'+i)).join('')).join('');}
 /* Moving parts the campus and the loop share. lights: dots on a rack's front
    that blink out of step with their neighbours. rings: radio leaving an antenna. */
 function lights(k){let led=0; return (x,y,z,h)=>k.free(()=>[[.2,.8],[.55,.5]].map(q=>{const p=k.pt(x+q[0],y,z+h*q[1]); led++;
@@ -1167,7 +1178,7 @@ function rings(k,x,y,z){return k.free(()=>{const p=k.pt(x,y,z);
    come last. */
 function campus(k){
   const parts=[], put=(l,key,svg)=>parts.push([key,`<g data-l="${l}" style="--c:var(--l${l})">${svg}</g>`]);
-  const rack=(x,y,z,h,n)=>k.box(x,y,z,.8,.9,h)+k.rowsY(x,y+.9,z,.8,h,n||4)+leds(x,y+.9,z,h);
+  const rack=(x,y,z,h,n)=>cabinet(k,leds,x,y,z,h,n);
   const F=.15;                                   /* the hall's floor level */
   /* ── the moving parts. Every one is a CSS animation on a group (style.css,
      "the data centre, moving"), so reduced motion stops them all. vec is a
@@ -1298,9 +1309,7 @@ function campus(k){
     k.line([[22.6,29.6,.02],[27.2,29.6,.02],[27.2,32.2,.02],[22.6,32.2,.02]],'l f')+[0,1,2,3].map(i=>k.line([[22.8+i*1.15,29.7,.05],[22.8+i*1.15,32.1,.05]],'l f')).join(''));
 
   /* 5 · the building: a floor laid in tiles and a low cut wall round it */
-  put(5,0,k.box(10,8,0,22,18,F,'pl')+
-    [...Array(10)].map((_,i)=>k.line([[10+(i+1)*2,8,F],[10+(i+1)*2,26,F]],'l f')).join('')+
-    [...Array(8)].map((_,i)=>k.line([[10,8+(i+1)*2,F],[32,8+(i+1)*2,F]],'l f')).join(''));
+  put(5,0,floor(k,10,8,22,18,F));
   put(5,18,k.box(10,7.7,0,22.3,.3,.7)+k.box(9.7,7.7,0,.3,18.6,.7));
 
   /* 1 · the grid comes in over pylons to the substation */
@@ -1365,8 +1374,8 @@ function campus(k){
 
   /* 6 · storage cabinets and the databases on them */
   for(let i=0;i<7;i++){const x=15.9+i*1;put(6,x+21.6,rack(x,20.7,F,2.1,7));}
-  put(6,46.6,k.lathe(24.6,21,[[F,.8],[F+1.9,.8]])+k.ellipse(24.6,21,F+.65,.8,'l f')+k.ellipse(24.6,21,F+1.3,.8,'l f'));
-  put(6,48.8,k.lathe(26.8,21,[[F,.8],[F+1.5,.8]])+k.ellipse(26.8,21,F+.75,.8,'l f'));
+  put(6,46.6,dbase(k,24.6,21,F,1.9,3));
+  put(6,48.8,dbase(k,26.8,21,F,1.5,2));
 
   /* 5 · the hall's near walls, low, so the room stays open to view */
   put(5,57,k.box(10,26,0,22.3,.3,.7)); put(5,58.5,k.box(32,7.7,0,.3,18.6,.7));
@@ -1390,9 +1399,7 @@ function campus(k){
     [0,1,2].map(i=>k.box(19.75,10+i*.75,5.76,.55,.55,.5)).join(''));
   /* a glass deck in the air behind the hall: what runs on the hardware */
   parts.push([1010,`<g class="dc-deck">${k.box(13,.6,4.2,18.6,6.2,.08,'glass')}${k.line([[17,6.8,4.2],[17.3,10.2,F+2.4]],'d')}${k.line([[27,6.8,4.2],[27.2,10.2,F+2.4]],'d')}</g>`]);
-  put(7,1020,k.panel(14.2,3.4,4.3,6,3.6,'y','s1 glass')+(()=>{const cols=[[15,[.8,1.8,2.8]],[16.6,[.5,1.4,2.3,3.1]],[18.2,[.5,1.4,2.3,3.1]],[19.5,[1.2,2.2]]];let o='';
-    for(let i=0;i<cols.length-1;i++) cols[i][1].forEach(a=>cols[i+1][1].forEach(b=>{o+=k.line([[cols[i][0],3.4,a+4.3],[cols[i+1][0],3.4,b+4.3]],'w');}));
-    cols.forEach((c,i)=>c[1].forEach(z=>{o+=k.vcircle(c[0],3.4,z+4.3,.2,'y','t mv-node mv-n'+i);}));return o;})());
+  put(7,1020,model(k,14.2,3.4,4.3));
   const win=(x,y,z,w,h)=>k.panel(x,y,z,w,h,'y','s1')+k.panel(x,y,z+h-.4,w,.4,'y','t')+
     [1,2,3].map(i=>k.line([[x+.3,y,z+h-.4-i*.5],[x+w-(i===3?1:.3),y,z+h-.4-i*.5]],'l f')).join('');
   put(8,1030,win(22.4,2.2,4.3,3,2.3)); put(8,1032,win(25,3.8,4.3,3,2.3)); put(8,1034,win(27.6,5.4,4.3,3,2.3));
@@ -1403,50 +1410,76 @@ function campus(k){
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
 
-/* ── the loop: robots on one plate, the data centre on the other, two roads
-   between them. A cell tower gathers what the robots send and hands them the
-   new model; a satellite relays it, as on the campus. The road ends at the
-   model's first layer, drawn in the robots' colour: it learns from their data.
-   data-s names the step, or steps, a part belongs to. ────────────────────── */
+/* ── the loop: robots on one plate, the data centre on the other, both built
+   from the campus's own parts. Up: robots, tower, satellite, dish, storage.
+   Then training in the racks, the model on its glass deck, a small copy of it,
+   and back along the lower road to the tower and every robot.
+   data-s names the step, or steps, a part belongs to; nothing moves unless its
+   step is on. lp-only parts show only then, lp-late ones a moment later. ── */
 function loop(k){
-  const D=18, P=11, parts=[], n1=v=>v.toFixed(1), leds=lights(k);
-  const g=(s,l,b,c)=>parts.push(`<g${s?` class="lp-part ${c||''}" data-s="${s}"`:''} style="--c:var(--${l})">${b}</g>`);
+  const D=19, P=11, F=.15, parts=[], n1=v=>v.toFixed(1), leds=lights(k);
+  const g=(s,l,b,c)=>parts.push(`<g class="${s?'lp-part':'lp-ground'} ${c||''}"${s?` data-s="${s}"`:''} style="--c:var(--${l})">${b}</g>`);
+  /* an arrowhead on the screen, on the way from a to b */
+  const head=(x,y,dx,dy,r)=>{const L=Math.hypot(dx,dy), u=dx/L*r, v=dy/L*r;
+    return `<path class="lp-tip" d="M${n1(x-u-v*.8)} ${n1(y-v+u*.8)} L${n1(x)} ${n1(y)} L${n1(x-u+v*.8)} ${n1(y-v-u*.8)}"/>`;};
+  const arrow=(a,b,t,r)=>{const A=k.pt(...a), B=k.pt(...b); return head(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,B[0]-A[0],B[1]-A[1],r||6);};
+  const pulse=(...L)=>L.map(l=>k.line(l,'lp-pulse')).join('');
+  const chev=(q,r)=>{const p=k.pt(...q); return `<g class="lp-rise">${[0,1].map(i=>`<path class="lp-chev" d="M${n1(p[0]-r)} ${n1(p[1]+i*r*.8)} l${r} ${-r*.8} l${r} ${r*.8}"/>`).join('')}</g>`;};
   /* one road from a to b, bulging by h, with what travels on it: a packet moves
      evenly along the straight line while a second group lifts it along the arc */
-  const road=(s,l,a,b,h,cargo,tip)=>{
-    const A=k.pt(...a), B=k.pt(...b), sx=B[0]>A[0]?1:-1, t=tip||.5, m=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t+4*h*t*(1-t)];
+  const road=(s,a,b,h,t,l,cargo,wait)=>{
+    const A=k.pt(...a), B=k.pt(...b), X=B[0]-A[0], Y=B[1]-A[1];
     /* the frame takes in the top of the arc, not the curve's control point */
     k.pt((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-(h+Math.sign(h)*8)/U);
-    g(s,'l9',k.free(()=>k.curve(a,b,2*h/U,'lp-road'))+`<path class="lp-tip" d="M${n1(m[0]-5*sx)} ${n1(m[1]-7)} l${10*sx} 7 l${-10*sx} 7"/>`);
-    parts.push(`<g class="lp-part" data-s="${s}" style="--c:var(--${l});--mx:${n1(B[0]-A[0])}px;--ey:${n1(B[1]-A[1])}px;--my:${n1(h)}px">${cargo.map((c,i)=>{
-      const d=`style="animation-delay:-${(i*3.6/cargo.length).toFixed(2)}s"`; return `<g class="lp-x" ${d}><g class="lp-y" ${d}>${c}</g></g>`;}).join('')}</g>`);};
-  /* the robots, all at work, in front of their tower */
-  const M=[1.6,1.6,7.4];
+    g(s,'l9',k.free(()=>k.curve(a,b,2*h/U,'lp-road'))+head(A[0]+X*t,A[1]+Y*t+4*h*t*(1-t),X,Y+4*h*(1-2*t),9));
+    parts.push(`<g class="lp-part lp-only" data-s="${s}" style="--c:var(--${l});--mx:${n1(X)}px;--ey:${n1(Y)}px;--my:${n1(h)}px">${cargo.map((c,i)=>{
+      const d=`style="animation-delay:${(wait+i*.5).toFixed(1)}s"`; return `<g class="lp-x" ${d}><g class="lp-y" ${d}>${c}</g></g>`;}).join('')}</g>`);};
+
+  /* 10 · the robots, all at work, in front of the 9 · cell tower */
+  const M=[1.6,1.6,7.4], a=[M[0],D+M[1],M[2]], to=[[4.6,4.8,5],[8.6,1.9,3.2],[4.2,8.5,1.7],[9.3,6.4,3.1]];
   k.at(0,D); g('','muted',k.plate(P,P));
+  const wire=[[P,10.4,.05],[7.3,10.4,.05],[7.3,3.2,.05],[1.6,3.2,.05],[1.6,2.2,.05]], base=k.pt(8.6,1.9,.3);
+  g('update','l9',k.line(wire,'flow'));
   g('send update','l9',mast(k,M[0],M[1],6.8,false)+rings(k,...M));
-  g('act','l10',arm(k,8.6,1.9,0,1.2,1.5)+humanoid(k,4.6,4.8,0,1.85)+
-    car(k,2,7.6,1.3)+k.ellipse(9.3,6.4,.01,.9,'l f')+drone(k,9.3,6.4,2.6,1.1));
-  const to=[[4.6,4.8,5],[8.6,1.9,3.2],[4.2,8.5,1.7],[9.3,6.4,3.1]];
+  g('act update','l10',`<g class="mv-arm" style="transform-origin:${n1(base[0])}px ${n1(base[1])}px">${arm(k,8.6,1.9,0,1.2,1.5)}</g>`+humanoid(k,4.6,4.8,0,1.85)+
+    `<g class="mv-truck" style="--mx:${n1(1.1*CS*U)}px;--my:${n1(.55*U)}px">${car(k,1.7,7.6,1.3)}</g>`+k.ellipse(9.3,6.4,.01,.9,'l f')+`<g class="mv-hover">${drone(k,9.3,6.4,2.6,1.1)}</g>`);
   g('send update','l9',to.map(q=>k.line([M,q],'lp-link')).join(''));
-  g('send','l10',to.map(q=>k.line([q,M],'lp-pulse')).join(''),'lp-only');
-  g('update','l7',to.map(q=>k.line([M,q],'lp-pulse')).join(''),'lp-only');
-  const a=[M[0],D+M[1],M[2]];
-  k.at(D,0); g('','muted',k.plate(P,P)+k.box(.4,.4,0,P-.8,.25,.8)+k.box(.4,.65,0,.25,5.2,.8));
-  g('train','l4',[1.2,3.5].map(y=>[0,1,2,3,4,5,6,7].map(i=>{const x=1.3+i*1.15; return k.box(x,y,0,.95,1,2.5)+k.rowsY(x,y+1,0,.95,2.5,5)+leds(x,y+1,0,2.5);}).join('')).join(''));
-  /* the model in training: a large network standing over the racks */
-  const Y=2.6, Z=3.1, H=8, C=[[2,[1.2,2.6,4,5.4,6.8]],[4,[.7,2,3.3,4.7,6,7.3]],[6,[.7,2,3.3,4.7,6,7.3]],[8,[1.9,3.3,4.7,6.1]],[9.8,[3,5]]];
-  const node=(i,c)=>C[i][1].map(z=>k.vcircle(C[i][0],Y,Z+z,.42,'y',`t mv-node mv-n${i}`)).join('');
-  g('train','l7',k.panel(.9,Y,Z,9.7,H,'y','s1 glass')+C.slice(1).map((c,i)=>C[i][1].map(p=>c[1].map(q=>k.line([[C[i][0],Y,Z+p],[c[0],Y,Z+q]],'w')).join('')).join('')).join('')+
-    [1,2,3,4].map(i=>node(i)).join(''));
-  g('send train','l10',C[0][1].map(z=>k.line([[.9,Y,Z+H/2],[2,Y,Z+z]],'l')).join('')+node(0));
-  /* optimised: the large model pressed into one small enough to carry */
-  g('optimise','l7',k.box(1.2,6.9,0,2.6,2.6,2.2)+[1,2].map(i=>k.line([[1.2,9.5,i*.73],[3.8,9.5,i*.73],[3.8,6.9,i*.73]],'l f')+k.line([[1.2+i*.87,9.5,0],[1.2+i*.87,9.5,2.2],[1.2+i*.87,6.9,2.2]],'l f')).join('')+
-    k.line([[4.2,8.2,.05],[7.2,8.2,.05]],'flow')+k.line([[6.7,7.8,.05],[7.3,8.2,.05],[6.7,8.6,.05]],'flow')+k.box(7.8,7.7,0,1,1,.9,'lit'));
+  /* the arrows on the links turn round: up to the tower, then down from it */
+  g('send','l10',pulse(...to.map(q=>[q,M]))+to.map(q=>arrow(q,M,.55)).join(''),'lp-only');
+  g('update','l7',pulse(...to.map(q=>[M,q]))+to.map(q=>arrow(M,q,.6)).join(''),'lp-only lp-late');
+  g('update','l7',pulse(wire),'lp-only lp-late');
+  g('update','l10',[[4.6,4.8,5.6],[8.9,1.9,4.2],[4.2,8.5,3.1],[9.3,6.4,4.6]].map(q=>chev(q,7)).join(''),'lp-only lp-last');
+
+  /* the data centre: 5 · its hall, with the 9 · dish outside */
+  const H=4.6, W=15, Q=12.4;
+  k.at(D,0); g('','muted',k.plate(H+W+.6,Q+.6));
+  g('','l5',floor(k,H,.3,W,Q,F)+k.box(H,0,0,W+.3,.3,.7)+k.box(H-.3,0,0,.3,Q+.6,.7));
+  g('','muted',k.box(H+.6,-4,4.2,W-2.4,4.6,.08,'glass'));
+  /* 4 · the compute rows */
+  g('train','l4',[1,3.5,6].map(y=>[0,1,2,3,4,5,6,7,8,9,10].map(i=>cabinet(k,leds,H+2.2+i,y,F,2.4)).join('')).join(''));
+  /* 7 · the model the racks run */
+  const Z=4.3, G=1.62, mx=H+1.4, my=-2;
+  g('train optimise','l7',model(k,mx,my,Z,G));
+  g('train','l4',[3,6,9].map(x=>k.line([[H+x,1.4,F+2.4],[H+x,my,Z]],'d')).join('')+pulse(...[3,6,9].map(x=>[[H+x,1.4,F+2.4],[H+x,my,Z]])),'lp-only');
+  /* 6 · storage: the databases and the cabinets beside them */
+  const S=10.1;
+  g('store','l6',dbase(k,H+1.7,S+.4,F,1.9,3)+dbase(k,H+3.8,S+.4,F,1.5,2)+[0,1,2,3,4].map(i=>cabinet(k,leds,H+5.1+i,S,F,2.1,7)).join(''));
+  g('store','l10',[[1.7,2.7],[3.8,2.3]].map((q,i)=>`<g class="lp-drop" style="animation-delay:${i*.5}s">${k.ball(H+q[0],S+.4,q[1],.34,'lit')}</g>`).join(''),'lp-only');
+  {const L=[1.7,3.8,6.6,9.6].map(x=>[[H+x,S-.2,F],[H+x,7,F]]);
+    g('train','l6',L.map(l=>k.line(l,'flow')).join('')+pulse(...L)+L.map(l=>arrow(...l,.75)).join(''),'lp-only');}
+  /* 7 · optimised: the same model, small enough to carry */
+  const ox=H+11.2, oy=S+.6, small=G*.31, e=[mx+6*G-.4,my,Z+.3], f=[ox+1.6,oy,F+1.9];
+  g('optimise','l7',model(k,ox,oy,F,small*1.12));
+  g('optimise','l7',k.line([e,f],'d')+pulse([e,f])+arrow(e,f,.62,8),'lp-only');
+  /* 9 · the dish and its fibre into the hall */
+  const dq=[2,6,0], line=[[2.6,6.9,.05],[2.6,S+.4,.05],[H+.9,S+.4,.05]];
+  g('send','l9',k.line(line,'flow')+dish(k,...dq,1.25));
+  g('send','l10',pulse(line),'lp-only lp-late');
   k.at(0,0);
-  const b=[D+.9,Y,Z+H/2], down=[[D+P,P,-.6],[P,D+P,-.6]], h=-62;
-  road('send','l10',a,b,h,[0,1,2].map(()=>k.ball(...a,.36,'lit')),.8);
-  g('send update','l9',sat(k,(a[0]+b[0])/2-.5,(a[1]+b[1])/2-.5,(a[2]+b[2])/2-h/U-.3,1.15));
-  road('update','l7',...down,54,[k.box(down[0][0]-.5,down[0][1]-.5,-1,1,1,.9,'lit')]);
+  const b=[D+2.5,6.4,3.4], c=[D+H+W+.6,Q-1,0], d=[P,D+10.4,0];
+  road('send',a,b,-66,.76,'l10',[0,1,2].map(()=>k.ball(...a,.36,'lit')),.5);
+  g('send','l9',sat(k,(a[0]+b[0])/2-.5,(a[1]+b[1])/2-.5,(a[2]+b[2])/2+66/U-.3,1.3));
+  road('update',c,d,62,.5,'l7',[model(k,c[0]-1.2,c[1],-.8,.42)],0);
   return parts.join('');
 }
 

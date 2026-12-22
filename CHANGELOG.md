@@ -25,10 +25,10 @@ step in `docs/RELEASE.md`.
   every symbol named, each worked through once. The charts that stood at the top
   are now cards among the others. What it means for the money, with the costs and
   market shares, is on Investor space.
-- **The loop on the Overview** is now one moving drawing. Robots send back what
-  surprised them, the data centre trains and shrinks a better model, and every
-  robot receives it. Each turn raises the version of the model. Click
-  a step to stop there and read it.
+- **The loop on the Overview** is now one moving drawing in six steps: act, send,
+  store, train, optimise, update. It is built from the same parts as the data
+  centre drawing, and only the layer at work is lit and moves. Click a step to
+  stop there and read it.
 - **The drawings.** Cars, humanoids, cell towers, dishes and satellites are
   redrawn once and look the same everywhere. Connectivity now shows a tower, a
   dish with its satellite and a cut fibre cable, and every chiller's pipes run

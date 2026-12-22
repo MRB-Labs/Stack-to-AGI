@@ -2185,32 +2185,32 @@ function lockPanelHeight(panel, states){
 }
 
 
-/* The loop: the drawing from ISO.loop, the five steps under it, and the model's
-   version in the middle. It walks through the steps by itself; each full turn
-   raises the version. A click on a step, in the drawing or
-   the row, stops there and explains it. Reduced motion: it stands still. */
+/* The loop: the drawing from ISO.loop, its steps in a row underneath, and a
+   level-up sign in the middle that lights when the better model arrives. It
+   walks through the steps by itself, and only the step that is on moves. A
+   click on a step, in the drawing or the row, stops there and explains it.
+   Reduced motion: it stands still, with every part shown. */
 (function(){
   const root=document.getElementById('loopsvg'), info=document.getElementById('loopinfo');
   if(!root||!info||typeof ISO==='undefined'||!ISO.loop||!LOOPWHY.steps) return;
-  const S=LOOPWHY.steps, T=LOOPWHY.ui, MAX=4, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const S=LOOPWHY.steps, T=LOOPWHY.ui, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   root.innerHTML=`<p class="lp-lab lp-up">${T.up}</p><div class="lp-fig"><div aria-hidden="true">${ISO.loop()}</div>`+
     `<span class="lp-place lp-a">${T.a}</span><span class="lp-place lp-b">${T.b}</span>`+
-    `<div class="lp-mid"><span>${T.v}</span><b class="num"></b><div class="lp-bars" aria-hidden="true">${'<i></i>'.repeat(MAX)}</div><span>${T.can}</span><small>${T.note}</small></div></div>`+
+    `<div class="lp-mid" data-s="update"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M8 20 24 6l16 14"/><path d="M8 33 24 19l16 14"/><path d="M8 46 24 32l16 14"/></svg><b>${T.up1}</b><span>${T.up2}</span></div></div>`+
     `<p class="lp-lab lp-down">${T.down}</p>`+
-    `<div class="lp-steps">${S.map((d,i)=>`<button type="button" class="lp-step" data-s="${d.k}" aria-pressed="false"><i>${i+1}</i><span><b>${d.t}</b>${d.s}</span></button>`).join('')}</div>`+
+    `<div class="lp-steps">${S.map(d=>`<button type="button" class="lp-step" data-s="${d.k}" aria-pressed="false"><b>${d.t}</b>${d.s}</button>`).join('')}</div>`+
     (still?'':`<button type="button" class="lp-play">${T.pause}</button>`);
   const rest=`<p class="mx-eyebrow">${T.eye}</p><h5>${T.t}</h5><p class="mx-lede">${T.w}</p><p class="mx-hint">${T.hint}</p>`;
   const card=d=>`<p class="mx-eyebrow">${d.l}</p><h5>${d.t}</h5><p class="mx-why"><b>What it means.</b> ${d.w}</p>`+
     `<p class="mx-why"><b>How it works.</b> ${d.h}</p><p class="mx-watch">${d.p}</p>`;
-  const num=root.querySelector('.lp-mid b'), play=root.querySelector('.lp-play'), steps=[...root.querySelectorAll('.lp-step')];
-  let at=0, v=still?MAX:1, pinned='', paused=still, seen=false;
+  const play=root.querySelector('.lp-play'), steps=[...root.querySelectorAll('.lp-step')];
+  let at=0, pinned='', paused=still, seen=false;
   const paint=()=>{
     const k=pinned||(still?'':S[at].k);
-    root.classList.toggle('is-pinned',!!pinned); root.classList.toggle('is-paused',paused);
+    root.classList.toggle('is-live',!!k); root.classList.toggle('is-paused',paused);
     root.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',e.dataset.s.split(' ').includes(k)));
     steps.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===pinned)));
-    root.querySelectorAll('.lp-bars i').forEach((e,i)=>e.classList.toggle('in',i<v));
-    num.textContent=v; if(play) play.textContent=paused?T.play:T.pause;
+    if(play) play.textContent=paused?T.play:T.pause;
   };
   const pin=k=>{pinned=pinned===k?'':k; const i=S.findIndex(d=>d.k===pinned); if(i>=0) at=i;
     info.innerHTML=i>=0?card(S[i]):rest; paint();};
@@ -2219,8 +2219,11 @@ function lockPanelHeight(panel, states){
     const p=e.target.closest('[data-s]'); if(p) pin(p.dataset.s.split(' ')[0]);});
   if(!still){
     new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;}).observe(root);
-    setInterval(()=>{ if(!seen||paused||pinned||document.hidden) return;
-      at=(at+1)%S.length; if(!at) v=v%MAX+1; paint(); },2400);
+    /* the update stays longer: the model travels, then the robots level up */
+    const wait=()=>S[at].k==='update'?7:4;
+    let left=wait();
+    setInterval(()=>{ if(!seen||paused||pinned||document.hidden||--left>0) return;
+      at=(at+1)%S.length; left=wait(); paint(); },1000);
   }
   info.innerHTML=rest; paint();
   lockPanelHeight(info,[rest,...S.map(card)]);
