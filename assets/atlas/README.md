@@ -124,7 +124,8 @@ actually reads, which is the difference between an 11KB overview and a 47KB one.
 - **Unlit runs fall to 4.5%**, not 9%. At 9% the leftover corridors round the
   foundations washed to grey and drew a pale rectangle that looked deliberate —
   it was the first thing anyone noticed when the planet was selected.
-- **The panel closes three ways** — its own button, Escape, and a click that is
+- **The panel closes four ways** — its own button, Escape, a second click on the
+  card or pill that opened it, and a click that is
   neither on it nor on a card. The last is measured from where the pointer went
   down, so dragging the map never closes it, and it does not pull focus back to
   the card, which would scroll the page.

@@ -1151,11 +1151,13 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
    LAYER DESCRIPTION
    ────────────────────────────────────────────────────────────────────────── */
 
-.st-fig{margin:0 0 22px; border:1px solid var(--chrome-line); border-radius:16px; overflow:hidden; background:var(--surface)}
-.st-map{aspect-ratio:1254/772; max-height:640px; width:100%}
+/* framed as on the overview: the frame has the drawing's own proportions, so the
+   road is cut where the drawing ends, and the words stand beside it */
+.st-fig{margin:0 0 22px; display:grid; grid-template-columns:minmax(0,1fr) minmax(200px,260px); gap:16px}
+.st-map{aspect-ratio:1254/772; border:1px solid var(--chrome-line); border-radius:16px; overflow:hidden; background:var(--surface)}
 .st-map #dcmap,.st-map .dc-svg{display:block; width:100%; height:100%}
 .st-map #dcmap [data-l]{cursor:default}
-.st-fig figcaption{padding:12px 18px; border-top:1px solid var(--chrome-line); font-size:14px; line-height:1.6; color:var(--ink2);
+.st-fig figcaption{padding:16px 18px; border:1px solid var(--chrome-line); border-radius:16px; font-size:14px; line-height:1.6; color:var(--ink2);
   background:color-mix(in srgb,var(--c) 6%,transparent)}
 .st-fig figcaption b{color:var(--ink); font-weight:600}
 .st-open{margin:0 0 30px; font-size:18px; line-height:1.6; color:var(--ink); max-width:none}
@@ -1168,6 +1170,8 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
 .st h5{margin:0; font-size:16px; font-weight:600; line-height:1.5; color:var(--ink)}
 .st p{margin:0; font-size:15.5px; line-height:1.7; color:var(--ink2); max-width:none}
 .st b{color:var(--ink); font-weight:600}
+.st-fig figcaption b{display:block; margin-bottom:4px}
+@media(max-width:1200px){ .st-fig{grid-template-columns:minmax(0,1fr); gap:10px} }
 @media(max-width:860px){ .st li{grid-template-columns:minmax(0,1fr)} .st-open{font-size:16.5px} .st-fig figcaption{padding:12px 14px} }
 
 .how-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0;
@@ -1176,21 +1180,10 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
 .how-stats>div:last-child{border-right:0}
 .how-stats b{display:block; font-size:21px; letter-spacing:-.024em; color:var(--ink)}
 .how-stats span{display:block; font-size:11.5px; color:var(--muted); margin-top:3px; line-height:1.45}
-.how-list{list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:2px}
-.how-list li{display:grid; grid-template-columns:34px minmax(0,1fr) minmax(200px,300px); gap:14px 28px; align-items:start;
-  padding:18px 0; border-top:1px solid var(--line)}
-.how-n{align-self:start; width:28px; height:28px; border-radius:8px; background:var(--surface); border:2px solid var(--stage); color:var(--ink);
-  font:600 12.5px var(--f); display:flex; align-items:center; justify-content:center}
-.how-list h4{font-size:15px; font-weight:600; letter-spacing:0; margin:2px 0 6px; color:var(--ink)}
-.how-list p{font-size:14px; line-height:1.65; color:var(--ink2); margin:0; max-width:88ch}
-.how-fig{--iso-bg:var(--surface); --c:var(--stage)}
-.how-fig .iso{max-height:210px}
 #tp-root .eng,#tp-root .mtr{margin:0; padding:0; border:0}
 #tp-root :is(.eng,.mtr) :is(.sub,.tnote,.how-stats span){color:var(--ink2)}
 #tp-root h3.mini-h{font-size:19px; letter-spacing:-.015em; margin:34px 0 6px; color:var(--ink)}
 .how-stats+.tnote{margin-top:0}
-.how-fig .iso .wf{fill:var(--c)}
-@media(max-width:720px){ .how-list li{grid-template-columns:28px minmax(0,1fr); column-gap:14px} .how-fig{grid-column:1 / -1; max-width:280px; margin:0 auto; width:100%} }
 .how-money{border-left:3px solid var(--accent); background:var(--surface2);
   border-radius:0 10px 10px 0; padding:16px 20px; margin:0 0 6px}
 .how-money h5{font-size:14px; font-weight:600; margin:0 0 6px; color:var(--ink)}
@@ -2756,14 +2749,16 @@ footer{
 .tp-eq sub,.tp-eq sup{font-size:.72em}
 /* each sublayer is a full-width band; its technologies sit side by side in it */
 .tp-subs{display:flex; flex-direction:column}
-.tp-sub{display:flex; flex-wrap:wrap; gap:10px 12px; padding:16px 0; margin:0; border-top:1px solid var(--line)}
+.tp-sub{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr)); gap:12px; padding:16px 0; margin:0; border-top:1px solid var(--line)}
 .tp-sub:first-child{border-top:0; padding-top:4px}
-.tp-sub h3{flex:0 0 100%; display:flex; align-items:baseline; gap:8px; margin:0; font-size:14px; font-weight:600; color:var(--ink)}
+.tp-sub h3{grid-column:1/-1; display:flex; align-items:baseline; gap:8px; margin:0; font-size:14px; font-weight:600; color:var(--ink)}
 .tp-sub h3 span{font:500 12px var(--f); color:var(--c); font-variant-numeric:tabular-nums}
-.tp-item{flex:1 1 340px; min-width:0; padding:12px 14px; margin:0; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
-.tp-item:has(.tp-fig){display:grid; grid-template-columns:132px minmax(0,1fr); gap:16px; align-items:start}
-.tp-fig{--iso-bg:var(--surface2); padding-top:2px}
-.tp-item h4{margin:0 0 5px; font-size:13.5px; font-weight:600; color:var(--ink)}
+.tp-item{min-width:0; padding:14px 16px 16px; margin:0; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
+.tp-fig{--iso-bg:var(--surface2); max-width:300px; margin:0 auto 12px}
+/* one box for every drawing, so the headings of a row line up */
+.tp-fig .iso{display:block; width:100%; height:210px}
+.tp-fig .iso .wf{fill:var(--c)}
+.tp-item h4{margin:0 0 5px; font-size:14px; font-weight:600; color:var(--ink)}
 .tp-item p{margin:0; font-size:13px; line-height:1.6; color:var(--ink2)}
 .tp-item p.tp-eq{margin-top:9px; font-size:12.5px}
 /* the explanatory diagram under each layer's law */
@@ -2803,24 +2798,9 @@ footer{
 .tpd-ax{fill:none; stroke:var(--line2); stroke-width:1.5}
 .tpd-line{fill:none; stroke:var(--c); stroke-width:3; stroke-linejoin:round}
 .tpd-pt{fill:var(--surface); stroke:var(--c); stroke-width:3}
-.tpc{width:100%; max-width:1000px; height:auto; display:block}
-.tpc text{font-size:12.5px; fill:var(--ink2); font-variant-numeric:tabular-nums}
-.tpc .tpc-pt text{paint-order:stroke; stroke:var(--surface2); stroke-width:4px; stroke-linejoin:round}
-.tpc .tpd-pl{fill:var(--ink); font-weight:600; font-size:14px}
-.tpc-g{fill:none; stroke:var(--line); stroke-width:1}
-.tpc .tpd-line{stroke-width:2.5}
-.tpc .tpc-dc{stroke-dasharray:7 5}
-.tpc-pt:hover .tpd-pt{fill:var(--c)}
-.tpc-n,.tpc-names{display:none}
-.tpc-names{list-style:none; margin:10px 0; padding:0; font-size:12.5px; line-height:1.7; color:var(--ink2)}
-.tpc-names b{color:var(--ink); font-weight:600}
-.tpd-key .tpc-k{width:22px; height:0; border-radius:0; border-top:2.5px solid var(--c)}
-.tpd-key .tpc-kd{border-top-style:dashed}
 @media(max-width:760px){
   .tpd{padding:14px}
   .tpd .bar{grid-template-columns:1fr auto}
-  .tpc-w{display:none}
-  .tpc-n,.tpc-names{display:block}
   .tpd .bar .tr{grid-column:1/-1; order:3}
   .tpd-flow li:not(:last-child)::after{content:'↓'; right:auto; left:50%; top:auto; bottom:-20px; transform:translateX(-50%)}
   .tpd-flow{gap:22px}
@@ -2833,8 +2813,6 @@ footer{
   .tp-law{grid-template-columns:1fr; gap:10px}
   .tp-art{max-width:200px}
   .tp-open{display:none}
-  .tp-item{flex-basis:100%}
-  .tp-item:has(.tp-fig){grid-template-columns:96px minmax(0,1fr); gap:12px}
 }
 
 @media(max-width:900px){
@@ -2934,7 +2912,7 @@ footer{
    it, so wide screens get no thick empty frame. The page padding stays. ── */
 .wrap,.nav-in,.main-view>.wrap,body.doc section>.wrap,body.doc footer>.wrap{max-width:none}
 .sec-head,.sec-head p,.lede,.why,.choke,.blocksub,.deep p,.verdict p,.disc,.dia .d-sub,
-.material-hero p,.sk-p,.chain-lead,.landing-rail .lede,.cs-what,.vr-desc,.how-list p,.how-money p,
+.material-hero p,.sk-p,.chain-lead,.landing-rail .lede,.cs-what,.vr-desc,.how-money p,
 .tab-intro p,.cb-sub,.ds-body p,.dc-body p,.el-lead,.el-none,.env-lede,.cx-intro,.tp-law-t,.tpd-cap,
 #overview .dia .d-sub,body.doc .sec-head p,.project-chapter .sec-head p{max-width:none!important}
 

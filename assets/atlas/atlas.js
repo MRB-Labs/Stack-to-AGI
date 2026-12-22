@@ -86,8 +86,11 @@
   host.style.setProperty('--atlas-w', W + 'px');
   host.style.setProperty('--atlas-h', H + 'px');
   /* One scale for the card layer, matched to the SVG's own viewBox scaling. */
-  const fitNodes = () => host.style.setProperty('--atlas-k',
-    String((stage.clientWidth || W) / W));
+  const fitNodes = () => {
+    host.style.setProperty('--atlas-k', String((stage.clientWidth || W) / W));
+    /* the panel hangs from the top of the map, just under the toolbar */
+    host.style.setProperty('--atlas-top', stage.offsetTop + 'px');
+  };
   addEventListener('resize', fitNodes);
   const world  = host.querySelector('#atlas-world');
   const panel  = host.querySelector('#atlas-panel');
@@ -237,6 +240,7 @@
 
   function toolbar() {
     return `<div class="atlas-top">
+      ${layerRow()}
       <div class="atlas-search">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke-width="2"/>
           <path d="M16.5 16.5 21 21" stroke-width="2" stroke-linecap="round"/></svg>
@@ -245,8 +249,7 @@
                placeholder="Search tickers or company names" aria-label="Search tickers or company names">
         <ul class="atlas-results" id="atlas-results" role="listbox"></ul>
       </div>
-    </div>
-    ${layerRow()}`;
+    </div>`;
   }
 
   /* The ten layers as pills, each opening its main card's panel. The words
@@ -346,19 +349,22 @@
     el.addEventListener('mouseleave', hoverOff);
     el.addEventListener('focus', () => paint(el.dataset.node));
     el.addEventListener('blur', hoverOff);
-    el.addEventListener('click', e => { e.preventDefault(); searchSelection = []; select(el.dataset.node); });
+    el.addEventListener('click', e => { e.preventDefault(); toggle(el.dataset.node); });
     if (el === worldEl) el.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select('world'); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle('world'); }
     });
   });
 
   host.querySelectorAll('[data-open]').forEach(b => {
     b.addEventListener('mouseenter', () => paint(b.dataset.open));
     b.addEventListener('mouseleave', hoverOff);
-    b.addEventListener('click', () => { searchSelection = []; select(b.dataset.open); });
+    b.addEventListener('click', () => toggle(b.dataset.open));
   });
 
   /* ── the detail panel ──────────────────────────────────────────────────── */
+  /* a second click on the open card, or on its pill, closes it again */
+  function toggle(id) { if (selected === id) closePanel(false); else select(id); }
+
   function select(id) {
     clearTimeout(hideTimer);   // a close a moment ago must not empty this panel
     searchSelection = [];

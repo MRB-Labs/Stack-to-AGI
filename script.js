@@ -515,16 +515,15 @@ function placeCampus(panel,n){
   to.append(DCM);
 }
 
-/* The physics behind a layer, on the technology page: a drawing for each point. */
-function engineering(n,col){
+/* One card on the technology page: the drawing, the point, its equation. */
+const tpItem=(fig,h,p,eq)=>`<article class="tp-item"><div class="tp-fig" aria-hidden="true">${fig}</div><h4>${h}</h4><p>${p}</p>${eq?`<p class="tp-eq">${eq}</p>`:''}</article>`;
+/* The physics behind a layer, on the technology page. */
+function engineering(n){
   const d=(typeof HOWTO!=='undefined')&&HOWTO[n];
   if(!d) return '';
-  return `<section class="eng"><h3 class="mini-h">The engineering that governs the layer</h3>
+  return `<section class="eng"><h3 class="mini-h">Physics that governs the layer</h3>
     <p class="sub">Each of these is a physical constraint, not a market condition. They are why the layer has the shape it has.</p>
-    <ol class="how-list">${d.physics.map((p,i)=>`<li style="--stage:${col}">
-      <span class="how-n">${i+1}</span>
-      <div><h4>${_esc(p[0])}</h4><p>${_esc(p[1])}</p></div>
-      <div class="how-fig" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.how(n,i):''}</div></li>`).join('')}</ol>
+    <div class="tp-sub">${d.physics.map(([h,p,eq,f],i)=>tpItem(f?ISO.fig(f):ISO.how(n,i),h,p,eq)).join('')}</div>
     <div class="how-stats">${d.econ.map(x=>`<div><b class="num">${_esc(x[0])}</b><span>${_esc(x[1])}</span></div>`).join('')}</div>
     ${d.src?`<p class="tnote">${_esc(d.src)}</p>`:''}
     <p class="tnote">Physical relationships stated here are standard engineering and are given without citation. Every figure repeated here is sourced where it first appears elsewhere in the report; see Method for the register.</p></section>`;
@@ -1872,10 +1871,9 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   const name=n=>{const t=TAXONOMY.find(x=>x.n===n); return t?t.name:''};
   rail.innerHTML=TECH.layers.map((L,i)=>`<button type="button" class="tab" role="tab" id="tpt-${L.n}" aria-controls="tp-${L.n}"`+
     ` aria-selected="${i===0}"${i?' tabindex="-1"':''} style="--c:var(--l${L.n})">${layerIcon(L.n,'rail-icon')}<span class="t">${L.n}. ${name(L.n)}</span></button>`).join('');
-  /* one explanatory diagram per layer, drawn from L.dia: a log-log curve, bars,
-     a stacked bar, blocks, a loop of steps, or a roofline. HTML where it can be,
-     so it reflows on a phone. The curve is drawn twice, wide and narrow, and
-     style.css shows the one that fits: scaling one down makes its text unreadable. */
+  /* one explanatory diagram per layer that has one, drawn from L.dia: bars, a
+     stacked bar, blocks, a loop of steps, or a roofline. HTML where it can be, so
+     it reflows on a phone. */
   const num=v=>v<0.1?String(v):v<10?String(+v.toFixed(1)):Math.round(v).toLocaleString('en-GB');
   function techDia(d){
     if(!d) return '';
@@ -1885,34 +1883,6 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       const w=v=>d.log?Math.max(2,(Math.log10(v)-lo)/(hi-lo)*100):Math.max(2,v/mx*100);
       body=d.b.map(([l,v])=>`<div class="bar"><span class="lb2">${l}</span><span class="tr"><i class="fl" style="width:${w(v).toFixed(1)}%;background:var(--c)"></i></span>`+
         `<span class="vl num">${num(v)}${d.u?' '+d.u:''}</span></div>`).join('')+`<p class="tpd-sc">${d.sc}</p>`;
-    }else if(d.k==='curve'){
-      const amps=(v,ac)=>1e6/(v*(ac?Math.sqrt(3):1));
-      const A=v=>(v<1?v.toFixed(2):v<100?v.toFixed(1):Math.round(v).toLocaleString('en-GB'))+' A';
-      const all=[...d.dc.p.map(p=>[...p,0]),...d.ac.p.map(p=>[...p,1])];
-      const said=d.t+'. '+all.map(([n,V,v,ac])=>`${n}, ${V}: ${A(amps(v,ac))}`).join('. ')+'.';
-      const plot=(W,H,cls)=>{
-        const nar=W<500, L=nar?62:80, R=nar?14:30, T=44, B=54;
-        const lx=[Math.log10(30),6], ly=[-1,4.75];
-        const px=v=>L+(Math.log10(v)-lx[0])/(lx[1]-lx[0])*(W-L-R), py=a=>T+(ly[1]-Math.log10(a))/(ly[1]-ly[0])*(H-T-B);
-        let g='';
-        [1,10,100,1000,10000].forEach(a=>{const y=py(a).toFixed(1);
-          g+=`<path d="M${L} ${y}H${W-R}" class="tpc-g"/><text x="${L-8}" y="${+y+4}" text-anchor="end">${a.toLocaleString('en-GB')} A</text>`});
-        [[100,'100 V'],[1e3,'1 kV'],[1e4,'10 kV'],[1e5,'100 kV'],[1e6,'1 MV']].forEach(([v,l])=>{const x=px(v).toFixed(1);
-          g+=`<path d="M${x} ${H-B}v5" class="tpd-ax"/><text x="${x}" y="${H-B+19}" text-anchor="${v===1e6?'end':'middle'}">${l}</text>`});
-        g+=`<path d="M${L} ${T}V${H-B}H${W-R}" class="tpd-ax"/><text x="4" y="14">${d.y}</text><text x="${W-R}" y="${H-6}" text-anchor="end">${d.x}</text>`;
-        [[d.ac.p,1],[d.dc.p,0]].forEach(([p,ac])=>{const v=p.map(q=>q[2]), a=Math.min(...v), b=Math.max(...v);
-          g+=`<path d="M${px(a).toFixed(1)} ${py(amps(a,ac)).toFixed(1)}L${px(b).toFixed(1)} ${py(amps(b,ac)).toFixed(1)}" class="tpd-line${ac?'':' tpc-dc'}"/>`});
-        all.forEach(([n,V,v,ac])=>{const x=px(v), y=py(amps(v,ac));
-          /* the lines fall to the right, so below-left and above-right are always clear */
-          const s=ac?[x-9,12,'end']:[x+10,-22,'start'];
-          g+=`<g class="tpc-pt"><title>${n}, ${V}: ${A(amps(v,ac))}</title><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="16" fill="transparent"/>`+
-            `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5.5" class="tpd-pt"/>`+
-            `<text x="${s[0].toFixed(1)}" y="${(y+s[1]).toFixed(1)}" text-anchor="${s[2]}"><tspan class="tpd-pl">${A(amps(v,ac))}</tspan>`+
-            `<tspan x="${s[0].toFixed(1)}" dy="15">${nar?V:n+', '+V}</tspan></text></g>`});
-        return `<svg class="tpc ${cls}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${said}">${g}</svg>`};
-      body=`<p class="tpd-key"><i class="tpc-k"></i>${d.ac.l} <i class="tpc-k tpc-kd"></i>${d.dc.l}</p>`+
-        plot(860,500,'tpc-w')+plot(340,440,'tpc-n')+
-        `<ul class="tpc-names">${all.map(([n,V])=>`<li><b>${V}</b> ${n}</li>`).join('')}</ul>`+`<p class="tpd-sc">${d.sc}</p>`;
     }else if(d.k==='stack'){
       const mx=Math.max(...d.b.map(x=>x[1]+x[2]));
       body=`<p class="tpd-key"><i class="tpd-a"></i>${d.l[0]} <i class="tpd-b"></i>${d.l[1]}</p>`+
@@ -1944,12 +1914,10 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   }
   root.innerHTML=TECH.layers.map((L,i)=>{
     const art=(window.ISO&&ISO.layer)?ISO.layer(L.n):'';
-    let fi=0; /* the figures run on through the sublayers, in TECH's order */
+    let fi=0; /* items without a drawing of their own (f) take TECHFIG's, in TECH's order */
     const subs=L.subs.map((S,j)=>`<div class="tp-sub"><h3><span>${L.n}.${j+1}</span>${S.t}</h3>`+
-      S.items.map(it=>{const fig=window.ISO&&ISO.tech?ISO.tech(L.n,fi++):'';
-        return `<div class="tp-item">${fig?`<div class="tp-fig" aria-hidden="true">${fig}</div>`:''}<div><h4>${it.h}</h4><p>${it.p}</p>`+
-        /* an equation already shown as the layer's law is not repeated under the item */
-        (it.eq&&it.eq!==L.eq?`<p class="tp-eq">${it.eq}</p>`:'')+`</div></div>`}).join('')+`</div>`).join('');
+      /* an equation already shown as the layer's law is not repeated under the item */
+      S.items.map(it=>tpItem(it.f?ISO.fig(it.f):ISO.tech(L.n,fi++),it.h,it.p,it.eq!==L.eq&&it.eq)).join('')+`</div>`).join('');
     return `<div class="panel tp-panel${i?'':' on'}" id="tp-${L.n}" role="tabpanel" aria-labelledby="tpt-${L.n}"${i?' hidden':''} style="--c:var(--l${L.n})">`+
       `<div class="card tp-card"><div class="layer-head"><div class="layer-head-main">${layerIcon(L.n,'head-icon')}`+
         `<div><div class="layer-index">Layer ${L.n}</div><div class="layer-headline"><h2 id="tp-h-${L.n}">${name(L.n)}</h2></div></div></div>`+
@@ -1957,7 +1925,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       `<div class="layer-pane on"><div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
         `<div><p class="tp-k">${TECH.law}</p><p class="tp-law-t">${L.law}</p>`+
         (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
-      techDia(L.dia)+engineering(L.n,`var(--l${L.n})`)+
+      techDia(L.dia)+engineering(L.n)+
       `<h3 class="mini-h">The key technologies</h3><div class="tp-subs">${subs}</div>`+metricsBlock(L.n,`var(--l${L.n})`)+
       `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`+
     `</div></div>`}).join('');

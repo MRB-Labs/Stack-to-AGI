@@ -16,13 +16,19 @@ step in `docs/RELEASE.md`.
 - **The infrastructure.** Each layer description is now a story: the moving
   drawing from the Overview with that layer lit, then its value chain told from
   start to finish. The separate breakdown is gone; the Value chain tab has it.
-- **Technology and Physics** now holds the engineering that governs each layer,
-  with a drawing for every point, and how each layer is measured: three typeset
-  formulas a layer, every symbol named, each worked through once. What it means
-  for the money is on Investor space.
+- **Technology and Physics** now covers far more ground. "Physics that governs
+  the layer" and "The key technologies" share one format, a card with a large
+  drawing, and a hundred points are new: the limits of solar cells, wind
+  turbines and heat engines, grid batteries, chillers, magnets, electrical
+  steel, chiplets, optical switches, subsea cables, robot hands and more, on all
+  ten layers. Each layer also shows how it is measured: three typeset formulas,
+  every symbol named, each worked through once. What it means for the money is on
+  Investor space.
+- **The map on the Overview** has its layer names and search on one compact row.
+  A second click on a layer closes it, and its window opens at the top right with
+  more room.
 - **AI Accelerators** sets each section in its own frame.
-- **Charts.** The Race to AGI projection shows every line in full, and the
-  energy chart on Technology and Physics is taller, with amps on its axis.
+- **Charts.** The Race to AGI projection shows every line in full.
 - **Shorter addresses.** Pages no longer show `.html`: the race is at
   stacktoagi.com/race. Old links keep working.
 - **Corrections from an outside accuracy review.** Two break-even captions on
@@ -30,10 +36,9 @@ step in `docs/RELEASE.md`.
   longer says that no accelerator footprint has been published, nor that
   electricity is far from the largest share: it cites two studies. Gaudi 3 shows
   its 3.7 TB/s of memory bandwidth. Two sentences still used old layer numbers.
-- **Energy chart.** "Current needed to carry the same megawatt", on Technology
-  and Physics, is now a line chart. Its four alternating-current figures are
-  corrected: they had left out the √3 of three-phase power, so 480 V needs
-  1,203 A, not 2,083 A.
+- **Energy chart removed.** "Current needed to carry the same megawatt" is gone
+  from Technology and Physics, where the text explains the same point. Its
+  alternating-current figures had also left out the √3 of three-phase power.
 - **Company windows.** Where no price or results are stored for a company, its
   window now says so, instead of showing a single undated beta. The P/E row is
   gone, because the data source does not supply it; EPS now sits with the annual
