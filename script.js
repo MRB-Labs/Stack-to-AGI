@@ -2187,9 +2187,8 @@ function lockPanelHeight(panel, states){
 
 /* The loop: the drawing from ISO.loop, the five steps under it, and the model's
    version in the middle. It walks through the steps by itself; each full turn
-   raises the version, and a robot joins. A click on a step, in the drawing or
-   the row, stops there and explains it. Reduced motion: it stands still, with
-   every robot in place. */
+   raises the version. A click on a step, in the drawing or
+   the row, stops there and explains it. Reduced motion: it stands still. */
 (function(){
   const root=document.getElementById('loopsvg'), info=document.getElementById('loopinfo');
   if(!root||!info||typeof ISO==='undefined'||!ISO.loop||!LOOPWHY.steps) return;
@@ -2208,9 +2207,8 @@ function lockPanelHeight(panel, states){
   const paint=()=>{
     const k=pinned||(still?'':S[at].k);
     root.classList.toggle('is-pinned',!!pinned); root.classList.toggle('is-paused',paused);
-    root.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',e.dataset.s===k));
+    root.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',e.dataset.s.split(' ').includes(k)));
     steps.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===pinned)));
-    root.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('in',+e.dataset.v<=v));
     root.querySelectorAll('.lp-bars i').forEach((e,i)=>e.classList.toggle('in',i<v));
     num.textContent=v; if(play) play.textContent=paused?T.play:T.pause;
   };
@@ -2218,7 +2216,7 @@ function lockPanelHeight(panel, states){
     info.innerHTML=i>=0?card(S[i]):rest; paint();};
   root.addEventListener('click',e=>{
     if(e.target.closest('.lp-play')){ paused=!paused; paint(); return; }
-    const p=e.target.closest('[data-s]'); if(p) pin(p.dataset.s);});
+    const p=e.target.closest('[data-s]'); if(p) pin(p.dataset.s.split(' ')[0]);});
   if(!still){
     new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;}).observe(root);
     setInterval(()=>{ if(!seen||paused||pinned||document.hidden) return;

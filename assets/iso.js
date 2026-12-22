@@ -1151,6 +1151,13 @@ const HOWFIG={
 };
 const draw=fn=>{const k=kit(); const body=fn(k); return k.svg(body);};
 
+/* Moving parts the campus and the loop share. lights: dots on a rack's front
+   that blink out of step with their neighbours. rings: radio leaving an antenna. */
+function lights(k){let led=0; return (x,y,z,h)=>k.free(()=>[[.2,.8],[.55,.5]].map(q=>{const p=k.pt(x+q[0],y,z+h*q[1]); led++;
+  return `<circle class="mv-led" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="1.6" style="animation-delay:-${((led*37)%23)/10}s"/>`;}).join(''));}
+function rings(k,x,y,z){return k.free(()=>{const p=k.pt(x,y,z);
+  return [0,1,2,3].map(i=>`<circle class="mv-wave" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" style="animation-delay:-${i*.6}s"/>`).join('');});}
+
 /* ── the data centre campus, every layer in its place ─────────────────────
    One site cut open, like a cutaway drawing: the grid and the generators on
    the left, the cooling plant on the right, the hall in the middle, and what
@@ -1168,16 +1175,11 @@ function campus(k){
   const n1=v=>v.toFixed(1);
   const vec=(dx,dy,dz)=>{const s=k.sc(); return [n1((dx-dy)*CS*U*s), n1(((dx+dy)*.5-(dz||0))*U*s)];};
   const mv=(cls,svg,style)=>`<g class="mv ${cls}"${style?` style="${style}"`:''}>${svg}</g>`;
-  let led=0;
-  /* a light that blinks: a dot on a rack's front, out of step with its neighbours */
-  const leds=(x,y,z,h)=>k.free(()=>[[.2,.8],[.55,.5]].map(q=>{const p=k.pt(x+q[0],y,z+h*q[1]); led++;
-    return `<circle class="mv-led" cx="${n1(p[0])}" cy="${n1(p[1])}" r="1.6" style="animation-delay:-${((led*37)%23)/10}s"/>`;}).join(''));
+  const leds=lights(k);
   /* puffs from a cooling tower's mouth */
   const steam=(x,y,z,r)=>k.free(()=>{const p=k.pt(x,y,z), R=r*U*k.sc();
     return [0,1,2,3,4].map(i=>`<circle class="mv-steam" cx="${n1(p[0]+(i%2?3:-3))}" cy="${n1(p[1])}" r="${n1(R)}" style="animation-delay:-${i*1.1}s"/>`).join('');});
-  /* rings leaving an antenna */
-  const waves=(x,y,z)=>k.free(()=>{const p=k.pt(x,y,z);
-    return [0,1,2,3].map(i=>`<circle class="mv-wave" cx="${n1(p[0])}" cy="${n1(p[1])}" r="6" style="animation-delay:-${i*.6}s"/>`).join('');});
+  const waves=(x,y,z)=>rings(k,x,y,z);
   parts.push([-1,`<g class="dc-ground">${k.plate(44,34)}</g>`]);
 
   /* Off the site, drawn smaller and pulled in close: the power that feeds
@@ -1402,37 +1404,49 @@ function campus(k){
 }
 
 /* ── the loop: robots on one plate, the data centre on the other, two roads
-   between them. The plates lie level with each other, so a packet moves evenly
-   across while a second group lifts it along the arc. data-s names the step a
-   part belongs to; data-v the model version at which a robot joins. ─────── */
+   between them. A cell tower gathers what the robots send and hands them the
+   new model; a satellite relays it, as on the campus. The road ends at the
+   model's first layer, drawn in the robots' colour: it learns from their data.
+   data-s names the step, or steps, a part belongs to. ────────────────────── */
 function loop(k){
-  const D=17, parts=[], n1=v=>v.toFixed(1), g=(s,l,b,x)=>parts.push(`<g${s?` class="lp-part" data-s="${s}"`:''}${x||''} style="--c:var(--${l})">${b}</g>`);
-  const robot=(v,b)=>`<g class="lp-bot" data-v="${v}">${b}</g>`;
-  /* one road from a to b, bulging by h, with what travels on it */
-  const road=(s,l,a,b,h,cargo)=>{
-    const A=k.pt(...a), B=k.pt(...b), sx=B[0]>A[0]?1:-1, m=[(A[0]+B[0])/2,A[1]+h];
+  const D=18, P=11, parts=[], n1=v=>v.toFixed(1), leds=lights(k);
+  const g=(s,l,b,c)=>parts.push(`<g${s?` class="lp-part ${c||''}" data-s="${s}"`:''} style="--c:var(--${l})">${b}</g>`);
+  /* one road from a to b, bulging by h, with what travels on it: a packet moves
+     evenly along the straight line while a second group lifts it along the arc */
+  const road=(s,l,a,b,h,cargo,tip)=>{
+    const A=k.pt(...a), B=k.pt(...b), sx=B[0]>A[0]?1:-1, t=tip||.5, m=[A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t+4*h*t*(1-t)];
     /* the frame takes in the top of the arc, not the curve's control point */
-    k.pt((a[0]+b[0])/2,(a[1]+b[1])/2,a[2]-(h+Math.sign(h)*8)/U);
+    k.pt((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-(h+Math.sign(h)*8)/U);
     g(s,'l9',k.free(()=>k.curve(a,b,2*h/U,'lp-road'))+`<path class="lp-tip" d="M${n1(m[0]-5*sx)} ${n1(m[1]-7)} l${10*sx} 7 l${-10*sx} 7"/>`);
-    parts.push(`<g class="lp-part lp-cargo" data-s="${s}" style="--c:var(--${l});--mx:${n1(B[0]-A[0])}px;--my:${n1(h)}px">${cargo.map((c,i)=>
-      `<g class="lp-x" style="animation-delay:-${(i*3.6/cargo.length).toFixed(2)}s"><g class="lp-y" style="animation-delay:-${(i*3.6/cargo.length).toFixed(2)}s">${c}</g></g>`).join('')}</g>`);};
-  k.at(0,D); g('','muted',k.plate(10,10));
-  /* robots: one at first, one more with every version of the model */
-  g('act','l10',robot(3,arm(k,7.6,2,0,1.15,1.5))+robot(1,humanoid(k,2.9,3.2,0,1.75)+k.box(4.1,3.2,0,1,1,.9))+
-    robot(2,car(k,3.6,6.9,1.25))+robot(4,k.ellipse(8.2,5.6,.01,.8,'l f')+drone(k,8.2,5.6,3,1)));
-  k.at(D,0); g('','muted',k.plate(10,10)+k.box(.4,.4,0,9.2,.25,.8)+k.box(.4,.65,0,.25,5.2,.8));
-  g('train','l4',[1.3,3.5].map(y=>[0,1,2,3,4,5].map(i=>k.box(1.5+i*1.15,y,0,.95,1,2.5)+k.rowsY(1.5+i*1.15,y+1,0,.95,2.5,5)).join('')).join(''));
-  /* the model in training: a network standing over the racks */
-  g('train','l7',k.panel(1.6,2.4,3,6.6,3.3,'y','s1 glass')+(()=>{const C=[[2.4,[.8,1.7,2.6]],[4,[.4,1.2,2,2.9]],[5.8,[.4,1.2,2,2.9]],[7.4,[1.1,2.2]]];let o='';
-    for(let i=0;i<3;i++) C[i][1].forEach(p=>C[i+1][1].forEach(q=>{o+=k.line([[C[i][0],2.4,3+p],[C[i+1][0],2.4,3+q]],'w');}));
-    C.forEach((c,i)=>c[1].forEach(z=>{o+=k.vcircle(c[0],2.4,3+z,.22,'y',`t mv-node mv-n${i}`);}));return o;})());
+    parts.push(`<g class="lp-part" data-s="${s}" style="--c:var(--${l});--mx:${n1(B[0]-A[0])}px;--ey:${n1(B[1]-A[1])}px;--my:${n1(h)}px">${cargo.map((c,i)=>{
+      const d=`style="animation-delay:-${(i*3.6/cargo.length).toFixed(2)}s"`; return `<g class="lp-x" ${d}><g class="lp-y" ${d}>${c}</g></g>`;}).join('')}</g>`);};
+  /* the robots, all at work, in front of their tower */
+  const M=[1.6,1.6,7.4];
+  k.at(0,D); g('','muted',k.plate(P,P));
+  g('send update','l9',mast(k,M[0],M[1],6.8,false)+rings(k,...M));
+  g('act','l10',arm(k,8.6,1.9,0,1.2,1.5)+humanoid(k,4.6,4.8,0,1.85)+
+    car(k,2,7.6,1.3)+k.ellipse(9.3,6.4,.01,.9,'l f')+drone(k,9.3,6.4,2.6,1.1));
+  const to=[[4.6,4.8,5],[8.6,1.9,3.2],[4.2,8.5,1.7],[9.3,6.4,3.1]];
+  g('send update','l9',to.map(q=>k.line([M,q],'lp-link')).join(''));
+  g('send','l10',to.map(q=>k.line([q,M],'lp-pulse')).join(''),'lp-only');
+  g('update','l7',to.map(q=>k.line([M,q],'lp-pulse')).join(''),'lp-only');
+  const a=[M[0],D+M[1],M[2]];
+  k.at(D,0); g('','muted',k.plate(P,P)+k.box(.4,.4,0,P-.8,.25,.8)+k.box(.4,.65,0,.25,5.2,.8));
+  g('train','l4',[1.2,3.5].map(y=>[0,1,2,3,4,5,6,7].map(i=>{const x=1.3+i*1.15; return k.box(x,y,0,.95,1,2.5)+k.rowsY(x,y+1,0,.95,2.5,5)+leds(x,y+1,0,2.5);}).join('')).join(''));
+  /* the model in training: a large network standing over the racks */
+  const Y=2.6, Z=3.1, H=8, C=[[2,[1.2,2.6,4,5.4,6.8]],[4,[.7,2,3.3,4.7,6,7.3]],[6,[.7,2,3.3,4.7,6,7.3]],[8,[1.9,3.3,4.7,6.1]],[9.8,[3,5]]];
+  const node=(i,c)=>C[i][1].map(z=>k.vcircle(C[i][0],Y,Z+z,.42,'y',`t mv-node mv-n${i}`)).join('');
+  g('train','l7',k.panel(.9,Y,Z,9.7,H,'y','s1 glass')+C.slice(1).map((c,i)=>C[i][1].map(p=>c[1].map(q=>k.line([[C[i][0],Y,Z+p],[c[0],Y,Z+q]],'w')).join('')).join('')).join('')+
+    [1,2,3,4].map(i=>node(i)).join(''));
+  g('send train','l10',C[0][1].map(z=>k.line([[.9,Y,Z+H/2],[2,Y,Z+z]],'l')).join('')+node(0));
   /* optimised: the large model pressed into one small enough to carry */
-  g('optimise','l7',k.box(1.2,6.3,0,2.4,2.4,2)+[1,2].map(i=>k.line([[1.2,8.7,i*.67],[3.6,8.7,i*.67],[3.6,6.3,i*.67]],'l f')+k.line([[1.2+i*.8,8.7,0],[1.2+i*.8,8.7,2],[1.2+i*.8,6.3,2]],'l f')).join('')+
-    k.line([[4,7.6,.05],[6.6,7.6,.05]],'flow')+k.line([[6.1,7.2,.05],[6.7,7.6,.05],[6.1,8,.05]],'flow')+k.box(7.2,7.1,0,1,1,.9,'lit'));
+  g('optimise','l7',k.box(1.2,6.9,0,2.6,2.6,2.2)+[1,2].map(i=>k.line([[1.2,9.5,i*.73],[3.8,9.5,i*.73],[3.8,6.9,i*.73]],'l f')+k.line([[1.2+i*.87,9.5,0],[1.2+i*.87,9.5,2.2],[1.2+i*.87,6.9,2.2]],'l f')).join('')+
+    k.line([[4.2,8.2,.05],[7.2,8.2,.05]],'flow')+k.line([[6.7,7.8,.05],[7.3,8.2,.05],[6.7,8.6,.05]],'flow')+k.box(7.8,7.7,0,1,1,.9,'lit'));
   k.at(0,0);
-  const up=[[5,D+5,5.4],[D+5,5,5.4]], down=[[D+10,10,-.6],[10,D+10,-.6]];
-  road('send','l10',...up,-66,[0,1,2].map(()=>k.ball(...up[0],.36,'lit')));
-  road('update','l7',...down,58,[k.box(down[0][0]-.5,down[0][1]-.5,-1,1,1,.9,'lit')]);
+  const b=[D+.9,Y,Z+H/2], down=[[D+P,P,-.6],[P,D+P,-.6]], h=-62;
+  road('send','l10',a,b,h,[0,1,2].map(()=>k.ball(...a,.36,'lit')),.8);
+  g('send update','l9',sat(k,(a[0]+b[0])/2-.5,(a[1]+b[1])/2-.5,(a[2]+b[2])/2-h/U-.3,1.15));
+  road('update','l7',...down,54,[k.box(down[0][0]-.5,down[0][1]-.5,-1,1,1,.9,'lit')]);
   return parts.join('');
 }
 

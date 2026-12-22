@@ -27,7 +27,7 @@ step in `docs/RELEASE.md`.
   market shares, is on Investor space.
 - **The loop on the Overview** is now one moving drawing. Robots send back what
   surprised them, the data centre trains and shrinks a better model, and every
-  robot receives it. Each turn raises the version and another robot joins. Click
+  robot receives it. Each turn raises the version of the model. Click
   a step to stop there and read it.
 - **The drawings.** Cars, humanoids, cell towers, dishes and satellites are
   redrawn once and look the same everywhere. Connectivity now shows a tower, a

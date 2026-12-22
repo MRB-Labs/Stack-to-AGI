@@ -1302,8 +1302,9 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 .lp-part{cursor:pointer; opacity:.72; transition:opacity .35s var(--ease)}
 .lp-part.on{opacity:1}
 .is-pinned .lp-part:not(.on){opacity:.2}
-.lp-bot{opacity:.13; transition:opacity .6s var(--ease)}
-.lp-bot.in{opacity:1}
+.iso .lp-link{fill:none; stroke-width:1.2; stroke-dasharray:2 4; opacity:.7}
+.iso .lp-pulse{fill:none; stroke-width:4; stroke-linecap:round; stroke-dasharray:0 16}
+.lp-only,.is-pinned .lp-only:not(.on){opacity:0} .lp-only.on{opacity:1}
 .iso .lp-road{fill:none; stroke-width:2; stroke-dasharray:2 5}
 .iso .on .lp-road,.iso .on .lp-tip{stroke-width:2.8}
 .iso .lp-tip{fill:none; stroke-width:2}
@@ -1318,23 +1319,25 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 :is(.lp-step,.lp-play):focus-visible{outline:2px solid var(--accent); outline-offset:2px}
 .lp-play{position:absolute; top:-4px; right:0; padding:5px 13px; font:500 12.5px var(--f); color:var(--ink2); background:var(--surface);
   border:1px solid var(--line); border-radius:999px; cursor:pointer}
-.lp-x{transform:translateX(calc(var(--mx) * .5))} .lp-y{transform:translateY(var(--my))}
+.lp-x{transform:translate(calc(var(--mx) * .5),calc(var(--ey) * .5))} .lp-y{transform:translateY(var(--my))}
 @media (prefers-reduced-motion:no-preference){
   .lp-x{animation:lp-x 3.6s linear infinite}
   .lp-y{animation:lp-y 3.6s linear infinite}
   .lp-svg .mv-node{animation:mv-node 2.4s ease-in-out infinite}
-  .lp-svg .mv-n1{animation-delay:.3s} .lp-svg .mv-n2{animation-delay:.6s} .lp-svg .mv-n3{animation-delay:.9s}
-  .is-paused :is(.lp-x,.lp-y,.mv-node){animation-play-state:paused}
+  .lp-svg .mv-n1{animation-delay:.3s} .lp-svg .mv-n2{animation-delay:.6s} .lp-svg .mv-n3{animation-delay:.9s} .lp-svg .mv-n4{animation-delay:1.2s}
+  .lp-pulse{animation:lp-pulse .9s linear infinite}
+  .is-paused :is(.lp-x,.lp-y,.lp-pulse,.mv-node,.mv-led,.mv-wave){animation-play-state:paused}
 }
+@keyframes lp-pulse{to{stroke-dashoffset:-16}}
 /* even across, and up and down as a parabola: together they follow the arc */
-@keyframes lp-x{0%{transform:none; opacity:0} 8%,92%{opacity:1} 100%{transform:translateX(var(--mx)); opacity:0}}
+@keyframes lp-x{0%{transform:none; opacity:0} 8%,92%{opacity:1} 100%{transform:translate(var(--mx),var(--ey)); opacity:0}}
 @keyframes lp-y{0%{transform:none; animation-timing-function:cubic-bezier(.333,.667,.667,1)} 50%{transform:translateY(var(--my)); animation-timing-function:cubic-bezier(.333,0,.667,.333)} 100%{transform:none}}
 @media (max-width:760px){
   .dia-shell.is-loop .dia-chart{padding:52px 14px 16px}
   .lp-play{top:-40px}
   .lp{display:flex; flex-direction:column}
   .lp-fig{display:contents}
-  .lp-place{font-size:13px; bottom:auto; top:calc(18px + 34vw)}
+  .lp-place{font-size:13px; bottom:auto; top:calc(18px + 42vw)}
   .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:16px 0 0} .lp-steps{order:3; grid-template-columns:1fr 1fr}
   .lp-step:last-child{grid-column:1/-1}
 }
@@ -2656,19 +2659,19 @@ footer{
 .iso .flow{stroke-width:2}
 /* the data centre, moving (assets/iso.js: mv, leds, steam, waves). At rest
    with reduced motion: lights lit, no steam or waves, nothing travelling. */
-#dcmap .mv-led{fill:#5FD38D; stroke:none; opacity:.85}
-#dcmap .mv-steam,#dcmap .mv-wave{opacity:0}
+#dcmap .mv-led,.lp-svg .mv-led{fill:#5FD38D; stroke:none; opacity:.85}
+#dcmap .mv-steam,#dcmap .mv-wave,.lp-svg .mv-wave{opacity:0}
 #dcmap .mv-steam{fill:var(--muted); stroke:none}
-#dcmap .mv-wave{fill:none; stroke:var(--c); stroke-width:2; vector-effect:non-scaling-stroke}
+#dcmap .mv-wave,.lp-svg .mv-wave{fill:none; stroke:var(--c); stroke-width:2; vector-effect:non-scaling-stroke}
 #dcmap .mv-power,#dcmap .mv-cold,#dcmap .mv-hot{fill:none; stroke-linecap:round; stroke-dasharray:0 9; stroke-width:3}
 #dcmap .mv-power{stroke:var(--c)}
 #dcmap .mv-cold{stroke:#4C8DD6}
 #dcmap .mv-hot{stroke:#D6634C}
 @media (prefers-reduced-motion:no-preference){
   #dcmap .mv-power,#dcmap .mv-cold,#dcmap .mv-hot{animation:mv-flow 1.2s linear infinite}
-  #dcmap .mv-led{animation:mv-blink 2.3s steps(1) infinite}
+  #dcmap .mv-led,.lp-svg .mv-led{animation:mv-blink 2.3s steps(1) infinite}
   #dcmap .mv-steam{transform-box:fill-box; transform-origin:center; animation:mv-steam 5.5s ease-out infinite}
-  #dcmap .mv-wave{transform-box:fill-box; transform-origin:center; animation:mv-wave 2.4s ease-out infinite}
+  #dcmap .mv-wave,.lp-svg .mv-wave{transform-box:fill-box; transform-origin:center; animation:mv-wave 2.4s ease-out infinite}
   #dcmap .mv-fan{transform-origin:0 0; animation:mv-spin 1.6s linear infinite}
   #dcmap .mv-rotor{transform-origin:0 0; animation:mv-spin 5s linear infinite}
   #dcmap .mv-arm{animation:mv-arm 3s ease-in-out infinite alternate}
