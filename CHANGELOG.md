@@ -13,10 +13,13 @@ step in `docs/RELEASE.md`.
   September, the layer description, measurement, sources, environmental notes and
   small icons of Data, Models, Agents and Connectivity had been showing one
   another's. Each is back under its own layer.
-- **The infrastructure.** Every engineering point has its own drawing. "How the
-  layer breaks down" now lists the same sub-layers as the value chain, with
-  their steps and companies. "How this layer is measured" is rewritten: three
-  typeset formulas a layer, every symbol named, each worked through once.
+- **The infrastructure.** Each layer description is now a story: the moving
+  drawing from the Overview with that layer lit, then its value chain told from
+  start to finish. The separate breakdown is gone; the Value chain tab has it.
+- **Technology and Physics** now holds the engineering that governs each layer,
+  with a drawing for every point, and how each layer is measured: three typeset
+  formulas a layer, every symbol named, each worked through once. What it means
+  for the money is on Investor space.
 - **AI Accelerators** sets each section in its own frame.
 - **Charts.** The Race to AGI projection shows every line in full, and the
   energy chart on Technology and Physics is taller, with amps on its axis.

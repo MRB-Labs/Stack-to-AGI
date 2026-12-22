@@ -25,9 +25,6 @@
     "LOGO",
     "MCAP",
     "MCAP_ASOF",
-    "HOWTO",
-    "METRIC_FRAME",
-    "LAYER_METRICS",
     "TABINTRO",
     "MATS",
     "MATTBL",
@@ -35,7 +32,9 @@
     "LAYER_ELEMENTS",
     "ELMAP",
     "CONC",
-    "TICK"
+    "TICK",
+    "STORY",
+    "DCMAP"
   ],
   "investor.html": [
     "LAYERS",
@@ -60,7 +59,8 @@
     "GW",
     "SANKEY_GW",
     "SPACE",
-    "HU"
+    "HU",
+    "HOWTO"
   ],
   "environment.html": [
     "LAYERS",
@@ -70,7 +70,10 @@
   "technology.html": [
     "LAYERS",
     "LAYER_ICONS",
-    "TECH"
+    "TECH",
+    "HOWTO",
+    "LAYER_METRICS",
+    "METRIC_FRAME"
   ],
   "method.html": [
     "LAYERS",

@@ -1272,6 +1272,187 @@ const MCAP_ASOF="Sat, 05 Sep 2026 00:02:32 +0000";
 
 const MCAP={"BHP": 228.08, "Rio Tinto": 176.73, "Boliden": 16.26, "Aurubis": 8.83, "Wacker Chemie": 5.33, "Tokuyama": 1.8, "Nippon Steel": 23.18, "POSCO": 18.92, "Lynas Malaysia": 11.11, "ABB": 174.27, "AMD": 779.62, "ASE": 81.73, "ASML": 654.92, "Adobe": 105.94, "Air Liquide": 125.98, "Ajinomoto": 31.63, "Alfa Laval": 24.02, "Alibaba Qwen": 273.9, "Amazon": 2790.0, "AWS": 2790.0, "AWS Trainium": 2790.0, "Ambarella": 2.78, "Amkor": 11.87, "Amphenol": 204.13, "Applied Materials": 360.86, "Arista": 244.4, "Arm": 269.25, "Astera Labs": 53.85, "Azure": 3710.0, "BMW": 43.68, "Boston Dynamics": 65.69, "Broadcom": 1700.0, "Cadence": 80.61, "Cameco": 43.9, "Carpenter Technology": 23.56, "Caterpillar": 374.15, "Cleveland-Cliffs": 7.13, "Coherent": 55.2, "Confluent": 11.13, "Constellation": 105.92, "Copilot": 3710.0, "CoreWeave": 49.29, "Corning": 132.91, "Credo": 32.06, "CrowdStrike": 218.2, "Cummins": 77.2, "Datadog": 76.46, "Deere": 186.99, "Dell": 338.67, "Digital Realty": 71.15, "Dynatrace": 15.0, "Eaton": 159.57, "Equinix": 102.22, "Fabrinet": 14.6, "Foxconn": 113.5, "Freeport-McMoRan": 104.44, "GE Vernova": 250.87, "Gemini": 4140.0, "GlobalFoundries": 24.81, "Google": 4140.0, "Google Cloud": 4140.0, "Google DeepMind": 4140.0, "Google TPU": 4140.0, "HPE": 69.03, "Harmonic Drive Systems": 3.47, "Hitachi Energy": 154.4, "Hiwin": 4.06, "Howmet": 103.4, "Hyundai Mobis": 27.67, "Ibiden": 36.63, "Intel Foundry": 503.38, "Intuit": 91.01, "KLA": 242.5, "Kazatomprom": 19.63, "Keyence": 120.71, "Lam Research": 384.97, "Linde": 220.15, "Lumentum": 79.05, "Lynas": 11.11, "MP Materials": 9.71, "MYR Group": 4.46, "Marvell": 196.04, "Meta": 1570.0, "Micron": 1150.0, "Microsoft": 3710.0, "Microsoft Entra": 3710.0, "Mitsubishi Heavy": 80.82, "MongoDB": 29.7, "Motivair (Schneider)": 188.07, "NSK": 3.48, "NVIDIA": 5560.0, "NVIDIA Jetson": 5560.0, "NVIDIA NVLink": 5560.0, "Nabtesco": 3.35, "NextEra": 174.03, "Nidec": 19.15, "Okta": 29.82, "Oracle": 457.36, "Palo Alto Networks": 271.61, "Prysmian": 41.49, "Qualcomm": 180.22, "Quanta": 42.05, "Quanta Services": 93.88, "Regal Rexnord": 10.85, "Renishaw": 5.08, "SAP": 249.06, "SK hynix": 889.88, "STMicroelectronics": 46.45, "SUMCO": 7.24, "Salesforce": 213.35, "Samsung": 1205.91, "Samsung Foundry": 1205.91, "Schneider": 188.07, "Schneider Electric": 188.07, "ServiceNow": 146.04, "Shin-Etsu": 68.91, "Shinko": 5.11, "Siemens": 243.16, "Siemens EDA": 243.16, "Siemens Energy": 145.53, "Snowflake": 116.87, "Solvay": 3.18, "Sony": 146.19, "Splunk (Cisco)": 430.53, "Supermicro": 26.01, "Symbotic": 25.97, "Synopsys": 75.47, "THK": 4.56, "TSMC": 1980.0, "TSMC CoWoS": 1980.0, "Talen": 15.19, "Tesla": 1400.0, "Tesla FSD silicon": 1400.0, "Tokyo Electron": 155.23, "Unimicron": 46.79, "Vertiv": 108.0, "Vistra": 50.11, "Waymo": 4140.0, "Wistron": 19.91, "Zscaler": 27.69, "ams OSRAM": 2.22};
 
+/* The layer description: `open` says what the layer is, then its value chain told
+   as a story from start to finish, one chapter at a time. Same order as CHAIN. */
+const STORY={
+1:{open:'A data centre does not consume computation, it consumes electricity and emits heat. This layer is the machinery that turns a fuel or a natural flow into firm, conditioned, always-on power delivered at the rack, and then removes the heat that power becomes.',
+ t:'The journey of a unit of electricity',
+ p:[
+  ['From the ground and the sky',
+   'It starts with a resource: <b>uranium</b>, <b>natural gas</b>, <b>wind</b> or <b>sunlight</b>. The resource itself is rarely the problem. Uranium has to be converted and enriched before a reactor can use it, and few plants in the world do that. Wind and sun cost nothing to collect, but they arrive when they like.'],
+  ['Turning it into power',
+   'A <b>power station</b> turns the resource into electricity. Gas and nuclear plants do it by spinning a <b>turbine</b>, and that is where the queue is: the heavy machines are sold years ahead, because few foundries can cast the parts that sit in the hottest gas. Wind and solar have no such turbine to wait for, so <b>batteries</b> stand beside them to carry the sunny hours into the night. A training run does not stop at dusk.'],
+  ['Across the country',
+   '<b>Transmission lines</b> carry the power at very high voltage: the higher the voltage, the smaller the current, and the less is lost as heat in the wire. Closer to the site the local <b>distribution</b> network takes over. Then comes the hardest door to open, the <b>grid connection</b>: a study, an agreement and a date. A site without one is only land.'],
+  ['Down to a fraction of a volt',
+   'Inside the fence the voltage comes down in steps. <b>Transformers</b> and <b>switchgear</b> do the heavy lowering, and transformer cores need a grain-oriented steel that few mills can make. <b>UPS cabinets</b>, batteries and <b>generators</b> stand ready in case the grid fails. Busbars bring the power to each rack, and small converters on the board take the last step, down to the fraction of a volt a chip runs on.'],
+  ['Every watt comes back as heat',
+   'The chip does its work, and all of that electricity becomes heat. Air can no longer carry it away from the densest racks, so <b>cold plates</b> sit on the chips with liquid running through them. <b>Coolant units</b> pass the heat to the building’s own loop, and <b>chillers</b> and cooling towers give it to the air or to water. Sometimes it warms homes nearby.'],
+  ['The same story inside a machine',
+   'A robot repeats the whole journey inside its body: a <b>charger</b> instead of a grid, a <b>battery</b> instead of a power station, then converters, motors, and heat to lose with no cooling plant to hand it to. How long it can run is the limit it lives with.'],
+  ['What it hands on',
+   'Steady power, and a way out for the heat. Every layer above depends on both.']
+ ]},
+2:{open:'Everything above this layer is rearranged rock. This layer covers the step between a natural deposit and an input a fab, a foundry or a turbine hall will accept — mining, smelting, refining, separation and qualification.',
+ t:'The journey of a piece of rock',
+ p:[
+  ['Finding it',
+   'Geologists prove a <b>deposit</b> in enough detail that someone will lend against it. Then come the <b>permits</b>, the consent of the people who live there, and the money. In Western countries this often takes longer than building the mine.'],
+  ['Out of the ground',
+   'The <b>mine</b> digs the ore, and a <b>concentrator</b> throws away most of the waste rock. Some metals are never mined for themselves: gallium comes out of aluminium production and germanium out of zinc, so a higher price does not bring much more of either.'],
+  ['Pulling it apart',
+   'Now the hard part. <b>Smelters</b> and <b>refineries</b> separate the metal from everything it is mixed with. Rare earths are the extreme case: they are so alike that separating them takes hundreds of stages, one after another. This step, not mining, is where supply is most concentrated, and most of the rare earth separation is in China.'],
+  ['Making it pure',
+   'A chip factory needs more than metal; it needs purity. <b>Polysilicon</b>, <b>gases</b> and <b>chemicals</b> are cleaned until what is left of the impurities is counted in parts per billion or less. Each step cleaner is harder than the one before, so only a handful of plants reach the top grades.'],
+  ['Giving it a shape',
+   'The pure material becomes something useful: silicon <b>wafers</b>, <b>magnet</b> blocks, glass rods to be drawn into <b>fibre</b>, thin sheets of <b>electrical steel</b>, turbine castings, cable. Often the value lies in how the atoms are lined up, and that comes from slow heating recipes learned over decades.'],
+  ['Passing the exam',
+   'Before anyone buys, the material has to pass <b>qualification</b>. A chemical approved for one chip process is not approved for the next. It takes so long that customers rarely switch, and that protects a supplier better than the ore does.'],
+  ['What it hands on',
+   'From here the paths split. Copper and electrical steel go to the grid; quartz, silicon and gases to the chip factory; glass into fibre; steel and cement into the building; lithium and graphite into batteries; magnets and bearing steel into robots. At the end of their lives a little comes back as <b>recycled</b> metal, and the journey starts again.']
+ ]},
+3:{open:'Chip design, fabrication inputs, wafer processing, packaging and test, producing the devices used throughout both central and edge AI systems. It has three separable businesses that do not buy from one another: the software a chip is designed in, the machines a chip is built with, and the fabs that run those machines.',
+ t:'The journey from an idea to a chip',
+ p:[
+  ['An idea',
+   '<b>Architects</b> decide what the chip should do, how much memory sits beside it and how much power it may use. Engineers write that down as logic, using <b>design software</b> from a handful of vendors and ready-made blocks licensed from companies such as Arm. Then they check it on computers again and again, because a mistake found later costs far more. Nothing physical exists yet.'],
+  ['The drawing becomes a stencil',
+   'The logic is turned into a layout, and the layout into <b>masks</b>: plates that each hold the pattern for one level of the chip, much like a stencil. This moment is called tape-out, and from here the design is committed.'],
+  ['The factory is made ready',
+   'The <b>fab</b> gathers what it needs from suppliers who do not buy from each other: blank <b>wafers</b>, gases and chemicals, very pure water, filtered air, and machines. The best known is the <b>lithography scanner</b>, which prints the pattern with light. For the finest patterns there is one maker, ASML, and one maker of its mirrors, Zeiss.'],
+  ['Printed level by level',
+   'The fab adds a film to the wafer, prints a pattern, etches it and cleans, then starts again, dozens of times. <b>Inspection tools</b> look for defects all the way, because one speck can ruin a chip. <b>Memory</b> is made in factories of its own, and only three companies make the stacked kind that AI needs.'],
+  ['Joining the parts',
+   'Each chip is tested while it is still on the wafer, and the good ones are cut out. Then comes <b>advanced packaging</b>: the processor and its memory are set side by side on a slice of silicon and joined so closely that they work as one. For years printing was the tightest step in the chain. More recently it has often been this one.'],
+  ['The last test, and the queue',
+   'The finished part is heated, stressed and <b>tested</b> before it ships. When there are more buyers than chips, the makers decide who gets them, and a place on that list can matter more than the price.'],
+  ['What it hands on',
+   'Processors and accelerators, memory, the switch chips and optical parts that connect them, and the small sensors and controllers that go into machines.']
+ ]},
+4:{open:'The machines that execute everything above them. Compute, memory, storage, networking, optics and power delivery, integrated into servers, racks and clusters — and into the far smaller edge instance inside every autonomous machine. It begins with packaged devices from layer 3, not with a fab.',
+ t:'The journey from a chip to a cluster',
+ p:[
+  ['Five kinds of parts arrive',
+   '<b>Processors</b>, <b>memory</b>, <b>networking</b>, power converters with their cold plates, and the boards and metal that hold it all. They come from different suppliers at the same time, and the slowest one sets the date. Often that is memory.'],
+  ['The chip gets a home',
+   'The accelerator is mounted on a <b>board</b> with its power supply and its cooling. The boards slide into a <b>server</b>, next to the ordinary processors that feed them, the storage and the network cards. Contract manufacturers such as Foxconn and Quanta do much of this assembly.'],
+  ['Many chips act as one',
+   'One chip is too small for a large model. Inside the <b>rack</b>, very short and very fast links join dozens of them, so they can share memory almost as if they were one. This is the <b>scale-up</b> network. It is often one supplier’s own design, which makes it hard for the buyer to leave.'],
+  ['Racks become a cluster',
+   '<b>Switches</b> join the racks together, with copper for the shortest runs and glass fibre beyond. This is the <b>scale-out</b> network. A training run waits for its slowest path, so the shape of this network decides how much of the hardware does useful work.'],
+  ['Waking it up',
+   'The metal is useless without its <b>firmware</b>, <b>drivers</b> and <b>compilers</b>. This software decides how much of the chip a programmer can reach, and it is a large part of why changing supplier is so hard. The whole cluster is then run at full strain to find the weak parts before real work begins.'],
+  ['What it hands on',
+   'A working machine, sold, leased or rented by the hour. Most of them end up in the halls of a data centre. A small version of the same thing, one chip with its memory on a tight power budget, goes inside a car or a robot.']
+ ]},
+5:{open:'The powered, cooled, connected and operated environment that central AI runs inside. It physically contains the on-site part of layer 1, central layer 4, and layers 6, 7 and 8 executing on it — though containment is not ownership, and the land, the building, the plant, the hardware and the workload may belong to five different companies.',
+ t:'The journey from a field to a running hall',
+ p:[
+  ['Choosing the place',
+   'Someone looks at a map for five things: <b>power</b>, <b>fibre</b>, <b>water</b>, land, and neighbours who will accept it. Training can go almost anywhere there is power. Answering people’s questions works better close to them.'],
+  ['Collecting the promises',
+   'The land is the easy part. The <b>grid connection</b>, the power contract, the fibre and the water are not, and a site becomes valuable on the day they are signed. The <b>permits</b> follow, and the people living nearby increasingly have a say.'],
+  ['Who pays',
+   'The largest <b>cloud companies</b> build with their own cash. <b>Developers</b> build for one tenant on a long lease, or rent space to many. The newer <b>GPU clouds</b> borrow to buy chips and rent them out by the hour, which works for as long as those chips stay in demand. The buildings may look the same; the risk inside them does not.'],
+  ['Raising the building',
+   'The <b>shell</b> goes up quickly. What takes time is what goes in and around it: the substation, the switchgear, the generators, the pipes and chillers, and finding enough electricians to install them.'],
+  ['Filling the hall',
+   'Racks, storage and network go in last, and the hall is <b>tested under full load</b> before it takes real work. From then on it has one job: cold in, heat out, power always on.'],
+  ['Living with it',
+   '<b>Operators</b> run it day and night. The computers are replaced several times in the life of the building, and older halls made for air cooling have to be rebuilt for liquid or retired. The building costs nearly the same whether its racks are sold or empty, so the best operators are the ones who keep it full.'],
+  ['What it hands on',
+   'A place where everything above can run: the computers, the data, the models and the agents. The building contains them all, but the same company rarely owns them all.']
+ ]},
+6:{open:'The data assets and the systems that govern them: ingestion, storage, cataloguing, cleaning, annotation, provenance, curation and retention. It feeds training, evaluation, retrieval and monitoring — four products that share infrastructure and almost nothing else.',
+ t:'The journey of a record',
+ p:[
+  ['Where it comes from',
+   'It may be a web page, a photograph, a contract or what a robot’s camera saw. Before anything else, someone has to ask whose it is and what they agreed to. These <b>rights</b> come first, because once records are mixed together nobody can tell them apart again.'],
+  ['Bringing it in',
+   'The data is bought, licensed or collected, then <b>ingested</b>: streamed or copied from wherever it lives. It lands in <b>storage</b>, with a <b>catalogue</b> that says what it is. For training, speed matters more than space. If the storage is slow, the most expensive machines in the building wait.'],
+  ['Cleaning and teaching',
+   'Duplicates, errors and junk are removed. This is not housekeeping: what is repeated in the data shapes what the model learns. Then people add what a machine cannot know. <b>Annotators</b> label, rank and correct, and more and more of them are experts in their field.'],
+  ['Keeping the paperwork',
+   '<b>Governance</b> tools note where each item came from, who may see it and when it must be deleted. It sounds dull, and it is what lets a company prove its rights later.'],
+  ['Choosing the mixture',
+   '<b>Curation</b> decides what goes into a training run, and in what proportion. The labs rarely publish this choice, and it is among the most important they make.'],
+  ['Four different uses',
+   'The same pipes feed four products: data to <b>train</b> on, data to <b>test</b> with, company knowledge to <b>look things up</b> in, and <b>experience</b> sent back by machines at work. The test data must never leak into the training data, or the exam is worth nothing.'],
+  ['What it hands on',
+   'Data a model can learn from, and be checked against. What happens in use is recorded and comes back here under the same rules, old data is deleted on time, and the next round begins.']
+ ]},
+7:{open:'The models themselves: the training runs that produce weights, and the inference systems that serve them. This layer buys almost everything below it and sells to almost everything above it.',
+ t:'The life of a model',
+ p:[
+  ['A plan',
+   'A small team chooses the <b>architecture</b> and runs small experiments to see how it grows. It costs little next to what follows, and decides more than anything else.'],
+  ['Getting ready',
+   'Two things arrive together: a <b>cluster</b>, set up so that thousands of chips work as one, and the <b>data</b>, mixed to a recipe.'],
+  ['The long run',
+   '<b>Pre-training</b> is one enormous calculation. The model reads the data, guesses what comes next, and adjusts itself a little after every mistake. It goes on for weeks or months. Chips fail along the way, so its progress is saved again and again. If the plan was wrong, most of the money is gone.'],
+  ['Learning to behave',
+   'What comes out knows a great deal and is hard to use. <b>Post-training</b> teaches it to follow instructions, to reason and to use tools, through examples, human preferences and practice on tasks that can be checked. More and more of the difference between models is made here.'],
+  ['The exam',
+   'Before release it is <b>tested</b> for what it can do and what it might do wrong, with questions it should never have seen. <b>Red teams</b> do their best to break it.'],
+  ['Put to work',
+   'The model is <b>compressed</b> so that it costs less to run, and then <b>served</b>. Training is paid for once. Every answer after that costs a little more, for as long as people keep asking, so running it efficiently decides whether it earns anything.'],
+  ['What it hands on',
+   'A capability that others can use: through an app, an API or a licence, or as <b>open weights</b> anyone may download. It runs in the cloud or, made small enough, inside a machine. It is watched, corrected and, before long, replaced by the next one.']
+ ]},
+8:{open:'The frameworks, tooling and applications that turn a model into something a business uses. It owns the customer relationship and almost none of the physical stack.',
+ t:'The journey of a request',
+ p:[
+  ['Someone asks',
+   'A person types a request, or another program sends one. A <b>gateway</b> picks the model that should answer: a large one for hard work, a cheap one for the simple cases.'],
+  ['Finding out what it needs to know',
+   'The model knows the world, but not the company. So the software fetches the right documents and records, remembers what was said before, and uses only what this person is allowed to see. This <b>context</b> is the scarce part. Anyone can rent the model; only the company has its own records.'],
+  ['Making a plan',
+   'An <b>orchestrator</b> splits the job into steps and keeps track of them. Often a fixed workflow with a model at a few points works better than letting the agent decide everything.'],
+  ['Doing the work',
+   '<b>Connectors</b> let it act: search a database, run code, open a browser, place an order. The work runs in a closed space, and if something fails halfway it carries on from where it stopped instead of doing the same thing twice.'],
+  ['Asking a person',
+   'For anything serious it stops and asks. A person approves, corrects or takes over. The result then appears in the <b>application</b> people already use, such as their customer or accounting system.'],
+  ['Watched all the way',
+   'A second set of software runs around every step. It gives the agent its own <b>identity</b> with few permissions, guards it against <b>attacks</b>, <b>records</b> what it does and counts what it costs. The more agents there are, the more of this is needed.'],
+  ['What it hands on',
+   'Finished work. This layer has no factory and almost no physical limit, so competition is open, and the advantage tends to lie with whoever already holds the customer’s data.']
+ ]},
+9:{open:'The communications layer that moves data, model updates and control traffic between racks, buildings, continents and machines in the field. It is the only path between the two physical enclosures in this stack — the data centre and the machine — which is why the loop cannot close without it.',
+ t:'The journey of a pulse of light',
+ p:[
+  ['A spark',
+   'A tiny <b>laser</b> turns an electrical signal into flashes of light, and a <b>detector</b> at the other end turns them back. The two are packed into a <b>transceiver</b>, a plug that fits into a switch.'],
+  ['A thread of glass',
+   'The light travels through <b>fibre</b>, glass so clear that a signal can go tens of kilometres before it needs help. It is drawn from a glass rod and bundled into cable. For the shortest runs, inside a rack, copper is still the better choice.'],
+  ['From hall to hall',
+   '<b>Switches</b> and <b>routers</b> send the traffic the right way, from rack to rack and building to building. Across a city the fibre runs in pipes under the streets, to the buildings where networks meet. The glass is cheap. The right to dig there was granted once and would be very hard to get again.'],
+  ['Under the sea',
+   'Longer lines cross countries and oceans. <b>Subsea cables</b> are laid by specialised ships, and outside China only three companies can deliver a system across an ocean. Distance also costs time: light in glass has a speed limit, and nobody can pay to raise it.'],
+  ['The last stretch',
+   'What many people ask for is <b>stored close to them</b>, so it need not cross the ocean each time. The final piece is the <b>access network</b>: fibre to the building, Wi-Fi, a mobile mast or a satellite.'],
+  ['What it hands on',
+   'A connection between the data centre and the world. Machines send back selected parts of what they have seen; new models and updates travel the other way, signed and released in stages; and a person can watch or take over from far away. No machine should need the link to stay safe, so that part stays on board.']
+ ]},
+10:{open:'Machines that sense and act in the physical world — robots, vehicles, drones. A parallel destination for model capability rather than its final form: digital applications are the other. It is where the stack stops being information and starts being mechanical, and where a Western portfolio’s geographic assumptions invert.',
+ t:'The life of a robot',
+ p:[
+  ['Made in pieces',
+   'Its frame, joints, sensors, computer, battery and hands are made side by side by different suppliers. None of them waits for the others until it is time to assemble.'],
+  ['Muscles',
+   'A <b>motor</b> spins fast and weakly; a joint has to turn slowly and with force. A precision <b>reducer</b> sits between the two, ground so finely that only a few firms make it at volume. Many of the motors rely on strong <b>magnets</b>, and most of those are made in China. This is the hardest part of the machine to replace.'],
+  ['Senses and a brain',
+   '<b>Cameras</b>, <b>lidar</b>, touch and force <b>sensors</b> tell it what is around it and what its own body is doing. An <b>onboard computer</b> runs a small model and the software that plans the next move. It has to react in thousandths of a second, which leaves no time to ask a data centre.'],
+  ['Put together',
+   'The parts are joined and wired, and <b>real-time control</b> teaches the machine to hold its balance. It practises in <b>simulation</b>, where falling costs nothing. Then each one is <b>calibrated</b> by itself and checked for safety.'],
+  ['At work',
+   'It goes to a warehouse, a factory, a field or a road. They are not all at the same point: driverless cars already carry paying passengers, factory arms are an old trade, and humanoids are only beginning. What decides whether it pays is how often a person has to step in.'],
+  ['Learning from the day',
+   'The machine keeps the moments that surprised it and sends them back. They travel through the network, the data layer and the model, and return as an <b>update</b>. This is the loop that makes a whole fleet better, and no one can buy that experience.'],
+  ['What it hands on',
+   'Work done in the real world, and the data that comes with it. When a machine wears out it is repaired, given a second life, or taken apart for its magnets, cells and metals, which go back to the start of the story.']
+ ]}
+};
+
 /* ══════════════════════════════════════════════════════════════════════════
    LAYER DESCRIPTION
    What the layer physically is, the engineering that governs it, and the
@@ -1281,7 +1462,7 @@ const MCAP={"BHP": 228.08, "Rio Tinto": 176.73, "Boliden": 16.26, "Aurubis": 8.8
    stated without citation.
    ══════════════════════════════════════════════════════════════════════════ */
 const HOWTO={
-1:{what:'A data centre does not consume computation, it consumes electricity and emits heat. This layer is the machinery that turns a fuel or a natural flow into firm, conditioned, always-on power delivered at the rack, and then removes the heat that power becomes.',
+1:{
  physics:[
   ['Energy is conserved, so all of it becomes heat','Essentially every watt delivered to a rack leaves as heat. A 1 GW campus is a 1 GW heater. This is why the cooling plant scales with the compute and cannot be optimised away — it is thermodynamics, not engineering slack.'],
   ['Thermal capacity of air runs out around 30 kW a rack','Air has a volumetric heat capacity roughly 3,500 times lower than water. Past about 30 kW per rack the airflow required becomes impractical, which is why accelerator racks at 100 kW and above force direct-to-chip or immersion liquid cooling. The transition is a physical threshold, not a preference.'],
@@ -1294,7 +1475,7 @@ const HOWTO={
   ['2031','forward sold-out date for heavy-duty gas turbine slots']],
  money:'The economics are those of a regulated-ish utility bolted to a manufacturing bottleneck. Returns do not come from generating electrons, which are close to a commodity, but from owning the equipment that conditions and moves them — turbines, transformers, switchgear, UPS and cooling — where order books are years deep and pricing has been re-rated. The binding scarcity is calendar time, not capital.'},
 
-2:{what:'Everything above this layer is rearranged rock. This layer covers the step between a natural deposit and an input a fab, a foundry or a turbine hall will accept — mining, smelting, refining, separation and qualification.',
+2:{
  physics:[
   ['Separation cost rises as concentration falls','Pulling a dilute element out of a mixed ore is governed by the entropy of mixing: the more dilute the target, the more energy and the more stages are needed. This is why refining, not mining, is the concentrated step almost everywhere in this report.'],
   ['Rare earths are chemically almost identical','The lanthanides differ mainly in the filling of an inner 4f shell, which barely changes their outer chemistry. Separating neodymium from praseodymium therefore needs hundreds of sequential solvent-extraction stages, each with a separation factor barely above one. The difficulty is intrinsic, not political.'],
@@ -1305,7 +1486,7 @@ const HOWTO={
   ['1','US producer of grain-oriented electrical steel'],['3–8 yr','to replicate a refinery, versus decades for a fab']],
  money:'Margins sit at the refining and qualification steps, not at the mine. A mine sells a commodity into a liquid market; a separation plant sells a qualified input into a supply chain that cannot switch without requalifying a whole product line. That switching cost, not the ore body, is the moat — and it is why an export ban on separation technology is far more consequential than a tariff on the metal.'},
 
-3:{what:'Chip design, fabrication inputs, wafer processing, packaging and test, producing the devices used throughout both central and edge AI systems. It has three separable businesses that do not buy from one another: the software a chip is designed in, the machines a chip is built with, and the fabs that run those machines.',
+3:{
  physics:[
   ['Resolution is set by wavelength and aperture','Printable feature size follows the Rayleigh criterion, CD = k₁·λ/NA. Getting smaller means shorter wavelength or a larger numerical aperture. The move from 193 nm deep ultraviolet to 13.5 nm extreme ultraviolet is the reason a single company sells the machine that defines the leading edge.'],
   ['EUV is absorbed by everything, including air','At 13.5 nm there is no transmissive lens material and no atmosphere to print through. The whole optical path is mirrors — multilayer molybdenum-silicon stacks — in vacuum, with the light generated by vaporising tin droplets with a laser. Every element of that is a separate near-monopoly.'],
@@ -1318,7 +1499,7 @@ const HOWTO={
  money:'Every segment here is a duopoly or a monopoly, and each one sells a tool or a service that its customer cannot design around inside a decade. Equipment vendors earn on installed base and service as much as on new tools, which smooths the cycle. The fab itself is the most capital-hungry business in the stack and the one with the least pricing freedom relative to its supplier — which is exactly why its suppliers are the better businesses.',
  src:'Process sequence and equipment positions follow Generative Value, “A Primer on Semiconductor Capital Equipment” and “An Overview of the Semiconductor Industry”.'},
 
-4:{what:'The machines that execute everything above them. Compute, memory, storage, networking, optics and power delivery, integrated into servers, racks and clusters — and into the far smaller edge instance inside every autonomous machine. It begins with packaged devices from layer 3, not with a fab.',
+4:{
  physics:[
   ['Compute is now limited by data movement, not arithmetic','Moving a number from memory costs orders of magnitude more energy than the multiply it feeds. Modern accelerator design is therefore mostly memory and interconnect design; the arithmetic units are the easy part.'],
   ['That is what high-bandwidth memory is for','HBM stacks DRAM dies vertically and connects them to the logic die through a very wide, very short bus on a silicon interposer. Width substitutes for clock speed, which is what keeps the power per bit tolerable.'],
@@ -1330,7 +1511,7 @@ const HOWTO={
  money:'The highest growth in the stack and the shortest moat half-life. The defensible asset is the software ecosystem rather than the transistor, because a buyer switching vendor rewrites its kernels. Memory is a genuine oligopoly with real pricing power while HBM is tight, but it is still a cyclical commodity business underneath. Custom silicon is the structural threat: every hyperscaler large enough to amortise a design team has started one.',
  src:'Market structure follows Generative Value, “A Primer on Data Centers”.'},
 
-5:{what:'The powered, cooled, connected and operated environment that central AI runs inside. It physically contains the on-site part of layer 1, central layer 4, and layers 6, 7 and 8 executing on it — though containment is not ownership, and the land, the building, the plant, the hardware and the workload may belong to five different companies.',
+5:{
  physics:[
   ['A hall is a heat exchanger with a roof','The design problem is getting cold fluid to a few hundred thousand hot points and the heat back out. Everything else — floor loading, aisle layout, redundancy topology — follows from that.'],
   ['Water and power trade against each other','Evaporative cooling is efficient but consumes water; closed-loop and air-cooled designs save water and spend electricity. Siting is largely the negotiation of that trade against local constraints.'],
@@ -1342,7 +1523,7 @@ const HOWTO={
  money:'Weak moats, heavy capital, and returns that depend on the contract rather than the technology. What is genuinely scarce is not the building but the interconnection agreement and the power contract behind it — a signed grid connection in a constrained market is the real asset. The operators earning best are those who secured power years before the demand arrived.',
  src:'Cost composition follows Generative Value, “A Primer on Data Centers”.'},
 
-6:{what:'The data assets and the systems that govern them: ingestion, storage, cataloguing, cleaning, annotation, provenance, curation and retention. It feeds training, evaluation, retrieval and monitoring — four products that share infrastructure and almost nothing else.',
+6:{
  physics:[
   ['Training starves on read bandwidth, not capacity','The engineering problem is sustained throughput into the cluster, so that accelerators are not idle waiting for the next batch. Storage under a training cluster is designed around a training loop’s access pattern, not a database’s.'],
   ['Deduplication changes the model, measurably','Repeated content in a corpus does not merely waste compute; it changes what the model learns and how it behaves. Curation is a capability, not a cleanup step.'],
@@ -1352,7 +1533,7 @@ const HOWTO={
  econ:[['4','distinct data products on one infrastructure'],['5','fields tracked per record — origin, licence, consent, purpose, retention'],
   ['0','evaluation data that may enter training'],['rights','not volume, is what makes a corpus defensible']],
  money:'Three businesses with different economics. Platform and storage vendors are levered to cluster build-out and cycle with it. Annotation is a labour business with real scale and modest structural margins, exposed to how much of post-training stays human. Rights holders own the one asset here that appreciates as models improve — provided the courts leave the rights intact, which is the layer’s single largest open question.'},
-7:{what:'The models themselves: the training runs that produce weights, and the inference systems that serve them. This layer buys almost everything below it and sells to almost everything above it.',
+7:{
  physics:[
   ['Capability scales as a power law in compute','Loss falls roughly as a power of compute, data and parameters. Power laws are brutal: each increment of capability costs multiplicatively more, which is what turns model training into an infrastructure problem rather than a software one.'],
   ['A training run is one long synchronous computation','Weights must stay consistent across the whole cluster, so the slowest link and the least reliable node set the pace. At tens of thousands of accelerators, hardware failure is a routine event that the training system has to survive.'],
@@ -1363,7 +1544,7 @@ const HOWTO={
   ['~0','marginal cost of copying a trained weight file'],
   ['months','useful commercial life of a frontier lead'],['open','the pricing floor, and it is falling']],
  money:'The weakest durable moat in the stack relative to the capital consumed. Weights depreciate fast, switching cost for a buyer is a prompt rewrite, and the open-weight floor keeps compressing price. What is defensible is distribution, proprietary data and the integration into a workflow — none of which is the model itself. This layer is where the most money is spent and the least of it is likely to be kept.'},
-8:{what:'The frameworks, tooling and applications that turn a model into something a business uses. It owns the customer relationship and almost none of the physical stack.',
+8:{
  physics:[
   ['There is no physics here, and that is the point','This is the one layer with no material constraint, no lead time and no capital intensity. Its economics are therefore pure competition: nothing physical protects an incumbent.'],
   ['Context is the scarce input','A model is a commodity; the enterprise data, permissions and process knowledge fed to it are not. Value accrues to whoever owns the context, which is usually the existing system of record rather than the newcomer.'],
@@ -1373,7 +1554,7 @@ const HOWTO={
  econ:[['0','material inputs and lead times in this layer'],['seats → usage','the repricing that decides who wins'],
   ['high','gross margin, and correspondingly low barrier to entry'],['the data','not the model, is the defensible asset']],
  money:'The layer where AI most plausibly destroys incumbent value rather than creating it. The bull case is that owning workflow and data makes an incumbent the natural agent vendor; the bear case is that agents collapse the seat count that the incumbent’s revenue is calculated from. Both can be true for different companies in the same category, which is why this layer resists a single directional view.'},
-9:{what:'The communications layer that moves data, model updates and control traffic between racks, buildings, continents and machines in the field. It is the only path between the two physical enclosures in this stack — the data centre and the machine — which is why the loop cannot close without it.',
+9:{
  physics:[
   ['Distance sets the medium, not fashion','Copper carries a high-rate signal for roughly a metre or two before loss and distortion make it uneconomic; optics take over beyond that. Both are current engineering, and copper has not been displaced — it owns the short reach inside a rack.'],
   ['Light does not go faster for being important','Round-trip latency is bounded by the speed of light in glass, roughly two thirds of c. A round trip to a data centre a thousand kilometres away costs about ten milliseconds before any equipment is involved, which is why a real-time control loop cannot live there.'],
@@ -1383,7 +1564,7 @@ const HOWTO={
  econ:[['3','non-Chinese suppliers of transoceanic cable systems'],['3–4 yrs','contract to service for a subsea build'],
   ['~10 ms','round trip per 1,000 km, before equipment'],['0','safety loops that may depend on this layer']],
  money:'Two businesses wearing one name. Route and facility owners — metro conduit, interconnection sites, subsea systems — are scarce infrastructure assets with long contracts and slow growth. The component and equipment tier is a cyclical hardware business where volumes rise at every speed transition and unit prices fall just as reliably. The common error is buying the second on the story of the first.'},
-10:{what:'Machines that sense and act in the physical world — robots, vehicles, drones. A parallel destination for model capability rather than its final form: digital applications are the other. It is where the stack stops being information and starts being mechanical, and where a Western portfolio’s geographic assumptions invert.',
+10:{
  physics:[
   ['Actuation is a torque density problem','A useful humanoid joint needs high torque at low speed in a small mass. That means a motor plus a precision reducer — harmonic or cycloidal — and those reducers are ground to micron tolerances by a small number of mostly Japanese firms. This is the binding constraint, and it is mechanical.'],
   ['Permanent magnets set the performance ceiling for one class of design','Torque density in a compact motor is most easily reached with neodymium-iron-boron magnets, with dysprosium or terbium added for heat resistance. It is a design choice rather than a physical necessity — induction, reluctance, hydraulic and pneumatic actuation all avoid them, at a cost in mass, power density or control complexity. That places the most Western-facing robotics thesis directly downstream of Chinese rare earth separation.'],
@@ -1763,15 +1944,8 @@ const LAYER_ICONS={
 
 /* The per-layer content. Names are asserted against assets/taxonomy.js below,
    so the two cannot drift apart silently. */
-/* `sub` says where each sub-layer binds: one line per branch of CHAIN[n], in the
-   same order. The sub-layers themselves, their steps and companies come from CHAIN. */
 const LAYERS=[
 {n:1,t:'Energy, power and utilities',moat:'Strong moat',mk:'good',
- sub:[
- 'Grid connection. Queues run five to seven years, so capacity that is already interconnected is worth more than new build.',
- 'Transformer cores, limited by grain-orientation annealing, and medium-voltage switchgear capacity.',
- 'No single supplier: the top seven vendors hold only about 35%. Racks at 50–130 kW, against 5–15 kW before, broke air cooling and made liquid mandatory.',
- 'Run time. No commercial humanoid runs a full shift on one charge.'],
  detail:[
  ['Why firmness, not cheapness, decides this layer',
   'US data centre electricity demand rose from roughly 23 GW in 2023 to about 42 GW in 2026, with interconnection queues running five to seven years. Gas-fired capacity in development to serve US data centres reached 189 GW in the first half of 2026 alone. Hyperscalers have committed over 9.8 GW of nuclear across thirteen deals, but as of July 2026 only 19.6% of that committed power was actually flowing, and Western SMR deployments realistically begin between 2029 and 2035 at first-of-a-kind costs of $80–150/MWh against vendor targets of $60–80. <b>The SMR narrative runs roughly five years ahead of SMR revenue.</b> The near-term winners own firm generation that already exists and is already connected — a reactor that might exist in 2032 is not the scarce good.'],
@@ -1805,9 +1979,6 @@ const LAYERS=[
  ['Quanta Services','Builds and upgrades transmission lines, substations and grid connections','Backlog driven by utility grid spending and large-load interconnections','Largest US specialty contractor for electric power infrastructure','Owns the scarce input on the grid side, skilled linemen and electricians, and is paid whether the new load is AI or reshoring','Labour-intensive, with fixed-price risk on large projects; tied to utility capital plans and permitting']],
  wrong:'Backlogs are booked at today\u2019s prices, not future prices. If castings, copper, electrical steel and skilled labour rise faster than contracted prices, a record order book converts into revenue growth with margin compression — the commonest way great backlogs produce mediocre returns.'},
 {n:2,t:'Raw and processed materials',moat:'Strong moat',mk:'good',
- sub:[
- 'Refining and separation. China holds 86–90% of rare earth separation, and electronic-grade polysilicon has four producers worldwide. Mining is the least concentrated step.',
- 'Qualification. Requalifying a wafer line or a transformer core takes years, and annealing, casting and magnet sintering are process knowledge, not equipment that can be bought.'],
  detail:[
  ['Refining beats mining, and it is not close',
   'The instinct is to focus on the mine. That instinct is wrong almost everywhere in this stack. China holds roughly <b>8% of copper concentrate production but 48% of smelting capacity</b>. It mines a minority of the world\u2019s rare earths but processes an estimated 86–90% of them. Reserves take a decade to develop; refineries take three to five years and require process knowledge that cannot be purchased. <b>Across every material in this layer, mining is more diversified and lower-margin than refining, separation or conversion.</b> Where listed exposure to the refining step exists — Aurubis in copper, Lynas in rare earths, Wacker in polysilicon, Linde and Air Liquide in gases — it is generally the higher-quality position.'],
@@ -1846,11 +2017,6 @@ const LAYERS=[
  ['Rio Tinto','Iron ore, aluminium, copper and lithium','Copper growth from Oyu Tolgoi; aluminium and lithium positions','Top-tier diversified miner','Aluminium and copper both feed power and cooling equipment, from long-life assets','Iron ore dependence on China; large projects carry execution and political risk']],
  wrong:'Material chokepoints are the most reversible kind in this report. A refining monopoly can be replicated with capital, permitting and political will in three to eight years, and Western governments are actively funding exactly that. If separation capacity outside China arrives faster than expected, or if the November 2026 controls lapse quietly, the scarcity premium in this layer compresses well before the AI build-out does. Sizing this as a hedge against the rest of the thesis is defensible; sizing it as growth is not.'},
 {n:3,t:'Semiconductor production ecosystem',moat:'Very strong moat',mk:'good',
- sub:[
- 'Design software: three vendors hold about 75% globally and about 80% of China.',
- 'Lithography. ASML is the sole EUV supplier and Zeiss its sole optics supplier; high-purity quartz and Japanese resist chemistry come next.',
- 'Advanced packaging, over 90% TSMC and the current binding constraint. ASE and Amkor absorb the overflow.',
- 'High-bandwidth memory, which has three suppliers.'],
  detail:[
  ['EDA — the highest-quality business model in the infrastructure stack',
   'Per TrendForce estimates, Synopsys holds roughly 32% share, Cadence 30% and Siemens EDA 13% — about three-quarters of the global market and roughly 80% of China\u2019s. Every advanced chip in the world is designed in this software, by engineers trained on it, using IP libraries qualified against specific foundry process design kits. Switching means requalifying an entire design flow with a multi-year gap in which you ship nothing. In May 2025 the US Commerce Department required licences for EDA exports to China and Synopsys suspended guidance; the controls were rescinded roughly five weeks later. Synopsys had generated approximately $989.5m from China in FY2024, about 16% of revenue. <b>That episode is the instructive one: it demonstrated both the political fragility of the China line and how quickly the risk can reverse. Neither direction should be extrapolated.</b>'],
@@ -1888,10 +2054,6 @@ const LAYERS=[
  ['Advantest','Automated test equipment for processors and memory','The leading tester supplier for AI accelerators and HBM','Largest maker of chip test equipment, ahead of Teradyne','Test time grows with chip complexity and HBM stack height, so test spend rises faster than unit volume','A concentrated customer base, and test spend is cut early in a downturn']],
  wrong:'This is still a cyclical industry wearing a secular costume. Wafer fab equipment growth of roughly 7% in 2026 and 14% in 2027 is healthy but nothing like the rates embedded in some valuations. Semiconductor equipment has had around a dozen down-cycles in forty years; the AI cycle changed the amplitude of demand, not the existence of cyclicality.'},
 {n:4,t:'Compute, memory and networking',moat:'Moderate, eroding',mk:'',
- sub:[
- 'Memory. Three suppliers of HBM, sold out, extracting rent upward. Accelerators are splitting into merchant GPUs and custom chips, growing at very different speeds.',
- 'The links inside the rack, which are proprietary and the architectural moat. Between racks, an open standard beat a proprietary one in under three years.',
- 'Power and cooling per rack in the hall; watts and weight in the machine.'],
  detail:[
  ['The scale, and the customer mix nobody registered',
   'Quarter ended 26 July 2026: revenue $96.2bn, up 106% year on year and 18% sequentially; data centre $89.0bn, up 117%, representing over 92% of company revenue; GAAP operating income $63.7bn and net income $59.7bn; Q3 guidance $108bn ±2% at roughly 74% gross margin, explicitly assuming no China data centre compute revenue. Vera Rubin has entered full production and is expected at roughly 20% of data centre revenue this quarter. Fourteen consecutive earnings beats. <b>The mix matters more than the headline:</b> hyperscale grew 101% to $48.7bn while AI clouds, industrial and enterprise grew 138% to $40.3bn and is on track to become the larger half. The standard bear argument — that four customers control its fate — is weakening on the evidence, not strengthening. But concentration risk is partly being exchanged for credit risk, since sovereign and neocloud buyers carry worse balance sheets than hyperscalers.'],
@@ -1928,10 +2090,6 @@ const LAYERS=[
  ['Foxconn','AI server and rack assembly, enclosures, components and contract manufacturing','AI servers are a fast-growing share of revenue','Largest assembler of NVIDIA rack-scale systems','Builds the racks hyperscalers order, with its own enclosures, cooling and power parts','Thin assembly margins, customer concentration and tariff exposure']],
  wrong:'The base case is not that NVIDIA loses share catastrophically, but that its share drifts down while the market grows — a good outcome for the business and a potentially poor one for a stock priced on share retention. Custom ASIC shipments are growing at nearly three times the GPU rate.'},
 {n:5,t:'Data centres, cloud and edge',moat:'Weak, capital-driven',mk:'warn',
- sub:[
- 'Land with power and permits. Whoever holds it owns the genuinely scarce asset in the whole layer.',
- 'Financing. Hyperscalers build from operating cash flow, the strongest position. Neoclouds carry long debt against short contracts and depreciating collateral. In colocation, interconnection is the moat, not floor space.',
- 'Nothing of its own: the building inherits the constraints of the layers running inside it.'],
  detail:[
  ['Demand is not the question — financing is',
   'Google Cloud reported $24.8bn in Q2 2026, up 82% and accelerating from 63% in Q1, with $8.8bn of operating income (roughly a 35.6% margin) and a $514bn backlog, while stating it remains supply constrained. Azure grew 43% in the quarter ended June 2026 and surpassed $100bn in annual revenue, with Microsoft first-half FY2026 capex of $72.4bn against reported commercial backlog in the $625–678bn range. AWS grew 36.7% to $42.2bn, its fastest in eighteen quarters, at roughly 39% operating margin with backlog up 150%. <b>These are not the numbers of a bubble in its final stage.</b> Revenue is accelerating at three companies simultaneously, at scale, with margins expanding and demand exceeding supply. Anyone arguing AI demand is imaginary has to explain them. The bear case here is about who finances the supply, and on what terms.'],
@@ -1965,9 +2123,6 @@ const LAYERS=[
  ['Digital Realty','Wholesale and colocation data centres','A global portfolio with powered land held for expansion','Second-largest listed data-centre owner','Owns powered capacity in markets where a new grid connection takes years','Hyperscalers increasingly self-build; the REIT structure limits retained capital']],
  wrong:'Depreciation assumptions are load-bearing for reported earnings. Hyperscalers use five to six years; critics including Burry, Chanos and Damodaran argue two to three. If useful lives compress from six years to four, the effect on hyperscaler profits is material and on neocloud viability is existential.'},
 {n:6,t:'Data and knowledge infrastructure',moat:'Conditional — rights, not volume',mk:'mixed',
- sub:[
- 'Rights and lineage, which cannot be added once the data is already mixed in.',
- 'Keeping the four apart. Evaluation data is only worth something if no model was trained on it, and retrieval data belongs to the customer.'],
  detail:[
  ['Why data was understated as one card',
   'In the earlier map, data was a single box inside the model layer, positioned as a training input. That framing does three things wrong. It treats data as something consumed once, when in practice the same infrastructure serves evaluation, retrieval, monitoring, personalisation, simulation and post-incident investigation. It puts data downstream of compute, when the two are parallel inputs to model development and neither buys from the other. And it hides the part that actually decides whether a data position is worth anything, which is not the volume but <b>the rights, the lineage and the ability to use the same data repeatedly and lawfully.</b>'],
@@ -2004,9 +2159,6 @@ const LAYERS=[
  ['MongoDB','Operational document database with vector search','The Atlas cloud service is most of its revenue','Leading document database','Retrieval and agent memory sit in the operational database, which favours the store already holding the data','Hyperscaler and Postgres alternatives; consumption revenue moves with customer usage']],
  wrong:'The rights position could resolve in the models’ favour. If courts broadly permit training on publicly available content, the value of a clean licensable corpus falls sharply, and the rights holders in this layer reprice down rather than up. The governance and lineage tier would survive that outcome — enterprise buyers want it regardless — but the licensing thesis would not.'},
 {n:7,t:'AI models and inference',moat:'Weak moat',mk:'warn',
- sub:[
- 'Expert data and human judgement, as text runs out. The training run itself produces a depreciating asset, expensive and fast to obsolete.',
- 'The cost of serving. Production token generation is where the durable margin sits.'],
  detail:[
  ['The pricing data says something more precise than "commoditisation"',
   'Over the twelve months to August 2026 the BenchLM Token Price Index shows frontier model prices up 36.4% while mid-tier prices fell 35.8%. Frontier prices remain roughly 88% below their March 2023 level, and open-weight models carry a median blended API price 82% below proprietary — $0.53 against $3.00 per million tokens. OpenAI cut API prices on 30 July 2026, with GPT-5.6 Luna reported at $0.20 / $1.20 per million tokens; DeepSeek prices near $0.14 / $0.28 for near-frontier reasoning. <b>Two markets are separating. Anything a capable open-weight model can do is racing toward marginal cost; anything only a frontier model can do commands a rising premium. The dangerous place to be is the middle, not the top.</b>'],
@@ -2040,9 +2192,6 @@ const LAYERS=[
  ['Amazon','Nova models, Bedrock, Trainium silicon and a stake in Anthropic','Bedrock hosts first-party and third-party models side by side','Largest cloud provider','Owns the silicon, the cloud and a large stake in a frontier lab','Its own models trail the frontier labs; heavy capital intensity']],
  wrong:'A five-to-tenfold dispersion in reported revenue for the same private company in the same quarter is not a rounding difference. Private valuations that reprice from $380bn to $965bn in three months are marks, not prices — they reflect terms a small number of buyers accepted, not a liquid market\u2019s judgment. An IPO would be the first point at which this layer becomes analysable rather than merely observable.'},
 {n:8,t:'Agentic software and applications',moat:'Contested',mk:'warn',
- sub:[
- 'Systems of record and workflow, where the seat-based business is contested. Orchestration is largely open source, with little defensibility.',
- 'Authorisation. Security and identity is the clearest structural winner in the layer, and observability scales with the things it monitors, which agents multiply.'],
  detail:[
  ['The seat compression mechanism, and the pricing transition it forces',
   'The threat is not that AI replaces software; it is that AI replaces <b>the humans who generate per-seat software revenue.</b> Software price-to-sales compressed from roughly 9x to 6x during 2026 — levels not seen since the mid-2010s — with estimates of value destroyed ranging from roughly $285bn in the early-2026 selloff to over $1tn across the full year, depending on index and window. Pure per-seat pricing fell below 20% of contracts. Deloitte projects the majority of new SaaS contracts will include usage or outcome components by 2027, and Bain analysis suggests vendors failing to transition within eighteen months of first experiencing compression face permanent revenue erosion. <b>But the transition is not a neutral repricing — it transfers risk from the customer to the vendor.</b> Seat revenue is predictable and recurring; consumption revenue is volatile and correlated with the customer\u2019s own business cycle. Even vendors who navigate it successfully emerge with lower-quality revenue that deserves lower multiples than 2021 — which means the compression from 9x to 6x may be partly correct rather than entirely an overreaction.'],
@@ -2076,9 +2225,6 @@ const LAYERS=[
  ['SAP','ERP system of record, with Joule agents across finance, supply chain and HR','Cloud backlog is the main growth driver','Largest enterprise application vendor','Agents that act on finance, supply chain and HR need the system that records them','Agent interfaces could commoditise the application layer that sits above the data']],
  wrong:'The bear case may be overstated and two credible banks say so; or it may be understated, since growth deceleration predates agents. The more likely outcome nobody weights properly is category contraction with winner concentration: if enterprises cut from 371 applications to 100, survivors gain share even as the category shrinks.'},
 {n:9,t:'Connectivity and communications',moat:'Mixed — strong in routes, weak in boxes',mk:'mixed',
- sub:[
- 'Rights of way and conduit between cities, effectively unrepeatable. Under the sea, three credible suppliers and a fleet of specialised ships.',
- 'Coverage, not capacity, decides whether a fleet of machines can operate.'],
  detail:[
  ['Why this is a layer and not a footnote',
   'The earlier map had no connectivity layer. Optics and switching sat inside compute silicon, carrier networks appeared nowhere, and the link between the data centre and a machine in the field was drawn as an arrow rather than as an industry. That understated something structural: <b>the stack has two enclosures, and everything that passes between them passes through this layer.</b> Training happens in one place, acting happens in another, and the traffic between them — telemetry up, weights and policies down, supervision both ways — is the mechanism by which the loop closes at all. A layer that carries the only path between the two halves of the thesis is not a footnote.'],
@@ -2115,10 +2261,6 @@ const LAYERS=[
  ['Lumentum','Datacom lasers, EMLs and optical circuit switches','Indium-phosphide laser capacity is the scarce input for faster transceivers','Leading supplier of datacom lasers','Every faster transceiver needs more and better lasers, and co-packaged optics needs external light sources','The telecom side is cyclical; Chinese laser makers are catching up']],
  wrong:'The equipment tier could be commoditised faster and further than the route tier is protected. If co-packaged optics move transceiver function onto the switch package, an entire component category compresses into the silicon supplier’s margin. That would be good for Broadcom and bad for the module makers, and the timing is genuinely uncertain.'},
 {n:10,t:'Embodied AI and autonomous systems',moat:'Moderate moat',mk:'mixed',
- sub:[
- 'Actuation. Reducers, roller screws and servo motors are around 50% of the bill of materials and the durable profit pool.',
- 'Reliability in the field. Autonomous vehicles are the only segment with revenue at scale, industrial arms are mature, and humanoids are pre-commercial.',
- 'Response time and power: the control loop has to close on board, inside the machine’s own battery budget.'],
  detail:[
  ['Autonomous vehicles — the segment that actually works',
   'Waymo operates approximately 3,000 robotaxis, providing roughly 500,000 paid rides and about 4 million rider-only miles per week. It has passed 100 million fully autonomous miles, doubling that in roughly six months, and targets around 1 million paid rides weekly plus twenty-plus new cities including Tokyo and London. By contrast, independent counts of Tesla\u2019s robotaxi fleet through mid-2026 span roughly 20 to 59 vehicles, with Bloomberg putting the Texas total at 59 as of 10 June 2026; Tesla expanded to seven metros in H1 2026 with approximately 44 active vehicles. Tesla\u2019s own Q2 2026 disclosure lists the San Francisco Bay Area status as "Safety Driver" under California charter-party carrier permit TCP0046782-A — a limousine and chauffeured-transport authorisation, <em>not</em> an autonomous vehicle deployment permit. <b>Tesla\u2019s entire cumulative unsupervised mileage is less than one day of Waymo driving.</b> This is not dismissive — Tesla has real capability and a genuinely different cost structure if camera-only scales — but an investor reading only headlines would form a materially wrong picture. And the most successful embodiment programme in the world sits inside Alphabet, unavailable as a pure play.'],

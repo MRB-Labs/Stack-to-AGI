@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).parent
 SNAP = ROOT / 'content' / 'copy-snapshot.json'
 
 # the tables that carry prose rather than data, in either file
-TABLES = ['LAYERS','CHAIN','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
+TABLES = ['LAYERS','CHAIN','STORY','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
           'LAYER_ELEMENTS','MOATWHY','SOURCES','PSOURCES','CONC','PROC','MATS',
           'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','LAYER_SHORT','DEPLOY','ENVIRO','EL_CODES','BREAKS',
           'CDESC','DESIGN_MODEL','COMETA','LAYER_METRICS','METRIC_FRAME','ATLAS_CARDS','ATLAS_REGIONS_TEXT','ATLAS_WORLD_TEXT',
@@ -191,7 +191,8 @@ def check_layers(src=None):
     """Layers 6-9 were renumbered in September 2026 and five tables kept the old
        numbers until December, so each of the four pages described another
        layer. Every table keyed by layer must talk about its own."""
-    word = {'HOWTO': ['ingestion', 'weights', 'frameworks', 'communications'],
+    word = {'HOWTO': ['Deduplication', 'Open weights', 'seat-based', 'Fibre'],
+            'STORY': ['ingestion', 'weights', 'frameworks', 'communications'],
             'SOURCES': ['annotation', 'Frontier models', 'Enterprise software', 'Connectivity'],
             'LAYER_METRICS': ['retriev', 'tokens', 'workflow', 'fibre'],
             'ENVIRO': ['Data has no', 'Training runs', 'Agent software', 'Network equipment']}

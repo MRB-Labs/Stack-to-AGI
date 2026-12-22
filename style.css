@@ -1151,6 +1151,25 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
    LAYER DESCRIPTION
    ────────────────────────────────────────────────────────────────────────── */
 
+.st-fig{margin:0 0 22px; border:1px solid var(--chrome-line); border-radius:16px; overflow:hidden; background:var(--surface)}
+.st-map{aspect-ratio:1254/772; max-height:640px; width:100%}
+.st-map #dcmap,.st-map .dc-svg{display:block; width:100%; height:100%}
+.st-map #dcmap [data-l]{cursor:default}
+.st-fig figcaption{padding:12px 18px; border-top:1px solid var(--chrome-line); font-size:14px; line-height:1.6; color:var(--ink2);
+  background:color-mix(in srgb,var(--c) 6%,transparent)}
+.st-fig figcaption b{color:var(--ink); font-weight:600}
+.st-open{margin:0 0 30px; font-size:18px; line-height:1.6; color:var(--ink); max-width:none}
+.st-t{margin:0 0 6px; font-size:22px; font-weight:600; letter-spacing:-.02em; color:var(--ink)}
+.st{list-style:none; counter-reset:st; margin:0; padding:0}
+.st li{counter-increment:st; position:relative; display:grid; grid-template-columns:minmax(180px,250px) minmax(0,1fr); gap:6px 32px; padding:18px 0 18px 44px}
+.st li::before{content:counter(st); position:absolute; left:0; top:16px; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  background:var(--surface); border:2px solid var(--stage); color:var(--ink); font:600 12.5px var(--f); z-index:1}
+.st li:not(:last-child)::after{content:""; position:absolute; left:14px; top:44px; bottom:-16px; width:2px; margin-left:-1px; background:color-mix(in srgb,var(--stage) 35%,transparent)}
+.st h5{margin:0; font-size:16px; font-weight:600; line-height:1.5; color:var(--ink)}
+.st p{margin:0; font-size:15.5px; line-height:1.7; color:var(--ink2); max-width:none}
+.st b{color:var(--ink); font-weight:600}
+@media(max-width:860px){ .st li{grid-template-columns:minmax(0,1fr)} .st-open{font-size:16.5px} .st-fig figcaption{padding:12px 14px} }
+
 .how-stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:0;
   border:1px solid var(--line); border-radius:11px; overflow:hidden; margin:0 0 26px}
 .how-stats>div{padding:14px 16px; border-right:1px solid var(--line)}
@@ -1160,13 +1179,18 @@ td.co-geo .vr-flag{margin-right:6px; vertical-align:-1px}
 .how-list{list-style:none; margin:0 0 24px; padding:0; display:flex; flex-direction:column; gap:2px}
 .how-list li{display:grid; grid-template-columns:34px minmax(0,1fr) minmax(200px,300px); gap:14px 28px; align-items:start;
   padding:18px 0; border-top:1px solid var(--line)}
-.how-n{align-self:start; width:28px; height:28px; border-radius:8px; background:var(--stage,var(--accent)); color:#fff;
-  font:600 12px var(--f-mono); display:flex; align-items:center; justify-content:center; opacity:.92}
-.how-list h5{font-size:15px; font-weight:600; letter-spacing:0; margin:2px 0 6px; color:var(--ink)}
+.how-n{align-self:start; width:28px; height:28px; border-radius:8px; background:var(--surface); border:2px solid var(--stage); color:var(--ink);
+  font:600 12.5px var(--f); display:flex; align-items:center; justify-content:center}
+.how-list h4{font-size:15px; font-weight:600; letter-spacing:0; margin:2px 0 6px; color:var(--ink)}
 .how-list p{font-size:14px; line-height:1.65; color:var(--ink2); margin:0; max-width:88ch}
 .how-fig{--iso-bg:var(--surface); --c:var(--stage)}
+.how-fig .iso{max-height:210px}
+#tp-root .eng,#tp-root .mtr{margin:0; padding:0; border:0}
+#tp-root :is(.eng,.mtr) :is(.sub,.tnote,.how-stats span){color:var(--ink2)}
+#tp-root h3.mini-h{font-size:19px; letter-spacing:-.015em; margin:34px 0 6px; color:var(--ink)}
+.how-stats+.tnote{margin-top:0}
 .how-fig .iso .wf{fill:var(--c)}
-@media(max-width:720px){ .how-list li{grid-template-columns:34px minmax(0,1fr)} .how-fig{grid-column:1 / -1; max-width:280px; margin:0 auto; width:100%} }
+@media(max-width:720px){ .how-list li{grid-template-columns:28px minmax(0,1fr); column-gap:14px} .how-fig{grid-column:1 / -1; max-width:280px; margin:0 auto; width:100%} }
 .how-money{border-left:3px solid var(--accent); background:var(--surface2);
   border-radius:0 10px 10px 0; padding:16px 20px; margin:0 0 6px}
 .how-money h5{font-size:14px; font-weight:600; margin:0 0 6px; color:var(--ink)}
@@ -1846,8 +1870,8 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
 .mf-list{display:grid; gap:14px; margin:14px 0 0}
 .mf{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:0 28px; padding:18px 20px;
   border:1px solid var(--line); border-top:2px solid var(--stage); border-radius:12px; background:var(--surface2)}
-.mf h5{display:flex; gap:9px; align-items:baseline; margin:0 0 6px; font-size:16px; font-weight:600; color:var(--ink)}
-.mf h5 span,.bd h5 span{font:500 12.5px var(--f); color:color-mix(in srgb,var(--stage) 70%,var(--ink)); font-variant-numeric:tabular-nums}
+.mf h4{display:flex; gap:9px; align-items:baseline; margin:0 0 6px; font-size:16px; font-weight:600; color:var(--ink)}
+.mf h4 span{font:500 12.5px var(--f); color:color-mix(in srgb,var(--stage) 70%,var(--ink)); font-variant-numeric:tabular-nums}
 .mf-say p{margin:0; font-size:14px; line-height:1.6; color:var(--ink2)}
 .mf-say b{color:var(--ink)}
 .mf-eq{grid-column:2; grid-row:1 / span 2; display:flex; align-items:center; justify-content:center; min-height:132px; padding:16px 12px;
@@ -1870,27 +1894,6 @@ button.chain-node:focus-visible,button.vr-name:focus-visible,button.co-name:focu
   .mf-eq{grid-column:1; grid-row:auto; margin:14px 0 0; min-height:0; font-size:17px}
   .mf-ex>div{margin-top:10px}
 }
-
-/* the sub-layers: one row per branch of the value chain */
-.bd-list{display:grid; gap:14px; margin:14px 0 24px}
-.bd{display:grid; grid-template-columns:minmax(180px,260px) minmax(0,1fr); gap:24px; align-items:center; padding:18px 20px;
-  border:1px solid var(--line); border-radius:12px; background:var(--surface2)}
-.bd-fig{--iso-bg:var(--surface2); --c:var(--stage)}
-.bd-fig .iso,.how-fig .iso{max-height:210px}
-.bd h5{display:flex; gap:9px; align-items:baseline; margin:0 0 5px; font-size:16px; font-weight:600; color:var(--ink)}
-.bd p{margin:0; font-size:14px; line-height:1.6; color:var(--ink2)}
-.bd-steps{list-style:none; counter-reset:bd; display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; padding:0}
-.bd-steps li{counter-increment:bd; padding:4px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-size:12.5px; color:var(--ink)}
-.bd-steps li::before{content:counter(bd); margin-right:7px; color:var(--muted); font-variant-numeric:tabular-nums}
-.bd-steps li.c{border-color:var(--amber)}
-.bd-steps li.c::before{color:color-mix(in srgb,var(--amber) 70%,var(--ink))}
-.bd .bd-bind{font-size:13.5px}
-.bd-bind b{margin-right:4px; color:color-mix(in srgb,var(--amber) 70%,var(--ink)); font-weight:600}
-.bd-cos{margin:12px 0}
-.bd-cos .chip-tick{color:var(--ink2)}
-.bd-go{padding:0; border:0; background:none; font:500 13px var(--f); color:color-mix(in srgb,var(--accent) 70%,var(--ink)); cursor:pointer; text-decoration:underline; text-underline-offset:3px}
-.bd-go:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:4px}
-@media(max-width:720px){ .bd{grid-template-columns:minmax(0,1fr); padding:16px 14px; gap:12px} .bd-fig{max-width:240px; margin:0 auto} }
 
 .mfr{margin:18px 0 0; border:1px solid var(--line); border-radius:10px; background:var(--surface2)}
 .mfr>summary{cursor:pointer; list-style:none; padding:11px 14px; font-size:13px;

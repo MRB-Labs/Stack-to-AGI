@@ -180,10 +180,14 @@ Written down because each cost real time.
   new layer's colour. Five tables (`HOWTO`, `LAYER_METRICS`, `SOURCES`,
   `LAYER_ICONS`, `ENVIRO.layers`) were missed and showed 6–9 the wrong text until
   2026-12-22; `check-content.py` now fails if one slips again.
-- **"How the layer breaks down" is drawn from `CHAIN`**, the value chain's own
-  table. `LAYERS[n].sub` is one line per branch of `CHAIN[n]`, in the same order;
-  add a branch and you must add its line, its `SUB` drawing in `iso.js` too.
-  The drawings beside the engineering points are `HOWFIG`, in `HOWTO`'s order.
+- **The layer description is `STORY`**: the layer's value chain told from start to
+  finish, under the overview's campus drawing with that layer lit. There is one
+  drawing, moved into the open layer by `placeCampus()`, so the id `dcmap` stays
+  unique. Change `CHAIN[n]` and check its story still follows it; a new branch
+  also needs its `SUB` drawing in `iso.js`.
+- **`HOWTO` and `LAYER_METRICS` are shown on Technology & Physics**, not on the
+  layer pages (`HOWTO[n].money` on Investor space). The drawings beside the
+  engineering points are `HOWFIG`, in `HOWTO`'s order.
 - **A `backdrop-filter` (or `filter`, `transform`) makes an element the
   containing block for its `position:fixed` descendants.** The phone menu is
   fixed to the bottom of the screen but lives inside the top bar; once the bar

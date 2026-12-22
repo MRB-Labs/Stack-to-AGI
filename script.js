@@ -477,15 +477,15 @@ function metricsBlock(n, col){
   </details>` : '';
 
   return `<section class="mtr" style="--stage:${col}">
-    <h4 class="mini-h">How this layer is measured</h4>
+    <h3 class="mini-h">How this layer is measured</h3>
     <p class="sub">Three formulas carry most of the layer. Each one names its symbols and is worked through once with round numbers, to show how it behaves; the numbers are examples, not measurements.</p>
     <div class="mf-list">${m.f.map((x,i)=>`<article class="mf">
-      <div class="mf-say"><h5><span>${n}.${i+1}</span>${_esc(x.n)}</h5><p>${x.w}</p></div>
+      <div class="mf-say"><h4><span>${n}.${i+1}</span>${_esc(x.n)}</h4><p>${x.w}</p></div>
       <div class="mf-eq">${fx(x.f)}</div>
       <dl class="mf-key">${x.k.map(([s,t])=>`<div><dt>${s}</dt><dd>${_esc(t)}</dd></div>`).join('')}</dl>
       <div class="mf-ex"><p>${_esc(x.x)}</p><div>${fx(x.r)}</div></div>
     </article>`).join('')}</div>
-    <h5 class="mtr-h">What explains a change</h5>
+    <h4 class="mtr-h">What explains a change</h4>
     <div class="tw"><table class="dat mf-kpi"><thead><tr><th>Indicator</th><th>How it is computed</th><th>What it tells you</th></tr></thead><tbody>
       ${m.kpis.map(k=>`<tr><td><b>${_esc(k[0])}</b></td><td>${kpiFx(k[1])}</td><td>${_esc(k[2])}</td></tr>`).join('')}
     </tbody></table></div>
@@ -493,43 +493,41 @@ function metricsBlock(n, col){
   </section>`;
 }
 
-/* The layer's sub-layers are the branches of its value chain: same names, same
-   steps, same companies, read from CHAIN so the two tabs cannot disagree. */
-function breakdown(L){
-  const d=(typeof CHAIN!=='undefined')&&CHAIN[L.n];
-  if(!d||!L.sub) return '';
-  return `<h4 class="mini-h">How the layer breaks down</h4>
-    <p class="sub">The same sub-layers as the value chain tab, at a glance. Open one there to see what each company supplies.</p>
-    <div class="bd-list" style="--stage:var(--l${L.n})">${chainBranches(d).map((b,bi)=>`<article class="bd">
-      <div class="bd-fig" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.sub(L.n,bi):''}</div>
-      <div class="bd-main"><h5><span>${L.n}.${bi+1}</span>${_esc(b.t)}</h5>
-        <p>${_esc(b.w||'')}</p>
-        <ol class="bd-steps">${b.stages.map(st=>`<li${st.c?' class="c"':''}>${_esc(st.t)}${st.c?'<span class="sr-only"> (chokepoint)</span>':''}</li>`).join('')}</ol>
-        <p class="bd-bind"><b>Where it binds</b> ${_esc(L.sub[bi])}</p>
-        <div class="bd-cos vt-cos">${[...new Set(b.stages.flatMap(st=>st.n))].map(x=>chainChip(x)).join('')}</div>
-        <button type="button" class="bd-go" data-chain="vc-${L.n}-${bi}-tab">Open in the value chain</button>
-      </div></article>`).join('')}</div>`;
+/* The layer description: the campus drawing from the overview with this layer lit
+   and the rest faded, then the layer's value chain told as a story. */
+function howPane(L,col){
+  const d=(typeof STORY!=='undefined')&&STORY[L.n];
+  if(!d) return '<p class="sub">Description unavailable.</p>';
+  return `<figure class="st-fig" style="--c:${col}"><div class="st-map"></div>
+      <figcaption><b>On the campus.</b> ${DCMAP[L.n]}</figcaption></figure>
+    <p class="st-open">${d.open}</p>
+    <h4 class="st-t">${d.t}</h4>
+    <ol class="st" style="--stage:${col}">${d.p.map(([h,p])=>`<li><h5>${h}</h5><p>${p}</p></li>`).join('')}</ol>`;
+}
+/* One drawing for all ten layers, moved into the open one: ten animated copies
+   would be ten times the page. Called by sel(). */
+let DCM=null;
+function placeCampus(panel,n){
+  const to=panel&&panel.querySelector('.st-map');
+  if(!to||typeof ISO==='undefined') return;
+  if(!DCM){ DCM=document.createElement('div'); DCM.id='dcmap'; DCM.setAttribute('aria-hidden','true'); DCM.innerHTML=ISO.dc(); DCM.firstElementChild.classList.add('is-hl'); }
+  DCM.querySelectorAll('[data-l]').forEach(g=>g.classList.toggle('on',g.dataset.l===String(n)));
+  to.append(DCM);
 }
 
-function howPane(L,col){
-  const d=HOWTO[L.n];
-  if(!d) return '<p class="sub">Description unavailable.</p>';
-  const art=(typeof ISO!=='undefined')?ISO.layer(L.n):'';
-  return `<div class="tab-intro${art?' has-iso':''}" style="--tint:${col}">
-      <div><h4>What this layer is</h4><p>${d.what}</p></div>${art?`<div class="tab-iso" style="--c:${col}">${art}</div>`:''}</div>
-    <div class="how-stats">${d.econ.map(x=>`<div><b class="num">${_esc(x[0])}</b><span>${_esc(x[1])}</span></div>`).join('')}</div>
-    <h4 class="mini-h">The engineering that governs the layer</h4>
+/* The physics behind a layer, on the technology page: a drawing for each point. */
+function engineering(n,col){
+  const d=(typeof HOWTO!=='undefined')&&HOWTO[n];
+  if(!d) return '';
+  return `<section class="eng"><h3 class="mini-h">The engineering that governs the layer</h3>
     <p class="sub">Each of these is a physical constraint, not a market condition. They are why the layer has the shape it has.</p>
     <ol class="how-list">${d.physics.map((p,i)=>`<li style="--stage:${col}">
       <span class="how-n">${i+1}</span>
-      <div><h5>${_esc(p[0])}</h5><p>${_esc(p[1])}</p></div>
-      <div class="how-fig" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.how(L.n,i):''}</div></li>`).join('')}</ol>
-    ${breakdown(L)}
-    <div class="how-money" style="border-left-color:${col}">
-      <h5>What that means for the money</h5><p>${_esc(d.money)}</p></div>
-    ${metricsBlock(L.n,col)}
+      <div><h4>${_esc(p[0])}</h4><p>${_esc(p[1])}</p></div>
+      <div class="how-fig" aria-hidden="true">${(typeof ISO!=='undefined')?ISO.how(n,i):''}</div></li>`).join('')}</ol>
+    <div class="how-stats">${d.econ.map(x=>`<div><b class="num">${_esc(x[0])}</b><span>${_esc(x[1])}</span></div>`).join('')}</div>
     ${d.src?`<p class="tnote">${_esc(d.src)}</p>`:''}
-    <p class="tnote">Physical relationships stated here are standard engineering and are given without citation. Every figure repeated in this tab is sourced where it first appears elsewhere in the report; see Method for the register.</p>`;
+    <p class="tnote">Physical relationships stated here are standard engineering and are given without citation. Every figure repeated here is sourced where it first appears elsewhere in the report; see Method for the register.</p></section>`;
 }
 
 /* ── Project sources ─────────────────────────────────────────────────────── */
@@ -862,6 +860,7 @@ const PANE={
   thesis:(L,col,mat,risk,ch)=>tabIntro('thesis',col)+
     `<div class="overview-lede"><div><p class="lede">${L.lede}</p><p class="why">${L.why}</p></div>`+
     `<div class="choke-card" style="border-left-color:${col}"><b>Binding constraint.</b> ${L.choke}</div></div>`+
+    ((typeof HOWTO!=='undefined')&&HOWTO[L.n]?`<div class="how-money" style="border-left-color:${col}"><h5>What that means for the money</h5><p>${_esc(HOWTO[L.n].money)}</p></div>`:'')+
     `<div class="facts">${factgrid(L.facts)}</div>`+
     `<div class="layer-diagnostic single"><div class="chartbox">${bars(ch)}</div></div>`+
     `<div class="essay-list">${L.detail.map((d,j)=>`<details class="essay" ${j===0?'open':''}><summary>${d[0]}</summary><p>${d[1]}</p></details>`).join('')}</div>`,
@@ -1167,9 +1166,6 @@ function toggleStep(step){
 document.addEventListener('click',e=>{
   const tab=e.target.closest('.vc-tab');
   if(tab){ showChainTab(tab); return; }
-  const go=e.target.closest('.bd-go');
-  if(go){ const t=document.getElementById(go.dataset.chain), p=go.closest('.panel');
-    if(t&&p){ selectLayerMode(p,'chain'); showChainTab(t); t.focus({preventScroll:true}); t.scrollIntoView({block:'center'}); } return; }
   /* a press anywhere on a row opens it, except on a company, which opens its own */
   const row=e.target.closest('.vt-row');
   if(!row||e.target.closest('[data-co],a')) return;
@@ -1208,6 +1204,7 @@ function sel(i,focus){
   if(shown&&shown.querySelector(`.layer-mode[data-mode="${CURRENT_MODE}"]`)) selectLayerMode(shown,CURRENT_MODE,false);
   if(focus) document.getElementById('tb'+i).focus();
   syncMobileLayerSelect(i);
+  if(i) placeCampus(shown,LAYERS[i-1].n);
   if(invSync) invSync(i);
   fill();
 }
@@ -1960,8 +1957,8 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       `<div class="layer-pane on"><div class="tp-law">${art?`<div class="tp-art" aria-hidden="true">${art}</div>`:''}`+
         `<div><p class="tp-k">${TECH.law}</p><p class="tp-law-t">${L.law}</p>`+
         (L.eq?`<p class="tp-eq tp-eq-big">${L.eq}</p>`:'')+`</div></div>`+
-      techDia(L.dia)+
-      `<div class="tp-subs">${subs}</div>`+
+      techDia(L.dia)+engineering(L.n,`var(--l${L.n})`)+
+      `<h3 class="mini-h">The key technologies</h3><div class="tp-subs">${subs}</div>`+metricsBlock(L.n,`var(--l${L.n})`)+
       `<details class="tp-src"><summary>${TECH.sources}</summary><ul>${L.src.map(x=>`<li>${x}</li>`).join('')}</ul></details></div>`+
     `</div></div>`}).join('');
   const tabs=[...rail.querySelectorAll('.tab')], panes=[...root.querySelectorAll('.tp-panel')];
