@@ -185,7 +185,7 @@ Added the same day for the page itself:
 | ironwood-superpod.jpg | An Ironwood board beside a row of Ironwood racks | Photo, cropped to 3:2 | Supplied by Mark on 2026-12-21; source page not recorded |
 | trainium-racks.jpg | A Trainium chip and two racks | Black | aws.amazon.com — Trainium page |
 | maia200-rack.jpg | Maia 200 racks and cooling unit | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
-| cerebras-cs3.jpg | Two Cerebras racks, front and side | White | Supplied by Mark on 2026-12-21; source page not recorded |
+| cerebras-cs3.jpg | The CS-4 rack, front and side (same rack as on the Cerebras CS-4 page, despite the file name) | White | Supplied by Mark on 2026-12-21; source page not recorded |
 
 **What the page uses.** Section 2 (the chip cards) uses the `-chip`, `-module`,
 `-die` and `-wafer` files; its rack cards use the rack files above plus
