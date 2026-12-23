@@ -3368,6 +3368,26 @@ photos:{d:'What the race looks like on the ground: finished campuses and ones st
  ['assets/images/datacenters/openai-stargate-abilene.jpg','OpenAI','Stargate in Abilene, Texas, OpenAI’s first Stargate site','OpenAI'],
  ['assets/images/datacenters/xai-colossus.jpg','SpaceX (xAI)','Colossus in Memphis, Tennessee, the xAI supercomputer','SpaceX']
 ]},
+power:{d:'A campus is only as fast as its electricity. Some of what is shown here feeds the sites above, some is under contract to their owners, and some is the same equipment at work elsewhere.',g:[
+ {n:'Solar fields',d:'A solar field can be built faster than a power station, so some new campuses go up right next to one.',p:[
+  ['assets/images/power/google-quantum-solar.jpg','Google','Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus','Intersect']]},
+ {n:'Battery fields',d:'Training runs make a campus\u2019s power use jump up and down in seconds. Batteries smooth that out, and carry solar power into the evening.',p:[
+  ['assets/images/power/megapack-field.jpg','Tesla','A field of Megapacks at a grid storage project. xAI uses Megapacks to steady the power at Colossus in Memphis','Tesla'],
+  ['assets/images/power/megapack-solar.jpg','Tesla','Megapacks next to the solar field that charges them','Tesla']]},
+ {n:'Gas turbines on site',d:'When the grid cannot connect a campus soon enough, the builder brings its own power plant.',p:[
+  ['assets/images/power/abilene-gas-turbines.jpg','OpenAI','A row of gas turbines at the Stargate campus in Abilene, Texas, each with its own exhaust stack','Crusoe, via GE Vernova'],
+  ['assets/images/power/abilene-gas-construction.jpg','OpenAI','The same power plant during construction','Crusoe, via GE Vernova']]},
+ {n:'Nuclear plants',d:'Reactors run day and night, which suits a data centre. The big buyers are signing up plants that already exist.',p:[
+  ['assets/images/power/susquehanna-data-center.jpg','Amazon (AWS)','A data centre beside the Susquehanna nuclear plant in Pennsylvania. Amazon bought the campus in 2024','Talen Energy'],
+  ['assets/images/power/susquehanna-dusk.jpg','Amazon (AWS)','Susquehanna at dusk. Amazon has contracted most of its output','Talen Energy'],
+  ['assets/images/power/crane-nuclear.jpg','Microsoft','The Crane plant in Pennsylvania, formerly Three Mile Island Unit 1, being restarted under a contract with Microsoft','Constellation'],
+  ['assets/images/power/clinton-nuclear.jpg','Meta','The Clinton plant in Illinois, kept running by a contract with Meta','Constellation']]},
+ {n:'Substations and transformers',d:'Power arrives at very high voltage and has to be stepped down before any chip can use it. The transformers that do it are among the hardest parts to get.',p:[
+  ['assets/images/power/abilene-substation.jpg','OpenAI','The larger of the two substations for the Abilene campus, under construction','Mortenson'],
+  ['assets/images/power/abilene-transformer.jpg','OpenAI','A power transformer at the Abilene campus','Mortenson'],
+  ['assets/images/power/transformer-antonov.jpg','Hitachi Energy','A transformer of more than 80 tonnes, flown from Poland for a data centre in the United States (June 2026)','Hitachi Energy'],
+  ['assets/images/power/crane-transformer.jpg','Microsoft','A new transformer arriving at the Crane nuclear plant in 2026','Constellation']]}
+]},
 est:'Every figure on this page comes from the company itself, a regulator, a filing, or a named tracker, with its date. The players count gigawatts differently: some give total data-centre power, some only AI chips, some what is under contract. And capacity is counted twice where one player hosts another: Anthropic\u2019s compute sits in Amazon\u2019s, Google\u2019s and Microsoft\u2019s data centres; OpenAI\u2019s in Microsoft\u2019s and Oracle\u2019s.',
 now:{h:['Player','What it has said about its compute','2026 capex guidance','Chips it runs on'],r:[
  {as_of:'October 2026',c:['Google','Gives no gigawatt figure. Rents up to a million TPUs to Anthropic (October 2025)','$195\u2013205bn, kept in October 2026','Mostly its own TPUs; NVIDIA GPUs for cloud customers']},

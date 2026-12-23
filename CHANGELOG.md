@@ -9,6 +9,9 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Race to AGI** now shows the power behind the sites: solar fields, battery
+  fields, gas turbines, nuclear plants, substations and transformers, in
+  thirteen photos.
 - **AI Accelerators** now opens with Racks and Chips: a picture tour of seven
   systems, from NVIDIA Vera Rubin and AMD Helios to Google, Amazon, Microsoft,
   Cerebras and Groq. The chip and rack specifications follow in one section.

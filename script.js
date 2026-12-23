@@ -2008,8 +2008,11 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
       `<span class="race-mix-track"><span class="race-mix-bar" style="width:${v?(100*v/mx).toFixed(1):0}%"><i style="flex:1;background:var(--l5)"></i></span><b>${v?fmt(v):'\u2014'}</b></span></div>`).join('')+note(H.u,H.note);
   }
   put('race-est',R.est);
-  if(R.photos) put('race-photos',`<p class="blocksub">${R.photos.d}</p><div class="race-photos">`+R.photos.p.map(([src,who,cap,cr])=>
-    `<figure class="race-photo"><img src="${src}" alt="${_escAttr(cap)}" loading="lazy" decoding="async"><figcaption><b>${who}</b> ${cap}. Image: ${cr}</figcaption></figure>`).join('')+'</div>');
+  const photo=([src,who,cap,cr],wide)=>`<figure class="race-photo${wide?' race-wide':''}"><img src="${src}" alt="${_escAttr(cap)}" loading="lazy" decoding="async"><figcaption><b>${who}</b> ${cap}. Image: ${cr}</figcaption></figure>`;
+  if(R.photos) put('race-photos',`<p class="blocksub">${R.photos.d}</p><div class="race-photos">${R.photos.p.map(p=>photo(p)).join('')}</div>`);
+  // what feeds the sites: a photo alone in its group takes the full width
+  if(R.power) put('race-power',`<p class="blocksub">${R.power.d}</p>`+R.power.g.map(g=>
+    `<h3 class="race-pt">${g.n}</h3><p class="race-pd">${g.d}</p><div class="race-photos">${g.p.map(p=>photo(p,g.p.length===1)).join('')}</div>`).join(''));
   put('race-now',tblL(rows(R.now),[0]));
   put('race-used',grouped(R.used));
   put('race-own',mix(R.own,v=>f(v)+'M'));

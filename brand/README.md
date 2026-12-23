@@ -130,6 +130,23 @@ row in `RACE.photos`.
 | openai-stargate-abilene.jpg | Stargate, Abilene, Texas | openai.com — five new Stargate sites post |
 | xai-colossus.jpg | Colossus, Memphis | spacexsi.com/colossus |
 
+## Power photos on the Race to AGI page
+
+`assets/images/power/` holds thirteen photos, added on 2026-12-23, from the
+owners' or builders' own pages. No written reuse licence was found for them.
+
+| File | Where it came from |
+|---|---|
+| google-quantum-solar | intersect.com: Quantum project page |
+| megapack-field, megapack-solar | tesla.com: Megapack page. Grid storage projects Tesla does not name, not data centres |
+| abilene-gas-turbines, abilene-gas-construction | gevernova.com: Crusoe article, images credited to Crusoe |
+| susquehanna-data-center | Talen Energy photo, from ans.org; only 624 px wide |
+| susquehanna-dusk | talenenergy.com |
+| crane-nuclear, crane-transformer | constellationenergy.com: Crane page; the transformer is only 650 px wide |
+| clinton-nuclear | constellationenergy.com: Clinton page |
+| abilene-substation, abilene-transformer | mortenson.com: Abilene project page |
+| transformer-antonov | hitachienergy.com: June 2026 feature |
+
 ## Product images on the AI accelerators page
 
 `assets/images/chips/` holds the chip and rack images, downloaded from the
