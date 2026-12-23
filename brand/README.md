@@ -132,7 +132,7 @@ row in `RACE.photos`.
 
 ## Power photos on the Race to AGI page
 
-`assets/images/power/` holds fifteen photos, added on 2026-12-23. Three are
+`assets/images/power/` holds eighteen pictures, added on 2026-12-23. Four are
 freely licensed, from Wikimedia Commons. The rest come from the owners' or
 builders' own pages unless the table says otherwise, and no written reuse
 licence was found for them.
@@ -143,13 +143,15 @@ licence was found for them.
 | megapack-field, megapack-solar | tesla.com: Megapack page. Grid storage projects Tesla does not name, not data centres |
 | abilene-gas-turbines | gevernova.com: Crusoe article, image credited to Crusoe |
 | gas-turbine-rows | gevernova.com: TM2500 case study, Birr, Switzerland. A reserve plant, not a data centre |
-| bloom-field | bloomenergy.com: press kit, labelled "utility"; the site is not named |
+| bloom-korea | Bloom Energy photo, from delawarebusinessnow.com; bloomenergy.com has the same one at 600 px |
+| bloom-row | bloomenergy.com: press kit, labelled "offices" |
+| peru-ridge-render, starbase-render | measuredai.substack.com: covers of the Nevada and Starbase articles. Computer images: neither campus was finished in December 2026. The maker is not named |
 | susquehanna-campus | measuredai.substack.com: article on the Susquehanna campus. The photographer is not named there |
 | susquehanna-dusk | talenenergy.com |
 | crane-nuclear | constellationenergy.com: Crane page |
-| clinton-nuclear | constellationenergy.com: Clinton page |
+| perry-nuclear | Wikimedia Commons: Cards84664, 2020, CC BY-SA 4.0, cropped |
 | virtus-transformer | virtusdatacentres.com: press release of 1 June 2026, photo by Leon Kopplow |
-| transformer-night | Wikimedia Commons: Quistnix!, 2009, CC BY-SA 2.0, cropped |
+| iter-transformers | Wikimedia Commons: Oak Ridge National Laboratory, 2015, CC BY 2.0, cropped |
 | transformer-truck | Wikimedia Commons: Hullian111, 2023, CC BY-SA 4.0, cropped |
 | backup-generators | Wikimedia Commons: Rsparks3, 2025, CC0 |
 | transformer-antonov | hitachienergy.com: June 2026 feature |

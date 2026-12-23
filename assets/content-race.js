@@ -348,6 +348,9 @@ photos:{d:'What the race looks like on the ground: finished campuses and ones st
  ['assets/images/datacenters/xai-colossus.jpg?v=3c414605','SpaceX (xAI)','Colossus in Memphis, Tennessee, the xAI supercomputer','SpaceX']
 ]},
 power:{d:'A campus is only as fast as its electricity. Some of what is shown here feeds the sites above, some is under contract to their owners, and some is the same equipment at work elsewhere.',g:[
+ {n:'Campuses with their own power',d:'Some new campuses are planned with a power plant inside the fence or next door. Neither of these is finished, so both pictures are computer images, not photos.',p:[
+  ['assets/images/power/peru-ridge-render.jpg?v=27c0f202','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
+  ['assets/images/power/starbase-render.jpg?v=5f9c7a8e','SpaceX','The Starbase campus in Texas: gas turbines in front, two data halls behind them and rows of further equipment at the back. Computer image','via Measured AI']]},
  {n:'Solar fields',d:'A solar field can be built faster than a power station, so some new campuses go up right next to one.',p:[
   ['assets/images/power/google-quantum-solar.jpg?v=5a5c6d68','Google','Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus','Intersect']]},
  {n:'Battery fields',d:'Training runs make a campus\u2019s power use jump up and down in seconds. Batteries smooth that out, and carry solar power into the evening.',p:[
@@ -357,15 +360,16 @@ power:{d:'A campus is only as fast as its electricity. Some of what is shown her
   ['assets/images/power/abilene-gas-turbines.jpg?v=4fe5a2b2','OpenAI','A row of gas turbines at the Stargate campus in Abilene, Texas, each with its own exhaust stack','Crusoe, via GE Vernova'],
   ['assets/images/power/gas-turbine-rows.jpg?v=428cbb3b','GE Vernova','Rows of mobile gas turbines, each built on trailers, at a reserve power plant in Birr, Switzerland','GE Vernova']]},
  {n:'Fuel cells',d:'Fuel cells turn natural gas into electricity without burning it. They come as boxes that can be set out in rows, as many as the site needs.',p:[
-  ['assets/images/power/bloom-field.jpg?v=38d0193b','Bloom Energy','A field of Bloom Energy fuel cells at a utility site','Bloom Energy']]},
+  ['assets/images/power/bloom-korea.jpg?v=08e12fa2','Bloom Energy','A field of Bloom Energy fuel cells in South Korea','Bloom Energy'],
+  ['assets/images/power/bloom-row.jpg?v=2a4ce16f','Bloom Energy','A row of Bloom Energy fuel cells up close, at an office site','Bloom Energy']]},
  {n:'Nuclear plants',d:'Reactors run day and night, which suits a data centre. The big buyers are signing up plants that already exist.',p:[
   ['assets/images/power/susquehanna-campus.jpg?v=a87c29c6','Amazon (AWS)','The data centre campus, front left, beside the Susquehanna nuclear plant in Pennsylvania. Amazon bought the campus in 2024','via Measured AI'],
   ['assets/images/power/susquehanna-dusk.jpg?v=29af8088','Amazon (AWS)','Susquehanna at dusk. Amazon has contracted most of its output','Talen Energy'],
   ['assets/images/power/crane-nuclear.jpg?v=776778dd','Microsoft','The Crane plant in Pennsylvania, formerly Three Mile Island Unit 1, being restarted under a contract with Microsoft','Constellation'],
-  ['assets/images/power/clinton-nuclear.jpg?v=3e1ba2cb','Meta','The Clinton plant in Illinois, kept running by a contract with Meta','Constellation']]},
+  ['assets/images/power/perry-nuclear.jpg?v=3e022bde','Meta','The Perry plant in Ohio, one of the plants selling Meta their power for 20 years','<a href="https://commons.wikimedia.org/wiki/File:Perry_Nuclear_Plant,_July_2020.jpg">Cards84664</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped']]},
  {n:'Substations and transformers',d:'Power arrives at very high voltage and has to be stepped down before any chip can use it. The transformers that do it are among the hardest parts to get.',p:[
   ['assets/images/power/virtus-transformer.jpg?v=4ed4e945','VIRTUS','One of two 185 MVA transformers for a data centre campus near Berlin, among the largest at any European data centre (June 2026)','VIRTUS Data Centres'],
-  ['assets/images/power/transformer-night.jpg?v=3c847f82','TenneT','A 380 kV grid transformer on the road at night in the Netherlands, on its way to a substation','<a href="https://commons.wikimedia.org/wiki/File:Flickr_-_Quistnix!_-_Heavy_Load_-_the_Transformers_are_coming_-_29_(CC-BY-SA).jpg">Quistnix!</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>, cropped'],
+  ['assets/images/power/iter-transformers.jpg?v=dcf06ba9','ITER','High-voltage transformers installed in a row, with fire walls between them, at the ITER fusion site in France','<a href="https://commons.wikimedia.org/wiki/File:ITER_HV_transformers_(41809720571).jpg">Oak Ridge National Laboratory</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped'],
   ['assets/images/power/transformer-antonov.jpg?v=73670d16','Hitachi Energy','A transformer of more than 80 tonnes, flown from Poland for a data centre in the United States (June 2026)','Hitachi Energy'],
   ['assets/images/power/transformer-truck.jpg?v=d532f5b2','Allelys','A transformer slung between two trailers in Hull, England, bound for a converter station','<a href="https://commons.wikimedia.org/wiki/File:Hull_Dogger_Bank_Abload.jpg">Hullian111</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, cropped']]},
  {n:'Backup generators',d:'If the power fails, batteries carry the load for a few minutes while the generators start.',p:[
