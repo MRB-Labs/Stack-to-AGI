@@ -2636,7 +2636,8 @@ footer{
 .vcv-ico .iso{position:absolute; inset:0; width:100%; height:100%; --c:var(--lc)}
 
 /* ── Inside a data centre (overview): the campus drawing and its key ───── */
-.dia-shell.is-dc{grid-template-columns:minmax(0,1fr) minmax(220px,260px); gap:16px; align-items:stretch}
+.dia-shell.is-dc{grid-template-columns:minmax(0,1fr) minmax(240px,280px); gap:16px; align-items:stretch}
+.dc-side{display:flex; flex-direction:column; gap:14px}
 /* no padding and clipped: the road runs out to the panel's own edge */
 .dia-shell.is-dc .dia-chart{border:1px solid var(--chrome-line); border-radius:16px; padding:0; overflow:hidden;
   background:var(--surface); box-shadow:var(--shadow-sm)}
@@ -2650,10 +2651,10 @@ footer{
 .dc-pin circle{fill:var(--c); stroke:var(--surface); stroke-width:2}
 .dc-pin text{fill:var(--surface); font:600 11px var(--f); text-anchor:middle}
 /* the ten names, one under the other from the top, each in the same pill as the
-   map's layer names; a description shows below the drawing on click */
+   map's layer names; a description shows in the frame under them on click */
 .dc-legend{list-style:none; margin:0; padding:0; display:grid; align-content:start; gap:6px}
 .dc-legend li{display:flex}
-.dc-info{display:grid; margin:12px 0 0; padding:12px 14px; border:1px solid var(--chrome-line); border-radius:12px; font-size:14px; line-height:1.6; color:var(--muted)}
+.dc-info{display:grid; flex:1; align-content:start; margin:0; padding:12px 14px; border:1px solid var(--chrome-line); border-radius:12px; font-size:14px; line-height:1.6; color:var(--muted)}
 .dc-info.is-on{border-color:var(--c); color:var(--ink2); background:color-mix(in srgb, var(--c) 6%, transparent)}
 .dc-desc{grid-area:1/1; visibility:hidden}
 .dc-desc.on{visibility:visible}
@@ -2900,6 +2901,9 @@ footer{
 .rk-tile figcaption b{display:block; font-size:15px; font-weight:600; color:var(--ink)}
 @media(max-width:720px){ .rk-c2{grid-template-columns:minmax(0,1fr)} .rk-c3{grid-template-columns:repeat(2,minmax(0,1fr))} .rk-c3 .rk-tile figcaption{padding:8px 11px 10px} }
 @media(prefers-reduced-motion:reduce){ .rk-tile img{transition:none} .rk-tile a:hover img{transform:none} }
+.rk-tile figcaption a{display:inline; background:none; color:inherit}
+.fab-step{scroll-margin-top:92px}
+.rk-row+.acc-gd{margin:-4px 0 12px}
 .rk-name{margin:0 0 4px; font-size:22px; letter-spacing:-.02em; color:var(--ink)}
 .rk-group+.rk-group{margin-top:56px}
 .rk-gt,.acc-part{margin:0 0 4px; font-size:26px; letter-spacing:-.025em; color:var(--ink)}

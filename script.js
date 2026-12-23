@@ -656,13 +656,15 @@ const CO_MARKS=[['SK hynix','SK hynix'],['NVIDIA','NVIDIA'],['AMD','AMD'],['Inte
   ['Amazon','Amazon'],['AWS','AWS'],['Microsoft','Microsoft'],['Meta','Meta'],['OpenAI','OpenAI'],['Anthropic','Anthropic'],
   ['Oracle','Oracle'],['CoreWeave','CoreWeave'],['SpaceX','SpaceX'],['Nebius','Nebius'],['Nscale','Nscale'],['IREN','IREN'],['ByteDance','ByteDance'],['Cerebras','Cerebras'],['Fluidstack','Fluidstack'],['Tesla','Tesla'],['Alibaba','Alibaba Qwen'],['Huawei','Huawei'],
   ['Mistral','Mistral'],['Arm','Arm'],['Broadcom','Broadcom'],['Marvell','Marvell'],['Samsung','Samsung'],
-  ['Micron','Micron'],['TSMC','TSMC']];
+  ['Micron','Micron'],['TSMC','TSMC'],['ASML','ASML'],['Synopsys','Synopsys'],['Cadence','Cadence'],['Siemens','Siemens'],
+  ['Shin-Etsu','Shin-Etsu'],['SUMCO','SUMCO'],['ZEISS','Zeiss SMT'],['Tokyo Electron','Tokyo Electron'],['Applied Materials','Applied Materials'],
+  ['Lam Research','Lam Research'],['KLA','KLA'],['Hitachi','Hitachi High-Tech'],['ASE','ASE'],['Amkor','Amkor']];
 function coMarks(text){
   if(typeof LOGO==='undefined') return '';
   const t=String(text).replace(/<[^>]+>/g,''), seen=new Set(), out=[];
   CO_MARKS.forEach(([n,k])=>{ const i=t.search(new RegExp('\\b'+n+'\\b'));
     if(i<0||!LOGO[k]||seen.has(LOGO[k])) return; seen.add(LOGO[k]); out.push([i,logoMark(k,'co-ilogo')]); });
-  return out.sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]).join('');
+  return out.sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>x[1]).join('');
 }
 function tblL(o,cols){
   return `<thead><tr>${o.h.map(h=>`<th>${h}</th>`).join('')}</tr></thead>`+
@@ -1908,6 +1910,19 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 })();
 
 
+/* Shared by the AI accelerators and Inside the FAB pages: rows of pictures, each
+   opening its image, and the numbered source list. */
+function picRows(rows,name,open,tag='h5'){
+  const tile=q=>`<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(open)}"><img src="${q.s}" alt="${_escAttr(name+': '+q.h)}" loading="lazy" decoding="async"${q.f?` style="aspect-ratio:${q.f}"`:''}></a>`+
+    `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`;
+  return rows.map(r=>`<${tag} class="rk-row">${r.t}</${tag}>${r.d?`<p class="acc-gd">${r.d}</p>`:''}<div class="rk-grid rk-c${r.c}">${r.p.map(tile).join('')}</div>`).join('');
+}
+function srcList(src,note){
+  const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  return `<ol class="src-list">${src.map(([n,use,u])=>`<li class="src"><a class="src-name" href="${u}" target="_blank" rel="noopener noreferrer">${_esc(n)}${_arrow}</a>`+
+    `<span class="src-use">${_esc(use)}</span><span class="src-host">${_esc(host(u))}</span></li>`).join('')}</ol><p class="tnote">${note}</p>`;
+}
+
 /* AI accelerators: product cards by group, two memory charts, the makers'
    compute claims, who runs on what, the CPUs, and the investor reading. All
    words and figures come from ACCEL. A card shows a photograph only when one
@@ -1927,22 +1942,35 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
   put('acc-cards',groups(A.groups,A.chips));
   put('acc-racks',groups(A.rackgroups,A.racks));
   // the picture tour: each group's systems, from hall to chip; a tile opens its image
-  const H=A.hall, tile=(m,q)=>`<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(H.open)}"><img src="${q.s}" alt="${_escAttr(m.n+': '+q.h)}" loading="lazy" decoding="async"${q.f?` style="aspect-ratio:${q.f}"`:''}></a>`+
-    `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`;
+  const H=A.hall;
   put('acc-hall',`<div class="rk-jump" role="group" aria-label="${_escAttr(H.jump)}">${H.makers.map(m=>`<a href="#rk-${m.id}">${m.n}</a>`).join('')}</div>`+
     A.rackgroups.map(([t,d],g)=>`<div class="rk-group"><h3 class="rk-gt">${t}</h3><p class="acc-gd">${d}</p>`+
       H.makers.filter(m=>m.g===g).map(m=>`<div class="rk-maker" id="rk-${m.id}"><h4 class="rk-name">${m.n}</h4><p class="acc-gd">${m.d}</p>`+
-        m.rows.map(r=>`<h5 class="rk-row">${r.t}</h5><div class="rk-grid rk-c${r.c}">${r.p.map(q=>tile(m,q)).join('')}</div>`).join('')+'</div>').join('')+'</div>').join(''));
+        picRows(m.rows,m.n,H.open)+'</div>').join('')+'</div>').join(''));
   put('acc-build',tblL(A.build,[0,2,4])); put('acc-buildnote',A.buildnote);
   put('acc-arm',A.arm.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
   put('acc-flops',tblL(A.flops,[0])); put('acc-mix',tblL(A.mix,[0])); put('acc-cpu',tblL(A.cpu,[1]));
   put('acc-deep',A.deep.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
-  const host=u=>u.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
-  put('acc-src',`<ol class="src-list">${A.src.map(([n,use,u])=>`<li class="src"><a class="src-name" href="${u}" target="_blank" rel="noopener noreferrer">${_esc(n)}${_arrow}</a>`+
-    `<span class="src-use">${_esc(use)}</span><span class="src-host">${_esc(host(u))}</span></li>`).join('')}</ol><p class="tnote">${A.srcnote}</p>`);
+  put('acc-src',srcList(A.src,A.srcnote));
   if(typeof fill==='function') fill();
 })();
 
+
+/* Inside the FAB: layer 3 from the design to the finished chip. Each section of
+   FAB holds picture rows, and some a table or text cards. */
+(function(){
+  if(!onPage('fab-litho')||typeof FAB==='undefined') return;
+  const F=FAB, cards=a=>a.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join('');
+  put('fab-jump',F.steps.map(([id,t])=>`<a href="#step-${id}">${t}</a>`).join(''));
+  document.getElementById('fab-jump').setAttribute('aria-label',F.jump);
+  F.steps.forEach(([id,t])=>{ if(F[id].rows) put('fab-'+id,picRows(F[id].rows,t,F.open,'h3')); });
+  put('fab-waftbl',tblL(F.wafer.tbl,[])); put('fab-littbl',tblL(F.litho.tbl,[])); put('fab-litnote',F.litho.note);
+  put('fab-litwhy',cards(F.litho.why)); put('fab-packwhy',cards(F.pack.why));
+  put('fab-whotbl',tblL(F.who.tbl,[1]));
+  put('fab-src',srcList(F.src,F.srcnote));
+  // the pictures arrive after the browser has already looked for the hash
+  const at=location.hash&&document.getElementById(location.hash.slice(1)); if(at) at.scrollIntoView();
+})();
 
 /* Race to AGI: sourced tables, chip-mix bars, and line and bar charts drawn
    as inline SVG from RACE. Every figure carries its source in RACE.src. */
@@ -2243,7 +2271,7 @@ function lockPanelHeight(panel, states){
 /* The data centre on the overview: the drawing from assets/iso.js and a list
    of the ten layers beside it, names only so the list fits the drawing's
    height. A layer is a toggle: a click on it, in either, lights its parts,
-   fades the rest and shows its description under the drawing; a second click
+   fades the rest and shows its description under the list; a second click
    clears it. No hover lighting, or the layer stays lit under the pointer after
    it is released. */
 (function(){
@@ -2252,7 +2280,7 @@ function lockPanelHeight(panel, states){
   map.innerHTML=ISO.dc();
   leg.innerHTML=TAXONOMY.map(t=>`<li><button type="button" class="dc-key" data-l="${t.n}" aria-pressed="false" style="--c:var(--l${t.n})">`+
     `<span class="dc-n" aria-hidden="true">${t.n}</span><span>${_esc(t.name)}</span></button></li>`).join('');
-  /* the box under the drawing holds every description at once, stacked in one
+  /* the box under the list holds every description at once, stacked in one
      grid cell with one visible, so it keeps the height of the longest */
   info.hidden=false;
   info.innerHTML=`<span class="dc-desc on" data-k="">${DCHINT}</span>`+TAXONOMY.map(t=>
@@ -2269,7 +2297,7 @@ function lockPanelHeight(panel, states){
   [svg,leg].forEach(el=>el.addEventListener('click',e=>{const n=layerAt(e); if(!n) return; pinned=pinned===n?'':n; light(pinned);}));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&pinned){ pinned=''; light(''); } });
   document.addEventListener('pointerdown',e=>{
-    if(pinned&&!(e.target.closest&&e.target.closest('#dcmap [data-l], #dcleg'))){ pinned=''; light(''); }
+    if(pinned&&!(e.target.closest&&e.target.closest('#dcmap [data-l], #dcleg, #dcinfo'))){ pinned=''; light(''); }
   });
 })();
 

@@ -90,6 +90,12 @@
     "ACCEL",
     "LOGO"
   ],
+  "fab.html": [
+    "LAYERS",
+    "LAYER_ICONS",
+    "FAB",
+    "LOGO"
+  ],
   "race.html": [
     "LAYERS",
     "LAYER_ICONS",

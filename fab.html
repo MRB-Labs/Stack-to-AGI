@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" class="doc">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the FAB · Stack to AGI</title>
+<meta name="description" content="From sand to a finished AI chip in real pictures: design, ingots and wafers, the clean room, the ASML machines that print with light, the other tools, and advanced packaging.">
+<link rel="canonical" href="https://stacktoagi.com/fab">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stack to AGI">
+<meta property="og:url" content="https://stacktoagi.com/fab">
+<meta property="og:title" content="Inside the FAB · Stack to AGI">
+<meta name="twitter:title" content="Inside the FAB · Stack to AGI">
+<meta property="og:description" content="From sand to a finished AI chip in real pictures: design, ingots and wafers, the clean room, the ASML machines that print with light, the other tools, and advanced packaging.">
+<meta name="twitter:description" content="From sand to a finished AI chip in real pictures: design, ingots and wafers, the clean room, the ASML machines that print with light, the other tools, and advanced packaging.">
+<meta property="og:image" content="https://stacktoagi.com/assets/images/social-card.png?v=4d29cf3f">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stack to AGI — the physical infrastructure behind AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="favicon.ico?v=21e7b628" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg?v=7806b0b4">
+<link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png?v=f629ec2d">
+<script src="assets/boot.js?v=1afb5e4f"></script>
+<link rel="stylesheet" href="style.css?v=97531070">
+</head>
+<body class="doc">
+
+<a class="skip-link" href="#main">Skip to the report</a>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="./" style="text-decoration:none;color:inherit"><i></i>Stack to AGI</a>
+    <div class="navlinks" id="navlinks" aria-label="Report sections">
+      <a href="./">Overview</a>
+      <a href="stack">The Infrastructure</a>
+      <a href="technology">Technology &amp; Physics</a>
+      <a href="fab" aria-current="page">Inside the FAB</a>
+      <a href="accelerators">AI Accelerators</a>
+      <a href="race">Race to AGI</a>
+      <a href="environment">Environmental Impact</a>
+      <a href="investor">Investor Space</a>
+    </div>
+    <div class="nav-right">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+        <svg class="tt-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.6 12h2.2M19.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+        <svg class="tt-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.4A8.4 8.4 0 1 1 9.6 4a6.6 6.6 0 0 0 10.4 10.4Z"/></svg>
+        <span class="tt-label">Light</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section id="fab">
+  <div class="wrap">
+    <div class="sec-head">
+      <h1>Inside the FAB</h1>
+      <p>Layer 3 in pictures, from the first drawing to the finished chip. A chip begins as a design on a screen and a bucket of very pure silicon. It ends as the most complicated object that people make in volume. This page follows it through every step, and stops longest at the machines that print with light.</p>
+    </div>
+
+    <div class="rk-jump" id="fab-jump" role="group"></div>
+
+    <div class="sec-frame fab-step" id="step-design">
+    <h2 class="blockhead">1 · Design</h2>
+    <p class="blocksub">Engineers describe what the chip must do, and software turns that into billions of transistors and the wires between them. The result is a drawing, one sheet for every layer. Click any picture to see it full size.</p>
+    <div id="fab-design"></div>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-wafer">
+    <h2 class="blockhead">2 · From sand to wafer</h2>
+    <p class="blocksub">Every chip is printed on a wafer, a thin disc cut from one perfect crystal of silicon. Making it is an industry of its own, and it happens long before the fab.</p>
+    <div class="tw"><table class="dat" id="fab-waftbl" style="min-width:760px"></table></div>
+    <div id="fab-wafer"></div>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-fab">
+    <h2 class="blockhead">3 · The fab</h2>
+    <p class="blocksub">A fab is a factory built around clean air. Its best rooms hold no more than ten tiny particles in a cubic metre of air, about 10,000 times cleaner than outside.</p>
+    <div id="fab-fab"></div>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-litho">
+    <h2 class="blockhead">4 · Photolithography and the ASML machines</h2>
+    <p class="blocksub">This is the step that decides how small a chip can be. A machine projects the pattern of the mask onto the wafer with light, and the finest patterns need a machine that only one company in the world can build.</p>
+    <div id="fab-litwhy" class="deep"></div>
+    <div id="fab-litho"></div>
+    <h3 class="rk-row">The machines side by side</h3>
+    <div class="tw"><table class="dat" id="fab-littbl" style="min-width:820px"></table></div>
+    <p class="tnote" id="fab-litnote"></p>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-tools">
+    <h2 class="blockhead">5 · The other machines</h2>
+    <p class="blocksub">Light only draws. Other machines lay down material, cut it, change it, wash it and check it, and then the wafer goes back for the next layer.</p>
+    <div id="fab-tools"></div>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-pack">
+    <h2 class="blockhead">6 · Advanced packaging</h2>
+    <p class="blocksub">The wafer is tested and cut into chips, and the good ones are joined with memory in one package. Packaging used to be the cheap last step. For AI chips it is one of the hardest, and one of the scarcest.</p>
+    <div id="fab-packwhy" class="deep"></div>
+    <div id="fab-pack"></div>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-out">
+    <h2 class="blockhead">7 · What comes out</h2>
+    <p class="blocksub">Months after the blank wafer went in, these leave the factory.</p>
+    <div id="fab-out"></div>
+    </div>
+
+    <div class="sec-frame fab-step" id="step-who">
+    <h2 class="blockhead">8 · Who makes the machines</h2>
+    <p class="blocksub">Almost every step has a different owner, and several have only one. That is why no country and no company can build a leading-edge chip alone.</p>
+    <div class="tw"><table class="dat" id="fab-whotbl" style="min-width:760px"></table></div>
+    </div>
+
+    <div class="sec-frame">
+    <h2 class="blockhead">Sources</h2>
+    <div id="fab-src"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BEGIN no-script-summary -->
+<noscript>
+<div class="ns-summary">
+<p>This report draws its diagrams and tables with JavaScript. Here is the substance without it.</p>
+<ol class="ns-layers">
+<li><h3>Layer 1 &middot; Energy, power and utilities</h3><p>Generation, transmission, substations, electrical distribution gear and thermal management. An AI accelerator is a machine for converting electricity into inference — that is the whole business.</p><p><b>Binding constraint.</b> The chokepoint is <b>long-lead-time electrical equipment and turbine hot-section castings</b>, not generation. Global heavy-duty turbine capacity runs 60–70 GW a year against roughly 110 GW of outstanding orders, and the constraint is specialised foundries and skilled welders laid off during the lean 2010s.</p></li>
+<li><h3>Layer 2 &middot; Raw and processed materials</h3><p>Ore, brine, gas and by-product streams, and the refining, separation and transformation steps that turn them into something a fab, a transformer or a magnet can actually use.</p><p><b>Binding constraint.</b> For most of these materials the chokepoint is <b>refining, separation and qualification rather than reserves in the ground</b> — but not for all of them: high-purity quartz is geologically concentrated, and by-product metals like gallium and germanium cannot be produced to order at any price. Mining is geographically diverse; refining is not. China holds 86–90% of rare earth separation, 48% of copper smelting against 8% of copper mining, and two mines in one North Carolina district supply roughly 80% of the world’s high-purity quartz.</p></li>
+<li><h3>Layer 3 &middot; Semiconductor production ecosystem</h3><p>Design software and IP, wafer fabrication equipment, materials and chemicals, the foundry itself, and advanced packaging and test. Everything required to turn sand into a working advanced logic or memory die.</p><p><b>Binding constraint.</b> The bottleneck moved. For years it was lithography; it is now <b>advanced packaging</b> — bonding a logic die to twelve stacks of HBM on a silicon interposer. TSMC controls over 90% of global CoWoS output, and CoWoS allocation is effectively the revenue ceiling for every accelerator vendor.</p></li>
+<li><h3>Layer 4 &middot; Compute, memory and networking</h3><p>The accelerators, the memory that feeds them, and the networking that binds them into a single training fabric. Highest revenue growth in the infrastructure stack, and the shortest moat half-life.</p><p><b>Binding constraint.</b> Three separate chokepoints, and memory is currently the tightest. <b>The most profitable chip company in history is guiding margins down because its memory suppliers raised prices</b> — value transferring up the supply chain against the buyer’s wishes is what a genuine bottleneck looks like.</p></li>
+<li><h3>Layer 5 &middot; Data centres, cloud and edge</h3><p>The physical buildings and the operating businesses that sell capacity: hyperscale cloud, colocation and GPU-rental neoclouds. Four genuinely different business models that are routinely conflated.</p><p><b>Binding constraint.</b> This is no longer a technology sector. It is a <b>leveraged infrastructure sector wearing technology multiples</b>. Once the build-out is financed with debt, SPVs and depreciating collateral rather than operating cash flow, the right analytical toolkit is project finance, not software.</p></li>
+<li><h3>Layer 6 &middot; Data and knowledge infrastructure</h3><p>The data assets and the systems that govern them: ingestion, storage, cataloguing, cleaning, annotation, provenance and curation. It supports evaluation, retrieval and monitoring as much as training — and it was previously compressed into a single card inside the model layer.</p><p><b>Binding constraint.</b> The binding constraint here is legal rather than physical. Clear, transferable rights to train on third-party content are contested across several jurisdictions simultaneously, and lineage sufficient to evidence those rights <b>cannot be retrofitted once data is already mixed into a corpus.</b> That is a chokepoint with no lead time to shorten.</p></li>
+<li><h3>Layer 7 &middot; AI models and inference</h3><p>Frontier training, post-training and alignment, inference serving, and the data pipelines that feed all of it. Where capital expenditure is converted into capability.</p><p><b>Binding constraint.</b> There may not be one. <b>Model weights are a depreciating asset</b>; a fab is not. The durable assets at this layer are proprietary data and distribution, not the weights themselves — which is why the vertically integrated players look structurally stronger than the pure-play labs.</p></li>
+<li><h3>Layer 8 &middot; Agentic software and applications</h3><p>Orchestration frameworks, agent runtimes, vector and operational databases, observability, security, and the application software customers actually pay for.</p><p><b>Binding constraint.</b> Data gravity and systems of record. The scarce input is <b>context, not intelligence</b> — model capability is available to everyone at collapsing prices, but a company’s customer records, permission structures and process knowledge are not. Whoever owns the context owns the deployment.</p></li>
+<li><h3>Layer 9 &middot; Connectivity and communications</h3><p>The communications layer that links racks, buildings, continents and machines. It was missing from the earlier map: optics sat inside compute silicon, carrier networks appeared nowhere, and the path between the data centre and the edge was drawn as an arrow.</p><p><b>Binding constraint.</b> The chokepoints are geographic rather than manufactured. Metro conduit sits on rights of way that would not be granted again, and three firms outside China can lay a transoceanic system. <b>Neither constraint is relieved by capital expenditure, which is precisely what makes them durable.</b></p></li>
+<li><h3>Layer 10 &middot; Embodied AI and autonomous systems</h3><p>Robots, vehicles, drones and devices, plus the actuators, reducers, sensors and batteries beneath them. Three industries at three completely different stages of maturity, routinely conflated.</p><p><b>Binding constraint.</b> <b>The geography inverts here.</b> Layers 3 and 4 concentrate in the Netherlands, Taiwan, Japan and Korea. Layer 10 concentrates in China, which holds 63% of humanoid component supply and over 70% of rare earth magnet production. Adding this layer to a semiconductor-heavy portfolio adds a second, oppositely-directed geopolitical exposure — it does not diversify the first.</p></li>
+</ol>
+</div>
+</noscript>
+<!-- END no-script-summary -->
+</main>
+<footer><div class="wrap"><a href="/method">Method</a> · <a href="/about">About</a> · <a href="/disclaimer">Disclaimer</a> · <a href="/privacy">Privacy</a><br>Stack to AGI — revision 11, last updated 10 September 2026. Figures change rapidly; where a claim is time-sensitive its own date and source are given beside it. All diagrams and charts are drawn from the underlying data as inline vector graphics. The only imported images are company logos, vendored to identify the businesses named — each remains the trademark of its owner and appears for identification, not endorsement — element photographs, credited on the Method page, and photographs and makers’ own images on the Inside the FAB, AI Accelerators and Race to AGI pages, each credited beside it. Nothing here is investment advice.</div></footer>
+
+<script src="assets/taxonomy.js?v=2e052f10"></script>
+<script src="assets/content-fab.js?v=87868e58"></script>
+<script src="script.js?v=cb716e2b"></script>
+</body>
+</html>

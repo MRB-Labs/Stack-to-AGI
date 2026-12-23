@@ -110,6 +110,30 @@ maia200-chip and wse3-wafer-hand from `assets/images/chips/`.
 NVIDIA's photo of eight cabled racks is left out on purpose: it shows a
 GB200-based prototype, not Vera Rubin.
 
+## Pictures on the Inside the FAB page
+
+`assets/images/fab/` holds the page's own pictures, added on 2026-12-23, resized
+to at most 1500 px and stored here (no hotlinking). If an owner objects, delete
+the file and its row in `FAB`.
+
+| Files | Source | Terms |
+|---|---|---|
+| layout-floorplan, layout-clock, layout-routed | OpenROAD repository, docs/images, cropped to the drawing | BSD 3-Clause |
+| polysilicon | Wikimedia Commons, Warut Roonguthai | CC BY-SA 3.0 |
+| float-zone | Wikimedia Commons, Matthias Renner, cropped | CC BY-SA 3.0 |
+| ingot, wafers-sliced, wafers-notch, wafer-polished, freiberg, burghausen, singapore | siltronic.com press media | Free for editorial use, not for advertising, not distorted |
+| masks, mask-wafer, gowning, foup, wafer-close, nxe-cutaway, euv-*, highna-full, highna-lift, duv-*, yieldstar, ebeam, zeiss-mirror | asml.com product, technology and story pages | ASML's media library allows editorial use only, credited to ASML |
+| fab52*, xeon-hand | intel.com press kit, Technology Tour 2025, white side bars trimmed | No written licence found |
+| highna-intel | intel.com, High-NA article of September 2026 | No written licence found |
+| pack-frame, pack-emib | intel.com, advanced packaging article of July 2026 | No written licence found |
+| pack-wafer, pack-attach, pack-place, pack-robot | intel.com, Foundry Direct Connect 2024 | No written licence found; the page gives no captions |
+| tel-* | tel.com product pages, set on a wider white sheet | No written licence found |
+| implant | axcelis.com, Purion H6 | No written licence found |
+| hbm3e | news.skhynix.com | No written licence found |
+| hbm4 | micron.com | No written licence found |
+
+TSMC's photo gallery is not used: it asks the visitor to accept its terms first.
+
 ## Data-centre photos on the Race to AGI page
 
 `assets/images/datacenters/` holds eight site photos, added on 2026-12-21, each

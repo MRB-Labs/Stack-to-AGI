@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = [
-    'index.html', 'stack.html', 'technology.html', 'accelerators.html', 'race.html', 'environment.html',
+    'index.html', 'stack.html', 'technology.html', 'fab.html', 'accelerators.html', 'race.html', 'environment.html',
     'investor.html', 'method.html', 'sources.html',
     'about.html', 'disclaimer.html', 'privacy.html']
 

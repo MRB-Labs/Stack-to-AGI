@@ -14,7 +14,7 @@ LIMITS = {
     'assets/atlas/earth.webp': 80 * 1024,
     'assets/images/social-card.png': 420 * 1024,
 }
-TOTAL_ASSETS_LIMIT = 24 * 1024 * 1024
+TOTAL_ASSETS_LIMIT = 30 * 1024 * 1024
 IMAGE_LIMIT = 900 * 1024
 
 

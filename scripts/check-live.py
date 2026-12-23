@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 BASE = 'https://stacktoagi.com/'
 STALE_DAYS = 4          # the fundamentals workflow runs daily; four days is a fault
 
-PAGES = ['', 'stack', 'technology', 'investor', 'accelerators', 'race', 'environment',
+PAGES = ['', 'stack', 'technology', 'investor', 'fab', 'accelerators', 'race', 'environment',
          'method', 'sources', 'about', 'disclaimer', 'privacy']
 # No page links these. Scripts and styles are read off the pages themselves, so
 # a file added to a page is checked without anyone remembering to list it.

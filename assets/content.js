@@ -3602,6 +3602,154 @@ src:[
 srcnote:'The custom silicon report of December 2026 suggested which players, comparisons and deals to follow; section 7 checks its figures against these sources. Epoch AI\u2019s data is used under its Creative Commons Attribution licence.'
 };
 
+/* Inside the FAB: layer 3 in pictures, from the design to the finished chip.
+   Each section holds picture rows (drawn by picRows), and some a table or text
+   cards. Every picture is vendored in assets/images/; rights are listed in
+   brand/README.md. */
+const FAB={
+open:'Open the picture',
+jump:'Go to a step',
+steps:[['design','1 · Design'],['wafer','2 · Sand to wafer'],['fab','3 · The fab'],['litho','4 · Photolithography'],['tools','5 · The other machines'],['pack','6 · Advanced packaging'],['out','7 · What comes out'],['who','8 · Who makes the machines']],
+design:{rows:[
+ {t:'From a floor plan to a finished layout',d:'Three stages of one kind of work, shown in OpenROAD, an open-source tool that lays out small processors. The commercial tools from Synopsys, Cadence and Siemens do the same job for chips thousands of times larger.',c:3,p:[
+  {s:'assets/images/fab/layout-floorplan.jpg',h:'The floor plan',x:'The area of the chip, filled with rows where the logic will sit and a grid that carries the power',cr:'OpenROAD project, BSD 3-Clause licence'},
+  {s:'assets/images/fab/layout-clock.jpg',h:'The clock',x:'The network that delivers one timing signal to every part of the chip at almost the same moment. Each star is one branch',cr:'OpenROAD project, BSD 3-Clause licence'},
+  {s:'assets/images/fab/layout-routed.jpg',h:'The wiring',x:'Metal wires join the cells, layer over layer. Each colour is a different layer, and each layer becomes at least one mask',cr:'OpenROAD project, BSD 3-Clause licence'}]},
+ {t:'From the layout to the mask',d:'The finished layout is written onto masks, also called reticles: plates that carry the pattern of one layer. A modern chip needs a whole set. From here on the design is a physical object, and a mistake means making a new mask.',c:2,p:[
+  {s:'assets/images/fab/masks.jpg',h:'A set of masks',x:'Each plate holds the pattern for one layer, drawn four times larger than it will be printed',cr:'ASML'},
+  {s:'assets/images/fab/mask-wafer.jpg',h:'Mask and wafer',x:'The mask on the left, and on the right a wafer where a pattern has been printed again and again',cr:'ASML'}]}]},
+wafer:{
+ tbl:{h:['Step','What happens','What it takes'],r:[
+  ['Purify','Quartz is reduced to silicon, turned into a gas, cleaned, and grown back into solid rods of polysilicon','Electricity, and chemistry that removes almost everything that is not silicon'],
+  ['Melt','The polysilicon is melted in a quartz crucible, with a trace of boron or phosphorus to set how it conducts','About 1,420 °C'],
+  ['Pull the crystal','A thin seed crystal touches the melt and is drawn up slowly while it turns. The silicon freezes onto it as one single crystal, the ingot','Five to seven days for a 300 mm crystal, which weighs several hundred kilograms'],
+  ['Grind and slice','The ingot is ground to an exact diameter, notched to mark its direction, and cut by a wire saw','Slices about 1 mm thick'],
+  ['Lap, etch and polish','Saw damage is ground and etched away, then the surface is polished to a mirror','Chemical and mechanical polishing together'],
+  ['Grow a top layer','Many wafers get one more thin, perfect layer of silicon, grown from gas','About 1,200 °C'],
+  ['Clean and inspect','Each wafer is washed, measured and packed in a sealed box','A clean room, before the wafer has ever seen a fab']]},
+ rows:[
+ {t:'From silicon to ingot',c:3,p:[
+  {s:'assets/images/fab/polysilicon.jpg',h:'Polysilicon',x:'A rod of very pure silicon made of many small crystals. This is what gets melted',cr:'<a href="https://commons.wikimedia.org/wiki/File:Polycrystalline_silicon_rod.jpg" target="_blank" rel="noopener noreferrer">Warut Roonguthai</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+  {s:'assets/images/fab/float-zone.jpg',h:'Molten silicon',x:'A crystal growing by the float-zone method, where only a narrow ring is melted. It gives purer silicon, used mostly for power chips; computer chips use the crucible method',cr:'<a href="https://commons.wikimedia.org/wiki/File:Si-crystal_floatingzone_growing.jpg" target="_blank" rel="noopener noreferrer">Matthias Renner</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, cropped'},
+  {s:'assets/images/fab/ingot.jpg',h:'The ingot',x:'One single crystal. The thin neck at the top is where it began, on the seed',cr:'Siltronic'}]},
+ {t:'From ingot to wafer',c:3,p:[
+  {s:'assets/images/fab/wafers-sliced.jpg',h:'Sliced and polished',x:'Wafers standing in a row, polished until they reflect like mirrors',cr:'Siltronic'},
+  {s:'assets/images/fab/wafers-notch.jpg',h:'The notch',x:'A small cut in the edge tells every machine which way the crystal points',cr:'Siltronic'},
+  {s:'assets/images/fab/wafer-polished.jpg',h:'Ready to ship',x:'Blank wafers. The chipmaker buys them like this and prints everything else on top',cr:'Siltronic'}]},
+ {t:'Where wafers are made',c:3,p:[
+  {s:'assets/images/fab/freiberg.jpg',h:'Freiberg, Germany',x:'A Siltronic plant where 300 mm crystals are pulled',cr:'Siltronic'},
+  {s:'assets/images/fab/burghausen.jpg',h:'Burghausen, Germany',x:'Siltronic’s site inside a large chemical park',cr:'Siltronic'},
+  {s:'assets/images/fab/singapore.jpg',h:'Singapore',x:'Siltronic’s plant in Asia',cr:'Siltronic'}]}]},
+fab:{rows:[
+ {t:'The building',c:2,p:[
+  {f:1.778,s:'assets/images/fab/fab52.jpg',h:'A leading-edge fab',x:'Intel’s Fab 52 in Chandler, Arizona, in September 2025. The clean room is one floor of it; the rest moves air, water, gas and power',cr:'Intel'},
+  {s:'assets/images/fab/fab52-yard.jpg',h:'Everything that feeds it',x:'Pipe bridges and tanks beside Fab 52. A fab needs very pure water, dozens of gases and steady power, all day and all night',cr:'Intel'},
+  {s:'assets/images/fab/gowning.jpg',h:'Getting dressed',x:'People are the dirtiest thing in the building, so they change shoes and put on full suits before they enter. This is an ASML clean room',cr:'ASML'}]},
+ {t:'The clean room',c:3,p:[
+  {s:'assets/images/fab/fab52-aisle.jpg',h:'An aisle of machines',x:'Inside Fab 52. The light is yellow because the light-sensitive coating on the wafers reacts to blue',cr:'Intel'},
+  {s:'assets/images/fab/fab52-techs.jpg',h:'Keeping it running',x:'Technicians at work in Fab 52. The machines run by themselves; people install, repair and tune them',cr:'Intel'},
+  {s:'assets/images/fab/foup.jpg',h:'How a wafer travels',x:'A sealed box called a FOUP carries up to 25 wafers from machine to machine, usually on rails under the ceiling. The wafers almost never touch the air of the room',cr:'ASML'}]}]},
+litho:{
+ why:[
+  ['What the machine does','It works like a slide projector that shrinks. Light passes the mask, picks up its pattern, and is focused onto a wafer coated with a light-sensitive film, the resist. The machine prints one small field, moves, and prints the next, almost a hundred times on every wafer. A chip repeats this for each layer, up to a hundred layers, and each must land on the one below with nanometre precision.'],
+  ['Why the light matters','A finer brush paints a finer line. The industry went from 365 nm light to 248, then 193, and then jumped to <b>13.5 nm, extreme ultraviolet or EUV</b>. Air and glass absorb that light, so the whole path runs in a vacuum and uses mirrors in place of lenses. This is why the machine is so hard to build, and why only ASML makes it.'],
+  ['The other lever: how wide the lens opens','Resolution also improves when the optics gather light from a wider angle, a number called NA. Putting water between lens and wafer raised it to 1.35 for deep ultraviolet. For EUV it was 0.33, and the newest machines, called <b>High-NA</b>, reach 0.55. They print features 1.7 times smaller in one pass.']],
+ rows:[
+ {t:'The EUV machine, opened up',c:2,p:[
+  {f:2.36,s:'assets/images/fab/nxe-cutaway.jpg',h:'Inside an EUV scanner',x:'ASML’s NXE:3400 with its side removed. Purple marks the path of the light, which is invisible in reality. Wafers enter on the left; the light is made at the lower right. Computer image',cr:'ASML'}]},
+ {t:'One exposure, step by step',d:'Follow the light. These are ASML’s computer images of the inside of an EUV machine, because in reality it is a dark vacuum.',c:3,p:[
+  {s:'assets/images/fab/euv-tin.jpg',h:'1 · Make the light',x:'Droplets of molten tin, about 25 thousandths of a millimetre wide, fly past. A laser hits each one twice and turns it into a plasma that glows in EUV, 50,000 times a second',cr:'ASML'},
+  {s:'assets/images/fab/euv-collector.jpg',h:'2 · Collect it',x:'A curved mirror around the plasma gathers the light and sends it into the scanner',cr:'ASML'},
+  {s:'assets/images/fab/euv-mask.jpg',h:'3 · Pick up the pattern',x:'The light bounces off the mask, which hangs upside down and moves back and forth. In EUV the mask is a mirror too',cr:'ASML'},
+  {s:'assets/images/fab/euv-mirrors.jpg',h:'4 · Shrink it',x:'A chain of mirrors makes the pattern four times smaller. Each is polished until its bumps are smaller than an atom',cr:'ASML'},
+  {s:'assets/images/fab/euv-stage.jpg',h:'5 · Print it',x:'The light lands on the wafer, which moves in step with the mask. A second table measures the next wafer meanwhile',cr:'ASML'},
+  {s:'assets/images/fab/euv-handler.jpg',h:'6 · Next wafer',x:'A robot takes the printed wafer out and brings in a new one. The current EUV model prints 220 or more an hour',cr:'ASML'}]},
+ {t:'High-NA, the newest generation',c:2,p:[
+  {f:1.907,s:'assets/images/fab/highna-full.jpg',h:'The EXE:5000',x:'The first High-NA machine, without its covers. ASML sent the first modules to Intel in December 2023',cr:'ASML'},
+  {s:'assets/images/fab/highna-intel.jpg',h:'At a chipmaker',x:'Workers beside the High-NA machine in Intel’s fab in Oregon. It came in more than 250 crates and weighs 165 tons',cr:'Intel'},
+  {s:'assets/images/fab/highna-lift.jpg',h:'Putting it together',x:'A crane lowers the top module into place in ASML’s clean room in Veldhoven, the Netherlands',cr:'ASML'},
+  {s:'assets/images/fab/zeiss-mirror.jpg',h:'The mirrors',x:'A High-NA mirror about to be measured at ZEISS in Germany, which makes the optics for every ASML machine. The chamber behind it holds the vacuum',cr:'ZEISS, via ASML'},
+  {s:'assets/images/fab/euv-source-team.jpg',h:'The light source',x:'Engineers working on the part of an EUV machine that makes the light. The laser that drives it comes from TRUMPF',cr:'ASML'}]},
+ {t:'Deep ultraviolet, which still prints most layers',c:2,p:[
+  {s:'assets/images/fab/duv-machine.jpg',h:'An immersion scanner',x:'ASML’s NXT:2150i. EUV is kept for the few finest layers; machines like this print the rest, and faster. Computer image',cr:'ASML'},
+  {s:'assets/images/fab/duv-immersion.jpg',h:'Printing through water',x:'The last lens of an immersion machine. A thin film of water between lens and wafer sharpens the image',cr:'ASML'}]}],
+ tbl:{h:['Machine','Light','NA','Smallest line, one pass','Wafers an hour','Where it is used'],r:[
+  ['NXT:2150i, DUV immersion','193 nm','1.35','38 nm','310 or more','Most layers of an advanced chip'],
+  ['NXE:3800E, EUV','13.5 nm','0.33','13 nm','220 or more','The finest layers in volume production'],
+  ['EXE:5000, High-NA EUV','13.5 nm','0.55','8 nm','110 or more','Development, and the first production layers'],
+  ['EXE:5200B, High-NA EUV','13.5 nm','0.55','8 nm','175 or more','Built for volume production']]},
+ note:'Specifications from ASML’s product pages, read in December 2026. The wafer rates are measured at different light doses, so compare them loosely. In 2025 ASML booked €11.6bn for 48 EUV systems, about €240m each on average by our arithmetic. In September 2026 Intel and ASML said that more than one million wafers had been processed on High-NA machines, and that Intel uses them for some layers of its Panther Lake processor.'},
+tools:{rows:[
+ {t:'One layer, one loop',d:'A wafer goes round this loop once for every layer, for up to four months. Lithography only draws the pattern; these machines turn it into material. The pictures show one maker’s model of each kind.',c:3,p:[
+  {s:'assets/images/fab/tel-deposition.jpg',h:'Deposition',x:'Lays down a thin film, sometimes one layer of atoms at a time. Applied Materials leads this market. Shown: Tokyo Electron Episode 1',cr:'Tokyo Electron'},
+  {s:'assets/images/fab/tel-track.jpg',h:'Coat and develop',x:'Spins on the light-sensitive resist, and after the exposure washes away the part the light changed. It stands joined to the scanner. Shown: Tokyo Electron LITHIUS Pro DICE',cr:'Tokyo Electron'},
+  {s:'assets/images/fab/tel-etch.jpg',h:'Etch',x:'A plasma cuts the pattern into the film below. Lam Research is the largest maker. Shown: Tokyo Electron Episode UL',cr:'Tokyo Electron'},
+  {s:'assets/images/fab/implant.jpg',h:'Ion implantation',x:'Shoots charged atoms into the silicon to set where it conducts. Shown: wafers inside an Axcelis Purion H6',cr:'Axcelis'},
+  {s:'assets/images/fab/tel-clean.jpg',h:'Cleaning',x:'Washes the wafer between steps, because one particle can ruin a chip. Shown: Tokyo Electron CELLESTA-i',cr:'Tokyo Electron'},
+  {s:'assets/images/fab/yieldstar.jpg',h:'Measuring with light',x:'Checks that each layer sits exactly on the one below. KLA leads measuring and inspection. Shown: ASML YieldStar',cr:'ASML'}]},
+ {t:'Checking the result',c:2,p:[
+  {s:'assets/images/fab/ebeam.jpg',h:'Looking with electrons',x:'An electron beam sees defects too small for light. It is slow, so it checks samples. Shown: ASML’s HMI eP5',cr:'ASML'},
+  {s:'assets/images/fab/wafer-close.jpg',h:'A patterned wafer',x:'Close up, each repeated block is a chip. The colours come from light splitting on structures finer than its wavelength',cr:'ASML'}]}]},
+pack:{
+ why:[
+  ['Why chips are now assembled from pieces','One exposure covers a field of 26 by 33 millimetres, so no single chip can be larger. High-NA halves that field. AI accelerators need more silicon than fits, so several chips, called chiplets, are joined in one package with memory beside them, close enough to act as one.'],
+  ['CoWoS, from TSMC','The compute chips and stacks of memory sit side by side on an <b>interposer</b>, a layer with wiring much finer than a circuit board can carry. The interposer then sits on a normal substrate. Most AI accelerators are built this way, and the lack of it has limited how many could be made.'],
+  ['Foveros and EMIB, from Intel','Foveros stacks chiplets on top of a silicon base. EMIB puts small silicon bridges into the substrate, only where two chiplets meet, and so avoids one large interposer. In July 2026 Intel said its packages reach eight times the size of one exposure field, and more than twelve by 2028.'],
+  ['HBM, memory built upwards','High-bandwidth memory is a stack of DRAM chips joined by copper that runs through thousands of tiny holes in each one. SK hynix made each chip 40% thinner in 2024 so that twelve fit in the height of eight. Micron’s HBM4 moves more than 2.8 terabytes a second per stack, as of December 2026.']],
+ rows:[
+ {t:'Test, cut and place',c:2,p:[
+  {s:'assets/images/fab/pack-frame.jpg',h:'Test and sort',x:'Chips are tested while still on the wafer, and only good ones go on. Here a wafer sits in its frame at Intel’s packaging plant in Rio Rancho, New Mexico',cr:'Intel'},
+  {s:'assets/images/fab/pack-wafer.jpg',h:'Into the machine',x:'A patterned wafer enters a tool on an Intel packaging line',cr:'Intel'},
+  {s:'assets/images/fab/pack-place.jpg',h:'Pick and place',x:'Suction heads lift chips and set them down on their packages',cr:'Intel'},
+  {s:'assets/images/fab/pack-attach.jpg',h:'Attach',x:'Packages in a tray, with one lit under the working head',cr:'Intel'},
+  {s:'assets/images/fab/pack-robot.jpg',h:'Move on',x:'A robot arm tends trays of packages at the end of the line',cr:'Intel'},
+  {s:'assets/images/fab/pack-emib.jpg',h:'Check by eye',x:'A technician holds a wafer up to the light at Intel’s packaging plant',cr:'Intel'}]},
+ {t:'The machines and the memory',c:3,p:[
+  {s:'assets/images/fab/tel-prober.jpg',h:'Wafer prober',x:'Presses fine needles onto every chip to find the bad ones before they are packaged. Shown: Tokyo Electron Prexa',cr:'Tokyo Electron'},
+  {s:'assets/images/fab/tel-bonder.jpg',h:'Wafer bonder',x:'Joins two wafers face to face, copper to copper, with no solder between. Shown: Tokyo Electron Synapse Si',cr:'Tokyo Electron'},
+  {s:'assets/images/fab/hbm3e.jpg',h:'A stack of memory',x:'Twelve DRAM chips in one block: HBM3E, shown from both sides',cr:'SK hynix'}]}]},
+out:{rows:[
+ {t:'Finished chips',d:'After packaging, each chip is tested again under power and heat, then shipped to the companies that build servers. This is where layer 3 ends and layer 4 begins.',c:2,p:[
+  {s:'assets/images/chips/rubin-chip.jpg',h:'An AI accelerator',x:'NVIDIA’s Rubin: two compute dies in the middle, HBM4 stacks above and below, all in one package made by TSMC',cr:'NVIDIA'},
+  {s:'assets/images/fab/xeon-hand.jpg',h:'A server processor',x:'Intel’s Clearwater Forest, many chiplets in one package, held in Fab 52 where its compute tiles are made',cr:'Intel'},
+  {s:'assets/images/fab/hbm4.jpg',h:'Memory',x:'Micron’s HBM4, front and back. The gold side carries the connections',cr:'Micron'},
+  {s:'assets/images/chips/wse3-wafer.jpg',h:'A whole wafer as one chip',x:'Cerebras does not cut the wafer up. The WSE-3 is a single chip as large as the square that fits inside it',cr:'Cerebras'}]}]},
+who:{tbl:{h:['Step','Leading makers','How easy they are to replace'],r:[
+  ['Design software','Synopsys, Cadence, Siemens EDA','Very hard: a design is tied to its tools and to the fab’s own rules'],
+  ['Wafers','Shin-Etsu, SUMCO, GlobalWafers, Siltronic, SK Siltron','Possible, but each new supplier must be qualified for months'],
+  ['EUV lithography','ASML','Not possible: there is no second maker'],
+  ['Optics and laser for EUV','ZEISS, TRUMPF','Not possible: ASML depends on both'],
+  ['Coat and develop','Tokyo Electron','Very hard at the leading edge'],
+  ['Deposition','Applied Materials, Tokyo Electron, ASM International','Depends on the film; a tuned process is rarely changed'],
+  ['Etch','Lam Research, Tokyo Electron','Hard, above all for deep, narrow holes'],
+  ['Measuring and inspection','KLA, ASML, Hitachi High-Tech','Hard: years of defect data sit in the tools'],
+  ['Making the chip','TSMC, Samsung, Intel','Very hard: a design must be reworked to change foundry'],
+  ['Advanced packaging','TSMC, ASE, Amkor, Intel','Becoming possible as more plants qualify']]}},
+srcnote:'Read in December 2026. Machine specifications are the makers’ own. Every picture is stored on this site and credited beside it.',
+src:[
+ ['ASML, light and lasers','Wavelengths, tin droplets, EUV source','https://www.asml.com/en/technology/lithography-principles/light-and-lasers'],
+ ['ASML, lenses and mirrors','Mirror smoothness, vacuum, numerical aperture, ZEISS optics','https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors'],
+ ['ASML, mechanics and mechatronics','Exposures per wafer, moving tables','https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics'],
+ ['ASML, measuring accuracy','Overlay, optical and electron-beam measurement','https://www.asml.com/en/technology/lithography-principles/measuring-accuracy'],
+ ['ASML, how microchips are made','Number of layers, time from design to production, cleanliness','https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made'],
+ ['ASML, TWINSCAN NXT:2150i','DUV immersion specifications','https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt-2150i'],
+ ['ASML, TWINSCAN NXE:3800E','EUV specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e'],
+ ['ASML, TWINSCAN EXE:5000','High-NA specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000'],
+ ['ASML, TWINSCAN EXE:5200B','High-NA specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b'],
+ ['ASML, results for 2025','EUV systems and sales','https://ourbrand.asml.com/m/1a5a2a9d0491701c/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025_FINAL.pdf'],
+ ['Intel, High-NA with ASML, September 2026','Wafers processed on High-NA, use in Panther Lake','https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html'],
+ ['Intel, first High-NA machine','Crates and weight of the first machine','https://newsroom.intel.com/intel-foundry/intel-foundry-opens-new-frontier-chipmaking'],
+ ['Intel, advanced packaging, July 2026','Foveros, EMIB, package sizes, New Mexico plant','https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors.html'],
+ ['Intel, Technology Tour 2025','Fab 52 and its products','https://www.intel.com/content/www/us/en/newsroom/press-hub/press-kit/client-computing/press-kit-intel-technology-tour-2025.html'],
+ ['SUMCO, how wafers are made','Melting, pulling, slicing, polishing, top layer','https://www.sumcosi.com/english/products/process/step_01.html'],
+ ['Siltronic, Freiberg pulling hall','Days per crystal, size and weight of an ingot','https://www.siltronic.com/en/press/press-releases/siltronic-inaugurates-extension-to-crystal-pulling-hall-at-freiberg-site.html'],
+ ['TSMC, CoWoS','Interposers with compute and memory side by side','https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm'],
+ ['SK hynix, 12-layer HBM3E','Thinner chips and the holes through them','https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/'],
+ ['Micron, HBM4','Bandwidth of one stack','https://www.micron.com/products/memory/hbm/hbm4'],
+ ['Tokyo Electron, products','What each of its machines does','https://www.tel.com/product/'],
+ ['OpenROAD','The open-source layout tool in the pictures','https://github.com/The-OpenROAD-Project/OpenROAD']]
+};
+
 const TECH={
 jump:'Go to a layer',
 law:'Governing physics',
