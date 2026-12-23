@@ -77,6 +77,27 @@ before publication.
   black as they show it, empty margin trimmed. Its site refuses automated
   requests and publishes no press kit that we found.
 
+## Rack, tray and chip images in section 6 of the AI accelerators page
+
+`assets/images/racks/` holds 22 images, added on 2026-12-23, from NVIDIA's and
+AMD's own pages and stored here (no hotlinking). None of the pages states a
+licence for reuse. NVIDIA's slide images are cropped to the hardware and its
+callouts; AMD's cut-outs are placed on a dark canvas. If a maker objects,
+delete the file and its row in `ACCEL.hall`.
+
+| Files | Source |
+|---|---|
+| vera-rubin-pod, vera-rubin-rows, vera-cpu-board, vera-cpu, rubin-gpu | developer.nvidia.com: Vera Rubin POD post |
+| vera-rubin-compute-tray, vera-rubin-superchip, nvlink6-switch-chip, connectx9-chip, bluefield4-chip, spectrum6-switch | developer.nvidia.com: Inside the Vera Rubin platform |
+| nvlink6-switch-tray | nvidia.com: NVLink page |
+| vera-rubin-google, vera-rubin-coreweave | blogs.nvidia.com: Vera Rubin partners post (photo courtesy of Google Cloud; CoreWeave's rack) |
+| helios-hall, helios-row | newsroom.amd.com: Helios launch gallery |
+| helios-rear, helios-compute-tray, helios-switch-tray, epyc-venice, pensando | amd.com: Helios page |
+| mi455x-in-tray | amd.com: Instinct MI400 series page |
+
+NVIDIA's photo of eight cabled racks is left out on purpose: it shows a
+GB200-based prototype, not Vera Rubin.
+
 ## Data-centre photos on the Race to AGI page
 
 `assets/images/datacenters/` holds eight site photos, added on 2026-12-21, each

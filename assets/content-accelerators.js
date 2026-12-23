@@ -441,6 +441,37 @@ deep:[
   'Memory per chip now runs from 144 GB to 432 GB, and HBM4 more than doubles how fast it can be read. <b>For inference, the bandwidth column predicts real performance better than the compute column.</b>'],
  ['Quantum computers are a co-processor, not a threat',
   'Quantum processors suit simulation and search over small inputs; they cannot stream terabytes of data or run matrix arithmetic at this scale, and they need cooling near absolute zero. <b>They may generate training data for chemistry and materials models; they will not replace these chips.</b>']],
+hall:{open:'Open the full-size image',makers:[
+ {n:'NVIDIA Vera Rubin',d:'Five kinds of rack stand side by side as one machine: the NVL72 that trains and answers, plus racks for Groq LPUs, Vera CPUs, storage and Ethernet.',rows:[
+  {t:'The hall',c:2,p:[
+   {f:1,s:'assets/images/racks/vera-rubin-pod.jpg?v=f6e406fe',h:'The whole pod',x:'A full Vera Rubin pod, end to end: 40 racks working as one computer. Rendering',cr:'NVIDIA'},
+   {f:1,s:'assets/images/racks/vera-rubin-rows.jpg?v=e432fb46',h:'Two rows of racks',x:'Vera Rubin racks standing back to back in two rows. Rendering',cr:'NVIDIA'},
+   {s:'assets/images/racks/vera-rubin-google.jpg?v=49969add',h:'Running at Google Cloud',x:'Vera Rubin NVL72 racks behind Google\u2019s A5X service, wired into its Virgo network',cr:'Google Cloud, via NVIDIA'},
+   {s:'assets/images/racks/vera-rubin-coreweave.jpg?v=4efa5d64',h:'Running at CoreWeave',x:'One Vera Rubin NVL72 rack. The copper-coloured band in the middle is the NVLink switch trays, with compute trays above and below',cr:'CoreWeave, via NVIDIA'}]},
+  {t:'Inside the rack',c:2,p:[
+   {s:'assets/images/racks/vera-rubin-compute-tray.jpg?v=344b6c60',h:'Compute tray',x:'Two superchips, a BlueField-4 and the ConnectX-9 network cards. No cables, hoses or fans; an NVL72 holds 18 of these. Rendering',cr:'NVIDIA'},
+   {s:'assets/images/racks/vera-rubin-superchip.jpg?v=cd337931',h:'The Vera Rubin board',x:'The superchip: two Rubin GPUs and one Vera CPU on a single circuit board, with the CPU\u2019s memory modules beside it. Rendering',cr:'NVIDIA'},
+   {s:'assets/images/racks/nvlink6-switch-tray.jpg?v=5835a47f',h:'NVLink switch tray',x:'Four NVLink 6 switch chips in an open tray. Nine trays let all 72 GPUs talk as one. Rendering',cr:'NVIDIA'},
+   {s:'assets/images/racks/vera-cpu-board.jpg?v=25703d3d',h:'Vera CPU board',x:'Two Vera CPUs on one board, the part behind the CPU-only rack. Rendering',cr:'NVIDIA'}]},
+  {t:'The chips',c:3,p:[
+   {s:'assets/images/racks/rubin-gpu.jpg?v=acda9ad7',h:'Rubin GPU',x:'Does the arithmetic. Two compute dies ringed by HBM4 memory',cr:'NVIDIA'},
+   {s:'assets/images/racks/vera-cpu.jpg?v=a956dece',h:'Vera CPU',x:'Feeds the GPUs and runs the code around them',cr:'NVIDIA'},
+   {s:'assets/images/racks/nvlink6-switch-chip.jpg?v=82bf742a',h:'NVLink 6 switch',x:'Connects every GPU in the rack to every other',cr:'NVIDIA'},
+   {s:'assets/images/racks/connectx9-chip.jpg?v=0b79045c',h:'ConnectX-9',x:'Carries traffic from one rack to the next',cr:'NVIDIA'},
+   {s:'assets/images/racks/bluefield4-chip.jpg?v=7f29fb2d',h:'BlueField-4',x:'Handles storage, security and the network, so the CPU does not have to',cr:'NVIDIA'},
+   {s:'assets/images/racks/spectrum6-switch.jpg?v=ce2ed87a',h:'Spectrum-6 switch',x:'The Ethernet switch between racks, with its optics built in beside the chip',cr:'NVIDIA'}]}]},
+ {n:'AMD Helios',d:'One double-wide rack holds everything, built to the open rack standard Meta submitted, and the hall is filled by repeating it.',rows:[
+  {t:'The hall',c:2,p:[
+   {f:1,s:'assets/images/racks/helios-hall.jpg?v=8fef17ed',h:'A hall of Helios',x:'Rows of Helios racks facing each other across the aisles',cr:'AMD'},
+   {s:'assets/images/racks/helios-row.jpg?v=2c9926b3',h:'A row of racks',x:'Three Helios racks from the front, with compute trays above and below the switch trays',cr:'AMD'},
+   {s:'assets/images/racks/helios-rear.jpg?v=ece19896',h:'The back of the rack',x:'Coolant pipes down both sides, the power busbar in the centre and four cartridges that link the GPUs',cr:'AMD'}]},
+  {t:'Inside the rack',c:2,p:[
+   {s:'assets/images/racks/helios-compute-tray.jpg?v=e2f73ed4',h:'Compute tray',x:'Four Instinct GPUs along the top and one EPYC CPU below. A Helios rack holds 18 of these',cr:'AMD'},
+   {s:'assets/images/racks/helios-switch-tray.jpg?v=3a9eff37',h:'Switch tray',x:'Two switch chips under cold plates, with copper cables running to the back. Six trays join all 72 GPUs',cr:'AMD'}]},
+  {t:'The chips',c:3,p:[
+   {s:'assets/images/racks/mi455x-in-tray.jpg?v=2a168fc3',h:'Instinct MI455X',x:'The GPU, seated in its tray with the lid off',cr:'AMD'},
+   {s:'assets/images/racks/epyc-venice.jpg?v=c51c4a6b',h:'EPYC \u201cVenice\u201d',x:'The CPU, from AMD\u2019s sixth EPYC generation',cr:'AMD'},
+   {s:'assets/images/racks/pensando.jpg?v=e9819a67',h:'Pensando',x:'The networking family. Helios uses its Vulcano cards between racks and its Salina chip for storage and security',cr:'AMD'}]}]}]},
 src:[
  ['NVIDIA Technical Blog — Inside the Vera Rubin platform','Rubin and Vera specifications','https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/'],
  ['NVIDIA — GB300 NVL72','Blackwell Ultra memory and compute','https://www.nvidia.com/en-us/data-center/gb300-nvl72/'],
@@ -463,7 +494,11 @@ src:[
  ['TrendForce — Maia 200 and SK hynix','SK hynix as Maia 200\u2019s HBM supplier','https://www.trendforce.com/news/2026/01/27/news-microsoft-unveils-maia-200-ai-chip-on-tsmc-3nm-sk-hynix-reportedly-sole-hbm3e-supplier/'],
  ['TensorCore — HBM market share 2026','HBM revenue shares by quarter','https://tensorcore.si/hbm-market-share/'],
  ['Marvell — annual report, fiscal 2026','Marvell\u2019s custom silicon business','https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm'],
- ['The Register — Graviton5','AWS\u2019s 192-core CPU','https://www.theregister.com/2025/12/04/amazon_graviton_5/']],
+ ['The Register — Graviton5','AWS\u2019s 192-core CPU','https://www.theregister.com/2025/12/04/amazon_graviton_5/'],
+ ['NVIDIA Technical Blog \u2014 Vera Rubin POD','Section 6: the pod, the trays per rack and the images','https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/'],
+ ['NVIDIA Blog \u2014 Vera Rubin at partners','Section 6: the racks at Google Cloud and CoreWeave','https://blogs.nvidia.com/blog/vera-rubin/'],
+ ['AMD \u2014 Helios rackscale solution','Section 6: the trays, the back of the rack and the chips','https://www.amd.com/en/products/rackscale-solutions/helios.html'],
+ ['AMD newsroom \u2014 Helios launch','Section 6: the hall and the row of racks','https://newsroom.amd.com/news/aai-2026-helios-update/']],
 srcnote:'Specifications are the makers\u2019 own, as published; they are not independent measurements. The custom silicon report of December 2026 supplied the structure of this page; its gigawatt and market-share estimates are not shown because they could not be checked.'
 };const RACE={};
 const TECH={};

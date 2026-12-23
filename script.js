@@ -1926,6 +1926,11 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     `<div class="acc-grid">${items.filter(c=>c.g===g).map(card).join('')}</div></div>`).join('');
   put('acc-cards',groups(A.groups,A.chips));
   put('acc-racks',groups(A.rackgroups,A.racks));
+  // the picture tour: hall, trays, chips, for each maker; a tile opens its image
+  put('acc-hall',A.hall.makers.map(m=>`<div class="rk-maker"><h3 class="mini-h">${m.n}</h3><p class="acc-gd">${m.d}</p>`+
+    m.rows.map(r=>`<h4 class="rk-row">${r.t}</h4><div class="rk-grid rk-c${r.c}">`+r.p.map(q=>
+      `<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(A.hall.open)}"><img src="${q.s}" alt="${_escAttr(m.n+': '+q.h)}" loading="lazy" decoding="async"></a>`+
+      `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`).join('')+'</div>').join('')+'</div>').join(''));
   const chart=cfg=>bars(cfg).replace(/^<h4>([\s\S]*?)<\/h4>/,'<h3 class="cb-t">$1</h3>');
   put('acc-cap',chart(A.cap)); put('acc-bw',chart(A.bw));
   put('acc-build',tblL(A.build,[0,2,4])); put('acc-buildnote',A.buildnote); put('acc-hbm',chart(A.hbm));
