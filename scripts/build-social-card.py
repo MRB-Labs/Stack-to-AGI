@@ -1,59 +1,60 @@
 #!/usr/bin/env python3
-"""Draw the link-preview card, in the site's own dark palette.
+"""Draw the image a shared link shows: the ten layers as a stack, robot on top.
 
-A link to the report used to unfurl as a bare URL. This renders the 1200x630
-card that Slack, X, LinkedIn and iMessage show instead. Colours are read out of
-style.css rather than retyped, so the ten layer swatches cannot drift from the
-palette they are meant to be.
+The slabs and the humanoid come from assets/iso.js and the colours from
+style.css, so the card matches the site. Headless Chrome (or Playwright's
+Chromium) takes the 1200x630 picture that chats and social networks show.
 
     python3 scripts/build-social-card.py     → assets/images/social-card.png
 """
-import re, pathlib
-from PIL import Image, ImageDraw, ImageFont
+import pathlib, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CSS  = (ROOT / 'style.css').read_text()
+OUT = ROOT / 'assets' / 'images' / 'social-card.png'
+HOME = pathlib.Path.home()
+BROWSERS = [*pathlib.Path('/Applications').glob('Google Chrome.app/Contents/MacOS/Google Chrome'),
+            *sorted(HOME.glob('Library/Caches/ms-playwright/chromium-*/*/Chromium.app/Contents/MacOS/Chromium'))]
 
-# style.css carries several [data-theme="dark"] blocks — one of them only sets
-# the globe. Take the last that actually defines the layer palette: that is the
-# one the cascade lands on, and reading an earlier one gives stale colours.
-blocks = [CSS[m.end():CSS.index('\n}', m.end())]
-          for m in re.finditer(r'\[data-theme="dark"\]\{', CSS)]
-block = [b for b in blocks if '--l10:' in b][-1]
-var   = lambda n: re.search(r'--%s:\s*(#[0-9A-Fa-f]{6})' % n, block).group(1)
+# the drawing kit is private to iso.js: open it for this page only
+ISO = (ROOT / 'assets' / 'iso.js').read_text()
+HOOK = 'window.ISO={'
+if ISO.count(HOOK) != 1:
+    sys.exit('assets/iso.js no longer has one "%s"; update this script' % HOOK)
+ISO = ISO.replace(HOOK, 'window.KIT={kit,humanoid};\n' + HOOK)
 
-BG, INK, MUTED, ACCENT = var('bg'), var('ink'), var('muted'), var('accent')
-LAYERS = [var('l%d' % n) for n in range(1, 11)]
+PAGE = '''<!doctype html><html lang="en" data-theme="dark"><meta charset="utf-8"><style>%s
+html,body{margin:0;padding:0;overflow:hidden}
+.share{position:relative;width:1200px;height:630px;overflow:hidden;font-family:var(--f);--surface:#0a1724;
+  background:radial-gradient(900px 600px at 70%% 45%%,#0d2236,#05101B 75%%)}
+.share div{position:absolute;left:60px;top:190px;color:var(--ink2);font-size:35px;line-height:1.25;text-align:left}
+.share b{display:block;margin-bottom:20px;font-size:80px;line-height:1;font-weight:700;letter-spacing:-.035em;white-space:nowrap;color:var(--ink)}
+.share span{display:block;margin-top:30px;font-size:27px;font-weight:600;color:var(--accent)}
+.share svg{position:absolute;right:24px;top:24px;width:auto;height:582px}
+.share text{font:600 18.5px var(--f);fill:var(--c)}
+</style><body><div class="share"><div><b>Stack to AGI</b>Following AI from energy<br>to intelligence<span>stacktoagi.com</span></div></div>
+<script>%s</script><script>(function(){
+  const names=['Energy','Materials','Semiconductors','Compute','Data centres','Data','Models','Agents','Connectivity','Embodied AI'];
+  const k=KIT.kit(), W=7.6, step=1.75; let o='';
+  names.forEach((name,i)=>{const z=i*step, slab=k.box(0,0,z,W,W,.6), p=k.pt(W,0,z+.3);
+    o+=`<g style="--c:var(--l${i+1})">${slab}<path d="M${p[0]+6} ${p[1]} h24"/><text x="${p[0]+38}" y="${p[1]}" dy=".35em">${name}</text></g>`;});
+  const top=9*step+.6;
+  o+=`<g style="--c:var(--l10)">${KIT.humanoid(k,W/2,W/2,top,1.7)}</g>`; k.pt(W/2,W/2,top+4.2);
+  /* the names run past the frame the kit measured */
+  document.querySelector('.share').insertAdjacentHTML('beforeend',
+    k.svg(o,'',4).replace(/(viewBox="\\S+ \\S+ )(\\S+)/,(m,a,w)=>a+(+w+178)));
+})()</script>''' % ((ROOT / 'style.css').read_text(), ISO)
 
-W, H, PAD = 1200, 630, 84
-FONTS = '/System/Library/Fonts/Supplemental/'
-def font(name, size):
-    for p in (FONTS + name, '/System/Library/Fonts/' + name):
-        if pathlib.Path(p).exists():
-            return ImageFont.truetype(p, size)
-    return ImageFont.load_default(size)
-
-img = Image.new('RGB', (W, H), BG)
-d   = ImageDraw.Draw(img)
-
-# A compact, high-contrast card: Messages often crops this to a tiny square.
-d.rounded_rectangle([42, 42, W - 42, H - 42], radius=34, outline=ACCENT, width=3)
-d.text((PAD, 86), 'STACK TO AGI', font=font('Arial Bold.ttf', 68), fill=INK)
-d.text((PAD + 4, 174), 'Following AI from energy', font=font('Arial Bold.ttf', 54), fill=ACCENT)
-d.text((PAD + 4, 238), 'to intelligence', font=font('Arial Bold.ttf', 54), fill=ACCENT)
-d.text((PAD + 4, 334), 'A ten-layer map of the physical stack behind AI.',
-       font=font('Arial.ttf', 34), fill=MUTED)
-
-labels = ['energy', 'materials', 'silicon', 'compute', 'data', 'models', 'network', 'agents', 'connectivity', 'embodied']
-sw_w, gap = 92, 12
-x = PAD
-for i, c in enumerate(LAYERS):
-    d.rounded_rectangle([x, 472, x + sw_w, 492], radius=10, fill=c)
-    d.text((x, 516), str(i + 1), font=font('Arial Bold.ttf', 26), fill=c)
-    d.text((x + 34, 520), labels[i], font=font('Arial.ttf', 18), fill=MUTED)
-    x += sw_w + gap
-
-out = ROOT / 'assets' / 'images' / 'social-card.png'
-out.parent.mkdir(parents=True, exist_ok=True)
-img.save(out, optimize=True)
-print('%s  %dx%d  %.0f KB' % (out.relative_to(ROOT), W, H, out.stat().st_size / 1024))
+if not BROWSERS:
+    sys.exit('needs Google Chrome, or Playwright\'s Chromium')
+with tempfile.TemporaryDirectory() as tmp:
+    page = pathlib.Path(tmp) / 'card.html'
+    page.write_text(PAGE)
+    shot = pathlib.Path(tmp) / 'card.png'
+    subprocess.run([str(BROWSERS[0]), '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                    '--user-data-dir=' + tmp + '/profile', '--window-size=1200,630', '--virtual-time-budget=3000',
+                    '--screenshot=' + str(shot), page.as_uri()], check=True, capture_output=True, timeout=60)
+    data = shot.read_bytes()
+if (int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')) != (1200, 630):
+    sys.exit('the browser did not return a 1200x630 image')
+OUT.write_bytes(data)
+print('%s  1200x630  %.0f KB' % (OUT.relative_to(ROOT), len(data) / 1024))

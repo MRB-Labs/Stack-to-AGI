@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Stack to AGI">
   <rect width="64" height="64" rx="14" fill="#06101d"/>
-  <path d="M12 44h40" stroke="#7DA2FF" stroke-width="4" stroke-linecap="round"/>
-  <path d="M18 44 32 14 46 44" fill="none" stroke="#53CFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="14" r="5" fill="#65F49A"/>
-  <circle cx="18" cy="44" r="4" fill="#F0B45D"/>
-  <circle cx="46" cy="44" r="4" fill="#E0798F"/>
+  <!-- three layers, bottom to top: 1 energy, 5 data centres, 10 robots -->
+  <path fill="#846333" d="M9 44 32 55.5v5L9 49z"/><path fill="#B48746" d="M55 44 32 55.5v5L55 49z"/><path fill="#F0B45D" d="M32 32.5 55 44 32 55.5 9 44z"/>
+  <path fill="#45598C" d="M9 32 32 43.5v5L9 37z"/><path fill="#5E7ABF" d="M55 32 32 43.5v5L55 37z"/><path fill="#7DA2FF" d="M32 20.5 55 32 32 43.5 9 32z"/>
+  <path fill="#466A43" d="M9 20 32 31.5v5L9 25z"/><path fill="#5F905C" d="M55 20 32 31.5v5L55 25z"/><path fill="#7FC07A" d="M32 8.5 55 20 32 31.5 9 20z"/>
 </svg>
