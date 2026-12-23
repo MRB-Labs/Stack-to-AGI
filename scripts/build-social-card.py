@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Draw the image a shared link shows: the ten layers as a stack, robot on top,
-and the bitmap copies of the tab icon.
+"""Draw the image a shared link shows: the ten layers as a stack, and the bitmap copies of the tab icon.
 
-The slabs and the humanoid come from assets/iso.js and the colours from
+The slabs come from assets/iso.js and the colours from
 style.css, so the card matches the site. Headless Chrome (or Playwright's
 Chromium) takes the 1200x630 picture that chats and social networks show.
 
@@ -25,7 +24,7 @@ ISO = (ROOT / 'assets' / 'iso.js').read_text()
 HOOK = 'window.ISO={'
 if ISO.count(HOOK) != 1:
     sys.exit('assets/iso.js no longer has one "%s"; update this script' % HOOK)
-ISO = ISO.replace(HOOK, 'window.KIT={kit,humanoid};\n' + HOOK)
+ISO = ISO.replace(HOOK, 'window.KIT={kit};\n' + HOOK)
 
 PAGE = '''<!doctype html><html lang="en" data-theme="dark"><meta charset="utf-8"><style>%s
 html,body{margin:0;padding:0;overflow:hidden}
@@ -42,8 +41,6 @@ html,body{margin:0;padding:0;overflow:hidden}
   const k=KIT.kit(), W=7.6, step=1.75; let o='';
   names.forEach((name,i)=>{const z=i*step, slab=k.box(0,0,z,W,W,.6), p=k.pt(W,0,z+.3);
     o+=`<g style="--c:var(--l${i+1})">${slab}<path d="M${p[0]+6} ${p[1]} h24"/><text x="${p[0]+38}" y="${p[1]}" dy=".35em">${name}</text></g>`;});
-  const top=9*step+.6;
-  o+=`<g style="--c:var(--l10)">${KIT.humanoid(k,W/2,W/2,top,1.7)}</g>`; k.pt(W/2,W/2,top+4.2);
   /* the names run past the frame the kit measured */
   document.querySelector('.share').insertAdjacentHTML('beforeend',
     k.svg(o,'',4).replace(/(viewBox="\\S+ \\S+ )(\\S+)/,(m,a,w)=>a+(+w+178)));
