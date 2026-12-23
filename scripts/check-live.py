@@ -20,7 +20,8 @@ PAGES = ['', 'stack', 'technology', 'investor', 'accelerators', 'race', 'environ
          'method', 'sources', 'about', 'disclaimer', 'privacy']
 # No page links these. Scripts and styles are read off the pages themselves, so
 # a file added to a page is checked without anyone remembering to list it.
-ASSETS = ['robots.txt', 'sitemap.xml', 'assets/images/social-card.png']
+ASSETS = ['robots.txt', 'sitemap.xml', 'assets/images/social-card.png',
+          'assets/images/favicon.svg', 'assets/images/apple-touch-icon.png', 'favicon.ico']
 LINKED = re.compile(r'<(?:script|link)\b[^>]*?\b(?:src|href)="(?!https?:|//)([^"]+\.(?:js|css)(?:\?[^"]*)?)"')
 # (page, what must appear, why it matters)
 CONTENT = [

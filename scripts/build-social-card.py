@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""Draw the image a shared link shows: the ten layers as a stack, robot on top.
+"""Draw the image a shared link shows: the ten layers as a stack, robot on top,
+and the bitmap copies of the tab icon.
 
 The slabs and the humanoid come from assets/iso.js and the colours from
 style.css, so the card matches the site. Headless Chrome (or Playwright's
 Chromium) takes the 1200x630 picture that chats and social networks show.
 
-    python3 scripts/build-social-card.py     → assets/images/social-card.png
+favicon.svg is the drawing of the icon. Phones, chat apps and older browsers
+ask for a bitmap instead: apple-touch-icon.png and favicon.ico, made from it.
+
+    python3 scripts/build-social-card.py     → social-card.png, apple-touch-icon.png, favicon.ico
 """
-import pathlib, subprocess, sys, tempfile
+import io, pathlib, subprocess, sys, tempfile
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / 'assets' / 'images' / 'social-card.png'
+IMAGES = ROOT / 'assets' / 'images'
 HOME = pathlib.Path.home()
 BROWSERS = [*pathlib.Path('/Applications').glob('Google Chrome.app/Contents/MacOS/Google Chrome'),
             *sorted(HOME.glob('Library/Caches/ms-playwright/chromium-*/*/Chromium.app/Contents/MacOS/Chromium'))]
@@ -46,15 +51,28 @@ html,body{margin:0;padding:0;overflow:hidden}
 
 if not BROWSERS:
     sys.exit('needs Google Chrome, or Playwright\'s Chromium')
-with tempfile.TemporaryDirectory() as tmp:
-    page = pathlib.Path(tmp) / 'card.html'
-    page.write_text(PAGE)
-    shot = pathlib.Path(tmp) / 'card.png'
-    subprocess.run([str(BROWSERS[0]), '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
-                    '--user-data-dir=' + tmp + '/profile', '--window-size=1200,630', '--virtual-time-budget=3000',
-                    '--screenshot=' + str(shot), page.as_uri()], check=True, capture_output=True, timeout=60)
-    data = shot.read_bytes()
-if (int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')) != (1200, 630):
-    sys.exit('the browser did not return a 1200x630 image')
-OUT.write_bytes(data)
-print('%s  1200x630  %.0f KB' % (OUT.relative_to(ROOT), len(data) / 1024))
+
+
+def shoot(html, w, h):
+    with tempfile.TemporaryDirectory() as tmp:
+        page, shot = pathlib.Path(tmp) / 'page.html', pathlib.Path(tmp) / 'shot.png'
+        page.write_text(html)
+        subprocess.run([str(BROWSERS[0]), '--headless', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1',
+                        '--default-background-color=00000000', '--user-data-dir=' + tmp + '/profile', '--window-size=%d,%d' % (w, h),
+                        '--virtual-time-budget=3000', '--screenshot=' + str(shot), page.as_uri()],
+                       check=True, capture_output=True, timeout=60)
+        data = shot.read_bytes()
+    if Image.open(io.BytesIO(data)).size != (w, h):
+        sys.exit('the browser did not return a %dx%d image' % (w, h))
+    return data
+
+
+(IMAGES / 'social-card.png').write_bytes(shoot(PAGE, 1200, 630))
+svg = (IMAGES / 'favicon.svg').read_text()
+icon = lambda markup: Image.open(io.BytesIO(shoot(
+    '<!doctype html><style>*{margin:0}svg{display:block;width:720px;height:720px}</style>' + markup, 720, 720)))
+icon(svg).convert('RGBA').save(ROOT / 'favicon.ico', sizes=[(16, 16), (32, 32), (48, 48)])
+# iOS rounds the corners itself and paints transparent ones black: send a full square
+icon(svg.replace(' rx="14"', '')).convert('RGB').resize((180, 180), Image.LANCZOS).save(IMAGES / 'apple-touch-icon.png', optimize=True)
+for f in (IMAGES / 'social-card.png', IMAGES / 'apple-touch-icon.png', ROOT / 'favicon.ico'):
+    print('%s  %.0f KB' % (f.relative_to(ROOT), f.stat().st_size / 1024))

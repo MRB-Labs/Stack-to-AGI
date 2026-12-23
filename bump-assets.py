@@ -52,6 +52,10 @@ ver = {'style.css': h('style.css'), 'script.js': h('script.js'),
        'assets/taxonomy.js': h('assets/taxonomy.js'),
        'assets/boot.js': h('assets/boot.js'), 'assets/sources.js': h('assets/sources.js'),
        'assets/iso.js': h('assets/iso.js')}
+# The icons and the share image too: browsers and chat apps keep the copy they
+# have for as long as its address stays the same.
+for f in ('favicon.ico', 'assets/images/favicon.svg', 'assets/images/apple-touch-icon.png', 'assets/images/social-card.png'):
+    ver[f] = h(f)
 # Each page loads its own slice of the content, so stamp them all; the source
 # file is not loaded by anything and needs no hash.
 for f in sorted(glob.glob('assets/content-*.js')):
@@ -70,7 +74,7 @@ pages = feet = nofoot = 0
 for f in sorted(glob.glob('*.html')):
     t = o = open(f).read()
     for asset, v in ver.items():
-        t = re.sub(r'(?<=["\'])' + re.escape(asset) + r'(\?v=[0-9a-f]+)?(?=["\'])',
+        t = re.sub(r'(?<=["\'/])' + re.escape(asset) + r'(\?v=[0-9a-f]+)?(?=["\'])',
                    '%s?v=%s' % (asset, v), t)
     if '<footer>' not in t:
         nofoot += 1

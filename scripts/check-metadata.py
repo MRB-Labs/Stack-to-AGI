@@ -17,7 +17,13 @@ PUBLIC = [
     'about.html', 'disclaimer.html', 'privacy.html']
 BASE = 'https://stacktoagi.com/'
 SOCIAL = ROOT / 'assets' / 'images' / 'social-card.png'
-FAVICON = ROOT / 'assets' / 'images' / 'favicon.svg'
+ICONS = ['favicon.ico', 'assets/images/favicon.svg', 'assets/images/apple-touch-icon.png']
+
+
+def unstamped(url):
+    """The address without its ?v= hash; None when the hash is missing."""
+    m = re.fullmatch(r'(.+)\?v=[0-9a-f]{8}', url or '')
+    return m and m.group(1)
 
 
 class HeadParser(HTMLParser):
@@ -75,8 +81,7 @@ def main():
         bad.append('assets/images/social-card.png is missing')
     elif png_size(SOCIAL) != (1200, 630):
         bad.append('assets/images/social-card.png must be 1200x630')
-    if not FAVICON.exists():
-        bad.append('assets/images/favicon.svg is missing')
+    bad += [f + ' is missing' for f in ICONS if not (ROOT / f).exists()]
 
     for name in PUBLIC:
         p = ROOT / name
@@ -93,9 +98,9 @@ def main():
         canon = [l.get('href') for l in h.links if l.get('rel') == 'canonical']
         if canon != [expected_canonical(name)]:
             bad.append(prefix + 'canonical URL is wrong')
-        icon = [l.get('href') for l in h.links if 'icon' in (l.get('rel') or '').split()]
-        if icon != ['assets/images/favicon.svg']:
-            bad.append(prefix + 'favicon link is missing')
+        icon = [unstamped(l.get('href')) for l in h.links if l.get('rel') in ('icon', 'apple-touch-icon')]
+        if icon != ICONS:
+            bad.append(prefix + 'icon links are missing or carry no ?v= hash')
 
         required_meta = [
             'og:type', 'og:site_name', 'og:url', 'og:title', 'og:description',
@@ -108,8 +113,8 @@ def main():
                 bad.append(prefix + key + ' is missing')
         if h.meta.get('og:url') != expected_canonical(name):
             bad.append(prefix + 'og:url does not match canonical')
-        if h.meta.get('og:image') != BASE + 'assets/images/social-card.png':
-            bad.append(prefix + 'og:image must point to the social card')
+        if unstamped(h.meta.get('og:image')) != BASE + 'assets/images/social-card.png':
+            bad.append(prefix + 'og:image must point to the social card, with its ?v= hash')
         if h.meta.get('og:image:width') != '1200' or h.meta.get('og:image:height') != '630':
             bad.append(prefix + 'social-card dimensions are wrong')
         if h.meta.get('twitter:card') != 'summary_large_image':

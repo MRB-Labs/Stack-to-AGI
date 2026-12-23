@@ -42,6 +42,7 @@ These came from Mark directly. They override convenience.
 | `?v=` hashes on every asset link | file contents | `python3 bump-assets.py` |
 | `?v=` hashes on image links in the per-page content files | the image files | `python3 build-content.py` (keep plain paths in `content.js`) |
 | `assets/market/fundamentals.json` | Financial Modeling Prep | `.github/workflows/fundamentals.yml` |
+| `favicon.ico`, `assets/images/apple-touch-icon.png` | `assets/images/favicon.svg` | `python3 scripts/build-social-card.py` (needs Chrome) |
 | `assets/images/social-card.png` | `assets/iso.js` + `style.css` palette | `python3 scripts/build-social-card.py` (needs Chrome) |
 
 Generated blocks sit between `BEGIN`/`END` markers. Editing inside one is
