@@ -329,13 +329,8 @@ const SUB={
      k.box(.8,3.4,0,1.1,1,1)+k.frustum(.8,3.4,1,1.1,1,.25,.12)+k.panel(.95,4.4,.3,.8,.45,'y','s2')+
      [0,.16,.32].map(z=>k.box(2.5,3.8,z,1.3,1.3,.08,'glass')).join('')+
      [0,.14,.28,.42].map(z=>k.cyl(5,5,z,.75,.06)).join(''),
-   /* production: the fab with its roof plant and stacks, the support building, a wafer out the door */
-   k=>k.plate(9,7)+k.box(1,1,0,4.8,3.4,1.7)+k.slotsY(1.2,4.4,.5,4.4,.7,6)+
-     [0,1,2].map(i=>fan(k,1.4+i*1.4,1.4,1.7,1.2,1,2)).join('')+k.cyl(5.2,1.5,1.7,.2,1.4)+k.cyl(5.2,2.4,1.7,.2,1.1)+
-     k.box(6.4,1.2,0,1.6,1.6,1.1)+k.slotsY(6.5,2.8,.3,1.4,.4,3)+k.cyl(7,3.8,0,.45,1.6)+k.cyl(7.9,3.8,0,.45,1.6)+
-     k.line([[5.8,2.4,.9],[6.4,2.4,.9]],'w')+
-     k.ellipse(2.4,5.6,.02,.9,'t')+[-.5,0,.5].map(o=>{const h=Math.sqrt(.81-o*o);return k.line([[2.4+o,5.6-h,.02],[2.4+o,5.6+h,.02]],'l f')+k.line([[2.4-h,5.6+o,.02],[2.4+h,5.6+o,.02]],'l f');}).join('')+
-     arm(k,4.6,5.4,0,.7,1.6),
+   /* production: the campus's own fab */
+   k=>k.plate(20,17)+fab(k).map(q=>q[2]).join(''),
    /* what comes out: a die lifted from its wafer, the logic package with its memory stacks */
    k=>k.plate(8,6.5)+k.ellipse(2.4,2.6,.02,2,'t')+
      [-1.5,-.75,0,.75,1.5].map(o=>{const h=Math.sqrt(4-o*o);return k.line([[2.4+o,2.6-h,.02],[2.4+o,2.6+h,.02]],'l f')+k.line([[2.4-h,2.6+o,.02],[2.4+h,2.6+o,.02]],'l f');}).join('')+
@@ -1169,6 +1164,68 @@ function lights(k){let led=0; return (x,y,z,h)=>k.free(()=>[[.2,.8],[.55,.5]].ma
 function rings(k,x,y,z){return k.free(()=>{const p=k.pt(x,y,z);
   return [0,1,2,3].map(i=>`<circle class="mv-wave" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="6" style="animation-delay:-${i*.6}s"/>`).join('');});}
 
+/* ── the fab: one design, on the campus and on the production card. Returns
+   parts as [layer, sort key, svg]: the tools are layer 3, the robots that tend
+   them layer 10. leds (optional) puts blinking lights on the tools. ── */
+/* a lithography scanner: the body with its stages, the light source beside it,
+   the mask pod on top and the wafer port in front */
+function scanner(k,x,y,z,s){s=s||1; const b=(a,c,e,w,d,h,q)=>k.box(x+a*s,y+c*s,z+e*s,w*s,d*s,h*s,q);
+  return b(0,0,0,4.2,2.4,1.9)+b(.3,.3,1.9,2.4,1.7,.5)+k.cyl(x+1.1*s,y+1.1*s,z+2.4*s,.42*s,.35*s)+k.cyl(x+2.1*s,y+1.1*s,z+2.4*s,.3*s,.25*s)+b(3,.5,1.9,.9,1.1,.25)+
+    b(4.2,.35,0,.5,1.7,1.1)+b(4.7,.1,0,1.7,2.2,1.5)+k.cyl(x+5.55*s,y+1.2*s,z+1.5*s,.6*s,.3*s)+
+    k.panel(x+.25*s,y+2.4*s,z+.35*s,1.5*s,1.15*s,'y','glass-d')+k.slotsY(x+1.9*s,y+2.4*s,z+.3*s,2.1*s,1.25*s,3)+k.slotsY(x+4.8*s,y+2.3*s,z+.3*s,1.5*s,.7*s,3)+
+    b(.5,2.4,.25,.9,.45,.1)+k.line([[x+.2*s,y+2.4*s,z+1.7*s],[x+4*s,y+2.4*s,z+1.7*s]],'lamp');}
+/* a cluster tool: vacuum chambers round one hub, wafers going in at the front */
+function cluster(k,x,y,z){const ch=a=>{const t=a*Math.PI/180,X=x+1.45*Math.cos(t),Y=y+1.45*Math.sin(t);
+    return k.cyl(X,Y,z,.62,1.15)+k.ellipse(X,Y,z+.8,.62,'l f')+k.cyl(X,Y,z+1.15,.36,.3)+k.line([[X,Y,z+1.45],[X,Y,z+1.8]]);};
+  return ch(225)+ch(285)+ch(165)+k.cyl(x,y,z,.95,.9)+k.ellipse(x,y,z+.92,.62,'s2')+k.line([[x-.5,y,z+.94],[x+.45,y+.2,z+.94]])+
+    ch(345)+ch(105)+k.box(x+.55,y+.75,z,1.1,.8,.95)+k.slotsY(x+.6,y+1.55,z+.3,1,.4,2);}
+/* a sealed wafer box, and the cart that drives it about */
+function pod(k,x,y,z){return k.box(x,y,z,.75,.65,.6)+k.rowsY(x,y+.65,z,.75,.6,3)+k.box(x+.22,y+.2,z+.6,.3,.25,.1);}
+function cart(k,x,y,z){return k.vcircle(x+.35,y+1,z+.16,.16,'y','s2')+k.vcircle(x+1.25,y+1,z+.16,.16,'y','s2')+k.box(x,y,z+.12,1.6,1,.42)+
+  k.line([[x+.1,y+1,z+.4],[x+1.5,y+1,z+.4]],'lamp')+pod(k,x+.12,y+.18,z+.54)+k.line([[x+1.35,y+.5,z+.54],[x+1.35,y+.5,z+1.5]])+k.ball(x+1.35,y+.5,z+1.55,.13,'lit');}
+function fab(k,leds){
+  const F=.8, o=[], n1=v=>v.toFixed(1), put=(l,key,svg)=>o.push([l,key,svg]);
+  const led=leds||(()=>''), go=(d,wait,svg)=>{const s=k.sc(); return `<g class="mv mv-truck" style="--mx:${n1(d*CS*U*s)}px;--my:${n1(d*.5*U*s)}px;animation-delay:-${wait}s">${svg}</g>`;};
+  const bot=(key,x,y,s,reach,wait)=>{const b=k.pt(x,y,F+.3); put(10,key,`<g class="mv mv-arm" style="transform-origin:${n1(b[0])}px ${n1(b[1])}px;animation-delay:-${wait}s">${arm(k,x,y,F,s,reach)}</g>`);};
+  /* the shell: pumps and pipes under a raised floor, two walls, and the roof's
+     edge with the fans that push clean air down */
+  put(3,0,k.box(.8,.8,0,17.4,14.4,F,'pl')+k.slotsY(1,15.2,.16,17,.46,16)+[...Array(12)].map((_,i)=>k.panel(18.2,1.2+i*1.17,.16,.75,.46,'x','s1')).join('')+
+    [...Array(11)].map((_,i)=>k.line([[2.25+i*1.45,.8,F],[2.25+i*1.45,15.2,F]],'l f')).join('')+[...Array(9)].map((_,i)=>k.line([[.8,2.25+i*1.45,F],[18.2,2.25+i*1.45,F]],'l f')).join('')+
+    k.panel(.8,.8,F,17.4,4.4,'y','s1 back')+k.panel(.8,.8,F,14.4,4.4,'x','s2 back')+
+    [1,2,3,4,5].map(i=>k.line([[.8+i*2.9,.8,F],[.8+i*2.9,.8,F+4.4]],'l f')).join('')+[1,2,3,4].map(i=>k.line([[.8,.8+i*2.88,F],[.8,.8+i*2.88,F+4.4]],'l f')).join('')+
+    k.line([[.8,15.2,F+3.6],[.8,.8,F+3.6],[18.2,.8,F+3.6]],'flow'));
+  put(3,1,k.box(.8,.8,F+4.4,17.4,2,.15)+[0,1,2,3,4,5].map(i=>fan(k,1.1+i*2.85,1,F+4.55,2.5,1.5,2)).join(''));
+  /* the yard on the right: exhaust stacks, the scrubber, gas tanks */
+  put(3,2,k.cyl(19.1,1.7,0,.4,7.4)+k.arc(19.1,1.7,6.6,.4)+k.cyl(19.1,3,0,.4,6.6)+k.arc(19.1,3,5.8,.4)+k.box(18.5,4.2,0,1.2,2,1.6)+
+    [8,9.4,10.8].map(y=>k.lathe(19.1,y,[[0,.52],[2.1,.52],[2.4,.3],[2.5,.05]])+k.arc(19.1,y,.7,.52)+k.arc(19.1,y,1.4,.52)).join(''));
+  /* back row: the scanner, the furnaces, deposition */
+  put(3,10,scanner(k,2,1.9,F,1.02)+led(2.1,4.35,F+.9,1));
+  put(3,11,k.box(9.3,2,F,2.7,2,1.1)+[0,1,2].map(i=>k.cyl(9.8+i*.85,3,F+1.1,.36,1.5)+k.arc(9.8+i*.85,3,F+1.6,.36)+k.arc(9.8+i*.85,3,F+2.1,.36)).join('')+k.slotsY(9.4,4,F+.3,2.5,.5,4)+led(9.5,4,F+.5,.6));
+  put(3,12,cluster(k,15,3.5,F));
+  /* the first aisle */
+  bot(20,4.6,6.4,.95,2,0); put(10,21,go(1.5,1.3,cart(k,8.2,6,F))); bot(22,11.4,6.6,.95,2,1.5); put(10,23,humanoid(k,2.2,6.6,F,.95));
+  /* middle row: polishing, etching, inspection, the store of wafer boxes */
+  put(3,30,k.box(1.9,8.2,F,3.4,2.3,.95)+[[2.8,9],[4.4,9],[3.6,9.9]].map(q=>k.cyl(q[0],q[1],F+.95,.58,.1)+k.cyl(q[0]+.15,q[1]-.1,F+1.05,.24,.4)).join('')+k.slotsY(2,10.5,F+.25,3.2,.45,5)+led(2.1,10.5,F+.4,.5));
+  put(3,31,cluster(k,8.5,9.3,F));
+  put(3,32,k.box(11.4,8.4,F,2.1,2,.85)+k.ellipse(12.2,9.5,F+.86,.62,'t')+k.box(12.8,8.6,F+.85,.5,.6,1.4)+k.box(12,8.7,F+1.85,1,.4,.4)+k.cyl(12.2,9.1,F+1.35,.18,.5)+k.panel(11.5,10.4,F+.2,.9,.5,'y','glass-d'));
+  put(3,33,k.box(15,8.2,F,2.6,3.2,2.3)+[0,1,2].map(i=>k.slotsY(15.1,11.4,F+.2+i*.7,2.4,.48,3)+k.line([[17.6,8.5,F+.2+i*.7],[17.6,11.1,F+.2+i*.7]],'l f')).join('')+pod(k,15.4,8.8,F+2.3)+pod(k,16.4,9.9,F+2.3));
+  /* the second aisle */
+  put(10,40,go(1.5,.4,cart(k,3.2,11.2,F))); put(10,42,go(-1.5,2.2,cart(k,11.8,11.2,F)));
+  /* front row: wet benches, wafers laid out for the arm, packing */
+  put(3,50,k.box(1.8,13,F,5.4,1.5,.85)+k.panel(1.8,13,F+.85,5.4,.9,'y','s1 glass')+[0,1,2,3,4].map(i=>k.ellipse(2.4+i*1.05,13.75,F+.86,.4,'s2')).join('')+k.slotsY(1.9,14.5,F+.2,5.2,.4,7)+led(2,14.5,F+.3,.5));
+  bot(51,8.9,13.6,.95,1.9,.8);
+  put(3,52,k.box(10.5,12.9,F,2.8,1.6,.6)+[[11.1,13.5],[12.4,13.5]].map(q=>[0,.12,.24].map(z=>k.cyl(q[0],q[1],F+.6+z,.52,.05)).join('')).join('')+k.slotsY(10.6,14.5,F+.12,2.6,.3,4));
+  put(10,53,humanoid(k,14.2,13.7,F,.95));
+  put(3,54,k.box(15.3,12.7,F,2.2,1.7,1.2)+k.slotsY(15.4,14.4,F+.3,2,.6,3)+pod(k,15.5,13.1,F+1.2)+pod(k,16.5,13.1,F+1.2));
+  /* the overhead rail that carries wafer boxes from tool to tool */
+  const R=F+3.9, ride=(x,y,d,w)=>put(10,61,go(d,w,k.box(x-.1,y-.25,R-.3,.95,.5,.25)+k.line([[x+.35,y,R-.3],[x+.35,y,R-.75]])+pod(k,x,y-.3,R-1.45)));
+  put(3,60,k.line([[1.8,5.5,R],[17.4,5.5,R],[17.4,11.9,R],[1.8,11.9,R],[1.8,5.5,R]])+k.line([[2,5.7,R],[17.2,5.7,R],[17.2,11.7,R],[2,11.7,R],[2,5.7,R]],'l f'));
+  ride(5.6,5.6,2,0); ride(13.6,5.6,-2,1.7); ride(10.2,11.8,2,2.6);
+  /* outside the front: the transformer that feeds it, and the loading door */
+  put(3,70,k.box(9,15.2,0,2,.5,.7)+k.box(12,15.7,0,1.5,.9,.7)+k.box(13.8,15.7,0,1.5,.9,.7)+k.box(12.5,15.8,.7,1.5,.8,.6));
+  return o;
+}
+
 /* ── the data centre campus, every layer in its place ─────────────────────
    One site cut open, like a cutaway drawing: the grid and the generators on
    the left, the cooling plant on the right, the hall in the middle, and what
@@ -1197,8 +1254,8 @@ function campus(k){
      the grid along the left side, the mine and the fab right behind the
      campus. Lines bring each one in. */
   const far=(ox,oy,s,fn)=>{k.at(ox,oy,s); const o=fn(); k.at(0,0,1); return o;};
-  const W=[-16,0],N=[-16,9],S=[-16,18],M=[-4,-23],B=[18,-23], E=.6, g=(o,x,y,z)=>[o[0]+x*E,o[1]+y*E,z*E];
-  parts.push([-90,`<g class="dc-ground">${[W,N,S].map(o=>far(o[0],o[1],E,()=>k.plate(16,14))).join('')}${far(M[0],M[1],.75,()=>k.plate(16,14))}${far(B[0],B[1],.75,()=>k.plate(16,14))}</g>`]);
+  const W=[-16,0],N=[-16,9],S=[-16,18],M=[-4,-23],B=[13,-26.8], FS=.85, E=.6, g=(o,x,y,z)=>[o[0]+x*E,o[1]+y*E,z*E];
+  parts.push([-90,`<g class="dc-ground">${[W,N,S].map(o=>far(o[0],o[1],E,()=>k.plate(16,14))).join('')}${far(M[0],M[1],.75,()=>k.plate(16,14))}${far(B[0],B[1],FS,()=>k.plate(20,17))}</g>`]);
   /* Nuclear is one way to feed the grid, not the only one: a wind farm behind
      it and a solar field with battery containers in front, on the same line. */
   const fence=(w,d)=>k.line([[.3,.3,.45],[w-.3,.3,.45],[w-.3,d-.3,.45],[.3,d-.3,.45],[.3,.3,.45]],'l f')+
@@ -1248,25 +1305,9 @@ function campus(k){
     o+=k.line([[.4,13.3,.02],[15.6,13.3,.02]],'l f')+k.line([[.4,13.7,.02],[15.6,13.7,.02]],'l f')+
       [0,1].map(i=>k.box(10+i*2.2,12.9,.05,2,1.2,.8)).join('');
     return o;}));
-  /* 3 · the fab: the cleanroom opened, its roof plant and exhaust stacks,
-     the lithography scanner, the track, a cluster tool and etch chambers at
-     the back, wafers riding the overhead rail, polish, wet benches and the
-     stocker at the front. Its robots are drawn as layer 10, below. */
-  put(3,-78,far(B[0],B[1],.75,()=>k.box(1,1,0,14,12,.1,'pl')+k.panel(1,1,.1,14,3.8,'y','s1 back')+k.panel(1,1,.1,12,3.8,'x','s2 back')+
-    k.box(1,1,3.9,14,1.4,.12)+[0,1,2,3,4].map(i=>fan(k,1.5+i*2.7,1.15,4.02,2.2,1.1,2)).join('')+
-    k.cyl(15.4,1.6,0,.32,6.4)+k.cyl(15.4,2.7,0,.32,5.6)+
-    k.box(2.2,2.4,.1,4.2,2.2,1.8)+k.box(2.8,2.7,1.9,2.6,1.6,.7)+k.slotsY(2.4,4.6,.5,3.8,.8,5)+k.cyl(6.9,3.4,.1,.55,1.3)+
-    k.box(7.8,2.4,.1,1.6,2.2,1.4)+k.slotsY(7.9,4.6,.4,1.4,.5,3)+
-    k.cyl(11,3.4,.1,1.1,.9)+k.ellipse(11,3.4,.55,1.1,'l f')+k.box(10.4,4.6,.1,1.2,.5,.8)+
-    k.box(12.9,2.2,.1,1.8,1.2,1.7)+k.box(12.9,3.6,.1,1.8,1.2,1.7)+
-    k.line([[2,6.2,3.2],[14.4,6.2,3.2],[14.4,8.6,3.2],[2,8.6,3.2],[2,6.2,3.2]])+
-    k.box(5.8,5.9,2.3,.8,.6,.7)+k.line([[6.2,6.2,3],[6.2,6.2,3.2]])+k.box(11.4,8.3,2.3,.8,.6,.7)+k.line([[11.8,8.6,3],[11.8,8.6,3.2]])+
-    k.box(2.6,9.4,.1,2.6,1.6,1.3)+k.slotsY(2.8,11,.35,2.2,.6,4)+
-    k.box(9.4,9.4,.1,2.4,1.6,1)+k.ellipse(10,10.2,1.1,.5,'s1')+k.ellipse(11.2,10.2,1.1,.4,'s1')+
-    k.box(12.6,9,.1,2,3,2.8)+[0,1,2,3,4].map(i=>k.line([[12.7,12,.5+i*.5],[14.5,12,.5+i*.5]],'l f')).join('')+
-    k.box(2.4,11.7,.1,5,1,.9)+[0,1,2,3].map(i=>k.ellipse(3+i*1.2,12.2,1,.32,'s1')).join('')));
-  put(10,-77,far(B[0],B[1],.75,()=>[[7.6,6.6,2,0],[7,10.2,1.8,1.5]].map(q=>{const b=k.pt(q[0],q[1],.4);
-    return mv('mv-arm',arm(k,q[0],q[1],.1,1.1,q[2]),`transform-origin:${n1(b[0])}px ${n1(b[1])}px;animation-delay:-${q[3]}s`);}).join('')));
+  /* 3 · the fab, with the robots that run it as layer 10 */
+  k.at(B[0],B[1],FS); fab(k,leds).forEach(q=>put(q[0],-78+q[1]*.01,q[2])); k.at(0,0,1);
+  put(1,-77,far(B[0],B[1],FS,()=>xfmr(k,1.6,15.5,1)));
   /* 1 · the lines in: each source to a collecting pylon, then over one more to the site */
   {const lines=c=>k.curve(g(W,15,11.4,1.4),[-5,13.9,2.24],.3,c)+k.curve(g(N,14,11.4,3),[-5,16.1,2.24],.3,c)+k.curve(g(S,12.4,11.2,1.6),[-5,16.1,2.24],.4,c)+
     k.curve([-5,14.15,2.89],[-1.6,9.6,2.89],.3,c)+k.curve([-1.6,7.4,2.89],[2.6,3.5,3.7],.3,c);
@@ -1317,7 +1358,7 @@ function campus(k){
   put(1,5,k.pylon(2.6,2.4,5.6)); put(1,8,k.pylon(13.5,-5.5,5.6));
   put(1,11,['l','mv-power'].map(c=>k.curve([2.6,1.3,4],[2.2,7.2,1.5],.3,c)+k.curve([2.6,1.55,4.7],[13.5,-4.65,4.7],.5,c)+
     k.curve([13.5,-4.4,3.7],[4.6,7.2,1.5],.4,c)).join(''));
-  put(1,-60,['l','mv-power'].map(c=>k.curve([13.5,-6.6,3.7],g(B,2,13,2),.4,c)).join(''));
+  put(1,-60,['l','mv-power'].map(c=>k.curve([13.5,-6.6,3.7],[B[0]+2.1*FS,B[1]+16*FS,1.6*FS],.4,c)).join(''));
   [[1.6,7.4],[4.0,7.4],[6.4,7.4]].forEach((q,i)=>put(1,q[0]+q[1]+1.5,
     k.box(q[0],q[1],0,1.7,1.5,1.3)+[0,1,2,3].map(i=>k.panel(q[0]+1.7,q[1]+.2+i*.32,.2,.22,.9,'x','s2')).join('')+k.cyl(q[0]+.45,q[1]+.4,1.3,.14,.45)+k.cyl(q[0]+.85,q[1]+.75,1.3,.14,.45)+k.cyl(q[0]+1.25,q[1]+1.1,1.3,.14,.45)));
   /* backup generators, each a container with its exhaust stack */
@@ -1405,7 +1446,7 @@ function campus(k){
   put(8,1030,win(22.4,2.2,4.3,3,2.3)); put(8,1032,win(25,3.8,4.3,3,2.3)); put(8,1034,win(27.6,5.4,4.3,3,2.3));
 
   parts.sort((a,b)=>a[0]-b[0]);
-  const pins=[[1,-13.2,14.9,2.3],[2,.2,-18.65,.2],[3,23.25,-20.75,3.6],[4,25,16.6,2.7],[5,12,26.2,.9],
+  const pins=[[1,-13.2,14.9,2.3],[2,.2,-18.65,.2],[3,17,-23.6,4],[4,25,16.6,2.7],[5,12,26.2,.9],
     [6,18,21.1,2.4],[7,17,3.4,7.9],[8,26.5,3.8,6.6],[9,36,3.2,3.6],[10,21,23.8,2.9]];
   return parts.map(p=>p[1]).join('')+pins.map(q=>k.pin(q[1],q[2],q[3],q[0])).join('');
 }
@@ -1415,7 +1456,7 @@ function campus(k){
    Then training in the racks, the model on its glass deck, a small copy of it,
    and back along the lower road to the tower and every robot.
    data-s names the step, or steps, a part belongs to; nothing moves unless its
-   step is on. lp-only parts show only then, lp-late ones a moment later. ── */
+   step is on. Act, send and store are always on, the other three take turns. lp-only parts show only then, lp-late ones a moment later. ── */
 function loop(k){
   const D=19, P=11, F=.15, parts=[], n1=v=>v.toFixed(1), leds=lights(k);
   const g=(s,l,b,c)=>parts.push(`<g class="${s?'lp-part':'lp-ground'} ${c||''}"${s?` data-s="${s}"`:''} style="--c:var(--${l})">${b}</g>`);
@@ -1443,10 +1484,11 @@ function loop(k){
   g('send update','l9',mast(k,M[0],M[1],6.8,false)+rings(k,...M));
   g('act update','l10',`<g class="mv-arm" style="transform-origin:${n1(base[0])}px ${n1(base[1])}px">${arm(k,8.6,1.9,0,1.2,1.5)}</g>`+humanoid(k,4.6,4.8,0,1.85)+
     `<g class="mv-truck" style="--mx:${n1(1.1*CS*U)}px;--my:${n1(.55*U)}px">${car(k,1.7,7.6,1.3)}</g>`+k.ellipse(9.3,6.4,.01,.9,'l f')+`<g class="mv-hover">${drone(k,9.3,6.4,2.6,1.1)}</g>`);
-  g('send update','l9',to.map(q=>k.line([M,q],'lp-link')).join(''));
-  /* the arrows on the links turn round: up to the tower, then down from it */
+  /* the links never rest: up to the tower. An update comes down in a lane of its own */
+  const lane=q=>[q[0]+.3,q[1]-.3,q[2]];
+  g('send','l9',to.map(q=>k.line([M,q],'lp-link')).join(''));
   g('send','l10',pulse(...to.map(q=>[q,M]))+to.map(q=>arrow(q,M,.55)).join(''),'lp-only');
-  g('update','l7',pulse(...to.map(q=>[M,q]))+to.map(q=>arrow(M,q,.6)).join(''),'lp-only lp-late');
+  g('update','l7',to.map(q=>k.line([lane(M),lane(q)],'lp-link')).join('')+pulse(...to.map(q=>[lane(M),lane(q)]))+to.map(q=>arrow(lane(M),lane(q),.6)).join(''),'lp-only lp-late');
   g('update','l7',pulse(wire),'lp-only lp-late');
   g('update','l10',[[4.6,4.8,5.6],[8.9,1.9,4.2],[4.2,8.5,3.1],[9.3,6.4,4.6]].map(q=>chev(q,7)).join(''),'lp-only lp-last');
 

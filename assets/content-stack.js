@@ -1977,7 +1977,7 @@ const DCMAP={
 7:'The model, trained and served on the racks below it.',
 8:'The agents and applications people use, running on the model.',
 9:'A cell tower, and a dish talking to a satellite, meet the fibre in one small shelter. From there glass runs to the network racks, and on to every row.',
-10:'A humanoid in the aisle, a drone over its landing pad, cars on the road, and the arms inside the fab: the machines the loop is for.'
+10:'A humanoid in the aisle, a drone over its landing pad, cars on the road, and the robots inside the fab: the machines the loop is for.'
 };const LOOPWHY={};
 const DEPLOY={};
 const ENVIRO={};

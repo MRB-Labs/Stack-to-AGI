@@ -9,6 +9,7 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **A larger fab, a loop that never stops, a new order on the Overview.** The fab in the data centre drawing is nearly twice the size, with its tools, clean-air roof and wafer boxes on an overhead rail, tended by eleven robots. In the loop, the robots act, send and store all the time, while training, optimising and updating take turns. The Overview opens with the data centre, then the loop, then the map.
 - **Layers 6 to 9 now carry their own text.** Since the layers were renumbered in
   September, the layer description, measurement, sources, environmental notes and
   small icons of Data, Models, Agents and Connectivity had been showing one

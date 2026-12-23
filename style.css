@@ -231,8 +231,8 @@ nav{height:var(--nav-h); box-shadow:0 1px 0 rgba(255,255,255,.65); background:rg
 #overview .dia-grid{grid-area:map; margin:0; padding:0; border:0; height:100%; min-height:0;
   display:grid; grid-template-columns:minmax(0,1fr) minmax(230px,285px); gap:18px; align-items:stretch}
 #overview .dia{min-height:0; border:1px solid var(--line); border-radius:14px; background:rgba(252,251,249,.72); padding:16px 18px}
-#overview .dia:first-child{display:grid; grid-template-rows:auto auto minmax(0,1fr); box-shadow:0 14px 40px rgba(38,32,23,.06)}
-#overview .dia:first-child>.dia-shell svg{height:100%; max-height:none; width:100%; min-height:0}
+#overview .dia.is-map{display:grid; grid-template-rows:auto auto minmax(0,1fr); box-shadow:0 14px 40px rgba(38,32,23,.06)}
+#overview .dia.is-map>.dia-shell svg{height:100%; max-height:none; width:100%; min-height:0}
 #overview .dia:nth-child(2){display:flex; flex-direction:column}
 #overview .dia:nth-child(2) svg{margin:5px 0 8px}
 #overview .dia h3{font-size:16px}
@@ -400,7 +400,7 @@ dialog::backdrop{background:rgba(25,23,20,.56); -webkit-backdrop-filter:blur(4px
   .main-view>.wrap{padding:0 14px; height:auto; min-height:100%}
   #overview>.wrap{display:flex; flex-direction:column}
   #overview .dia-grid{display:grid; grid-template-columns:1fr; height:auto}
-  #overview .dia:first-child>.dia-shell svg{height:auto; min-height:650px}
+  #overview .dia.is-map>.dia-shell svg{height:auto; min-height:650px}
   #overview .strip{order:3}
   #stack>.wrap{height:100%; min-height:620px}
   #stack .stack{grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr)}
@@ -414,7 +414,7 @@ dialog::backdrop{background:rgba(25,23,20,.56); -webkit-backdrop-filter:blur(4px
 }
 @media(max-width:620px){
   .navlinks{gap:2px}.navlinks button{font-size:11.5px;padding:7px 8px}
-  #overview .dia:first-child svg{min-height:520px}
+  #overview .dia.is-map svg{min-height:520px}
   .layer-head{padding:14px}.layer-headline h3{font-size:18px}.layer-score{display:none}
   .layer-modes{padding:0 10px}.layer-pane{padding:14px}
   .material-stats{grid-template-columns:1fr 1fr}.supply-flow{grid-template-columns:1fr 1fr}.flow-node::after{display:none}
@@ -588,7 +588,7 @@ dialog{max-width:min(980px,94vw)}
 #overview>.wrap{display:block; height:100%}
 #overview .dia-grid{height:100%; margin:0; padding:0; border:0;
   grid-template-columns:minmax(0,1fr) minmax(290px,370px); gap:18px; align-items:stretch}
-#overview .dia:first-child{display:grid; grid-template-rows:auto auto minmax(0,1fr)}
+#overview .dia.is-map{display:grid; grid-template-rows:auto auto minmax(0,1fr)}
 #overview .dia h3{font-size:18px}
 #overview .dia .d-sub{font-size:13px; max-width:104ch}
 .dia-head{display:flex; align-items:start; justify-content:space-between; gap:16px}
@@ -1307,7 +1307,10 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 .iso .lp-tip{fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
 .iso .on .lp-road,.iso .on .lp-tip{stroke-width:2.8}
 .iso .lp-chev{fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
-.lp-steps{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; margin-top:16px}
+.lp-steps{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:16px}
+.lp-row{display:grid; grid-template-rows:auto 1fr; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 10px}
+.lp-cap{grid-column:1/-1; margin:0; font-size:13px; font-weight:600; color:var(--ink2)}
+.lp-step[aria-pressed="true"]{box-shadow:0 0 0 1px var(--c)}
 .lp-step{--c:var(--l10); padding:10px 13px; text-align:left; font:400 12.5px/1.35 var(--f); color:var(--ink2);
   background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--c); border-radius:10px; cursor:pointer; transition:border-color .25s var(--ease), background-color .25s var(--ease)}
 .lp-step:is([data-s=send],[data-s=update]){--c:var(--l9)} .lp-step[data-s=store]{--c:var(--l6)} .lp-step[data-s=train]{--c:var(--l4)} .lp-step[data-s=optimise]{--c:var(--l7)}
@@ -1354,7 +1357,7 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   .lp{display:flex; flex-direction:column}
   .lp-fig{display:contents}
   .lp-place{font-size:13px; bottom:auto; top:calc(18px + 35vw)}
-  .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:12px 0 0} .lp-steps{order:3; grid-template-columns:1fr 1fr}
+  .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:12px 0 0} .lp-steps{order:3; grid-template-columns:1fr; gap:16px} .lp-row{grid-template-rows:none; grid-template-columns:1fr 1fr} .lp-step:last-child{grid-column:1/-1}
 }
 :root[data-theme="dark"] .dia-shell.is-loop .dia-chart{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 0 34px rgba(85,186,210,.08);
@@ -2000,7 +2003,7 @@ nav{
   background:var(--surface);
   box-shadow:var(--shadow-sm);
 }
-#overview .dia:first-child{
+#overview .dia.is-map{
   padding:18px 20px 20px; box-shadow:var(--shadow-lg);
   background:var(--surface);
 }
@@ -2356,14 +2359,14 @@ footer{
   .env-fc,.env-layer,.mkt,.mfr{
     border-radius:14px;
   }
-  #overview .dia:first-child,#overview .dia{padding:14px}
+  #overview .dia.is-map,#overview .dia{padding:14px}
   #overview .dia h3,#cx-matrix h4{font-size:19px}
   #overview .dia .d-sub{font-size:13.5px}
   #overview .dia .d-cap{
     font-size:12.8px; line-height:1.55; padding:11px 12px;
     margin-top:10px;
   }
-  #overview .dia:first-child .d-cap{
+  #overview .dia.is-map .d-cap{
     display:none;
   }
 
@@ -2672,6 +2675,8 @@ footer{
 #dcmap .dc-deck .d{stroke-opacity:.6}
 #dcmap .is-hl .dc-deck{opacity:.35}
 .iso .flow{stroke-width:2}
+/* these strokes keep their width on screen, so on a phone they need less of it */
+@media (max-width:760px){ #dcmap [vector-effect]{stroke-width:.5} #dcmap .mv-rotor .tube-o{stroke-width:1.9px!important} #dcmap .mv-rotor .tube{stroke-width:.9px!important} }
 /* the data centre, moving (assets/iso.js: mv, leds, steam, waves). At rest
    with reduced motion: lights lit, no steam or waves, nothing travelling. */
 #dcmap .mv-led,.lp-svg .mv-led{fill:#5FD38D; stroke:none; opacity:.85}

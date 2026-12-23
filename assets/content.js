@@ -3753,7 +3753,7 @@ const DCMAP={
 7:'The model, trained and served on the racks below it.',
 8:'The agents and applications people use, running on the model.',
 9:'A cell tower, and a dish talking to a satellite, meet the fibre in one small shelter. From there glass runs to the network racks, and on to every row.',
-10:'A humanoid in the aisle, a drone over its landing pad, cars on the road, and the arms inside the fab: the machines the loop is for.'
+10:'A humanoid in the aisle, a drone over its landing pad, cars on the road, and the robots inside the fab: the machines the loop is for.'
 };
 
 const LOOPWHY={
@@ -3786,7 +3786,7 @@ ui:{eye:'The positive loop',t:'Every turn starts from a better model',
  w:'More robots bring back more experience. More experience trains a better model. A better model makes robots useful in more places, so there are more robots.',
  hint:'Click a step to stop there and read it. Click it again to let the loop run.',
  up:'Experience: what surprised the robots',down:'A better model, for every robot',a:'Robots',b:'Data centre',
- up1:'Level up',up2:'The new model is better than the last',pause:'Pause',play:'Play'}
+ always:'Always on',turn:'Then, one after another',up1:'Level up',up2:'The new model is better than the last',pause:'Pause',play:'Play'}
 };
 
 /* ══════════════════════════════════════════════════════════════════════════

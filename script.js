@@ -2186,19 +2186,22 @@ function lockPanelHeight(panel, states){
 
 
 /* The loop: the drawing from ISO.loop, its steps in a row underneath, and a
-   level-up sign in the middle that lights when the better model arrives. It
-   walks through the steps by itself, and only the step that is on moves. A
+   level-up sign in the middle that lights when the better model arrives. The
+   robots never stop: act, send and store are always on. Train, optimise and
+   update take turns by themselves, and only what is on moves. A
    click on a step, in the drawing or the row, stops there and explains it.
    Reduced motion: it stands still, with every part shown. */
 (function(){
   const root=document.getElementById('loopsvg'), info=document.getElementById('loopinfo');
   if(!root||!info||typeof ISO==='undefined'||!ISO.loop||!LOOPWHY.steps) return;
   const S=LOOPWHY.steps, T=LOOPWHY.ui, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const ALWAYS=['act','send','store'], SEQ=S.filter(d=>!ALWAYS.includes(d.k));
+  const row=(t,a)=>`<p class="lp-cap">${t}</p>${a.map(d=>`<button type="button" class="lp-step" data-s="${d.k}" aria-pressed="false"><b>${d.t}</b>${d.s}</button>`).join('')}`;
   root.innerHTML=`<p class="lp-lab lp-up">${T.up}</p><div class="lp-fig"><div aria-hidden="true">${ISO.loop()}</div>`+
     `<span class="lp-place lp-a">${T.a}</span><span class="lp-place lp-b">${T.b}</span>`+
     `<div class="lp-mid" data-s="update"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M8 20 24 6l16 14"/><path d="M8 33 24 19l16 14"/><path d="M8 46 24 32l16 14"/></svg><b>${T.up1}</b><span>${T.up2}</span></div></div>`+
     `<p class="lp-lab lp-down">${T.down}</p>`+
-    `<div class="lp-steps">${S.map(d=>`<button type="button" class="lp-step" data-s="${d.k}" aria-pressed="false"><b>${d.t}</b>${d.s}</button>`).join('')}</div>`+
+    `<div class="lp-steps"><div class="lp-row">${row(T.always,S.filter(d=>ALWAYS.includes(d.k)))}</div><div class="lp-row">${row(T.turn,SEQ)}</div></div>`+
     (still?'':`<button type="button" class="lp-play">${T.pause}</button>`);
   const rest=`<p class="mx-eyebrow">${T.eye}</p><h5>${T.t}</h5><p class="mx-lede">${T.w}</p><p class="mx-hint">${T.hint}</p>`;
   const card=d=>`<p class="mx-eyebrow">${d.l}</p><h5>${d.t}</h5><p class="mx-why"><b>What it means.</b> ${d.w}</p>`+
@@ -2206,24 +2209,24 @@ function lockPanelHeight(panel, states){
   const play=root.querySelector('.lp-play'), steps=[...root.querySelectorAll('.lp-step')];
   let at=0, pinned='', paused=still, seen=false;
   const paint=()=>{
-    const k=pinned||(still?'':S[at].k);
+    const k=pinned||(still?'':SEQ[at].k);
     root.classList.toggle('is-live',!!k); root.classList.toggle('is-paused',paused);
-    root.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',e.dataset.s.split(' ').includes(k)));
+    root.querySelectorAll('[data-s]').forEach(e=>e.classList.toggle('on',e.dataset.s.split(' ').some(s=>s===k||ALWAYS.includes(s))));
     steps.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.s===pinned)));
     if(play) play.textContent=paused?T.play:T.pause;
   };
-  const pin=k=>{pinned=pinned===k?'':k; const i=S.findIndex(d=>d.k===pinned); if(i>=0) at=i;
-    info.innerHTML=i>=0?card(S[i]):rest; paint();};
+  const pin=k=>{pinned=pinned===k?'':k; const i=SEQ.findIndex(d=>d.k===pinned); if(i>=0) at=i;
+    info.innerHTML=pinned?card(S.find(d=>d.k===pinned)):rest; paint();};
   root.addEventListener('click',e=>{
     if(e.target.closest('.lp-play')){ paused=!paused; paint(); return; }
     const p=e.target.closest('[data-s]'); if(p) pin(p.dataset.s.split(' ')[0]);});
   if(!still){
     new IntersectionObserver(es=>{seen=es[es.length-1].isIntersecting;}).observe(root);
     /* the update stays longer: the model travels, then the robots level up */
-    const wait=()=>S[at].k==='update'?7:4;
+    const wait=()=>SEQ[at].k==='update'?7:4;
     let left=wait();
     setInterval(()=>{ if(!seen||paused||pinned||document.hidden||--left>0) return;
-      at=(at+1)%S.length; left=wait(); paint(); },1000);
+      at=(at+1)%SEQ.length; left=wait(); paint(); },1000);
   }
   info.innerHTML=rest; paint();
   lockPanelHeight(info,[rest,...S.map(card)]);

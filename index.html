@@ -21,7 +21,7 @@
 <meta name="theme-color" content="#F6F7F9">
 <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 <script src="assets/boot.js?v=1afb5e4f"></script>
-<link rel="stylesheet" href="style.css?v=191db834">
+<link rel="stylesheet" href="style.css?v=ecd0428b">
 <link rel="stylesheet" href="assets/atlas/atlas.css?v=02503e23">
 </head>
 <body>
@@ -61,7 +61,27 @@
 
 
     <div class="dia-grid">
+      <figure class="dia" id="dc-fig" style="margin:0">
+        <h3>Inside a data centre</h3>
+        <p class="d-sub">One campus, cut open. Every layer of the stack has a physical place on it, drawn in its own colour. Click a layer, in the drawing or the list, to pick it out, and click it again to let it go.</p>
+        <div class="dia-shell is-dc">
+          <div class="dia-chart" id="dcmap"></div>
+          <ol class="dc-legend" id="dcleg" aria-label="The ten layers on the campus"></ol>
+        </div>
+        <p class="dc-info" id="dcinfo" aria-live="polite" hidden></p>
+      </figure>
+
       <figure class="dia" style="margin:0">
+        <h3>The loop</h3>
+        <p class="d-sub">Robots send back what surprised them. The data centre trains a better model on it, and every robot receives the update. Then it starts again from a stronger place. This turns the stack from a chain into a flywheel, and it is the road to AGI.</p>
+        <div class="dia-shell is-loop">
+          <div class="dia-chart"><div id="loopsvg" class="lp" role="group" aria-label="The loop between robots and the data centre"></div></div>
+          <div class="dia-info" id="loopinfo" aria-live="polite"></div>
+        </div>
+        <p class="d-cap"><b>Each cycle of the loop generates new, proprietary data.</b> Text-only models learn descriptions of physics, not physics itself. Sensors and actuators close that gap by returning real-world error signals, creating datasets (like a decade of fleet driving) that competitors cannot buy or license.</p>
+      </figure>
+
+      <figure class="dia is-map" style="margin:0">
         <div class="dia-head">
           <div>
             <h3>The AI infrastructure map</h3>
@@ -79,26 +99,6 @@
           <li><b>Right (Edge):</b> Real-time execution. Local machines sense, decide, and act with no training loop.</li>
         </ul>
         <p>Compute, models, and agentic software (Layers 4, 7, and 8) appear in both runtime columns because the same functions run at two scales: hyperscale clusters and low-latency devices. Connectivity (Layer 9) is the sole link between them, so safety-critical control must stay local. The physical world at the top is the environment the whole system operates in.</p></div>
-      </figure>
-
-      <figure class="dia" style="margin:0">
-        <h3>The loop</h3>
-        <p class="d-sub">Robots send back what surprised them. The data centre trains a better model on it, and every robot receives the update. Then it starts again from a stronger place. This turns the stack from a chain into a flywheel, and it is the road to AGI.</p>
-        <div class="dia-shell is-loop">
-          <div class="dia-chart"><div id="loopsvg" class="lp" role="group" aria-label="The loop between robots and the data centre"></div></div>
-          <div class="dia-info" id="loopinfo" aria-live="polite"></div>
-        </div>
-        <p class="d-cap"><b>Each cycle of the loop generates new, proprietary data.</b> Text-only models learn descriptions of physics, not physics itself. Sensors and actuators close that gap by returning real-world error signals, creating datasets (like a decade of fleet driving) that competitors cannot buy or license.</p>
-      </figure>
-
-      <figure class="dia" id="dc-fig" style="margin:0">
-        <h3>Inside a data centre</h3>
-        <p class="d-sub">One campus, cut open. Every layer of the stack has a physical place on it, drawn in its own colour. Click a layer, in the drawing or the list, to pick it out, and click it again to let it go.</p>
-        <div class="dia-shell is-dc">
-          <div class="dia-chart" id="dcmap"></div>
-          <ol class="dc-legend" id="dcleg" aria-label="The ten layers on the campus"></ol>
-        </div>
-        <p class="dc-info" id="dcinfo" aria-live="polite" hidden></p>
       </figure>
     </div>
   </div>
@@ -127,12 +127,12 @@
 <!-- END no-script-summary -->
 </main>
 <script src="assets/taxonomy.js?v=2e052f10"></script>
-<script src="assets/content-index.js?v=eebbd0be"></script>
+<script src="assets/content-index.js?v=db499263"></script>
 <script src="assets/atlas/atlas-layout.js?v=fa468b57"></script>
 <script src="assets/atlas/atlas-geometry.js?v=b8a93ce7"></script>
 <script src="assets/atlas/atlas-data.js?v=6d7c9381"></script>
-<script src="assets/iso.js?v=3c431ce1"></script>
-<script src="script.js?v=f3ebe097"></script>
+<script src="assets/iso.js?v=f6a55064"></script>
+<script src="script.js?v=3d036a59"></script>
 <script src="assets/atlas/atlas.js?v=e23dadcb"></script>
 </body>
 </html>
