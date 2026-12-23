@@ -9,9 +9,10 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
-- **AI Accelerators** has a new section 6, Nvidia and AMD racks: a picture tour
-  of Vera Rubin and Helios from the full hall to the trays, boards and chips.
-  The sections after it moved down by one.
+- **AI Accelerators** now opens with Racks and Chips: a picture tour of seven
+  systems, from NVIDIA Vera Rubin and AMD Helios to Google, Amazon, Microsoft,
+  Cerebras and Groq. The chip and rack specifications follow in one section.
+  The memory charts and the HBM market share chart are gone.
 - **A new tab icon and share image.** The tab shows a small stack of three layers.
   A shared link shows the ten layers, each with its name.
 - **A larger fab, a loop that never stops, a new order on the Overview.** The fab in the data centre drawing is nearly twice the size, with its tools, clean-air roof and wafer boxes on an overhead rail, tended by eleven robots. In the loop, the robots act, send and store all the time, while training, optimising and updating take turns. The Overview opens with the data centre, then the loop, then the map.

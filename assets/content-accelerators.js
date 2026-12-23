@@ -392,17 +392,11 @@ build:{h:['Chip','Designed by','Design partner','Made by','HBM from'],r:[
  ['Arm AGI CPU','Arm, with Meta','None; Arm\u2019s own design','TSMC, 3 nm','Ordinary DRAM, no HBM'],
  ['Cerebras WSE-3','Cerebras','None; designed in-house','TSMC','None; memory is on the wafer']]},
 buildnote:'Design partners turn a customer\u2019s design into a manufacturable chip: they supply the input-output circuits, the packaging and the links to HBM, and handle the foundry. Broadcom and Marvell do most of this work. Supplier names marked reported come from industry press, not from the companies.',
-hbm:{t:'HBM revenue share, April to June 2026',u:'per cent, Counterpoint Research',c:'var(--l3)',b:[['SK hynix',50],['Samsung',33],['Micron',18]],
- note:'Three companies make all the HBM in this layer. SK hynix led from the start; Samsung has caught up through AMD and Google.'},
 arm:[
  ['Arm designs the instruction set, and most of the CPUs',
   'Arm Holdings (ARM), majority-owned by SoftBank, sells no chips in volume. It licenses its instruction set and its Neoverse core designs, and takes a royalty on every chip shipped. <b>NVIDIA\u2019s Grace and Vera, AWS\u2019s Graviton, Microsoft\u2019s Cobalt and Google\u2019s Axion are all Arm CPUs.</b> Every accelerator rack built around them pays Arm.'],
  ['Since March 2026, Arm also sells its own chip',
   'The AGI CPU, launched in March 2026, has 136 Neoverse V3 cores and is made by TSMC at 3 nm. <b>Meta is its first customer, with OpenAI, Cloudflare and SAP among the seven others committed.</b> It puts Arm in competition with the licensees who pay it royalties, which is the risk investors watch.']],
-cap:{t:'Memory per chip',u:'gigabytes',c:'var(--l4)',b:[['AMD MI455X',432],['NVIDIA B300',288],['NVIDIA Rubin',288],['AMD MI355X',288],['Microsoft Maia 200',216],['NVIDIA B200',192],['Google Ironwood',192],['AWS Trainium3',144],['Intel Gaudi 3',128]],
- note:'How large a model, and how long a context, fits on one chip.'},
-bw:{t:'Memory bandwidth per chip',u:'terabytes per second',c:'var(--l4)',b:[['AMD MI455X',19.6],['NVIDIA Rubin',19.2],['NVIDIA B300',8],['NVIDIA B200',8],['AMD MI355X',8],['Google Ironwood',7.37],['Microsoft Maia 200',7],['AWS Trainium3',4.9],['Intel Gaudi 3',3.7]],
- note:'How quickly it reads the model for each token. Where figures differ, the lower is shown. HBM4 more than doubles it.'},
 flops:{h:['Chip','Headline compute','Format','Note'],r:[
  ['NVIDIA Rubin','50 PF','NVFP4, inference','NVIDIA\u2019s own four-bit format; 35 PF for training'],
  ['AMD MI455X','About 40 PF','FP4','Announced figure'],
@@ -441,11 +435,11 @@ deep:[
   'Memory per chip now runs from 144 GB to 432 GB, and HBM4 more than doubles how fast it can be read. <b>For inference, the bandwidth column predicts real performance better than the compute column.</b>'],
  ['Quantum computers are a co-processor, not a threat',
   'Quantum processors suit simulation and search over small inputs; they cannot stream terabytes of data or run matrix arithmetic at this scale, and they need cooling near absolute zero. <b>They may generate training data for chemistry and materials models; they will not replace these chips.</b>']],
-hall:{open:'Open the full-size image',makers:[
- {n:'NVIDIA Vera Rubin',d:'Five kinds of rack stand side by side as one machine: the NVL72 that trains and answers, plus racks for Groq LPUs, Vera CPUs, storage and Ethernet.',rows:[
+hall:{open:'Open the full-size image',jump:'Jump to a system',makers:[
+ {id:'vera-rubin',g:0,n:'NVIDIA Vera Rubin',d:'Five kinds of rack stand side by side as one machine: the NVL72 that trains and answers, plus racks for Groq LPUs, Vera CPUs, storage and Ethernet.',rows:[
   {t:'The hall',c:2,p:[
-   {f:1,s:'assets/images/racks/vera-rubin-pod.jpg?v=f6e406fe',h:'The whole pod',x:'A full Vera Rubin pod, end to end: 40 racks working as one computer. Rendering',cr:'NVIDIA'},
-   {f:1,s:'assets/images/racks/vera-rubin-rows.jpg?v=e432fb46',h:'Two rows of racks',x:'Vera Rubin racks standing back to back in two rows. Rendering',cr:'NVIDIA'},
+   {f:6.286,s:'assets/images/racks/vera-rubin-pod.jpg?v=f6e406fe',h:'The whole pod',x:'A full Vera Rubin pod, end to end: 40 racks working as one computer. Rendering',cr:'NVIDIA'},
+   {f:2.101,s:'assets/images/racks/vera-rubin-rows.jpg?v=e432fb46',h:'Two rows of racks',x:'Vera Rubin racks standing back to back in two rows. Rendering',cr:'NVIDIA'},
    {s:'assets/images/racks/vera-rubin-google.jpg?v=49969add',h:'Running at Google Cloud',x:'Vera Rubin NVL72 racks behind Google\u2019s A5X service, wired into its Virgo network',cr:'Google Cloud, via NVIDIA'},
    {s:'assets/images/racks/vera-rubin-coreweave.jpg?v=4efa5d64',h:'Running at CoreWeave',x:'One Vera Rubin NVL72 rack. The copper-coloured band in the middle is the NVLink switch trays, with compute trays above and below',cr:'CoreWeave, via NVIDIA'}]},
   {t:'Inside the rack',c:2,p:[
@@ -460,9 +454,9 @@ hall:{open:'Open the full-size image',makers:[
    {s:'assets/images/racks/connectx9-chip.jpg?v=0b79045c',h:'ConnectX-9',x:'Carries traffic from one rack to the next',cr:'NVIDIA'},
    {s:'assets/images/racks/bluefield4-chip.jpg?v=7f29fb2d',h:'BlueField-4',x:'Handles storage, security and the network, so the CPU does not have to',cr:'NVIDIA'},
    {s:'assets/images/racks/spectrum6-switch.jpg?v=ce2ed87a',h:'Spectrum-6 switch',x:'The Ethernet switch between racks, with its optics built in beside the chip',cr:'NVIDIA'}]}]},
- {n:'AMD Helios',d:'One double-wide rack holds everything, built to the open rack standard Meta submitted, and the hall is filled by repeating it.',rows:[
+ {id:'helios',g:0,n:'AMD Helios',d:'One double-wide rack holds everything, built to the open rack standard Meta submitted, and the hall is filled by repeating it.',rows:[
   {t:'The hall',c:2,p:[
-   {f:1,s:'assets/images/racks/helios-hall.jpg?v=8fef17ed',h:'A hall of Helios',x:'Rows of Helios racks facing each other across the aisles',cr:'AMD'},
+   {f:2.099,s:'assets/images/racks/helios-hall.jpg?v=8fef17ed',h:'A hall of Helios',x:'Rows of Helios racks facing each other across the aisles',cr:'AMD'},
    {s:'assets/images/racks/helios-row.jpg?v=2c9926b3',h:'A row of racks',x:'Three Helios racks from the front, with compute trays above and below the switch trays',cr:'AMD'},
    {s:'assets/images/racks/helios-rear.jpg?v=ece19896',h:'The back of the rack',x:'Coolant pipes down both sides, the power busbar in the centre and four cartridges that link the GPUs',cr:'AMD'}]},
   {t:'Inside the rack',c:2,p:[
@@ -471,7 +465,43 @@ hall:{open:'Open the full-size image',makers:[
   {t:'The chips',c:3,p:[
    {s:'assets/images/racks/mi455x-in-tray.jpg?v=2a168fc3',h:'Instinct MI455X',x:'The GPU, seated in its tray with the lid off',cr:'AMD'},
    {s:'assets/images/racks/epyc-venice.jpg?v=c51c4a6b',h:'EPYC \u201cVenice\u201d',x:'The CPU, from AMD\u2019s sixth EPYC generation',cr:'AMD'},
-   {s:'assets/images/racks/pensando.jpg?v=e9819a67',h:'Pensando',x:'The networking family. Helios uses its Vulcano cards between racks and its Salina chip for storage and security',cr:'AMD'}]}]}]},
+   {s:'assets/images/racks/pensando.jpg?v=e9819a67',h:'Pensando',x:'The networking family. Helios uses its Vulcano cards between racks and its Salina chip for storage and security',cr:'AMD'}]}]},
+ {id:'ironwood',g:1,n:'Google Ironwood superpod',d:'Google wires up to 9,216 of its own TPUs into one machine that fills a hall, and rents it out through Google Cloud.',rows:[
+  {t:'The hall',c:2,p:[
+   {f:2.050,s:'assets/images/racks/ironwood-superpod-hall.jpg?v=f8ce091e',h:'Part of a superpod',x:'A wall of Ironwood racks. A full superpod joins 9,216 chips as one',cr:'Google'},
+   {s:'assets/images/racks/ironwood-cooling.jpg?v=7d7132bb',h:'The cooling aisle',x:'Cooling units feeding water to an Ironwood superpod through copper pipes',cr:'Google'},
+   {s:'assets/images/racks/ironwood-network.jpg?v=b72d6551',h:'The network',x:'Google\u2019s Jupiter network, which joins several superpods into one larger cluster',cr:'Google'}]},
+  {t:'The board and the chip',c:3,p:[
+   {s:'assets/images/racks/ironwood-board.jpg?v=85a4b47a',h:'Ironwood board',x:'Four Ironwood chips side by side on one board',cr:'Google'},
+   {s:'assets/images/racks/ironwood-cold-plates.jpg?v=e08b1f02',h:'Under liquid cooling',x:'The same kind of board with cold plates and water lines fitted over the chips',cr:'Google'},
+   {s:'assets/images/chips/ironwood-chip.jpg?v=7f79d67f',h:'Ironwood TPU',x:'The chip itself, Google\u2019s seventh-generation TPU',cr:'Google'}]}]},
+ {id:'trn3',g:1,n:'Amazon Trn3 UltraServer',d:'Amazon joins up to 144 of its Trainium3 chips into one UltraServer and rents it by the hour on AWS.',rows:[
+  {t:'The hall and the racks',c:2,p:[
+   {f:2.049,s:'assets/images/racks/trainium-hall.jpg?v=8bac8b25',h:'Inside Project Rainier',x:'The Indiana hall Amazon built for Anthropic. It runs Trainium2, the generation before Trainium3',cr:'Amazon'},
+   {s:'assets/images/racks/trainium3-racks.jpg?v=189a0f3c',h:'Trainium racks',x:'Amazon\u2019s picture for Trainium3SR, which pairs Trainium3 with a second chip for faster answers',cr:'Amazon'},
+   {s:'assets/images/racks/trainium-chip-to-rack.jpg?v=2f17c376',h:'From chip to rack',x:'A Trainium chip beside a single rack and a double one',cr:'Amazon'}]},
+  {t:'The board and the chip',c:2,p:[
+   {s:'assets/images/chips/trainium3-board.jpg?v=86d38b1a',h:'Trainium3 on its board',x:'Two compute dies in one package, soldered to the board',cr:'Amazon'},
+   {s:'assets/images/chips/trainium3-chip-dark.jpg?v=f44de17a',h:'Trainium3',x:'The chip, designed by Amazon\u2019s own Annapurna Labs',cr:'Amazon'}]}]},
+ {id:'maia',g:1,n:'Microsoft Maia 200 rack',d:'Microsoft builds the chip, the tray and the cooling for its own Azure data centres, mainly to run models rather than train them.',rows:[
+  {t:'The rack and the tray',c:2,p:[
+   {s:'assets/images/racks/maia200-racks.jpg?v=7a0be70d',h:'Maia 200 racks',x:'The open racks with the liquid cooling unit that serves them',cr:'Microsoft'},
+   {s:'assets/images/racks/maia200-tray.jpg?v=3ccee875',h:'Server tray',x:'The tray from above, under its cooling pipes. Each holds four Maia 200 chips',cr:'Microsoft'}]},
+  {t:'The chip',c:2,p:[
+   {s:'assets/images/chips/maia200-chip.jpg?v=d81d37d1',h:'Maia 200',x:'The chip, made for running models',cr:'Microsoft'},
+   {s:'assets/images/racks/maia200-in-place.jpg?v=1c4e8fd4',h:'On the board',x:'Maia 200 shown among its connectors. Rendering',cr:'Microsoft'}]}]},
+ {id:'cerebras',g:2,n:'Cerebras',d:'Cerebras leaves the wafer whole and uses it as one giant chip. The pictures show the CS-4, its rack that holds three of them.',rows:[
+  {t:'The rack',c:2,p:[
+   {s:'assets/images/racks/cerebras-cs4-racks.jpg?v=c13b9c89',h:'Front and side',x:'Power comes in at the front; the wafers sit in modules along the back',cr:'Cerebras'},
+   {s:'assets/images/racks/cerebras-cs4-open.jpg?v=a49fdc44',h:'Pulled apart',x:'Power modules slide out of the front and three wafer modules hang on the back. Rendering',cr:'Cerebras'}]},
+  {t:'Inside, and the chip',c:2,p:[
+   {s:'assets/images/racks/cerebras-exploded.jpg?v=ddb0e90a',h:'Inside one module',x:'Cold plate, wafer and power supply stacked in layers, with a data board on each side. Rendering',cr:'Cerebras'},
+   {s:'assets/images/chips/wse3-wafer-hand.jpg?v=682fe1cf',h:'The wafer',x:'The wafer-scale engine: one chip as wide as a dinner plate',cr:'Cerebras'}]}]},
+ {id:'groq',g:2,n:'Groq 3 LPX',d:'NVIDIA licensed Groq\u2019s design and now sells it as a rack beside Vera Rubin. It keeps the model in fast on-chip memory to answer sooner.',rows:[
+  {t:'The rack, the tray and the chip',c:2,p:[
+   {f:2.050,s:'assets/images/racks/groq3-lpx-tray.jpg?v=4a818bdc',h:'Compute tray',x:'Sixteen LPUs in one tray, eight of them under the board. Sixteen trays fill the rack. Rendering',cr:'NVIDIA'},
+   {s:'assets/images/racks/groq3-lpx-open.jpg?v=eb16df52',h:'LPX rack',x:'The front of the rack, with the spine that links its 256 LPUs behind. Rendering',cr:'NVIDIA'},
+   {s:'assets/images/racks/groq3-lpu.jpg?v=301b439a',h:'Groq 3 LPU',x:'The chip, with its memory on the same piece of silicon. Rendering',cr:'NVIDIA'}]}]}]},
 src:[
  ['NVIDIA Technical Blog — Inside the Vera Rubin platform','Rubin and Vera specifications','https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/'],
  ['NVIDIA — GB300 NVL72','Blackwell Ultra memory and compute','https://www.nvidia.com/en-us/data-center/gb300-nvl72/'],
@@ -492,13 +522,17 @@ src:[
  ['CNBC — Arm launches its own CPU','The AGI CPU and its first customers','https://www.cnbc.com/2026/03/24/arm-launches-its-own-cpu-with-meta-as-first-customer.html'],
  ['Anthropic — Google and Broadcom compute deal','Anthropic\u2019s TPU capacity from 2027','https://www.anthropic.com/news/google-broadcom-partnership-compute'],
  ['TrendForce — Maia 200 and SK hynix','SK hynix as Maia 200\u2019s HBM supplier','https://www.trendforce.com/news/2026/01/27/news-microsoft-unveils-maia-200-ai-chip-on-tsmc-3nm-sk-hynix-reportedly-sole-hbm3e-supplier/'],
- ['TensorCore — HBM market share 2026','HBM revenue shares by quarter','https://tensorcore.si/hbm-market-share/'],
  ['Marvell — annual report, fiscal 2026','Marvell\u2019s custom silicon business','https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm'],
  ['The Register — Graviton5','AWS\u2019s 192-core CPU','https://www.theregister.com/2025/12/04/amazon_graviton_5/'],
- ['NVIDIA Technical Blog \u2014 Vera Rubin POD','Section 6: the pod, the trays per rack and the images','https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/'],
- ['NVIDIA Blog \u2014 Vera Rubin at partners','Section 6: the racks at Google Cloud and CoreWeave','https://blogs.nvidia.com/blog/vera-rubin/'],
- ['AMD \u2014 Helios rackscale solution','Section 6: the trays, the back of the rack and the chips','https://www.amd.com/en/products/rackscale-solutions/helios.html'],
- ['AMD newsroom \u2014 Helios launch','Section 6: the hall and the row of racks','https://newsroom.amd.com/news/aai-2026-helios-update/']],
+ ['NVIDIA Technical Blog \u2014 Vera Rubin POD','Section 1: the pod, the trays per rack and the images','https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/'],
+ ['NVIDIA Blog \u2014 Vera Rubin at partners','Section 1: the racks at Google Cloud and CoreWeave','https://blogs.nvidia.com/blog/vera-rubin/'],
+ ['AMD \u2014 Helios rackscale solution','Section 1: the trays, the back of the rack and the chips','https://www.amd.com/en/products/rackscale-solutions/helios.html'],
+ ['AMD newsroom \u2014 Helios launch','Section 1: the hall and the row of racks','https://newsroom.amd.com/news/aai-2026-helios-update/'],
+ ['Google Cloud \u2014 Ironwood general availability','Section 1: the Ironwood superpod, cooling and network','https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads'],
+ ['Google \u2014 Ironwood, things to know','Section 1: the Ironwood board','https://blog.google/products/google-cloud/ironwood-google-tpu-things-to-know/'],
+ ['Amazon \u2014 Project Rainier','Section 1: the hall','https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster'],
+ ['Amazon \u2014 Trainium3SR','Section 1: the Trainium racks','https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip'],
+ ['NVIDIA Technical Blog \u2014 Inside Groq 3 LPX','Section 1: the LPX tray, trays per rack and chips per tray','https://developer.nvidia.com/blog/?p=114202']],
 srcnote:'Specifications are the makers\u2019 own, as published; they are not independent measurements. The custom silicon report of December 2026 supplied the structure of this page; its gigawatt and market-share estimates are not shown because they could not be checked.'
 };const RACE={};
 const TECH={};

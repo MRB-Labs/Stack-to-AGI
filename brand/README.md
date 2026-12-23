@@ -77,10 +77,10 @@ before publication.
   black as they show it, empty margin trimmed. Its site refuses automated
   requests and publishes no press kit that we found.
 
-## Rack, tray and chip images in section 6 of the AI accelerators page
+## Rack, tray and chip images in section 1 of the AI accelerators page
 
-`assets/images/racks/` holds 22 images, added on 2026-12-23, from NVIDIA's and
-AMD's own pages and stored here (no hotlinking). None of the pages states a
+`assets/images/racks/` holds 39 images, added on 2026-12-23, from the makers'
+own pages and stored here (no hotlinking). None of the pages states a
 licence for reuse. NVIDIA's slide images are cropped to the hardware and its
 callouts; AMD's cut-outs are placed on a dark canvas. If a maker objects,
 delete the file and its row in `ACCEL.hall`.
@@ -94,6 +94,18 @@ delete the file and its row in `ACCEL.hall`.
 | helios-hall, helios-row | newsroom.amd.com: Helios launch gallery |
 | helios-rear, helios-compute-tray, helios-switch-tray, epyc-venice, pensando | amd.com: Helios page |
 | mi455x-in-tray | amd.com: Instinct MI400 series page |
+| ironwood-superpod-hall, ironwood-cooling, ironwood-network, ironwood-cold-plates | cloud.google.com: Ironwood general availability post |
+| ironwood-board | blog.google: Ironwood, things to know |
+| trainium-hall | aboutamazon.com: Project Rainier post (Trainium2) |
+| trainium3-racks | aboutamazon.com: Trainium3SR post, December 2026 |
+| trainium-chip-to-rack | aws.amazon.com: Trainium page |
+| maia200-racks, maia200-tray, maia200-in-place | news.microsoft.com: Maia 200 media page, January 2026 |
+| cerebras-cs4-racks, cerebras-cs4-open, cerebras-exploded | cerebras.ai: CS-4 page |
+| groq3-lpx-tray | developer.nvidia.com: Inside Groq 3 LPX |
+| groq3-lpx-open, groq3-lpu | nvidia.com: LPX page |
+
+Section 1 also reuses ironwood-chip, trainium3-board, trainium3-chip-dark,
+maia200-chip and wse3-wafer-hand from `assets/images/chips/`.
 
 NVIDIA's photo of eight cabled racks is left out on purpose: it shows a
 GB200-based prototype, not Vera Rubin.
@@ -175,8 +187,8 @@ Added the same day for the page itself:
 | maia200-rack.jpg | Maia 200 racks and cooling unit | Photo | blogs.microsoft.com — Maia 200 post, January 2026 |
 | cerebras-cs3.jpg | Two Cerebras racks, front and side | White | Supplied by Mark on 2026-12-21; source page not recorded |
 
-**What the page uses.** Section 1 (the chips) uses the `-chip`, `-module`,
-`-die` and `-wafer` files; section 5 (the racks) uses the rack files above plus
+**What the page uses.** Section 2 (the chip cards) uses the `-chip`, `-module`,
+`-die` and `-wafer` files; its rack cards use the rack files above plus
 `b300-rack.jpg` and `groq3-lpx-rack.jpg`.
 
 No Trainium3 UltraServer photo was published; the rack card shows the Trainium

@@ -1926,14 +1926,14 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
     `<div class="acc-grid">${items.filter(c=>c.g===g).map(card).join('')}</div></div>`).join('');
   put('acc-cards',groups(A.groups,A.chips));
   put('acc-racks',groups(A.rackgroups,A.racks));
-  // the picture tour: hall, trays, chips, for each maker; a tile opens its image
-  put('acc-hall',A.hall.makers.map(m=>`<div class="rk-maker"><h3 class="mini-h">${m.n}</h3><p class="acc-gd">${m.d}</p>`+
-    m.rows.map(r=>`<h4 class="rk-row">${r.t}</h4><div class="rk-grid rk-c${r.c}">`+r.p.map(q=>
-      `<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(A.hall.open)}"><img src="${q.s}" alt="${_escAttr(m.n+': '+q.h)}" loading="lazy" decoding="async"></a>`+
-      `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`).join('')+'</div>').join('')+'</div>').join(''));
-  const chart=cfg=>bars(cfg).replace(/^<h4>([\s\S]*?)<\/h4>/,'<h3 class="cb-t">$1</h3>');
-  put('acc-cap',chart(A.cap)); put('acc-bw',chart(A.bw));
-  put('acc-build',tblL(A.build,[0,2,4])); put('acc-buildnote',A.buildnote); put('acc-hbm',chart(A.hbm));
+  // the picture tour: each group's systems, from hall to chip; a tile opens its image
+  const H=A.hall, tile=(m,q)=>`<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(H.open)}"><img src="${q.s}" alt="${_escAttr(m.n+': '+q.h)}" loading="lazy" decoding="async"${q.f?` style="aspect-ratio:${q.f}"`:''}></a>`+
+    `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`;
+  put('acc-hall',`<div class="rk-jump" role="group" aria-label="${_escAttr(H.jump)}">${H.makers.map(m=>`<a href="#rk-${m.id}">${m.n}</a>`).join('')}</div>`+
+    A.rackgroups.map(([t,d],g)=>`<div class="rk-group"><h3 class="rk-gt">${t}</h3><p class="acc-gd">${d}</p>`+
+      H.makers.filter(m=>m.g===g).map(m=>`<div class="rk-maker" id="rk-${m.id}"><h4 class="rk-name">${m.n}</h4><p class="acc-gd">${m.d}</p>`+
+        m.rows.map(r=>`<h5 class="rk-row">${r.t}</h5><div class="rk-grid rk-c${r.c}">${r.p.map(q=>tile(m,q)).join('')}</div>`).join('')+'</div>').join('')+'</div>').join(''));
+  put('acc-build',tblL(A.build,[0,2,4])); put('acc-buildnote',A.buildnote);
   put('acc-arm',A.arm.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
   put('acc-flops',tblL(A.flops,[0])); put('acc-mix',tblL(A.mix,[0])); put('acc-cpu',tblL(A.cpu,[1]));
   put('acc-deep',A.deep.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
