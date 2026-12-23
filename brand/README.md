@@ -132,19 +132,26 @@ row in `RACE.photos`.
 
 ## Power photos on the Race to AGI page
 
-`assets/images/power/` holds thirteen photos, added on 2026-12-23, from the
-owners' or builders' own pages. No written reuse licence was found for them.
+`assets/images/power/` holds fifteen photos, added on 2026-12-23. Three are
+freely licensed, from Wikimedia Commons. The rest come from the owners' or
+builders' own pages unless the table says otherwise, and no written reuse
+licence was found for them.
 
 | File | Where it came from |
 |---|---|
 | google-quantum-solar | intersect.com: Quantum project page |
 | megapack-field, megapack-solar | tesla.com: Megapack page. Grid storage projects Tesla does not name, not data centres |
-| abilene-gas-turbines, abilene-gas-construction | gevernova.com: Crusoe article, images credited to Crusoe |
-| susquehanna-data-center | Talen Energy photo, from ans.org; only 624 px wide |
+| abilene-gas-turbines | gevernova.com: Crusoe article, image credited to Crusoe |
+| gas-turbine-rows | gevernova.com: TM2500 case study, Birr, Switzerland. A reserve plant, not a data centre |
+| bloom-field | bloomenergy.com: press kit, labelled "utility"; the site is not named |
+| susquehanna-campus | measuredai.substack.com: article on the Susquehanna campus. The photographer is not named there |
 | susquehanna-dusk | talenenergy.com |
-| crane-nuclear, crane-transformer | constellationenergy.com: Crane page; the transformer is only 650 px wide |
+| crane-nuclear | constellationenergy.com: Crane page |
 | clinton-nuclear | constellationenergy.com: Clinton page |
-| abilene-substation, abilene-transformer | mortenson.com: Abilene project page |
+| virtus-transformer | virtusdatacentres.com: press release of 1 June 2026, photo by Leon Kopplow |
+| transformer-night | Wikimedia Commons: Quistnix!, 2009, CC BY-SA 2.0, cropped |
+| transformer-truck | Wikimedia Commons: Hullian111, 2023, CC BY-SA 4.0, cropped |
+| backup-generators | Wikimedia Commons: Rsparks3, 2025, CC0 |
 | transformer-antonov | hitachienergy.com: June 2026 feature |
 
 ## Product images on the AI accelerators page
