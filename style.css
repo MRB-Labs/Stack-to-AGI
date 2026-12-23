@@ -2825,7 +2825,7 @@ footer{
 @media (max-width:640px){ .race-mix-row{grid-template-columns:1fr; gap:4px; padding:8px 0} }
 .race-scroll .race-svg{min-width:680px}
 .race-n{display:none}
-@media (max-width:720px){ .race-w{display:none} .race-n{display:block} .co-icell{flex-wrap:wrap} .co-icell>span:last-child{flex:1 1 150px} }
+@media (max-width:720px){ .race-w{display:none} .race-n{display:block} .co-icell{flex-wrap:wrap} .co-icell .co-imarks{flex:0 1 auto; flex-wrap:wrap} .co-icell>span:last-child{flex:1 1 150px} }
 
 /* Company marks inline, on the accelerators and race pages */
 /* one size on both pages: 36 px tall, and wide wordmarks get up to 84 px so they stay legible */
