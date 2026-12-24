@@ -2038,9 +2038,9 @@ function srcList(src,note){
   put('race-est',R.est);
   const photo=([src,who,cap,cr],wide)=>`<figure class="race-photo${wide?' race-wide':''}"><img src="${src}" alt="${_escAttr(cap)}" loading="lazy" decoding="async"><figcaption><b>${who}</b> ${cap}. Image: ${cr}</figcaption></figure>`;
   if(R.photos) put('race-photos',`<p class="blocksub">${R.photos.d}</p><div class="race-photos">${R.photos.p.map(p=>photo(p)).join('')}</div>`);
-  // what feeds the sites: a photo alone in its group takes the full width
+  // what feeds the sites: with an odd number of photos, the first takes the full width
   if(R.power) put('race-power',`<p class="blocksub">${R.power.d}</p>`+R.power.g.map(g=>
-    `<h3 class="race-pt">${g.n}</h3><p class="race-pd">${g.d}</p><div class="race-photos">${g.p.map(p=>photo(p,g.p.length===1)).join('')}</div>`).join(''));
+    `<h3 class="race-pt">${g.n}</h3><p class="race-pd">${g.d}</p><div class="race-photos">${g.p.map((p,i)=>photo(p,!i&&g.p.length%2===1)).join('')}</div>`).join(''));
   put('race-now',tblL(rows(R.now),[0]));
   put('race-used',grouped(R.used));
   put('race-own',mix(R.own,v=>f(v)+'M'));

@@ -156,7 +156,7 @@ row in `RACE.photos`.
 
 ## Power photos on the Race to AGI page
 
-`assets/images/power/` holds sixteen pictures, added on 2026-12-23 and 24. One is
+`assets/images/power/` holds seventeen pictures, added on 2026-12-23 and 24. One is
 freely licensed, from Wikimedia Commons. The rest come from the owners' or
 builders' own pages unless the table says otherwise, and no written reuse
 licence was found for them.
@@ -169,13 +169,13 @@ licence was found for them.
 | gas-turbine-rows | gevernova.com: TM2500 case study, Birr, Switzerland. A reserve plant, not a data centre |
 | gas-turbine-package | supplied by Mark on 2026-12-24. Carries the GE logo; the model and the page it came from are not confirmed |
 | gas-turbine-cutaway | supplied by Mark on 2026-12-24. Maker and source not confirmed |
-| abilene-transformer | mortenson.com: Abilene Data Center Development project page, cropped to the transformer |
+| zaya-transformer | Austrian Power Grid (APG) press photo, file marked (c)APG, supplied by Mark on 2026-12-24. The date and weight are from APG's July 2024 press release. A grid substation, not a data centre |
+| substation-illustration, transformer-closeup | supplied by Mark on 2026-12-24. Sources not confirmed; the first looks computer-made |
 | bloom-korea | Bloom Energy photo, from delawarebusinessnow.com; bloomenergy.com has the same one at 600 px |
 | bloom-row | bloomenergy.com: press kit, labelled "offices" |
 | peru-ridge-render, starbase-render | measuredai.substack.com: covers of the Nevada and Starbase articles. Computer images: neither campus was finished in December 2026. The maker is not named |
 | susquehanna-campus | measuredai.substack.com: article on the Susquehanna campus. The photographer is not named there |
 | crane-nuclear | constellationenergy.com: Crane page |
-| virtus-transformer | virtusdatacentres.com: press release of 1 June 2026, photo by Leon Kopplow |
 | backup-generators | Wikimedia Commons: Rsparks3, 2025, CC0 |
 
 ## Product images on the AI accelerators page
