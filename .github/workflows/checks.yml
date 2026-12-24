@@ -128,7 +128,7 @@ jobs:
       cancel-in-progress: false
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/configure-pages@v6
@@ -160,9 +160,26 @@ jobs:
       # Moved to the Node 24 releases on 2026-12-16: on v3/v4 the upload
       # reported success and deploy-pages then found no artifact. v4+ skip
       # dotfiles; .nojekyll is not needed when Actions does the deploying.
+      # The name carries the attempt: "Re-run all jobs" uploads a second artifact
+      # to the same run, and deploy-pages refuses two with one name.
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: _site
 
+      # On 2026-12-24 GitHub did not list the artifact one second after its
+      # upload, and the deploy failed. So a failed first try waits and repeats.
       - id: deployment
+        continue-on-error: true
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - id: retry
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
