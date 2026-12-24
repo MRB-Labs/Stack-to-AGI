@@ -10,7 +10,7 @@ step in `docs/RELEASE.md`.
 ## Unreleased — since revision 11
 
 - **New page: Inside the FAB.** Layer 3 in real pictures, from the design to the
-  finished chip: ingots and wafers, the clean room, ASML's machines step by
+  finished chip: ingots and wafers, TSMC's fabs, the clean room, ASML's machines step by
   step, the other tools, advanced packaging, and who makes each machine.
 - **Inside the data centre** on the Overview now shows a layer's description in a
   frame under the list of layers, beside the drawing.

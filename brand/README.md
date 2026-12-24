@@ -129,10 +129,13 @@ the file and its row in `FAB`.
 | pack-wafer, pack-attach, pack-place, pack-robot | intel.com, Foundry Direct Connect 2024 | No written licence found; the page gives no captions |
 | tel-* | tel.com product pages, set on a wider white sheet | No written licence found |
 | implant | axcelis.com, Purion H6 | No written licence found |
+| tsmc-arizona | Wikimedia Commons, Hunter Trick, cropped; added 2026-12-24 | CC BY-SA 4.0 |
+| tsmc-fab18, tsmc-ap2 | Wikimedia Commons, 4300streetcar; added 2026-12-24 | CC BY 4.0 |
+| tsmc-fab12a, tsmc-rd | Wikimedia Commons, 曾 成訓; added 2026-12-24 | CC BY 2.0 |
 | hbm3e | news.skhynix.com | No written licence found |
 | hbm4 | micron.com | No written licence found |
 
-TSMC's photo gallery is not used: it asks the visitor to accept its terms first.
+TSMC's own photo gallery is not used: it asks the visitor to accept its terms first.
 
 ## Data-centre photos on the Race to AGI page
 

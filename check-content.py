@@ -31,7 +31,7 @@ TABLES = ['LAYERS','CHAIN','STORY','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_R
           'LAYER_ELEMENTS','MOATWHY','SOURCES','PSOURCES','CONC','PROC','MATS',
           'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','LAYER_SHORT','DEPLOY','ENVIRO','EL_CODES','BREAKS',
           'CDESC','DESIGN_MODEL','COMETA','LAYER_METRICS','METRIC_FRAME','ATLAS_CARDS','ATLAS_REGIONS_TEXT','ATLAS_WORLD_TEXT',
-          'ATLAS_ROUTE_TEXT','ACCEL','RACE','SPACE','CXINTRO','INVTABS','DCHINT','SRC_SHARED']
+          'ATLAS_ROUTE_TEXT','ACCEL','RACE','FAB','SPACE','CXINTRO','INVTABS','DCHINT','SRC_SHARED']
 PAGES = ['index.html','stack.html','technology.html','investor.html','fab.html', 'accelerators.html', 'race.html','environment.html',
          'method.html','sources.html','404.html',
     'about.html', 'disclaimer.html', 'privacy.html']
