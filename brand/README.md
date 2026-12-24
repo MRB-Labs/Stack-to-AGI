@@ -122,20 +122,26 @@ the file and its row in `FAB`.
 | polysilicon | Wikimedia Commons, Warut Roonguthai | CC BY-SA 3.0 |
 | float-zone | Wikimedia Commons, Matthias Renner, cropped | CC BY-SA 3.0 |
 | ingot, wafers-sliced, wafers-notch, wafer-polished, freiberg, burghausen, singapore | siltronic.com press media | Free for editorial use, not for advertising, not distorted |
-| masks, mask-wafer, gowning, foup, wafer-close, nxe-cutaway, euv-*, highna-full, highna-lift, duv-*, yieldstar, ebeam, zeiss-mirror | asml.com product, technology and story pages | ASML's media library allows editorial use only, credited to ASML |
-| fab52*, xeon-hand | intel.com press kit, Technology Tour 2025, white side bars trimmed | No written licence found |
+| masks, mask-wafer, wafer-close, nxe-cutaway, euv-*, highna-full, highna-lift, duv-*, yieldstar, ebeam, zeiss-mirror | asml.com product, technology and story pages | ASML's media library allows editorial use only, credited to ASML |
+| fab52, xeon-hand | intel.com press kit, Technology Tour 2025, white side bars trimmed | No written licence found |
 | highna-intel | intel.com, High-NA article of September 2026 | No written licence found |
 | pack-frame, pack-emib | intel.com, advanced packaging article of July 2026 | No written licence found |
 | pack-wafer, pack-attach, pack-place, pack-robot | intel.com, Foundry Direct Connect 2024 | No written licence found; the page gives no captions |
 | tel-* | tel.com product pages, set on a wider white sheet | No written licence found |
 | implant | axcelis.com, Purion H6 | No written licence found |
 | tsmc-arizona | Wikimedia Commons, Hunter Trick, cropped; added 2026-12-24 | CC BY-SA 4.0 |
-| tsmc-fab18, tsmc-ap2 | Wikimedia Commons, 4300streetcar; added 2026-12-24 | CC BY 4.0 |
-| tsmc-fab12a, tsmc-rd | Wikimedia Commons, 曾 成訓; added 2026-12-24 | CC BY 2.0 |
+| tsmc-fab14-*, tsmc-fab16-* | pr.tsmc.com gallery, supplied by Mark | TSMC gallery terms, see below |
+| tsmc-arizona-front, tsmc-arizona-side | supplied by Mark; the file names give Okland (builder) and SmithGroup (architect) | No written licence found |
+| gas-plant | linde-engineering.com, air separation page | No written licence found |
+| clean-room, suit, rails-white, rails-yellow, foup-open | supplied by Mark on 2026-12-24, sources not confirmed; foup-open is set on a wider sheet | No written licence found |
+| tsmc-rd | Wikimedia Commons, 曾 成訓; added 2026-12-24 | CC BY 2.0 |
 | hbm3e | news.skhynix.com | No written licence found |
 | hbm4 | micron.com | No written licence found |
 
-TSMC's own photo gallery is not used: it asks the visitor to accept its terms first.
+The four TSMC gallery files were supplied by Mark on 2026-12-24. Its terms, which
+the download form asks to accept, want the credit "Taiwan Semiconductor Manufacturing Co., Ltd."
+and forbid editing: keep the files byte for byte, and show them uncropped (the `f`
+or `a` ratio in `FAB` is each file's own). If TSMC asks, delete them.
 
 ## Data-centre photos on the Race to AGI page
 

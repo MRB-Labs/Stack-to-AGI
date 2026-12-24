@@ -1913,7 +1913,7 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 /* Shared by the AI accelerators and Inside the FAB pages: rows of pictures, each
    opening its image, and the numbered source list. */
 function picRows(rows,name,open,tag='h5'){
-  const tile=q=>`<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(open)}"><img src="${q.s}" alt="${_escAttr(name+': '+q.h)}" loading="lazy" decoding="async"${q.f?` style="aspect-ratio:${q.f}"`:''}></a>`+
+  const tile=q=>`<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(open)}"><img src="${q.s}" alt="${_escAttr(name+': '+q.h)}" loading="lazy" decoding="async"${q.f||q.a?` style="aspect-ratio:${q.f||q.a}"`:''}></a>`+
     `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`;
   return rows.map(r=>`<${tag} class="rk-row">${r.t}</${tag}>${r.d?`<p class="acc-gd">${r.d}</p>`:''}<div class="rk-grid rk-c${r.c}">${r.p.map(tile).join('')}</div>`).join('');
 }

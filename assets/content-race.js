@@ -349,7 +349,7 @@ photos:{d:'What the race looks like on the ground: finished campuses and ones st
 ]},
 power:{d:'A campus is only as fast as its electricity. Some of what is shown here feeds the sites above, some is under contract to their owners, and some is the same equipment at work elsewhere.',g:[
  {n:'Solar fields',d:'A solar field can be built faster than a power station, so some new campuses go up right next to one.',p:[
-  ['assets/images/power/google-quantum-solar.jpg?v=5a5c6d68','Google','Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus','Intersect']]},
+  ['assets/images/power/google-quantum-solar.jpg?v=27b90c0f','Google','Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus','Intersect']]},
  {n:'Battery fields',d:'Training runs make a campus\u2019s power use jump up and down in seconds. Batteries smooth that out, and carry solar power into the evening.',p:[
   ['assets/images/power/megapack-field.jpg?v=0c1a23fc','Tesla','A field of Megapacks at a grid storage project. xAI uses Megapacks to steady the power at Colossus in Memphis','Tesla'],
   ['assets/images/power/megapack-solar.jpg?v=8a1e87a6','Tesla','Megapacks next to the solar field that charges them','Tesla']]},
@@ -365,13 +365,13 @@ power:{d:'A campus is only as fast as its electricity. Some of what is shown her
   ['assets/images/power/susquehanna-campus.jpg?v=a87c29c6','Amazon (AWS)','The data centre campus, front left, beside the Susquehanna nuclear plant in Pennsylvania. Amazon bought the campus in 2024','via Measured AI'],
   ['assets/images/power/crane-nuclear.jpg?v=776778dd','Microsoft','The Crane plant in Pennsylvania, formerly Three Mile Island Unit 1, being restarted under a contract with Microsoft','Constellation']]},
  {n:'Substations and transformers',d:'Power arrives at very high voltage and has to be stepped down before any chip can use it. The transformers that do it are among the hardest parts to get.',p:[
-  ['assets/images/power/zaya-transformer.jpg?v=7e328b75','Austrian Power Grid','A transformer of about 300 tonnes arrives at the Zaya substation in Austria (July 2024). Behind it, installed units stand between concrete fire walls','APG'],
-  ['assets/images/power/substation-illustration.jpg?v=4cc06abc','Data centre substation','How it fits together: transformers and switchgear in front, the data halls right behind. Computer image','source not confirmed'],
+  ['assets/images/power/zaya-transformer.jpg?v=c5cbb33c','Austrian Power Grid','A transformer of about 300 tonnes arrives at the Zaya substation in Austria (July 2024). Behind it, installed units stand between concrete fire walls','APG'],
+  ['assets/images/power/substation-illustration.jpg?v=2334f4a8','Data centre substation','How it fits together: transformers and switchgear in front, the data halls right behind. Computer image','source not confirmed'],
   ['assets/images/power/transformer-closeup.jpg?v=e2400ebb','A large transformer up close','The three tall insulators carry the high-voltage lines in, and the ribbed panels on the right cool the oil inside','source not confirmed']]},
  {n:'Backup generators',d:'If the power fails, batteries carry the load for a few minutes while the generators start.',p:[
-  ['assets/images/power/backup-generators.jpg?v=f8f6c68d','Mesa, Arizona','Rows of backup generators beside a data centre, with their electrical gear','<a href="https://commons.wikimedia.org/wiki/File:Data_center_backup_generators.jpg">Rsparks3</a>, CC0']]},
+  ['assets/images/power/backup-generators.jpg?v=04ad33a0','Mesa, Arizona','Rows of backup generators beside a data centre, with their electrical gear','<a href="https://commons.wikimedia.org/wiki/File:Data_center_backup_generators.jpg">Rsparks3</a>, CC0']]},
  {n:'Campuses with their own power',d:'Some new campuses are planned with a power plant inside the fence or next door. Neither of these is finished, so both pictures are computer images, not photos.',p:[
-  ['assets/images/power/peru-ridge-render.jpg?v=27c0f202','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
+  ['assets/images/power/peru-ridge-render.jpg?v=55ea4e69','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
   ['assets/images/power/starbase-render.jpg?v=5f9c7a8e','SpaceX','The Starbase campus in Texas: gas turbines in front, two data halls behind them and rows of further equipment at the back. Computer image','via Measured AI']]}
 ]},
 est:'Every figure on this page comes from the company itself, a regulator, a filing, or a named tracker, with its date. The players count gigawatts differently: some give total data-centre power, some only AI chips, some what is under contract. And capacity is counted twice where one player hosts another: Anthropic\u2019s compute sits in Amazon\u2019s, Google\u2019s and Microsoft\u2019s data centres; OpenAI\u2019s in Microsoft\u2019s and Oracle\u2019s.',
