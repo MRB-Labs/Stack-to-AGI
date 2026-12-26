@@ -260,7 +260,7 @@ def ticker_index(src):
     for name, listing in re.findall(r'"((?:[^"\\]|\\.)*)" *: *"([^"]+)"', m.group(1)):
         sym[name] = listing.split(':')[-1]
 
-    body = src[src.index('const CHAIN='):src.index('const TICK=')]
+    body = src[src.index('const CHAIN='):src.index('const CHAINTXT=')]
     rows, seen = [], set()
     layer = None
     for m in re.finditer(r"^(\d+):\{lead:|n:\[([^\]]*)\]", body, re.M):

@@ -335,11 +335,11 @@ function chainAllStages(d){
 /* The qualification a chokepoint claim has to carry before it is marked.
    Product, geography, date, horizon, character, substitutes, relief time and
    source — a stage without these does not get the amber. */
-function chokeQual(cq){
+function chokeQual(cq,label){
   if(!cq) return '';
   const row=(k,v)=>v?`<div class="cqr"><dt>${k}</dt><dd>${_esc(v)}</dd></div>`:'';
   return `<details class="cq">
-    <summary><span class="cq-tag">Chokepoint</span> What is constrained, where, and for how long</summary>
+    <summary>${label?_esc(label):'<span class="cq-tag">Chokepoint</span> What is constrained, where, and for how long'}</summary>
     <dl class="cq-grid">
       ${row('Affects',cq.what)}${row('Where',cq.where)}${row('As of',cq.as_of)}
       ${row('Horizon',cq.horizon)}${row('Character',cq.kind)}${row('Substitutes',cq.sub)}
@@ -349,10 +349,16 @@ function chokeQual(cq){
 }
 
 function coverCap(b){
+  if(!IS_INVESTOR){
+    const k=b.stages.filter(st=>st.c).length;
+    return `${b.stages.length} steps${k?` &middot; ${k} chokepoint${k>1?'s':''}`:''}`;
+  }
   const cos=new Set(b.stages.flatMap(st=>st.n)).size;
   return `${b.stages.length} steps &middot; ${cos} companies named`;
 }
 
+/* Two readings of one chain. The infrastructure page says what happens at each
+   step and why a chokepoint is one; the investor page names the companies. */
 function chainPane(n,col){
   const d=(typeof CHAIN!=='undefined')&&CHAIN[n];
   if(!d) return '<p class="sub">Data unavailable from accessible sources.</p>';
@@ -374,12 +380,21 @@ function chainPane(n,col){
      its chokepoint, what each company supplies there and the wider map. */
   const body=branches.map((b,bi)=>{
     const rows=b.stages.map((st,si)=>{
+      if(!IS_INVESTOR){
+        const [what,why]=CHAINTXT.s[`${n}.${bi}.${si}`]||[st.w];
+        return `
+      <tr id="${sid(bi,si)}" class="vt-row is-text${st.c?' is-choke':''}${si%2?' is-alt':''}">
+        <td class="vt-n">${si+1}</td>
+        <td class="vt-step"><span class="vs-name">${_esc(st.t)}</span>${st.c?'<span class="vs-tag">Chokepoint</span>':''}</td>
+        <td class="vt-desc"><p>${_esc(what)}</p>${why?`<div class="vt-why"><p><b>${_esc(CHAINTXT.why)}.</b> ${_esc(why)}</p>${chokeQual(st.cq,CHAINTXT.more)}</div>`:''}</td>
+      </tr>`;
+      }
       const key=`L${n}.${bi}.${si}`, more=moreN(key,st.n);
       return `
       <tr id="${sid(bi,si)}" class="vt-row${st.c?' is-choke':''}${si%2?' is-alt':''}">
         <td class="vt-n">${si+1}</td>
         <td class="vt-step"><button type="button" class="vs-step" aria-expanded="false" aria-controls="${sid(bi,si)}-d">${_esc(st.t)}</button>${st.c?'<span class="vs-tag">Chokepoint</span>':''}</td>
-        <td class="vt-cos">${st.n.map(x=>chainChip(x)).join('')}${more?`<span class="vt-more">+${more} more</span>`:''}</td>
+        <td class="vt-co"><div class="vt-cos">${st.n.map(x=>chainChip(x)).join('')}${more?`<span class="vt-more">+${more} more</span>`:''}</div></td>
       </tr>
       <tr class="vt-det" id="${sid(bi,si)}-d" hidden><td colspan="3">
         ${st.w?`<p class="cs-what">${_esc(st.w)}</p>`:''}
@@ -391,7 +406,7 @@ function chainPane(n,col){
     return `<section class="chain-branch" id="vc-${n}-${bi}" data-branch="${bi}"${multi?` role="tabpanel" aria-labelledby="vc-${n}-${bi}-tab"`:''}${multi&&bi?' hidden':''}>
       ${b.w?`<p class="cb-sub">${_esc(b.w)}</p>`:''}
       <table class="vt">
-        <thead><tr><th class="vt-n" scope="col">#</th><th scope="col">Step</th><th scope="col">Companies</th></tr></thead>
+        <thead><tr><th class="vt-n" scope="col">#</th><th scope="col">Step</th><th scope="col">${IS_INVESTOR?'Companies':_esc(CHAINTXT.col)}</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
     </section>`;}).join('');
@@ -424,6 +439,13 @@ function chainPane(n,col){
       <p class="chain-note proc-note">${_esc(p.note)}</p>
       <p class="tnote">${_esc(p.src)}</p>
     </section>` : '';
+
+  if(!IS_INVESTOR) return `<p class="chain-lead">${d.lead}</p>
+    <div class="chain-key"><span><i class="k-choke"></i>${_esc(CHAINTXT.key)}</span></div>
+    ${covers}
+    ${body}
+    ${proc}
+    <p class="tnote">${_esc(CHAINTXT.note)}</p>`;
 
   return `<p class="chain-lead">${d.lead}</p>
     <div class="chain-key">
@@ -856,7 +878,7 @@ function riskPane(r,L){
    without the markup having to know which. */
 const PANE={
   how:(L,col)=>howPane(L,col),
-  chain:(L,col)=>tabIntro('chain',col)+chainPane(L.n,col),
+  chain:(L,col)=>tabIntro(IS_INVESTOR?'chain':'chainparts',col)+chainPane(L.n,col),
   materials:(L,col,mat)=>materialPane(mat,col),
   thesis:(L,col,mat,risk,ch)=>tabIntro('thesis',col)+
     `<div class="overview-lede"><div><p class="lede">${L.lede}</p><p class="why">${L.why}</p></div>`+
@@ -1170,7 +1192,8 @@ document.addEventListener('click',e=>{
   /* a press anywhere on a row opens it, except on a company, which opens its own */
   const row=e.target.closest('.vt-row');
   if(!row||e.target.closest('[data-co],a')) return;
-  toggleStep(row.querySelector('.vs-step'));
+  const step=row.querySelector('.vs-step');   // the description rows do not open
+  if(step) toggleStep(step);
 });
 /* pointing at a chain card picks it, after a short pause so a mouse crossing
    the row on its way to the stages does not flick through the others */

@@ -27,7 +27,7 @@ ROOT = pathlib.Path(__file__).parent
 SNAP = ROOT / 'content' / 'copy-snapshot.json'
 
 # the tables that carry prose rather than data, in either file
-TABLES = ['LAYERS','CHAIN','STORY','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
+TABLES = ['LAYERS','CHAIN','CHAINTXT','STORY','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
           'LAYER_ELEMENTS','MOATWHY','SOURCES','PSOURCES','CONC','PROC','MATS',
           'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','LAYER_SHORT','DEPLOY','ENVIRO','EL_CODES','BREAKS',
           'CDESC','DESIGN_MODEL','COMETA','LAYER_METRICS','METRIC_FRAME','ATLAS_CARDS','ATLAS_REGIONS_TEXT','ATLAS_WORLD_TEXT',
@@ -204,6 +204,14 @@ def check_layers(src=None):
         for n, w in zip((6, 7, 8, 9), words):
             entry = re.search(r'(?ms)^ ?%d:\{.*?(?=^ ?\d+:\{)' % n, body).group(0)
             assert w in entry, '%s[%d] does not read like layer %d: no "%s"' % (name, n, n, w)
+    # one description per value-chain stage, and a reason for each chokepoint
+    chain = src[src.index('const CHAIN='):src.index('const CHAINTXT=')]
+    text = src[src.index('const CHAINTXT='):src.index('const TICK=')]
+    stages = len(re.findall(r'\bn:\[', chain)); chokes = len(re.findall(r'\bcq:\{', chain))
+    rows = [json.loads(r) for r in re.findall(r'(?m)^  "\d+\.\d+\.\d+":(\[.*\]),?$', text)]
+    assert (len(rows), sum(len(r) == 2 for r in rows)) == (stages, chokes), \
+        'CHAINTXT has %d descriptions for %d stages, %d reasons for %d chokepoints' % (
+            len(rows), stages, sum(len(r) == 2 for r in rows), chokes)
 
 
 def main():

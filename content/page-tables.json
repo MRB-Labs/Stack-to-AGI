@@ -19,8 +19,8 @@
     "CDESC",
     "PROC",
     "CHAIN",
+    "CHAINTXT",
     "CT",
-    "MARKET_MAP",
     "TVSYM",
     "LOGO",
     "MCAP",
@@ -60,7 +60,10 @@
     "SANKEY_GW",
     "SPACE",
     "HU",
-    "HOWTO"
+    "HOWTO",
+    "CHAIN",
+    "MARKET_MAP",
+    "PROC"
   ],
   "environment.html": [
     "LAYERS",

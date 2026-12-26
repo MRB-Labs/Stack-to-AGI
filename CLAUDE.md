@@ -184,7 +184,9 @@ Written down because each cost real time.
 - **The layer description is `STORY`**: the layer's value chain told from start to
   finish, under the overview's campus drawing with that layer lit. There is one
   drawing, moved into the open layer by `placeCampus()`, so the id `dcmap` stays
-  unique. Change `CHAIN[n]` and check its story still follows it; a new branch
+  unique. Change `CHAIN[n]` and check its story still follows it, and its text in
+  `CHAINTXT` (the words shown per stage on The Infrastructure; the companies of
+  `CHAIN` show on Investor Space only); a new branch
   also needs its `SUB` drawing in `iso.js`.
 - **`HOWTO` and `LAYER_METRICS` are shown on Technology & Physics**, not on the
   layer pages (`HOWTO[n].money` and `.econ` on Investor space). A point or a

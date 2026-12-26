@@ -9,6 +9,10 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **The value chain, explained.** In The Infrastructure, every step of every value
+  chain now has a description in plain words, and every chokepoint says why it is
+  one. The version with the companies is now in Investor Space, inside each
+  layer, between Layer thesis and Top companies.
 - **New page: Inside the FAB.** Layer 3 in real pictures, from the design to the
   finished chip: ingots and wafers, TSMC's fabs, the clean room, ASML's machines step by
   step, the other tools, advanced packaging, and who makes each machine.
