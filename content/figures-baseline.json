@@ -1,5 +1,5 @@
 {
- "total": 329,
+ "total": 324,
  "undated": {
   "BREAKS": 1,
   "CHAIN": 1,
@@ -7,9 +7,9 @@
   "COMETA": 18,
   "CONC": 5,
   "GW": 52,
-  "HOWTO": 13,
-  "HU": 56,
-  "LAYERS": 71,
+  "HOWTO": 10,
+  "HU": 55,
+  "LAYERS": 70,
   "LAYER_MATERIALS": 19,
   "LAYER_METRICS": 16,
   "LAYER_RISKS": 2,

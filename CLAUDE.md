@@ -189,6 +189,12 @@ Written down because each cost real time.
   `CHAINTXT` (the words shown per stage on The Infrastructure; the companies of
   `CHAIN` show on Investor Space only); a new branch
   also needs its `SUB` drawing in `iso.js`.
+- **Real pictures are in `REAL`**, one entry per layer, shown by `realPane()` in the
+  tab "In the real world" of The Infrastructure. Its branches and stages carry the
+  names `CHAIN` gives them, in the same order: rename one there and
+  `check-content.py` fails until `REAL` follows. Layer 4 also mounts the comparisons
+  of `ACCEL` there. A new picture needs its credit in `cr` and its row in
+  `brand/README.md`.
 - **Every company logo is `logoMark()`**: one plate, `.co-ilogo`, always a button
   that opens the pop-up. A listed company needs `TVSYM` (and its ticker in `CT`);
   if its exchange is Korea, Tokyo, Taiwan, Hong Kong or London, TradingView's

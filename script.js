@@ -878,6 +878,7 @@ function riskPane(r,L){
 const PANE={
   how:(L,col)=>howPane(L,col),
   chain:(L,col)=>tabIntro(IS_INVESTOR?'chain':'chainparts',col)+chainPane(L.n,col),
+  real:L=>realPane(L.n),
   materials:(L,col,mat)=>materialPane(mat,col),
   thesis:(L,col,mat,risk,ch)=>tabIntro('thesis',col)+
     `<div class="overview-lede"><div><p class="lede">${L.lede}</p><p class="why">${L.why}</p></div>`+
@@ -920,7 +921,7 @@ const rail=document.getElementById('rail'), panels=document.getElementById('pane
    Each page declares its own set on the rail, and the builder emits only
    those tabs and panes. */
 const MODES=((rail&&rail.dataset.modes)||'how chain materials thesis companies risks').split(/\s+/);
-const MODE_LABEL={how:'Layer description',chain:'Value chain',materials:'Layer materials',
+const MODE_LABEL={how:'Layer description',chain:'Value chain',real:(typeof REAL!=='undefined'&&REAL.tab)||'',materials:'Layer materials',
                   thesis:'Layer thesis',companies:'Top companies',risks:'Risks + signals'};
 const WORLD={t:'The physical world',n:0};
 function mobilePicker(label,aria,cls,options){
@@ -1443,8 +1444,9 @@ window.addEventListener('resize',fill); fill();
   const indexFromHash=()=>{
     const named=tabs.findIndex(t=>t.dataset.hash&&'#'+t.dataset.hash===location.hash);
     if(named>=0) return named;
-    const m=/^#layer-(\d+)$/.exec(location.hash);
+    const m=/^#layer-(\d+)(?:-(\w+))?$/.exec(location.hash);
     if(!m) return -1;
+    if(MODES.includes(m[2])) CURRENT_MODE=m[2];    // stack#layer-3-real opens that tab
     if(+m[1]===0) return 0;                       // the physical world leads the rail
     const k=LAYERS.findIndex(L=>L.n===+m[1]);
     return k<0?-1:k+1;
@@ -1458,7 +1460,7 @@ window.addEventListener('resize',fill); fill();
   tabs.forEach((tab,i)=>tab.addEventListener('click',()=>{
     history.replaceState(null,'',tab.dataset.hash?'#'+tab.dataset.hash:'#layer-'+(i===0?0:LAYERS[i-1].n));
   }));
-  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+|breaks|markets|projects)$/.test(location.hash)) apply(); });
+  window.addEventListener('hashchange',()=>{ if(/^#(layer-\d+(-\w+)?|breaks|markets|projects)$/.test(location.hash)) apply(); });
   apply();
 })();
 
@@ -1944,8 +1946,30 @@ window.addEventListener('hashchange',()=>setTimeout(fillAll,60));
 })();
 
 
-/* Shared by the AI accelerators and Inside the FAB pages: rows of pictures, each
-   opening its image, and the numbered source list. */
+/* A layer in real pictures, stage by stage in the order of its value chain. The
+   stages carry the names CHAIN gives them; check-content.py holds them to it. A
+   stage has picture rows, and sometimes text cards, a table or, on layer 4, the
+   product comparisons that ACCEL fills in below. */
+function realPane(n){
+  const R=REAL[n]; if(!R) return '';
+  const part=k=>{ const [t,d,w]=ACCEL.parts[k];
+    return `<h6 class="acc-sub">${t}</h6><p class="acc-gd">${d}</p>`+
+      (w?`<div class="tw"><table class="dat" id="acc-${k}" style="min-width:${w}px"></table></div>`:`<div id="acc-${k}"></div>`)+
+      (k==='build'?'<p class="tnote" id="acc-buildnote"></p><div class="deep" id="acc-arm"></div>':''); };
+  const stage=(g,id)=>`<div class="rw-step" id="${id}"><h5 class="rw-t">${g.t}</h5>${g.d?`<p class="rw-d">${g.d}</p>`:''}`+
+    (g.why?`<div class="deep">${g.why.map(([h,p])=>`<div><h6 class="acc-dh">${h}</h6><p>${p}</p></div>`).join('')}</div>`:'')+
+    (g.rows?picRows(g.rows,g.t,REAL.open,'h6'):'')+
+    (g.tbl?`<div class="tw rw-tbl"><table class="dat" style="min-width:${g.tbl.w||760}px">${tblL(g.tbl,g.tbl.co||[])}</table></div>`:'')+
+    (g.note?`<p class="tnote">${g.note}</p>`:'')+(g.acc||[]).map(part).join('')+'</div>';
+  return `<p class="chain-lead">${R.d}</p>`+
+    `<div class="rk-jump" role="group" aria-label="${_escAttr(REAL.jump)}">${R.s.map((b,i)=>b.g.map((g,j)=>`<button type="button" data-rw="rw-${n}-${i}-${j}">${g.t}</button>`).join('')).join('')}</div>`+
+    R.s.map((b,i)=>`<div class="sec-frame"><h4 class="blockhead">${b.b}</h4>${b.g.map((g,j)=>stage(g,`rw-${n}-${i}-${j}`)).join('')}</div>`).join('')+
+    (R.src?`<div class="sec-frame"><h4 class="blockhead">${REAL.srch}</h4>${n===4?'<div id="acc-src"></div>':srcList(R.src,R.srcnote)}</div>`:'');
+}
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-rw]'); if(!b) return;
+  document.getElementById(b.dataset.rw).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); });
+
+/* Rows of pictures, each opening its image, and the numbered source list. */
 function picRows(rows,name,open,tag='h5'){
   const tile=q=>`<figure class="rk-tile${q.f?' rk-wide':''}"><a href="${q.s}" target="_blank" rel="noopener" title="${_escAttr(open)}"><img src="${q.s}" alt="${_escAttr(name+': '+q.h)}" loading="lazy" decoding="async"${q.f||q.a?` style="aspect-ratio:${q.f||q.a}"`:''}></a>`+
     `<figcaption><b>${q.h}</b>${q.x}. <span class="rk-cr">Image: ${q.cr}</span></figcaption></figure>`;
@@ -1957,8 +1981,8 @@ function srcList(src,note){
     `<span class="src-use">${_esc(use)}</span><span class="src-host">${_esc(host(u))}</span></li>`).join('')}</ol><p class="tnote">${note}</p>`;
 }
 
-/* AI accelerators: product cards by group, two memory charts, the makers'
-   compute claims, who runs on what, the CPUs, and the investor reading. All
+/* AI accelerators, in the pictures tab of layer 4: product cards by group, the
+   makers' compute claims, who runs on what, the CPUs, and the reading. All
    words and figures come from ACCEL. A card shows a photograph only when one
    is vendored for it; there is no stand-in image. */
 (function(){
@@ -1967,44 +1991,22 @@ function srcList(src,note){
   // one card shape for chips and racks; a rack card adds a Chips row first
   const card=c=>`<article class="acc-card">`+
     (c.img?`<figure class="acc-img"><img src="${c.img}" alt="${_escAttr(c.cap)}" loading="lazy" decoding="async"><figcaption>${c.cap}. Image: ${c.cr}</figcaption></figure>`:'')+
-    `<div class="acc-body"><p class="acc-mk">${coMarks(c.mk)}${c.mk} <span class="acc-tk">${c.tk}</span></p><h4>${c.n}</h4>`+
+    `<div class="acc-body"><p class="acc-mk">${coMarks(c.mk)}${c.mk} <span class="acc-tk">${c.tk}</span></p><h6>${c.n}</h6>`+
     `<p class="acc-st"><span class="chip">${c.ty}</span>${c.st}</p>`+
     `<dl class="acc-spec">${(c.ch?[[A.rackspec[0],c.ch]]:[]).concat([[A.rackspec[1],c.mem],[A.rackspec[2],c.bw],[A.rackspec[3],c.fl]]).map(([t,v])=>`<dt>${t}</dt><dd>${v}</dd>`).join('')}</dl>`+
     `<p class="acc-use">${c.use}</p></div></article>`;
-  const groups=(G,items)=>G.map(([t,d],g)=>`<div class="acc-group"><h3 class="mini-h">${t}</h3><p class="acc-gd">${d}</p>`+
+  const groups=(G,items)=>G.map(([t,d],g)=>`<div class="acc-group"><h6 class="mini-h">${t}</h6><p class="acc-gd">${d}</p>`+
     `<div class="acc-grid">${items.filter(c=>c.g===g).map(card).join('')}</div></div>`).join('');
   put('acc-cards',groups(A.groups,A.chips));
   put('acc-racks',groups(A.rackgroups,A.racks));
-  // the picture tour: each group's systems, from hall to chip; a tile opens its image
-  const H=A.hall;
-  put('acc-hall',`<div class="rk-jump" role="group" aria-label="${_escAttr(H.jump)}">${H.makers.map(m=>`<a href="#rk-${m.id}">${m.n}</a>`).join('')}</div>`+
-    A.rackgroups.map(([t,d],g)=>`<div class="rk-group"><h3 class="rk-gt">${t}</h3><p class="acc-gd">${d}</p>`+
-      H.makers.filter(m=>m.g===g).map(m=>`<div class="rk-maker" id="rk-${m.id}"><h4 class="rk-name">${m.n}</h4><p class="acc-gd">${m.d}</p>`+
-        picRows(m.rows,m.n,H.open)+'</div>').join('')+'</div>').join(''));
   put('acc-build',tblL(A.build,[0,2,4])); put('acc-buildnote',A.buildnote);
-  put('acc-arm',A.arm.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
+  put('acc-arm',A.arm.map(([h,p])=>`<div><h6 class="acc-dh">${h}</h6><p>${p}</p></div>`).join(''));
   put('acc-flops',tblL(A.flops,[0])); put('acc-mix',tblL(A.mix,[0])); put('acc-cpu',tblL(A.cpu,[1]));
-  put('acc-deep',A.deep.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join(''));
+  put('acc-deep',A.deep.map(([h,p])=>`<div><h6 class="acc-dh">${h}</h6><p>${p}</p></div>`).join(''));
   put('acc-src',srcList(A.src,A.srcnote));
   if(typeof fill==='function') fill();
 })();
 
-
-/* Inside the FAB: layer 3 from the design to the finished chip. Each section of
-   FAB holds picture rows, and some a table or text cards. */
-(function(){
-  if(!onPage('fab-litho')||typeof FAB==='undefined') return;
-  const F=FAB, cards=a=>a.map(([h,p])=>`<div><h3 class="acc-dh">${h}</h3><p>${p}</p></div>`).join('');
-  put('fab-jump',F.steps.map(([id,t])=>`<a href="#step-${id}">${t}</a>`).join(''));
-  document.getElementById('fab-jump').setAttribute('aria-label',F.jump);
-  F.steps.forEach(([id,t])=>{ if(F[id].rows) put('fab-'+id,picRows(F[id].rows,t,F.open,'h3')); });
-  put('fab-waftbl',tblL(F.wafer.tbl,[])); put('fab-littbl',tblL(F.litho.tbl,[])); put('fab-litnote',F.litho.note);
-  put('fab-litwhy',cards(F.litho.why)); put('fab-packwhy',cards(F.pack.why));
-  put('fab-whotbl',tblL(F.who.tbl,[1]));
-  put('fab-src',srcList(F.src,F.srcnote));
-  // the pictures arrive after the browser has already looked for the hash
-  const at=location.hash&&document.getElementById(location.hash.slice(1)); if(at) at.scrollIntoView();
-})();
 
 /* Race to AGI: sourced tables, chip-mix bars, and line and bar charts drawn
    as inline SVG from RACE. Every figure carries its source in RACE.src. */
@@ -2070,11 +2072,9 @@ function srcList(src,note){
       `<span class="race-mix-track"><span class="race-mix-bar" style="width:${v?(100*v/mx).toFixed(1):0}%"><i style="flex:1;background:var(--l5)"></i></span><b>${v?fmt(v):'\u2014'}</b></span></div>`).join('')+note(H.u,H.note);
   }
   put('race-est',R.est);
-  const photo=([src,who,cap,cr],wide)=>`<figure class="race-photo${wide?' race-wide':''}"><img src="${src}" alt="${_escAttr(cap)}" loading="lazy" decoding="async"><figcaption><b>${who}</b> ${cap}. Image: ${cr}</figcaption></figure>`;
+  const photo=([src,who,cap,cr])=>`<figure class="race-photo"><img src="${src}" alt="${_escAttr(cap)}" loading="lazy" decoding="async"><figcaption><b>${who}</b> ${cap}. Image: ${cr}</figcaption></figure>`;
   if(R.photos) put('race-photos',`<p class="blocksub">${R.photos.d}</p><div class="race-photos">${R.photos.p.map(p=>photo(p)).join('')}</div>`);
-  // what feeds the sites: with an odd number of photos, the first takes the full width
-  if(R.power) put('race-power',`<p class="blocksub">${R.power.d}</p>`+R.power.g.map(g=>
-    `<h3 class="race-pt">${g.n}</h3><p class="race-pd">${g.d}</p><div class="race-photos">${g.p.map((p,i)=>photo(p,!i&&g.p.length%2===1)).join('')}</div>`).join(''));
+  if(R.power) put('race-power',`<p class="blocksub">${R.power.d}</p><div class="race-photos">${R.power.p.map(p=>photo(p)).join('')}</div>`);
   put('race-now',tblL(rows(R.now),[0]));
   put('race-used',grouped(R.used));
   put('race-own',mix(R.own,v=>f(v)+'M'));

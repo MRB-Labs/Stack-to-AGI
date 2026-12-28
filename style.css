@@ -2779,7 +2779,7 @@ footer{
 .acc-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px}
 .acc-mk{margin:0; font-size:12.5px; color:var(--ink2)}
 .acc-tk{font:500 11.5px var(--f); color:var(--ink2); padding:1px 6px; border:1px solid var(--line); border-radius:6px; margin-left:4px}
-.acc-card h4{margin:0; font-size:17px; color:var(--ink)}
+.acc-card h6{margin:0; font-size:17px; color:var(--ink)}
 .acc-st{margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:6px 8px; font-size:12.5px; color:var(--ink2)}
 .acc-spec{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:2px 0 0; font-size:13px}
 .acc-spec dt{color:var(--ink2)}
@@ -2842,10 +2842,6 @@ footer{
 .race-photo img{width:100%; aspect-ratio:16/9; object-fit:cover; display:block}
 .race-photo figcaption{padding:8px 14px 10px; font-size:12.5px; color:var(--ink2)}
 .race-photo figcaption b{color:var(--ink); font-weight:600; margin-right:4px}
-.race-photo.race-wide{grid-column:1/-1}
-.race-photo.race-wide img{aspect-ratio:2.05}
-.race-pt{margin:32px 0 4px; font-size:20px; letter-spacing:-.02em; color:var(--ink)}
-.race-pd{margin:0; font-size:14px; color:var(--ink2)}
 @media (max-width:640px){ .race-photos{grid-template-columns:minmax(0,1fr)} }
 
 /* ── Full width: every page runs the width of the window, and its prose with
@@ -2869,7 +2865,6 @@ footer{
 
 /* AI accelerators, section 6: the picture tour of the two rack systems. The
    pictures are lit on black, so the tiles stay dark in both themes. */
-.rk-maker+.rk-maker{margin-top:44px; padding-top:30px; border-top:1px solid var(--line)}
 .rk-row{margin:22px 0 10px; font-size:15px; color:var(--ink)}
 .rk-grid{display:grid; gap:14px}
 .rk-c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2882,23 +2877,22 @@ footer{
 .rk-c2 .rk-tile:not(.rk-wide) img{aspect-ratio:16/9; object-fit:cover}
 .rk-c3 img{aspect-ratio:4/3; object-fit:cover}
 .rk-tile a:hover img{transform:scale(1.025)}
+@media(min-width:721px){ .rk-tile:only-child:not(.rk-wide){grid-column:1/-1; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); align-items:center} }
 .rk-tile figcaption{padding:10px 16px 13px; font-size:13px; line-height:1.5; color:var(--ink2)}
 .rk-tile figcaption b{display:block; font-size:15px; font-weight:600; color:var(--ink)}
 @media(max-width:720px){ .rk-c2{grid-template-columns:minmax(0,1fr)} .rk-c3{grid-template-columns:repeat(2,minmax(0,1fr))} .rk-c3 .rk-tile figcaption{padding:8px 11px 10px} }
 @media(prefers-reduced-motion:reduce){ .rk-tile img{transition:none} .rk-tile a:hover img{transform:none} }
 .rk-tile figcaption a{display:inline; background:none; color:inherit}
-.fab-step{scroll-margin-top:92px}
+.rw-step{scroll-margin-top:92px; padding-top:22px}
+.rw-step+.rw-step{margin-top:30px; border-top:1px solid var(--line)}
+.rw-t{margin:0 0 4px; font-size:20px; letter-spacing:-.02em; color:var(--ink)}
+.rw-d{margin:0 0 14px; font-size:14px; line-height:1.6; color:var(--ink2); max-width:none}
+.rw-tbl{margin-top:18px}
+.layer-pane .sec-frame>.blockhead{font-size:22px; margin-bottom:0; padding-bottom:18px; border-bottom:1px solid var(--line)}
 .rk-row+.acc-gd{margin:-4px 0 12px}
-.rk-name{margin:0 0 4px; font-size:22px; letter-spacing:-.02em; color:var(--ink)}
-.rk-group+.rk-group{margin-top:56px}
-.rk-gt,.acc-part{margin:0 0 4px; font-size:26px; letter-spacing:-.025em; color:var(--ink)}
-.rk-gt+.acc-gd+.rk-maker{margin-top:26px}
-.rk-maker{scroll-margin-top:92px}
 .sec-frame .acc-gd{max-width:none}
 .rk-jump{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px}
-.rk-jump a{padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface2); color:var(--ink); font-size:13px; text-decoration:none}
-.rk-jump a:hover{border-color:var(--accent)}
-.acc-part{margin-top:26px; padding-bottom:10px; border-bottom:1px solid var(--line)}
-#acc-arm+.acc-part{margin-top:56px}
+.rk-jump button{font-family:inherit; cursor:pointer; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface2); color:var(--ink); font-size:13px; text-decoration:none}
+.rk-jump button:hover{border-color:var(--accent)}
 .acc-sub{margin:26px 0 4px; font-size:18px; letter-spacing:-.015em; color:var(--ink)}
 #acc-cards+.acc-sub,#acc-racks+.acc-sub{margin-top:44px}

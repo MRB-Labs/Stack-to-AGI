@@ -14,7 +14,8 @@ LIMITS = {
     'assets/atlas/earth.webp': 80 * 1024,
     'assets/images/social-card.png': 420 * 1024,
 }
-TOTAL_ASSETS_LIMIT = 30 * 1024 * 1024
+# 55 MB since 2026-12-28: every layer shows real photographs, loaded only when scrolled to
+TOTAL_ASSETS_LIMIT = 55 * 1024 * 1024
 IMAGE_LIMIT = 900 * 1024
 
 

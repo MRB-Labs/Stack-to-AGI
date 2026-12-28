@@ -11,8 +11,7 @@ value. Published with GitHub Pages from `main`.
 | `index.html` | The interactive AI infrastructure atlas, the loop, and the chokepoint-and-moat scatter |
 | `stack.html` | The ten layers: description, value chain and materials for each |
 | `investor.html` | Thesis, companies and risks for each layer, the costed build projects, deployment and markets, and the general risk case |
-| `accelerators.html` | AI accelerators: GPUs, custom silicon, specialists and CPUs, compared |
-| `fab.html` | Inside the FAB: layer 3 in pictures, from design and wafers to ASML’s machines and packaging |
+| `fab.html`, `accelerators.html` | Old addresses. They send the reader to the “In the real world” tab of layer 3 and layer 4 |
 | `race.html` | Race to AGI: each player's AI compute, deals, chips and projections to 2035 |
 | `environment.html` | Environmental impact by layer, with what is measured badly |
 | `method.html` | Method, evidence hierarchy and the full source register |

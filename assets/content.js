@@ -3382,7 +3382,7 @@ const CONC={
    physics of every layer, by sublayer, with the sources each draws on. From
    Mark's blueprint (stack_to_agi_technology_physics_blueprint.md, kept outside
    the deploy in NEW/). Equations are HTML; the page renders them as written. */
-/* AI accelerators page (accelerators.html), added 2026-12-21 from the custom
+/* The comparisons of layer 4, shown in its tab In the real world, added 2026-12-21 from the custom
    silicon report in NEW/ (kept outside the repository) and checked against the
    makers' own pages. The report's gigawatt and share estimates are not used:
    they could not be checked. Where sources differ, the lower figure is charted
@@ -3477,73 +3477,7 @@ deep:[
   'Memory per chip now runs from 144 GB to 432 GB, and HBM4 more than doubles how fast it can be read. <b>For inference, the bandwidth column predicts real performance better than the compute column.</b>'],
  ['Quantum computers are a co-processor, not a threat',
   'Quantum processors suit simulation and search over small inputs; they cannot stream terabytes of data or run matrix arithmetic at this scale, and they need cooling near absolute zero. <b>They may generate training data for chemistry and materials models; they will not replace these chips.</b>']],
-hall:{open:'Open the full-size image',jump:'Jump to a system',makers:[
- {id:'vera-rubin',g:0,n:'NVIDIA Vera Rubin',d:'Five kinds of rack stand side by side as one machine: the NVL72 that trains and answers, plus racks for Groq LPUs, Vera CPUs, storage and Ethernet.',rows:[
-  {t:'The hall',c:2,p:[
-   {f:6.286,s:'assets/images/racks/vera-rubin-pod.jpg',h:'The whole pod',x:'A full Vera Rubin pod, end to end: 40 racks working as one computer. Rendering',cr:'NVIDIA'},
-   {f:2.101,s:'assets/images/racks/vera-rubin-rows.jpg',h:'Two rows of racks',x:'Vera Rubin racks standing back to back in two rows. Rendering',cr:'NVIDIA'},
-   {s:'assets/images/racks/vera-rubin-google.jpg',h:'Running at Google Cloud',x:'Vera Rubin NVL72 racks behind Google\u2019s A5X service, wired into its Virgo network',cr:'Google Cloud, via NVIDIA'},
-   {s:'assets/images/racks/vera-rubin-coreweave.jpg',h:'Running at CoreWeave',x:'One Vera Rubin NVL72 rack. The copper-coloured band in the middle is the NVLink switch trays, with compute trays above and below',cr:'CoreWeave, via NVIDIA'}]},
-  {t:'Inside the rack',c:2,p:[
-   {s:'assets/images/racks/vera-rubin-compute-tray.jpg',h:'Compute tray',x:'Two superchips, a BlueField-4 and the ConnectX-9 network cards. No cables, hoses or fans; an NVL72 holds 18 of these. Rendering',cr:'NVIDIA'},
-   {s:'assets/images/racks/vera-rubin-superchip.jpg',h:'The Vera Rubin board',x:'The superchip: two Rubin GPUs and one Vera CPU on a single circuit board, with the CPU\u2019s memory modules beside it. Rendering',cr:'NVIDIA'},
-   {s:'assets/images/racks/nvlink6-switch-tray.jpg',h:'NVLink switch tray',x:'Four NVLink 6 switch chips in an open tray. Nine trays let all 72 GPUs talk as one. Rendering',cr:'NVIDIA'},
-   {s:'assets/images/racks/vera-cpu-board.jpg',h:'Vera CPU board',x:'Two Vera CPUs on one board, the part behind the CPU-only rack. Rendering',cr:'NVIDIA'}]},
-  {t:'The chips',c:3,p:[
-   {s:'assets/images/racks/rubin-gpu.jpg',h:'Rubin GPU',x:'Does the arithmetic. Two compute dies ringed by HBM4 memory',cr:'NVIDIA'},
-   {s:'assets/images/racks/vera-cpu.jpg',h:'Vera CPU',x:'Feeds the GPUs and runs the code around them',cr:'NVIDIA'},
-   {s:'assets/images/racks/nvlink6-switch-chip.jpg',h:'NVLink 6 switch',x:'Connects every GPU in the rack to every other',cr:'NVIDIA'},
-   {s:'assets/images/racks/connectx9-chip.jpg',h:'ConnectX-9',x:'Carries traffic from one rack to the next',cr:'NVIDIA'},
-   {s:'assets/images/racks/bluefield4-chip.jpg',h:'BlueField-4',x:'Handles storage, security and the network, so the CPU does not have to',cr:'NVIDIA'},
-   {s:'assets/images/racks/spectrum6-switch.jpg',h:'Spectrum-6 switch',x:'The Ethernet switch between racks, with its optics built in beside the chip',cr:'NVIDIA'}]}]},
- {id:'helios',g:0,n:'AMD Helios',d:'One double-wide rack holds everything, built to the open rack standard Meta submitted, and the hall is filled by repeating it.',rows:[
-  {t:'The hall',c:2,p:[
-   {f:2.099,s:'assets/images/racks/helios-hall.jpg',h:'A hall of Helios',x:'Rows of Helios racks facing each other across the aisles',cr:'AMD'},
-   {s:'assets/images/racks/helios-row.jpg',h:'A row of racks',x:'Three Helios racks from the front, with compute trays above and below the switch trays',cr:'AMD'},
-   {s:'assets/images/racks/helios-rear.jpg',h:'The back of the rack',x:'Coolant pipes down both sides, the power busbar in the centre and four cartridges that link the GPUs',cr:'AMD'}]},
-  {t:'Inside the rack',c:2,p:[
-   {s:'assets/images/racks/helios-compute-tray.jpg',h:'Compute tray',x:'Four Instinct GPUs along the top and one EPYC CPU below. A Helios rack holds 18 of these',cr:'AMD'},
-   {s:'assets/images/racks/helios-switch-tray.jpg',h:'Switch tray',x:'Two switch chips under cold plates, with copper cables running to the back. Six trays join all 72 GPUs',cr:'AMD'}]},
-  {t:'The chips',c:3,p:[
-   {s:'assets/images/racks/mi455x-in-tray.jpg',h:'Instinct MI455X',x:'The GPU, seated in its tray with the lid off',cr:'AMD'},
-   {s:'assets/images/racks/epyc-venice.jpg',h:'EPYC \u201cVenice\u201d',x:'The CPU, from AMD\u2019s sixth EPYC generation',cr:'AMD'},
-   {s:'assets/images/racks/pensando.jpg',h:'Pensando',x:'The networking family. Helios uses its Vulcano cards between racks and its Salina chip for storage and security',cr:'AMD'}]}]},
- {id:'ironwood',g:1,n:'Google Ironwood superpod',d:'Google wires up to 9,216 of its own TPUs into one machine that fills a hall, and rents it out through Google Cloud.',rows:[
-  {t:'The hall',c:2,p:[
-   {f:2.050,s:'assets/images/racks/ironwood-superpod-hall.jpg',h:'Part of a superpod',x:'A wall of Ironwood racks. A full superpod joins 9,216 chips as one',cr:'Google'},
-   {s:'assets/images/racks/ironwood-cooling.jpg',h:'The cooling aisle',x:'Cooling units feeding water to an Ironwood superpod through copper pipes',cr:'Google'},
-   {s:'assets/images/racks/ironwood-network.jpg',h:'The network',x:'Google\u2019s Jupiter network, which joins several superpods into one larger cluster',cr:'Google'}]},
-  {t:'The board and the chip',c:3,p:[
-   {s:'assets/images/racks/ironwood-board.jpg',h:'Ironwood board',x:'Four Ironwood chips side by side on one board',cr:'Google'},
-   {s:'assets/images/racks/ironwood-cold-plates.jpg',h:'Under liquid cooling',x:'The same kind of board with cold plates and water lines fitted over the chips',cr:'Google'},
-   {s:'assets/images/chips/ironwood-chip.jpg',h:'Ironwood TPU',x:'The chip itself, Google\u2019s seventh-generation TPU',cr:'Google'}]}]},
- {id:'trn3',g:1,n:'Amazon Trn3 UltraServer',d:'Amazon joins up to 144 of its Trainium3 chips into one UltraServer and rents it by the hour on AWS.',rows:[
-  {t:'The hall and the racks',c:2,p:[
-   {f:2.049,s:'assets/images/racks/trainium-hall.jpg',h:'Inside Project Rainier',x:'The Indiana hall Amazon built for Anthropic. It runs Trainium2, the generation before Trainium3',cr:'Amazon'},
-   {s:'assets/images/racks/trainium3-racks.jpg',h:'Trainium racks',x:'Amazon\u2019s picture for Trainium3SR, which pairs Trainium3 with a second chip for faster answers',cr:'Amazon'},
-   {s:'assets/images/racks/trainium-chip-to-rack.jpg',h:'From chip to rack',x:'A Trainium chip beside a single rack and a double one',cr:'Amazon'}]},
-  {t:'The board and the chip',c:2,p:[
-   {s:'assets/images/chips/trainium3-board.jpg',h:'Trainium3 on its board',x:'Two compute dies in one package, soldered to the board',cr:'Amazon'},
-   {s:'assets/images/chips/trainium3-chip-dark.jpg',h:'Trainium3',x:'The chip, designed by Amazon\u2019s own Annapurna Labs',cr:'Amazon'}]}]},
- {id:'maia',g:1,n:'Microsoft Maia 200 rack',d:'Microsoft builds the chip, the tray and the cooling for its own Azure data centres, mainly to run models rather than train them.',rows:[
-  {t:'The rack and the tray',c:2,p:[
-   {s:'assets/images/racks/maia200-racks.jpg',h:'Maia 200 racks',x:'The open racks with the liquid cooling unit that serves them',cr:'Microsoft'},
-   {s:'assets/images/racks/maia200-tray.jpg',h:'Server tray',x:'The tray from above, under its cooling pipes. Each holds four Maia 200 chips',cr:'Microsoft'}]},
-  {t:'The chip',c:2,p:[
-   {s:'assets/images/chips/maia200-chip.jpg',h:'Maia 200',x:'The chip, made for running models',cr:'Microsoft'},
-   {s:'assets/images/racks/maia200-in-place.jpg',h:'On the board',x:'Maia 200 shown among its connectors. Rendering',cr:'Microsoft'}]}]},
- {id:'cerebras',g:2,n:'Cerebras',d:'Cerebras leaves the wafer whole and uses it as one giant chip. The pictures show the CS-4, its rack that holds three of them.',rows:[
-  {t:'The rack',c:2,p:[
-   {s:'assets/images/racks/cerebras-cs4-racks.jpg',h:'Front and side',x:'Power comes in at the front; the wafers sit in modules along the back',cr:'Cerebras'},
-   {s:'assets/images/racks/cerebras-cs4-open.jpg',h:'Pulled apart',x:'Power modules slide out of the front and three wafer modules hang on the back. Rendering',cr:'Cerebras'}]},
-  {t:'Inside, and the chip',c:2,p:[
-   {s:'assets/images/racks/cerebras-exploded.jpg',h:'Inside one module',x:'Cold plate, wafer and power supply stacked in layers, with a data board on each side. Rendering',cr:'Cerebras'},
-   {s:'assets/images/chips/wse3-wafer-hand.jpg',h:'The wafer',x:'The wafer-scale engine: one chip as wide as a dinner plate',cr:'Cerebras'}]}]},
- {id:'groq',g:2,n:'Groq 3 LPX',d:'NVIDIA licensed Groq\u2019s design and now sells it as a rack beside Vera Rubin. It keeps the model in fast on-chip memory to answer sooner.',rows:[
-  {t:'The rack, the tray and the chip',c:2,p:[
-   {f:2.050,s:'assets/images/racks/groq3-lpx-tray.jpg',h:'Compute tray',x:'Sixteen LPUs in one tray, eight of them under the board. Sixteen trays fill the rack. Rendering',cr:'NVIDIA'},
-   {s:'assets/images/racks/groq3-lpx-open.jpg',h:'LPX rack',x:'The front of the rack, with the spine that links its 256 LPUs behind. Rendering',cr:'NVIDIA'},
-   {s:'assets/images/racks/groq3-lpu.jpg',h:'Groq 3 LPU',x:'The chip, with its memory on the same piece of silicon. Rendering',cr:'NVIDIA'}]}]}]},
+parts:{cards:['The chips','One card per product, grouped by who designs it. Status, memory and the maker\'s own headline figure; the comparisons follow below.',0],build:['Who builds them, and whose memory','A hyperscaler designs the logic of its chip; a design partner makes it manufacturable; TSMC makes it; one of three companies supplies its memory. The partners and the memory makers are where the money for custom silicon lands.',820],cpu:['The CPUs beside them','Every accelerator needs a host processor to feed it, and agents that call tools and run code lean on CPUs again. The hyperscalers now design these too, all on Arm.',680],racks:['The racks','One card per system, grouped like the chips above: how many chips it holds, its memory and the maker’s own headline figure.',0],flops:['Compute, as each maker states it','Every maker quotes its best number in its own format. NVIDIA quotes NVFP4, its own four-bit format; others quote FP8 or MX formats; some quote with sparsity. Read the column as what each company claims, not as a race.',720],mix:['Who runs on what','No large buyer depends on one chip any more. Each mixes merchant GPUs with its own or a partner\'s silicon, and the mix is the clearest signal of where pricing power is moving.',720],deep:['What it means for investors','Where the value sits when everyone, whoever designs the chip, depends on the same foundry and the same memory makers.',0]},
 src:[
  ['NVIDIA Technical Blog — Inside the Vera Rubin platform','Rubin and Vera specifications','https://developer.nvidia.com/blog/inside-the-nvidia-rubin-platform-six-new-chips-one-ai-supercomputer/'],
  ['NVIDIA — GB300 NVL72','Blackwell Ultra memory and compute','https://www.nvidia.com/en-us/data-center/gb300-nvl72/'],
@@ -3566,15 +3500,15 @@ src:[
  ['TrendForce — Maia 200 and SK hynix','SK hynix as Maia 200\u2019s HBM supplier','https://www.trendforce.com/news/2026/01/27/news-microsoft-unveils-maia-200-ai-chip-on-tsmc-3nm-sk-hynix-reportedly-sole-hbm3e-supplier/'],
  ['Marvell — annual report, fiscal 2026','Marvell\u2019s custom silicon business','https://www.sec.gov/Archives/edgar/data/1835632/000183563226000011/mrvl-20260131.htm'],
  ['The Register — Graviton5','AWS\u2019s 192-core CPU','https://www.theregister.com/2025/12/04/amazon_graviton_5/'],
- ['NVIDIA Technical Blog \u2014 Vera Rubin POD','Section 1: the pod, the trays per rack and the images','https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/'],
- ['NVIDIA Blog \u2014 Vera Rubin at partners','Section 1: the racks at Google Cloud and CoreWeave','https://blogs.nvidia.com/blog/vera-rubin/'],
- ['AMD \u2014 Helios rackscale solution','Section 1: the trays, the back of the rack and the chips','https://www.amd.com/en/products/rackscale-solutions/helios.html'],
- ['AMD newsroom \u2014 Helios launch','Section 1: the hall and the row of racks','https://newsroom.amd.com/news/aai-2026-helios-update/'],
- ['Google Cloud \u2014 Ironwood general availability','Section 1: the Ironwood superpod, cooling and network','https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads'],
- ['Google \u2014 Ironwood, things to know','Section 1: the Ironwood board','https://blog.google/products/google-cloud/ironwood-google-tpu-things-to-know/'],
- ['Amazon \u2014 Project Rainier','Section 1: the hall','https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster'],
- ['Amazon \u2014 Trainium3SR','Section 1: the Trainium racks','https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip'],
- ['NVIDIA Technical Blog \u2014 Inside Groq 3 LPX','Section 1: the LPX tray, trays per rack and chips per tray','https://developer.nvidia.com/blog/?p=114202']],
+ ['NVIDIA Technical Blog \u2014 Vera Rubin POD','In the pictures: the pod, the trays per rack and the images','https://developer.nvidia.com/blog/nvidia-vera-rubin-pod-seven-chips-five-rack-scale-systems-one-ai-supercomputer/'],
+ ['NVIDIA Blog \u2014 Vera Rubin at partners','In the pictures: the racks at Google Cloud and CoreWeave','https://blogs.nvidia.com/blog/vera-rubin/'],
+ ['AMD \u2014 Helios rackscale solution','In the pictures: the trays, the back of the rack and the chips','https://www.amd.com/en/products/rackscale-solutions/helios.html'],
+ ['AMD newsroom \u2014 Helios launch','In the pictures: the hall and the row of racks','https://newsroom.amd.com/news/aai-2026-helios-update/'],
+ ['Google Cloud \u2014 Ironwood general availability','In the pictures: the Ironwood superpod, cooling and network','https://cloud.google.com/blog/products/compute/ironwood-tpus-and-new-axion-based-vms-for-your-ai-workloads'],
+ ['Google \u2014 Ironwood, things to know','In the pictures: the Ironwood board','https://blog.google/products/google-cloud/ironwood-google-tpu-things-to-know/'],
+ ['Amazon \u2014 Project Rainier','In the pictures: the hall','https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster'],
+ ['Amazon \u2014 Trainium3SR','In the pictures: the Trainium racks','https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip'],
+ ['NVIDIA Technical Blog \u2014 Inside Groq 3 LPX','In the pictures: the LPX tray, trays per rack and chips per tray','https://developer.nvidia.com/blog/?p=114202']],
 srcnote:'Specifications are the makers\u2019 own, as published; they are not independent measurements. The custom silicon report of December 2026 supplied the structure of this page; its gigawatt and market-share estimates are not shown because they could not be checked.'
 };
 
@@ -3594,33 +3528,9 @@ photos:{d:'What the race looks like on the ground: finished campuses and ones st
  ['assets/images/datacenters/openai-stargate-abilene.jpg','OpenAI','Stargate in Abilene, Texas, OpenAI’s first Stargate site','OpenAI'],
  ['assets/images/datacenters/xai-colossus.jpg','SpaceX (xAI)','Colossus in Memphis, Tennessee, the xAI supercomputer','SpaceX']
 ]},
-power:{d:'A campus is only as fast as its electricity. Some of what is shown here feeds the sites above, some is under contract to their owners, and some is the same equipment at work elsewhere.',g:[
- {n:'Solar fields',d:'A solar field can be built faster than a power station, so some new campuses go up right next to one.',p:[
-  ['assets/images/power/google-quantum-solar.jpg','Google','Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus','Intersect']]},
- {n:'Battery fields',d:'Training runs make a campus\u2019s power use jump up and down in seconds. Batteries smooth that out, and carry solar power into the evening.',p:[
-  ['assets/images/power/megapack-field.jpg','Tesla','A field of Megapacks at a grid storage project. xAI uses Megapacks to steady the power at Colossus in Memphis','Tesla'],
-  ['assets/images/power/megapack-solar.jpg','Tesla','Megapacks next to the solar field that charges them','Tesla']]},
- {n:'Gas turbines on site',d:'When the grid cannot connect a campus soon enough, the builder brings its own power plant.',p:[
-  ['assets/images/power/abilene-gas-turbines.jpg','OpenAI','A row of gas turbines at the Stargate campus in Abilene, Texas, each with its own exhaust stack','Crusoe, via GE Vernova'],
-  ['assets/images/power/gas-turbine-rows.jpg','GE Vernova','Rows of mobile gas turbines, each built on trailers, at a reserve power plant in Birr, Switzerland','GE Vernova'],
-  ['assets/images/power/gas-turbine-package.jpg','GE','A complete gas turbine power unit seen from the side: air filters on the right, exhaust stack in the middle, generator on the left. Computer image','GE'],
-  ['assets/images/power/gas-turbine-cutaway.jpg','Inside a gas turbine','A large gas turbine cut open. Air enters at the front left, the long set of blades squeezes it, fuel burns in the ring of cans, and the hot gas spins the last blades. Computer image','source not confirmed']]},
- {n:'Fuel cells',d:'Fuel cells turn natural gas into electricity without burning it. They come as boxes that can be set out in rows, as many as the site needs.',p:[
-  ['assets/images/power/bloom-korea.jpg','Bloom Energy','A field of Bloom Energy fuel cells in South Korea','Bloom Energy'],
-  ['assets/images/power/bloom-row.jpg','Bloom Energy','A row of Bloom Energy fuel cells up close, at an office site','Bloom Energy']]},
- {n:'Nuclear plants',d:'Reactors run day and night, which suits a data centre. The big buyers are signing up plants that already exist.',p:[
-  ['assets/images/power/susquehanna-campus.jpg','Amazon (AWS)','The data centre campus, front left, beside the Susquehanna nuclear plant in Pennsylvania. Amazon bought the campus in 2024','via Measured AI'],
-  ['assets/images/power/crane-nuclear.jpg','Microsoft','The Crane plant in Pennsylvania, formerly Three Mile Island Unit 1, being restarted under a contract with Microsoft','Constellation']]},
- {n:'Substations and transformers',d:'Power arrives at very high voltage and has to be stepped down before any chip can use it. The transformers that do it are among the hardest parts to get.',p:[
-  ['assets/images/power/zaya-transformer.jpg','Austrian Power Grid','A transformer of about 300 tonnes arrives at the Zaya substation in Austria (July 2024). Behind it, installed units stand between concrete fire walls','APG'],
-  ['assets/images/power/substation-illustration.jpg','Data centre substation','How it fits together: transformers and switchgear in front, the data halls right behind. Computer image','source not confirmed'],
-  ['assets/images/power/transformer-closeup.jpg','A large transformer up close','The three tall insulators carry the high-voltage lines in, and the ribbed panels on the right cool the oil inside','source not confirmed']]},
- {n:'Backup generators',d:'If the power fails, batteries carry the load for a few minutes while the generators start.',p:[
-  ['assets/images/power/backup-generators.jpg','Mesa, Arizona','Rows of backup generators beside a data centre, with their electrical gear','<a href="https://commons.wikimedia.org/wiki/File:Data_center_backup_generators.jpg">Rsparks3</a>, CC0']]},
- {n:'Campuses with their own power',d:'Some new campuses are planned with a power plant inside the fence or next door. Neither of these is finished, so both pictures are computer images, not photos.',p:[
-  ['assets/images/power/peru-ridge-render.jpg','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
-  ['assets/images/power/starbase-render.jpg','SpaceX','The Starbase campus in Texas: gas turbines in front, two data halls behind them and rows of further equipment at the back. Computer image','via Measured AI']]}
-]},
+power:{d:'Some new campuses are planned with a power plant inside the fence or next door. Neither of these is finished, so both pictures are computer images, not photos.',p:[
+ ['assets/images/power/peru-ridge-render.jpg','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
+ ['assets/images/power/starbase-render.jpg','SpaceX','The Starbase campus in Texas: gas turbines in front, two data halls behind them and rows of further equipment at the back. Computer image','via Measured AI']]},
 est:'Every figure on this page comes from the company itself, a regulator, a filing, or a named tracker, with its date. The players count gigawatts differently: some give total data-centre power, some only AI chips, some what is under contract. And capacity is counted twice where one player hosts another: Anthropic\u2019s compute sits in Amazon\u2019s, Google\u2019s and Microsoft\u2019s data centres; OpenAI\u2019s in Microsoft\u2019s and Oracle\u2019s.',
 now:{h:['Player','What it has said about its compute','2026 capex guidance','Chips it runs on'],r:[
  {as_of:'October 2026',c:['Google','Gives no gigawatt figure. Rents up to a million TPUs to Anthropic (October 2025)','$195\u2013205bn, kept in October 2026','Mostly its own TPUs; NVIDIA GPUs for cloud customers']},
@@ -3828,163 +3738,590 @@ src:[
 srcnote:'The custom silicon report of December 2026 suggested which players, comparisons and deals to follow; section 7 checks its figures against these sources. Epoch AI\u2019s data is used under its Creative Commons Attribution licence.'
 };
 
-/* Inside the FAB: layer 3 in pictures, from the design to the finished chip.
-   Each section holds picture rows (drawn by picRows), and some a table or text
-   cards. Every picture is vendored in assets/images/; rights are listed in
-   brand/README.md. */
-const FAB={
-open:'Open the picture',
-jump:'Go to a step',
-steps:[['design','1 · Design'],['wafer','2 · Sand to wafer'],['fab','3 · The fab'],['litho','4 · Photolithography'],['tools','5 · The other machines'],['pack','6 · Advanced packaging'],['out','7 · What comes out'],['who','8 · Who makes the machines']],
-design:{rows:[
- {t:'From a floor plan to a finished layout',d:'Three stages of one kind of work, shown in OpenROAD, an open-source tool that lays out small processors. The commercial tools from Synopsys, Cadence and Siemens do the same job for chips thousands of times larger.',c:3,p:[
-  {s:'assets/images/fab/layout-floorplan.jpg',h:'The floor plan',x:'The area of the chip, filled with rows where the logic will sit and a grid that carries the power',cr:'OpenROAD project, BSD 3-Clause licence'},
-  {s:'assets/images/fab/layout-clock.jpg',h:'The clock',x:'The network that delivers one timing signal to every part of the chip at almost the same moment. Each star is one branch',cr:'OpenROAD project, BSD 3-Clause licence'},
-  {s:'assets/images/fab/layout-routed.jpg',h:'The wiring',x:'Metal wires join the cells, layer over layer. Each colour is a different layer, and each layer becomes at least one mask',cr:'OpenROAD project, BSD 3-Clause licence'}]},
- {t:'From the layout to the mask',d:'The finished layout is written onto masks, also called reticles: plates that carry the pattern of one layer. A modern chip needs a whole set. From here on the design is a physical object, and a mistake means making a new mask.',c:2,p:[
-  {s:'assets/images/fab/masks.jpg',h:'A set of masks',x:'Each plate holds the pattern for one layer, drawn four times larger than it will be printed',cr:'ASML'},
-  {s:'assets/images/fab/mask-wafer.jpg',h:'Mask and wafer',x:'The mask on the left, and on the right a wafer where a pattern has been printed again and again',cr:'ASML'}]}]},
-wafer:{
- tbl:{h:['Step','What happens','What it takes'],r:[
-  ['Purify','Quartz is reduced to silicon, turned into a gas, cleaned, and grown back into solid rods of polysilicon','Electricity, and chemistry that removes almost everything that is not silicon'],
-  ['Melt','The polysilicon is melted in a quartz crucible, with a trace of boron or phosphorus to set how it conducts','About 1,420 °C'],
-  ['Pull the crystal','A thin seed crystal touches the melt and is drawn up slowly while it turns. The silicon freezes onto it as one single crystal, the ingot','Five to seven days for a 300 mm crystal, which weighs several hundred kilograms'],
-  ['Grind and slice','The ingot is ground to an exact diameter, notched to mark its direction, and cut by a wire saw','Slices about 1 mm thick'],
-  ['Lap, etch and polish','Saw damage is ground and etched away, then the surface is polished to a mirror','Chemical and mechanical polishing together'],
-  ['Grow a top layer','Many wafers get one more thin, perfect layer of silicon, grown from gas','About 1,200 °C'],
-  ['Clean and inspect','Each wafer is washed, measured and packed in a sealed box','A clean room, before the wafer has ever seen a fab']]},
- rows:[
- {t:'From silicon to ingot',c:3,p:[
-  {s:'assets/images/fab/polysilicon.jpg',h:'Polysilicon',x:'A rod of very pure silicon made of many small crystals. This is what gets melted',cr:'<a href="https://commons.wikimedia.org/wiki/File:Polycrystalline_silicon_rod.jpg" target="_blank" rel="noopener noreferrer">Warut Roonguthai</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
-  {s:'assets/images/fab/float-zone.jpg',h:'Molten silicon',x:'A crystal growing by the float-zone method, where only a narrow ring is melted. It gives purer silicon, used mostly for power chips; computer chips use the crucible method',cr:'<a href="https://commons.wikimedia.org/wiki/File:Si-crystal_floatingzone_growing.jpg" target="_blank" rel="noopener noreferrer">Matthias Renner</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, cropped'},
-  {s:'assets/images/fab/ingot.jpg',h:'The ingot',x:'One single crystal. The thin neck at the top is where it began, on the seed',cr:'Siltronic'}]},
- {t:'From ingot to wafer',c:3,p:[
-  {s:'assets/images/fab/wafers-sliced.jpg',h:'Sliced and polished',x:'Wafers standing in a row, polished until they reflect like mirrors',cr:'Siltronic'},
-  {s:'assets/images/fab/wafers-notch.jpg',h:'The notch',x:'A small cut in the edge tells every machine which way the crystal points',cr:'Siltronic'},
-  {s:'assets/images/fab/wafer-polished.jpg',h:'Ready to ship',x:'Blank wafers. The chipmaker buys them like this and prints everything else on top',cr:'Siltronic'}]},
- {t:'Where wafers are made',c:3,p:[
-  {s:'assets/images/fab/freiberg.jpg',h:'Freiberg, Germany',x:'A Siltronic plant where 300 mm crystals are pulled',cr:'Siltronic'},
-  {s:'assets/images/fab/burghausen.jpg',h:'Burghausen, Germany',x:'Siltronic’s site inside a large chemical park',cr:'Siltronic'},
-  {s:'assets/images/fab/singapore.jpg',h:'Singapore',x:'Siltronic’s plant in Asia',cr:'Siltronic'}]}]},
-fab:{rows:[
- {t:'The building',c:2,p:[
-  {s:'assets/images/fab/fab52.jpg',h:'A leading-edge fab',x:'Intel’s Fab 52 in Chandler, Arizona, in September 2025. The clean room is one floor of it; the rest moves air, water, gas and power',cr:'Intel'},
-  {s:'assets/images/fab/gas-plant.jpg',h:'Everything that feeds it',x:'A fab needs very pure water, steady power and dozens of gases, all day and all night. Large ones have a plant next door that makes nitrogen from air. Shown: a small Linde plant of this kind',cr:'Linde'}]},
- {t:'TSMC’s fabs',d:'TSMC makes chips that other companies design, among them NVIDIA, AMD and Apple.',c:2,p:[
-  {f:1.9,s:'assets/images/fab/tsmc-arizona.jpg',h:'Phoenix, Arizona',x:'Fab 21, TSMC’s site in the United States, seen from the air while it was being built in November 2023',cr:'<a href="https://commons.wikimedia.org/wiki/File:231105-1_TSMC_Fab_21_construction.jpg" target="_blank" rel="noopener noreferrer">Hunter Trick</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, cropped'},
-  {s:'assets/images/fab/tsmc-arizona-front.jpg',h:'Arizona, finished',x:'The entrance of TSMC’s site in Phoenix',cr:'Okland and SmithGroup'},
-  {s:'assets/images/fab/tsmc-arizona-side.jpg',h:'Arizona, from the side',x:'The glass front, with the fab behind it on the right',cr:'Okland and SmithGroup'},
-  {f:1.777,s:'assets/images/fab/tsmc-fab16-day.jpg',h:'Fab 16, Nanjing',x:'The gate and the main building of TSMC’s fab in Nanjing, China',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'},
-  {a:1.537,s:'assets/images/fab/tsmc-fab16-dusk.jpg',h:'Fab 16 at dusk',x:'The end of the main building, mirrored in the lake in front of it',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'},
-  {a:1.537,s:'assets/images/fab/tsmc-rd.jpg',h:'The research centre, Hsinchu',x:'The Global R&amp;D Center, where TSMC develops the next generations of its process (August 2023)',cr:'<a href="https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg" target="_blank" rel="noopener noreferrer">曾 成訓</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>'},
-  {a:1.5,s:'assets/images/fab/tsmc-fab14-aisle.jpg',h:'Inside Fab 14, Tainan',x:'Machines on both sides of the aisle. The light is yellow because the light-sensitive coating on the wafers reacts to blue',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'},
-  {a:1.5,s:'assets/images/fab/tsmc-fab14-rails.jpg',h:'Above the machines',x:'Rails under the ceiling of Fab 14. Carriers bring the wafers from one machine to the next',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'}]},
- {t:'The clean room',c:2,p:[
-  {s:'assets/images/fab/clean-room.jpg',h:'Machines in a row',x:'The dark boxes at the front hold wafers. The machine opens them itself, so the wafers almost never touch the air of the room',cr:'source not confirmed'},
-  {s:'assets/images/fab/suit.jpg',h:'Dressed for the clean room',x:'People are the dirtiest thing in the building, so they cover up completely. This hood gets clean air from a pack on the belt',cr:'source not confirmed'}]},
- {t:'How a wafer travels',c:2,p:[
-  {f:2.928,s:'assets/images/fab/rails-white.jpg',h:'Traffic under the ceiling',x:'Carriers run on rails above the machines and lower each box to where it is needed',cr:'source not confirmed'},
-  {s:'assets/images/fab/foup-open.jpg',h:'The box',x:'A sealed box called a FOUP holds up to 25 wafers, each in its own slot. The black plate on top is where the carrier grips it',cr:'source not confirmed'},
-  {s:'assets/images/fab/rails-yellow.jpg',h:'Carriers waiting',x:'Each one has a number, and software decides which box goes where',cr:'source not confirmed'}]}]},
-litho:{
- why:[
-  ['What the machine does','It works like a slide projector that shrinks. Light passes the mask, picks up its pattern, and is focused onto a wafer coated with a light-sensitive film, the resist. The machine prints one small field, moves, and prints the next, almost a hundred times on every wafer. A chip repeats this for each layer, up to a hundred layers, and each must land on the one below with nanometre precision.'],
-  ['Why the light matters','A finer brush paints a finer line. The industry went from 365 nm light to 248, then 193, and then jumped to <b>13.5 nm, extreme ultraviolet or EUV</b>. Air and glass absorb that light, so the whole path runs in a vacuum and uses mirrors in place of lenses. This is why the machine is so hard to build, and why only ASML makes it.'],
-  ['The other lever: how wide the lens opens','Resolution also improves when the optics gather light from a wider angle, a number called NA. Putting water between lens and wafer raised it to 1.35 for deep ultraviolet. For EUV it was 0.33, and the newest machines, called <b>High-NA</b>, reach 0.55. They print features 1.7 times smaller in one pass.']],
- rows:[
- {t:'The EUV machine, opened up',c:2,p:[
-  {f:2.36,s:'assets/images/fab/nxe-cutaway.jpg',h:'Inside an EUV scanner',x:'ASML’s NXE:3400 with its side removed. Purple marks the path of the light, which is invisible in reality. Wafers enter on the left; the light is made at the lower right. Computer image',cr:'ASML'}]},
- {t:'One exposure, step by step',d:'Follow the light. These are ASML’s computer images of the inside of an EUV machine, because in reality it is a dark vacuum.',c:3,p:[
-  {s:'assets/images/fab/euv-tin.jpg',h:'1 · Make the light',x:'Droplets of molten tin, about 25 thousandths of a millimetre wide, fly past. A laser hits each one twice and turns it into a plasma that glows in EUV, 50,000 times a second',cr:'ASML'},
-  {s:'assets/images/fab/euv-collector.jpg',h:'2 · Collect it',x:'A curved mirror around the plasma gathers the light and sends it into the scanner',cr:'ASML'},
-  {s:'assets/images/fab/euv-mask.jpg',h:'3 · Pick up the pattern',x:'The light bounces off the mask, which hangs upside down and moves back and forth. In EUV the mask is a mirror too',cr:'ASML'},
-  {s:'assets/images/fab/euv-mirrors.jpg',h:'4 · Shrink it',x:'A chain of mirrors makes the pattern four times smaller. Each is polished until its bumps are smaller than an atom',cr:'ASML'},
-  {s:'assets/images/fab/euv-stage.jpg',h:'5 · Print it',x:'The light lands on the wafer, which moves in step with the mask. A second table measures the next wafer meanwhile',cr:'ASML'},
-  {s:'assets/images/fab/euv-handler.jpg',h:'6 · Next wafer',x:'A robot takes the printed wafer out and brings in a new one. The current EUV model prints 220 or more an hour',cr:'ASML'}]},
- {t:'High-NA, the newest generation',c:2,p:[
-  {f:1.907,s:'assets/images/fab/highna-full.jpg',h:'The EXE:5000',x:'The first High-NA machine, without its covers. ASML sent the first modules to Intel in December 2023',cr:'ASML'},
-  {s:'assets/images/fab/highna-intel.jpg',h:'At a chipmaker',x:'Workers beside the High-NA machine in Intel’s fab in Oregon. Intel said in April 2024 that it came in more than 250 crates and weighs 165 tons',cr:'Intel'},
-  {s:'assets/images/fab/highna-lift.jpg',h:'Putting it together',x:'A crane lowers the top module into place in ASML’s clean room in Veldhoven, the Netherlands',cr:'ASML'},
-  {s:'assets/images/fab/zeiss-mirror.jpg',h:'The mirrors',x:'A High-NA mirror about to be measured at ZEISS in Germany, which makes the optics for every ASML machine. The chamber behind it holds the vacuum',cr:'ZEISS, via ASML'},
-  {s:'assets/images/fab/euv-source-team.jpg',h:'The light source',x:'Engineers working on the part of an EUV machine that makes the light. The laser that drives it comes from TRUMPF',cr:'ASML'}]},
- {t:'Deep ultraviolet, which still prints most layers',c:2,p:[
-  {s:'assets/images/fab/duv-machine.jpg',h:'An immersion scanner',x:'ASML’s NXT:2150i. EUV is kept for the few finest layers; machines like this print the rest, and faster. Computer image',cr:'ASML'},
-  {s:'assets/images/fab/duv-immersion.jpg',h:'Printing through water',x:'The last lens of an immersion machine. A thin film of water between lens and wafer sharpens the image',cr:'ASML'}]}],
- tbl:{h:['Machine','Light','NA','Smallest line, one pass','Wafers an hour','Where it is used'],r:[
-  ['NXT:2150i, DUV immersion','193 nm','1.35','38 nm','310 or more','Most layers of an advanced chip'],
-  ['NXE:3800E, EUV','13.5 nm','0.33','13 nm','220 or more','The finest layers in volume production'],
-  ['EXE:5000, High-NA EUV','13.5 nm','0.55','8 nm','110 or more','Development, and the first production layers'],
-  ['EXE:5200B, High-NA EUV','13.5 nm','0.55','8 nm','175 or more','Built for volume production']]},
- note:'Specifications from ASML’s product pages, read in December 2026. The wafer rates are measured at different light doses, so compare them loosely. In 2025 ASML booked €11.6bn for 48 EUV systems, about €240m each on average by our arithmetic. In September 2026 Intel and ASML said that more than one million wafers had been processed on High-NA machines, and that Intel uses them for some layers of its Panther Lake processor.'},
-tools:{rows:[
- {t:'One layer, one loop',d:'A wafer goes round this loop once for every layer, for up to four months. Lithography only draws the pattern; these machines turn it into material. The pictures show one maker’s model of each kind.',c:3,p:[
-  {s:'assets/images/fab/tel-deposition.jpg',h:'Deposition',x:'Lays down a thin film, sometimes one layer of atoms at a time. Applied Materials leads this market. Shown: Tokyo Electron Episode 1',cr:'Tokyo Electron'},
-  {s:'assets/images/fab/tel-track.jpg',h:'Coat and develop',x:'Spins on the light-sensitive resist, and after the exposure washes away the part the light changed. It stands joined to the scanner. Shown: Tokyo Electron LITHIUS Pro DICE',cr:'Tokyo Electron'},
-  {s:'assets/images/fab/tel-etch.jpg',h:'Etch',x:'A plasma cuts the pattern into the film below. Lam Research is the largest maker. Shown: Tokyo Electron Episode UL',cr:'Tokyo Electron'},
-  {s:'assets/images/fab/implant.jpg',h:'Ion implantation',x:'Shoots charged atoms into the silicon to set where it conducts. Shown: wafers inside an Axcelis Purion H6',cr:'Axcelis'},
-  {s:'assets/images/fab/tel-clean.jpg',h:'Cleaning',x:'Washes the wafer between steps, because one particle can ruin a chip. Shown: Tokyo Electron CELLESTA-i',cr:'Tokyo Electron'},
-  {s:'assets/images/fab/yieldstar.jpg',h:'Measuring with light',x:'Checks that each layer sits exactly on the one below. KLA leads measuring and inspection. Shown: ASML YieldStar',cr:'ASML'}]},
- {t:'Checking the result',c:2,p:[
-  {s:'assets/images/fab/ebeam.jpg',h:'Looking with electrons',x:'An electron beam sees defects too small for light. It is slow, so it checks samples. Shown: ASML’s HMI eP5',cr:'ASML'},
-  {s:'assets/images/fab/wafer-close.jpg',h:'A patterned wafer',x:'Close up, each repeated block is a chip. The colours come from light splitting on structures finer than its wavelength',cr:'ASML'}]}]},
-pack:{
- why:[
-  ['Why chips are now assembled from pieces','One exposure covers a field of 26 by 33 millimetres, so no single chip can be larger. High-NA halves that field. AI accelerators need more silicon than fits, so several chips, called chiplets, are joined in one package with memory beside them, close enough to act as one.'],
-  ['CoWoS, from TSMC','The compute chips and stacks of memory sit side by side on an <b>interposer</b>, a layer with wiring much finer than a circuit board can carry. The interposer then sits on a normal substrate. Most AI accelerators are built this way, and the lack of it has limited how many could be made.'],
-  ['Foveros and EMIB, from Intel','Foveros stacks chiplets on top of a silicon base. EMIB puts small silicon bridges into the substrate, only where two chiplets meet, and so avoids one large interposer. In July 2026 Intel said its packages reach eight times the size of one exposure field, and more than twelve by 2028.'],
-  ['HBM, memory built upwards','High-bandwidth memory is a stack of DRAM chips joined by copper that runs through thousands of tiny holes in each one. SK hynix made each chip 40% thinner in 2024 so that twelve fit in the height of eight. Micron’s HBM4 moves more than 2.8 terabytes a second per stack, as of December 2026.']],
- rows:[
- {t:'Test, cut and place',c:2,p:[
-  {s:'assets/images/fab/pack-frame.jpg',h:'Test and sort',x:'Chips are tested while still on the wafer, and only good ones go on. Here a wafer sits in its frame at Intel’s packaging plant in Rio Rancho, New Mexico',cr:'Intel'},
-  {s:'assets/images/fab/pack-wafer.jpg',h:'Into the machine',x:'A patterned wafer enters a tool on an Intel packaging line',cr:'Intel'},
-  {s:'assets/images/fab/pack-place.jpg',h:'Pick and place',x:'Suction heads lift chips and set them down on their packages',cr:'Intel'},
-  {s:'assets/images/fab/pack-attach.jpg',h:'Attach',x:'Packages in a tray, with one lit under the working head',cr:'Intel'},
-  {s:'assets/images/fab/pack-robot.jpg',h:'Move on',x:'A robot arm tends trays of packages at the end of the line',cr:'Intel'},
-  {s:'assets/images/fab/pack-emib.jpg',h:'Check by eye',x:'A technician holds a wafer up to the light at Intel’s packaging plant',cr:'Intel'}]},
- {t:'The machines and the memory',c:3,p:[
-  {s:'assets/images/fab/tel-prober.jpg',h:'Wafer prober',x:'Presses fine needles onto every chip to find the bad ones before they are packaged. Shown: Tokyo Electron Prexa',cr:'Tokyo Electron'},
-  {s:'assets/images/fab/tel-bonder.jpg',h:'Wafer bonder',x:'Joins two wafers face to face, copper to copper, with no solder between. Shown: Tokyo Electron Synapse Si',cr:'Tokyo Electron'},
-  {s:'assets/images/fab/hbm3e.jpg',h:'A stack of memory',x:'Twelve DRAM chips in one block: HBM3E, shown from both sides',cr:'SK hynix'}]}]},
-out:{rows:[
- {t:'Finished chips',d:'After packaging, each chip is tested again under power and heat, then shipped to the companies that build servers. This is where layer 3 ends and layer 4 begins.',c:2,p:[
-  {s:'assets/images/chips/rubin-chip.jpg',h:'An AI accelerator',x:'NVIDIA’s Rubin: two compute dies in the middle, HBM4 stacks above and below, all in one package made by TSMC',cr:'NVIDIA'},
-  {s:'assets/images/fab/xeon-hand.jpg',h:'A server processor',x:'Intel’s Clearwater Forest, many chiplets in one package, held in Fab 52 where its compute tiles are made',cr:'Intel'},
-  {s:'assets/images/fab/hbm4.jpg',h:'Memory',x:'Micron’s HBM4, front and back. The gold side carries the connections',cr:'Micron'},
-  {s:'assets/images/chips/wse3-wafer.jpg',h:'A whole wafer as one chip',x:'Cerebras does not cut the wafer up. The WSE-3 is a single chip as large as the square that fits inside it',cr:'Cerebras'}]}]},
-who:{tbl:{h:['Step','Leading makers','How easy they are to replace'],r:[
-  ['Design software','Synopsys, Cadence, Siemens EDA','Very hard: a design is tied to its tools and to the fab’s own rules'],
-  ['Wafers','Shin-Etsu, SUMCO, GlobalWafers, Siltronic, SK Siltron','Possible, but each new supplier must be qualified for months'],
-  ['EUV lithography','ASML','Not possible: there is no second maker'],
-  ['Optics and laser for EUV','ZEISS, TRUMPF','Not possible: ASML depends on both'],
-  ['Coat and develop','Tokyo Electron','Very hard at the leading edge'],
-  ['Deposition','Applied Materials, Tokyo Electron, ASM International','Depends on the film; a tuned process is rarely changed'],
-  ['Etch','Lam Research, Tokyo Electron','Hard, above all for deep, narrow holes'],
-  ['Measuring and inspection','KLA, ASML, Hitachi High-Tech','Hard: years of defect data sit in the tools'],
-  ['Making the chip','TSMC, Samsung, Intel','Very hard: a design must be reworked to change foundry'],
-  ['Advanced packaging','TSMC, ASE, Amkor, Intel','Becoming possible as more plants qualify']]}},
-srcnote:'Read in December 2026. Machine specifications are the makers’ own. Every picture is stored on this site and credited beside it.',
-src:[
- ['ASML, light and lasers','Wavelengths, tin droplets, EUV source','https://www.asml.com/en/technology/lithography-principles/light-and-lasers'],
- ['ASML, lenses and mirrors','Mirror smoothness, vacuum, numerical aperture, ZEISS optics','https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors'],
- ['ASML, mechanics and mechatronics','Exposures per wafer, moving tables','https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics'],
- ['ASML, measuring accuracy','Overlay, optical and electron-beam measurement','https://www.asml.com/en/technology/lithography-principles/measuring-accuracy'],
- ['ASML, how microchips are made','Number of layers, time from design to production, cleanliness','https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made'],
- ['ASML, TWINSCAN NXT:2150i','DUV immersion specifications','https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt-2150i'],
- ['ASML, TWINSCAN NXE:3800E','EUV specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e'],
- ['ASML, TWINSCAN EXE:5000','High-NA specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000'],
- ['ASML, TWINSCAN EXE:5200B','High-NA specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b'],
- ['ASML, results for 2025','EUV systems and sales','https://ourbrand.asml.com/m/1a5a2a9d0491701c/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025_FINAL.pdf'],
- ['Intel, High-NA with ASML, September 2026','Wafers processed on High-NA, use in Panther Lake','https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html'],
- ['Intel, first High-NA machine','Crates and weight of the first machine','https://newsroom.intel.com/intel-foundry/intel-foundry-opens-new-frontier-chipmaking'],
- ['Intel, advanced packaging, July 2026','Foveros, EMIB, package sizes, New Mexico plant','https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors.html'],
- ['Intel, Technology Tour 2025','Fab 52 and its products','https://www.intel.com/content/www/us/en/newsroom/press-hub/press-kit/client-computing/press-kit-intel-technology-tour-2025.html'],
- ['SUMCO, how wafers are made','Melting, pulling, slicing, polishing, top layer','https://www.sumcosi.com/english/products/process/step_01.html'],
- ['Siltronic, Freiberg pulling hall','Days per crystal, size and weight of an ingot','https://www.siltronic.com/en/press/press-releases/siltronic-inaugurates-extension-to-crystal-pulling-hall-at-freiberg-site.html'],
- ['TSMC, CoWoS','Interposers with compute and memory side by side','https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm'],
- ['SK hynix, 12-layer HBM3E','Thinner chips and the holes through them','https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/'],
- ['Micron, HBM4','Bandwidth of one stack','https://www.micron.com/products/memory/hbm/hbm4'],
- ['Tokyo Electron, products','What each of its machines does','https://www.tel.com/product/'],
- ['OpenROAD','The open-source layout tool in the pictures','https://github.com/The-OpenROAD-Project/OpenROAD']]
+/* Every layer in real pictures, in the order of its value chain: branches (b) and
+   stages (t) carry the names CHAIN gives them. Rows of pictures (rows), sometimes
+   text cards (why), a table (tbl) or, on layer 4, the comparisons of ACCEL (acc).
+   Where each picture comes from, and its licence, is in brand/README.md. */
+const REAL={
+tab:'In the real world',open:'Open the picture',jump:'Go to a step',srch:'Sources',
+1:{d:'What layer 1 looks like when you stand in front of it, from the fuel in the ground to the last centimetre before a chip. A campus is only as fast as its electricity. Some of what is shown feeds AI sites, some is under contract to their owners, and some is the same equipment at work elsewhere.',s:[
+  {b:'Energy resource and grid',g:[
+    {t:'Resource and fuel supply',d:'Power starts with something to burn, split or catch: gas, uranium, sun, wind or falling water.',rows:[
+      {t:'Fuel out of the ground',c:2,p:[
+        {s:'assets/images/world/1-fuel-uranium.jpg',h:'Yellowcake',x:'Uranium ore, processed into the concentrate that nuclear fuel starts from',cr:'<a href="https://commons.wikimedia.org/wiki/File:Yellowcake_(03010301).jpg" target="_blank" rel="noopener noreferrer">IAEA Imagebank</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'},
+        {s:'assets/images/world/1-fuel-gas.jpg',h:'Shale gas and oil',x:'A hydraulic fracturing job in the Bakken formation, North Dakota, in 2011',cr:'<a href="https://commons.wikimedia.org/wiki/File:Frac_job_in_process.JPG" target="_blank" rel="noopener noreferrer">Joshua Doubek</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/1-enrich.jpg',h:'Gas centrifuges',x:'A cascade that enriched uranium at the plant in Piketon, Ohio, photographed in 1984',cr:'<a href="https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg" target="_blank" rel="noopener noreferrer">U.S. Department of Energy</a>, public domain, resized'},
+        {s:'assets/images/world/1-pellet.jpg',h:'A fuel pellet',x:'Uranium pressed into a pellet the size of a fingertip. Reactors burn millions of them, stacked in rods',cr:'<a href="https://commons.wikimedia.org/wiki/File:Fuel_Pellet.jpg" target="_blank" rel="noopener noreferrer">NRC</a>, public domain, resized'}]}]},
+    {t:'Generation',d:'Each source has its own speed. Solar and gas engines arrive in months; a reactor takes a decade, so buyers sign up plants that already exist.',rows:[
+      {t:'Sun, wind and water',d:'A solar field can be built faster than a power station, so some new campuses go up right next to one.',c:3,p:[
+        {s:'assets/images/power/google-quantum-solar.jpg',h:'Google',x:'Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus',cr:'Intersect'},
+        {s:'assets/images/world/1-wind.jpg',h:'Roscoe wind farm',x:'New turbines behind an old windmill in West Texas',cr:'<a href="https://commons.wikimedia.org/wiki/File:Roscoe_Wind_Farm_in_West_Texas.jpg" target="_blank" rel="noopener noreferrer">Matthew T Rader</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/1-hydro.jpg',h:'Three Gorges Dam',x:'The dam on the Yangtze River in China, in 2009',cr:'<a href="https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg" target="_blank" rel="noopener noreferrer">Le Grand Portage, edited by Rehman</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'}]},
+      {t:'Gas turbines on site',d:'When the grid cannot connect a campus soon enough, the builder brings its own power plant.',c:2,p:[
+        {s:'assets/images/power/abilene-gas-turbines.jpg',h:'OpenAI',x:'A row of gas turbines at the Stargate campus in Abilene, Texas, each with its own exhaust stack',cr:'Crusoe, via GE Vernova'},
+        {s:'assets/images/power/gas-turbine-rows.jpg',h:'GE Vernova',x:'Rows of mobile gas turbines, each built on trailers, at a reserve power plant in Birr, Switzerland',cr:'GE Vernova'},
+        {s:'assets/images/power/gas-turbine-package.jpg',h:'GE',x:'A complete gas turbine power unit seen from the side: air filters on the right, exhaust stack in the middle, generator on the left. Computer image',cr:'GE'},
+        {s:'assets/images/power/gas-turbine-cutaway.jpg',h:'Inside a gas turbine',x:'A large gas turbine cut open. Air enters at the front left, the long set of blades squeezes it, fuel burns in the ring of cans, and the hot gas spins the last blades. Computer image',cr:'source not confirmed'}]},
+      {t:'Fuel cells',d:'Fuel cells turn natural gas into electricity without burning it. They come as boxes that can be set out in rows, as many as the site needs.',c:2,p:[
+        {s:'assets/images/power/bloom-korea.jpg',h:'Bloom Energy',x:'A field of Bloom Energy fuel cells in South Korea',cr:'Bloom Energy'},
+        {s:'assets/images/power/bloom-row.jpg',h:'Bloom Energy',x:'A row of Bloom Energy fuel cells up close, at an office site',cr:'Bloom Energy'}]},
+      {t:'Nuclear plants',d:'Reactors run day and night, which suits a data centre. The big buyers are signing up plants that already exist.',c:3,p:[
+        {s:'assets/images/power/susquehanna-campus.jpg',h:'Amazon (AWS)',x:'The data centre campus, front left, beside the Susquehanna nuclear plant in Pennsylvania. Amazon bought the campus in 2024',cr:'via Measured AI'},
+        {s:'assets/images/power/crane-nuclear.jpg',h:'Microsoft',x:'The Crane plant in Pennsylvania, formerly Three Mile Island Unit 1, being restarted under a contract with Microsoft',cr:'Constellation'},
+        {s:'assets/images/world/1-turbinehall.jpg',h:'A steam turbine and its generator',x:'The machine at the end of a nuclear, coal or gas steam plant. The person shows the scale',cr:'<a href="https://commons.wikimedia.org/wiki/File:Modern_Steam_Turbine_Generator.jpg" target="_blank" rel="noopener noreferrer">NRC</a>, public domain, resized'}]}]},
+    {t:'Storage and firming',d:'Training runs make a campus’s power use jump up and down in seconds. Batteries smooth that out, and carry solar power into the evening.',rows:[
+      {t:'Battery fields',c:2,p:[
+        {s:'assets/images/power/megapack-field.jpg',h:'Tesla',x:'A field of Megapacks at a grid storage project. xAI uses Megapacks to steady the power at Colossus in Memphis',cr:'Tesla'},
+        {s:'assets/images/power/megapack-solar.jpg',h:'Tesla',x:'Megapacks next to the solar field that charges them',cr:'Tesla'}]}]},
+    {t:'Transmission',d:'High voltage carries bulk power over long distances with little loss. New lines take years of permits before the first pylon stands.',rows:[
+      {t:'Across the country',c:2,p:[
+        {s:'assets/images/world/1-lines.jpg',h:'High-voltage lines',x:'Crossing the fields east of Mannheim, Germany',cr:'<a href="https://commons.wikimedia.org/wiki/File:Stromtrasse_bei_Mannheim-Seckenheim.jpg" target="_blank" rel="noopener noreferrer">Hubert Berberich (HubiB)</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, resized'},
+        {s:'assets/images/world/1-hvdc.jpg',h:'A direct-current converter hall',x:'Thyristor valves at Haywards, New Zealand, where the link between the two islands joins the ordinary grid',cr:'<a href="https://commons.wikimedia.org/wiki/File:Pole_2_Thyristor_Valve.jpg" target="_blank" rel="noopener noreferrer">Marshelec</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Distribution',d:'Closer to the user the voltage comes down and the lines get smaller. This is the part of the grid most people see.',rows:[
+      {t:'The last kilometres',c:2,p:[
+        {s:'assets/images/world/1-distribution.jpg',h:'A new transformer on the pole',x:'A lineman replaces one that lightning destroyed',cr:'<a href="https://commons.wikimedia.org/wiki/File:Lineman_changing_transformer.jpg" target="_blank" rel="noopener noreferrer">Dave Pape</a>, public domain, resized'}]}]}]},
+  {b:'Electrical equipment',g:[
+    {t:'Transformers, switchgear and cable',d:'Power arrives at very high voltage and has to be stepped down before any chip can use it. The transformers that do it are among the hardest parts to get.',rows:[
+      {t:'Where voltage changes',c:2,p:[
+        {s:'assets/images/power/zaya-transformer.jpg',h:'Austrian Power Grid',x:'A transformer of about 300 tonnes arrives at the Zaya substation in Austria (July 2024). Behind it, installed units stand between concrete fire walls',cr:'APG'},
+        {s:'assets/images/power/transformer-closeup.jpg',h:'A large transformer up close',x:'The three tall insulators carry the high-voltage lines in, and the ribbed panels on the right cool the oil inside',cr:'source not confirmed'},
+        {s:'assets/images/world/1-xfmr-factory.jpg',h:'What is inside the tank',x:'A power transformer lifted out of its grey tank for scrapping: three columns of windings around a steel core',cr:'<a href="https://commons.wikimedia.org/wiki/File:Leistungstrafo_Wicklungen.jpg" target="_blank" rel="noopener noreferrer">Faruku</a>, public domain, resized'},
+        {s:'assets/images/world/1-gis.jpg',h:'Circuit breakers',x:'Gas-filled breakers in a high-voltage switchyard. They cut a fault in a fraction of a second',cr:'<a href="https://commons.wikimedia.org/wiki/File:GIS_420kV.jpg" target="_blank" rel="noopener noreferrer">Dingy</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Utility substation',d:'The point where the grid ends and the campus begins.',rows:[
+      {t:'Next to the data halls',c:2,p:[
+        {s:'assets/images/power/substation-illustration.jpg',h:'Data centre substation',x:'How it fits together: transformers and switchgear in front, the data halls right behind. Computer image',cr:'source not confirmed'}]}]},
+    {t:'On-site medium-voltage distribution',d:'Inside the fence, cabinets of switches split the power and cut off a fault before it spreads.',rows:[
+      {t:'Switch rooms',c:2,p:[
+        {s:'assets/images/world/1-mv.jpg',h:'Electrical switchgear',x:'The main distribution room of a large building',cr:'<a href="https://commons.wikimedia.org/wiki/File:Electrical_switchgear.JPG" target="_blank" rel="noopener noreferrer">P199</a>, public domain, resized'}]}]},
+    {t:'UPS and backup',d:'If the power fails, batteries carry the load for a few minutes while the generators start.',rows:[
+      {t:'When the grid fails',c:2,p:[
+        {s:'assets/images/power/backup-generators.jpg',h:'Mesa, Arizona',x:'Rows of backup generators beside a data centre, with their electrical gear',cr:'<a href="https://commons.wikimedia.org/wiki/File:Data_center_backup_generators.jpg">Rsparks3</a>, CC0'}]}]},
+    {t:'Rack power',d:'Power reaches the servers through strips and bars at the back of the rack.',rows:[
+      {t:'At the rack',c:2,p:[
+        {s:'assets/images/world/1-rackpower.jpg',h:'A power distribution unit',x:'The cabinet with its door open: rows of breakers, each feeding part of a computer room',cr:'<a href="https://commons.wikimedia.org/wiki/File:UPS_PDU_Open.jpg" target="_blank" rel="noopener noreferrer">Robert.Harker</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Board and chip power conversion',d:'The last step happens beside the chip: small converters bring the voltage down to about one volt, at hundreds of amperes.',rows:[
+      {t:'On the board',c:2,p:[
+        {s:'assets/images/world/1-vrm.jpg',h:'A voltage regulator',x:'An early module, made for an Intel Xeon processor. Today the same parts sit on the board around the chip',cr:'<a href="https://commons.wikimedia.org/wiki/File:Voltage_regulator_module_for_an_Intel_Xeon_500_MHz_processor.jpg" target="_blank" rel="noopener noreferrer">DivF</a>, <a href="https://creativecommons.org/licenses/by/2.5" target="_blank" rel="noopener noreferrer">CC BY 2.5</a>, resized'}]}]}]},
+  {b:'Thermal',g:[
+    {t:'Heat capture at chip and server',d:'Almost all the electricity a chip uses turns into heat. Air can no longer carry it away from the newest chips, so liquid runs right over them.',rows:[
+      {t:'Liquid on the chip',c:2,p:[
+        {s:'assets/images/world/1-coldplate.jpg',h:'A water block',x:'A graphics card with a liquid cooling block mounted over the chip. Water enters and leaves through the two fittings',cr:'<a href="https://commons.wikimedia.org/wiki/File:Watercool_Heatkiller_IV_waterblock_for_Titan_X_mounted_on_1080_Ti.jpg" target="_blank" rel="noopener noreferrer">Phiarc</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Facility loop',d:'Chilled water travels through the building in large pipes, and warm water comes back.',rows:[
+      {t:'Pipes and chillers',c:2,p:[
+        {s:'assets/images/world/1-cdu.jpg',h:'A water-cooled chiller',x:'The machine that makes cold water for a large building',cr:'<a href="https://commons.wikimedia.org/wiki/File:Chiller.jpg" target="_blank" rel="noopener noreferrer">P199</a>, public domain, resized'},
+        {s:'assets/images/world/1-chiller.jpg',h:'An air-cooled chiller',x:'It gives its heat to the outside air through fans, without using water',cr:'<a href="https://commons.wikimedia.org/wiki/File:Air_Cooled_Liquid_Chiller.jpg" target="_blank" rel="noopener noreferrer">Saud</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Heat rejection or reuse',d:'In the end the heat leaves through the roof or the yard, or warms homes nearby.',rows:[
+      {t:'Out into the air',c:2,p:[
+        {s:'assets/images/world/1-tower.jpg',h:'Cooling towers',x:'Fans pull air through falling water, and the heat leaves with the vapour',cr:'<a href="https://commons.wikimedia.org/wiki/File:Induced_Draft_Cooling_Tower_for_HVAC.jpg" target="_blank" rel="noopener noreferrer">Aloofmanish</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]}]},
+  {b:'Energy inside the machine',g:[
+    {t:'Energy source or charger',d:'Cars and robots carry their power with them and have to come back for more.',rows:[
+      {t:'Refilling the machine',c:2,p:[
+        {s:'assets/images/world/1-evcharge.jpg',h:'A Supercharger',x:'A Tesla Model Y charging in North Coogee, Western Australia, in 2026',cr:'<a href="https://commons.wikimedia.org/wiki/File:Model_Y_Charging_In_North_Coogee.jpg" target="_blank" rel="noopener noreferrer">Leesieoh</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/1-evcharge2.jpg',h:'Fast chargers',x:'An Aral Pulse station in Germany, beside the petrol pumps, in 2021',cr:'<a href="https://commons.wikimedia.org/wiki/File:Aral_Pulse_Ladestationen.jpg" target="_blank" rel="noopener noreferrer">IToms</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Power electronics',d:'An inverter turns the battery’s direct current into the current a motor needs, thousands of times a second.',rows:[
+      {t:'Between battery and motor',c:2,p:[
+        {s:'assets/images/world/1-inverter.jpg',h:'Inside a power module',x:'The switches of an inverter with the cover off. Each small square of silicon carries a share of the current',cr:'<a href="https://commons.wikimedia.org/wiki/File:CM600DU-24NFH.jpg" target="_blank" rel="noopener noreferrer">Pslawinski</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]}]},
+2:{d:'Before there is a chip, a cable or a motor, there is a hole in the ground. These pictures follow a material from the rock to the finished part, and then to where it is used.',s:[
+  {b:'Resource to qualified material',g:[
+    {t:'Exploration and resource definition',d:'A mine starts as a guess, tested by drilling.',rows:[
+      {t:'Reading the rock',c:2,p:[
+        {s:'assets/images/world/2-drillcore.jpg',h:'Drill core',x:'Rock cut out of the ground in long cylinders and boxed in order of depth. This is how a deposit is measured',cr:'<a href="https://commons.wikimedia.org/wiki/File:Diamond_Core.jpeg" target="_blank" rel="noopener noreferrer">Blastcube</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Extraction and recovery',d:'Rock is blasted and carried out of open pits, or salty water is pumped up and left to dry in the sun.',rows:[
+      {t:'Out of the ground',c:2,p:[
+        {s:'assets/images/world/2-copperpit.jpg',h:'Bingham Canyon, Utah',x:'One of the largest open pits in the world, from the air in 2018. It is mined mainly for copper',cr:'<a href="https://commons.wikimedia.org/wiki/File:Bingham_Canyon_Mine,_2018.jpg" target="_blank" rel="noopener noreferrer">Eric.Prado</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/2-haul.jpg',h:'A haul truck',x:'At the Chuquicamata copper mine in Chile, in 2016',cr:'<a href="https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_115.JPG" target="_blank" rel="noopener noreferrer">Diego Delso</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/2-rareearth.jpg',h:'Mountain Pass, California',x:'The rare-earth mine and processing plant of MP Materials, in 2022',cr:'<a href="https://commons.wikimedia.org/wiki/File:Mountain_Pass_Rare_Earth_Mine_%26_Processing_Facility.jpg" target="_blank" rel="noopener noreferrer">Tmy350</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/2-lithium.jpg',h:'Lithium from brine',x:'Evaporation ponds in the Salar de Uyuni, Bolivia, seen from space in January 2023',cr:'<a href="https://commons.wikimedia.org/wiki/File:Lithium_brine_extraction_in_the_Salar_de_Uyuni_salt_flat,_Potos%C3%AD,_Bolivia_-_3_January_2023_(52616752619).jpg" target="_blank" rel="noopener noreferrer">Pierre Markuse, contains modified Copernicus Sentinel data 2023</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'}]}]},
+    {t:'Beneficiation and concentration',d:'Most of the rock is waste. The first plant beside the mine keeps the small part that holds the metal.',rows:[
+      {t:'Leaving the waste behind',c:2,p:[
+        {s:'assets/images/world/2-flotation.jpg',h:'Copper in the foam',x:'Copper minerals cling to bubbles and float off the waste rock, at Prominent Hill in South Australia',cr:'<a href="https://commons.wikimedia.org/wiki/File:Prominenthill-flotation.jpg" target="_blank" rel="noopener noreferrer">Geomartin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Refining and separation',d:'This is the step that few countries still do, and where the control of many materials really sits.',rows:[
+      {t:'Heat, acid and electricity',c:2,p:[
+        {s:'assets/images/world/2-smelter.jpg',h:'A copper smelter',x:'Karabash in Russia, in 2007. The town is known for the pollution that the smelter caused',cr:'<a href="https://commons.wikimedia.org/wiki/File:Karabash_copper_smelter.jpg" target="_blank" rel="noopener noreferrer">andrijbulba</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'},
+        {s:'assets/images/world/2-anode.jpg',h:'Copper anodes',x:'Copper after fire refining and casting. The last impurities come out in an electrolytic bath',cr:'<a href="https://commons.wikimedia.org/wiki/File:CopperAnodeRejects.jpg" target="_blank" rel="noopener noreferrer">PennyBrowns23651</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/2-potline.jpg',h:'An aluminium potline',x:'Rows of electric cells at Saint-Jean-de-Maurienne, France. Aluminium is made with electricity more than with heat',cr:'<a href="https://commons.wikimedia.org/wiki/File:S%C3%A9rie_de_cuves_d%27%C3%A9lectrolyse.jpg" target="_blank" rel="noopener noreferrer">CHABERT Louis</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/2-oxides.jpg',h:'Rare-earth oxides',x:'Six of the separated elements: praseodymium, cerium, lanthanum, neodymium, samarium and gadolinium',cr:'<a href="https://commons.wikimedia.org/wiki/File:Rareearthoxides.jpg" target="_blank" rel="noopener noreferrer">Peggy Greb, US department of agriculture</a>, public domain, resized'}]}]},
+    {t:'High-purity processing',d:'Chips need metals with almost nothing else in them.',rows:[
+      {t:'A metal for chips',c:2,p:[
+        {s:'assets/images/world/2-gallium.jpg',h:'Gallium',x:'A broken bar of the metal behind gallium nitride and gallium arsenide chips',cr:'<a href="https://commons.wikimedia.org/wiki/File:Gallium_bar_cracked_open_to_show_crystal_structure_with_scale_1.png" target="_blank" rel="noopener noreferrer">Arònel123</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'}]}]},
+    {t:'Usable product form',d:'The pure material is cast, rolled or pressed into shapes that a factory can buy.',rows:[
+      {t:'Ready for the factory',c:2,p:[
+        {s:'assets/images/world/2-billets.jpg',h:'Aluminium billets',x:'Round blanks, ready to be pressed into profiles',cr:'<a href="https://commons.wikimedia.org/wiki/File:Al_extrusion_blanks.jpg" target="_blank" rel="noopener noreferrer">Swoolverton</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/2-magnets.jpg',h:'A neodymium magnet',x:'An alloy of neodymium, iron and boron, plated with nickel so that it does not rust',cr:'<a href="https://commons.wikimedia.org/wiki/File:Big_neodymium_magnet.jpg" target="_blank" rel="noopener noreferrer">Saimon (Researcher)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Customer and process qualification',d:'A buyer tests every batch before it goes near a product, and does not change supplier easily.',rows:[
+      {t:'In the laboratory',c:2,p:[
+        {s:'assets/images/world/2-assay.jpg',h:'Measuring purity',x:'A spectrometer that finds traces of metal by the light they absorb in a flame',cr:'<a href="https://commons.wikimedia.org/wiki/File:FlammenAAS.jpg" target="_blank" rel="noopener noreferrer">Talos at German Wikipedia</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Recycling and recovery',d:'Old machines are a mine of their own, but collecting them is the hard part.',rows:[
+      {t:'What comes back',c:2,p:[
+        {s:'assets/images/world/2-recycle.jpg',h:'Electronic waste',x:'Boards and cases at Agbogbloshie, Ghana, in 2018. Much of the world’s waste ends up in places like this',cr:'<a href="https://commons.wikimedia.org/wiki/File:Electronic_waste_at_Agbogbloshie,_Ghana.jpg" target="_blank" rel="noopener noreferrer">Muntaka Chasant</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/2-cpus.jpg',h:'Old processors',x:'Waiting to be recycled. The gold and copper in them can be used again',cr:'<a href="https://commons.wikimedia.org/wiki/File:RetiredCPUs.jpg" target="_blank" rel="noopener noreferrer">Ondřej Martin Mach</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]},
+  {b:'Where the material ends up',g:[
+    {t:'Energy and grid materials',d:'Copper and aluminium carry the electricity.',rows:[
+      {t:'Cable',c:2,p:[
+        {s:'assets/images/world/2-cable.jpg',h:'High-voltage cable',x:'Two cables cut open: a copper core and a thick wall of insulation around it',cr:'<a href="https://commons.wikimedia.org/wiki/File:Hochspannungskabel_110kV_400kV.JPG" target="_blank" rel="noopener noreferrer">Wdwd</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Construction and cooling materials',d:'Steel and concrete hold up every hall.',rows:[
+      {t:'Steel',c:2,p:[
+        {s:'assets/images/world/2-steel.jpg',h:'An electric steel furnace',x:'White-hot steel poured in Brackenridge, Pennsylvania, around 1941. The process is the same today',cr:'<a href="https://commons.wikimedia.org/wiki/File:White-hot_steel_pours_like_water_from_a_35-ton_electric_furnace,_Allegheny_Ludlum_Steel_cropped_high_contrast.jpg" target="_blank" rel="noopener noreferrer">Alfred T. Palmer</a>, public domain, resized'}]}]},
+    {t:'Battery and power-electronics materials',d:'Lithium, graphite and a few other elements store the energy.',rows:[
+      {t:'Inside the battery',c:2,p:[
+        {s:'assets/images/world/2-graphite.jpg',h:'Graphite crystals',x:'From Baffin Island, Canada. Graphite is the negative side of almost every lithium battery',cr:'<a href="https://commons.wikimedia.org/wiki/File:Kimmirut_Graphite.jpg" target="_blank" rel="noopener noreferrer">Mike Beauregard</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'}]}]},
+    {t:'Robot structure, joint and sensor materials',d:'A strong small magnet makes a strong small motor.',rows:[
+      {t:'Magnets in use',c:2,p:[
+        {s:'assets/images/world/2-diskmagnets.jpg',h:'Magnets at work',x:'Four neodymium magnets taken out of hard disks',cr:'<a href="https://commons.wikimedia.org/wiki/File:4_Neodymium_magnets_from_hard_disks-6175.jpg" target="_blank" rel="noopener noreferrer">Raimond Spekking</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]}]}]},
+3:{d:'Layer 3 in pictures, from the first drawing to the finished chip. A chip begins as a design on a screen and a bucket of very pure silicon. It ends as the most complicated object that people make in volume. This tab follows it through every step, and stops longest at the machines that print with light. Click any picture to see it full size.',s:[
+  {b:'Design',g:[
+    {t:'Physical design',d:'Engineers describe what the chip must do, and software turns that into billions of transistors and the wires between them. The result is a drawing, one sheet for every layer.',rows:[
+      {t:'From a floor plan to a finished layout',d:'Three stages of one kind of work, shown in OpenROAD, an open-source tool that lays out small processors. The commercial tools from Synopsys, Cadence and Siemens do the same job for chips thousands of times larger.',c:3,p:[
+        {s:'assets/images/fab/layout-floorplan.jpg',h:'The floor plan',x:'The area of the chip, filled with rows where the logic will sit and a grid that carries the power',cr:'OpenROAD project, BSD 3-Clause licence'},
+        {s:'assets/images/fab/layout-clock.jpg',h:'The clock',x:'The network that delivers one timing signal to every part of the chip at almost the same moment. Each star is one branch',cr:'OpenROAD project, BSD 3-Clause licence'},
+        {s:'assets/images/fab/layout-routed.jpg',h:'The wiring',x:'Metal wires join the cells, layer over layer. Each colour is a different layer, and each layer becomes at least one mask',cr:'OpenROAD project, BSD 3-Clause licence'}]}]},
+    {t:'Tape-out and masks',d:'The design leaves the computer and becomes a physical object.',rows:[
+      {t:'From the layout to the mask',d:'The finished layout is written onto masks, also called reticles: plates that carry the pattern of one layer. A modern chip needs a whole set. From here on the design is a physical object, and a mistake means making a new mask.',c:2,p:[
+        {s:'assets/images/fab/masks.jpg',h:'A set of masks',x:'Each plate holds the pattern for one layer, drawn four times larger than it will be printed',cr:'ASML'},
+        {s:'assets/images/fab/mask-wafer.jpg',h:'Mask and wafer',x:'The mask on the left, and on the right a wafer where a pattern has been printed again and again',cr:'ASML'}]}]}]},
+  {b:'Manufacturing inputs',g:[
+    {t:'Wafers, chemicals and gases',d:'Every chip is printed on a wafer, a thin disc cut from one perfect crystal of silicon. Making it is an industry of its own, and it happens long before the fab.',tbl:{h:['Step','What happens','What it takes'],r:[
+       ['Purify','Quartz is reduced to silicon, turned into a gas, cleaned, and grown back into solid rods of polysilicon','Electricity, and chemistry that removes almost everything that is not silicon'],
+       ['Melt','The polysilicon is melted in a quartz crucible, with a trace of boron or phosphorus to set how it conducts','About 1,420 °C'],
+       ['Pull the crystal','A thin seed crystal touches the melt and is drawn up slowly while it turns. The silicon freezes onto it as one single crystal, the ingot','Five to seven days for a 300 mm crystal, which weighs several hundred kilograms'],
+       ['Grind and slice','The ingot is ground to an exact diameter, notched to mark its direction, and cut by a wire saw','Slices about 1 mm thick'],
+       ['Lap, etch and polish','Saw damage is ground and etched away, then the surface is polished to a mirror','Chemical and mechanical polishing together'],
+       ['Grow a top layer','Many wafers get one more thin, perfect layer of silicon, grown from gas','About 1,200 °C'],
+       ['Clean and inspect','Each wafer is washed, measured and packed in a sealed box','A clean room, before the wafer has ever seen a fab']]},rows:[
+      {t:'From silicon to ingot',c:3,p:[
+        {s:'assets/images/fab/polysilicon.jpg',h:'Polysilicon',x:'A rod of very pure silicon made of many small crystals. This is what gets melted',cr:'<a href="https://commons.wikimedia.org/wiki/File:Polycrystalline_silicon_rod.jpg" target="_blank" rel="noopener noreferrer">Warut Roonguthai</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/fab/float-zone.jpg',h:'Molten silicon',x:'A crystal growing by the float-zone method, where only a narrow ring is melted. It gives purer silicon, used mostly for power chips; computer chips use the crucible method',cr:'<a href="https://commons.wikimedia.org/wiki/File:Si-crystal_floatingzone_growing.jpg" target="_blank" rel="noopener noreferrer">Matthias Renner</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, cropped'},
+        {s:'assets/images/fab/ingot.jpg',h:'The ingot',x:'One single crystal. The thin neck at the top is where it began, on the seed',cr:'Siltronic'}]},
+      {t:'From ingot to wafer',c:3,p:[
+        {s:'assets/images/fab/wafers-sliced.jpg',h:'Sliced and polished',x:'Wafers standing in a row, polished until they reflect like mirrors',cr:'Siltronic'},
+        {s:'assets/images/fab/wafers-notch.jpg',h:'The notch',x:'A small cut in the edge tells every machine which way the crystal points',cr:'Siltronic'},
+        {s:'assets/images/fab/wafer-polished.jpg',h:'Ready to ship',x:'Blank wafers. The chipmaker buys them like this and prints everything else on top',cr:'Siltronic'}]},
+      {t:'Where wafers are made',c:3,p:[
+        {s:'assets/images/fab/freiberg.jpg',h:'Freiberg, Germany',x:'A Siltronic plant where 300 mm crystals are pulled',cr:'Siltronic'},
+        {s:'assets/images/fab/burghausen.jpg',h:'Burghausen, Germany',x:'Siltronic’s site inside a large chemical park',cr:'Siltronic'},
+        {s:'assets/images/fab/singapore.jpg',h:'Singapore',x:'Siltronic’s plant in Asia',cr:'Siltronic'}]},
+      {t:'Everything that feeds the fab',c:2,p:[
+        {s:'assets/images/fab/gas-plant.jpg',h:'Everything that feeds it',x:'A fab needs very pure water, steady power and dozens of gases, all day and all night. Large ones have a plant next door that makes nitrogen from air. Shown: a small Linde plant of this kind',cr:'Linde'},
+        {s:'assets/images/world/3-water.jpg',h:'Ultrapure water',x:'A reverse-osmosis tube cut open. Water is pushed through the rolled membrane to take out the salts',cr:'<a href="https://commons.wikimedia.org/wiki/File:Cutaway_of_a_16%22_reverse_osmosis_tube.jpg" target="_blank" rel="noopener noreferrer">Z22</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Lithography and patterning equipment',d:'This is the step that decides how small a chip can be. A machine projects the pattern of the mask onto the wafer with light, and the finest patterns need a machine that only one company in the world can build.',why:[
+      ['What the machine does','It works like a slide projector that shrinks. Light passes the mask, picks up its pattern, and is focused onto a wafer coated with a light-sensitive film, the resist. The machine prints one small field, moves, and prints the next, almost a hundred times on every wafer. A chip repeats this for each layer, up to a hundred layers, and each must land on the one below with nanometre precision.'],
+      ['Why the light matters','A finer brush paints a finer line. The industry went from 365 nm light to 248, then 193, and then jumped to <b>13.5 nm, extreme ultraviolet or EUV</b>. Air and glass absorb that light, so the whole path runs in a vacuum and uses mirrors in place of lenses. This is why the machine is so hard to build, and why only ASML makes it.'],
+      ['The other lever: how wide the lens opens','Resolution also improves when the optics gather light from a wider angle, a number called NA. Putting water between lens and wafer raised it to 1.35 for deep ultraviolet. For EUV it was 0.33, and the newest machines, called <b>High-NA</b>, reach 0.55. They print features 1.7 times smaller in one pass.']],rows:[
+      {t:'The EUV machine, opened up',c:2,p:[
+        {f:2.36,s:'assets/images/fab/nxe-cutaway.jpg',h:'Inside an EUV scanner',x:'ASML’s NXE:3400 with its side removed. Purple marks the path of the light, which is invisible in reality. Wafers enter on the left; the light is made at the lower right. Computer image',cr:'ASML'}]},
+      {t:'One exposure, step by step',d:'Follow the light. These are ASML’s computer images of the inside of an EUV machine, because in reality it is a dark vacuum.',c:3,p:[
+        {s:'assets/images/fab/euv-tin.jpg',h:'1 · Make the light',x:'Droplets of molten tin, about 25 thousandths of a millimetre wide, fly past. A laser hits each one twice and turns it into a plasma that glows in EUV, 50,000 times a second',cr:'ASML'},
+        {s:'assets/images/fab/euv-collector.jpg',h:'2 · Collect it',x:'A curved mirror around the plasma gathers the light and sends it into the scanner',cr:'ASML'},
+        {s:'assets/images/fab/euv-mask.jpg',h:'3 · Pick up the pattern',x:'The light bounces off the mask, which hangs upside down and moves back and forth. In EUV the mask is a mirror too',cr:'ASML'},
+        {s:'assets/images/fab/euv-mirrors.jpg',h:'4 · Shrink it',x:'A chain of mirrors makes the pattern four times smaller. Each is polished until its bumps are smaller than an atom',cr:'ASML'},
+        {s:'assets/images/fab/euv-stage.jpg',h:'5 · Print it',x:'The light lands on the wafer, which moves in step with the mask. A second table measures the next wafer meanwhile',cr:'ASML'},
+        {s:'assets/images/fab/euv-handler.jpg',h:'6 · Next wafer',x:'A robot takes the printed wafer out and brings in a new one. The current EUV model prints 220 or more an hour',cr:'ASML'}]},
+      {t:'High-NA, the newest generation',c:2,p:[
+        {f:1.907,s:'assets/images/fab/highna-full.jpg',h:'The EXE:5000',x:'The first High-NA machine, without its covers. ASML sent the first modules to Intel in December 2023',cr:'ASML'},
+        {s:'assets/images/fab/highna-intel.jpg',h:'At a chipmaker',x:'Workers beside the High-NA machine in Intel’s fab in Oregon. Intel said in April 2024 that it came in more than 250 crates and weighs 165 tons',cr:'Intel'},
+        {s:'assets/images/fab/highna-lift.jpg',h:'Putting it together',x:'A crane lowers the top module into place in ASML’s clean room in Veldhoven, the Netherlands',cr:'ASML'},
+        {s:'assets/images/fab/zeiss-mirror.jpg',h:'The mirrors',x:'A High-NA mirror about to be measured at ZEISS in Germany, which makes the optics for every ASML machine. The chamber behind it holds the vacuum',cr:'ZEISS, via ASML'},
+        {s:'assets/images/fab/euv-source-team.jpg',h:'The light source',x:'Engineers working on the part of an EUV machine that makes the light. The laser that drives it comes from TRUMPF',cr:'ASML'}]},
+      {t:'Deep ultraviolet, which still prints most layers',c:2,p:[
+        {s:'assets/images/fab/duv-machine.jpg',h:'An immersion scanner',x:'ASML’s NXT:2150i. EUV is kept for the few finest layers; machines like this print the rest, and faster. Computer image',cr:'ASML'},
+        {s:'assets/images/fab/duv-immersion.jpg',h:'Printing through water',x:'The last lens of an immersion machine. A thin film of water between lens and wafer sharpens the image',cr:'ASML'}]}],tbl:{h:['Machine','Light','NA','Smallest line, one pass','Wafers an hour','Where it is used'],r:[
+       ['NXT:2150i, DUV immersion','193 nm','1.35','38 nm','310 or more','Most layers of an advanced chip'],
+       ['NXE:3800E, EUV','13.5 nm','0.33','13 nm','220 or more','The finest layers in volume production'],
+       ['EXE:5000, High-NA EUV','13.5 nm','0.55','8 nm','110 or more','Development, and the first production layers'],
+       ['EXE:5200B, High-NA EUV','13.5 nm','0.55','8 nm','175 or more','Built for volume production']],w:820},note:'Specifications from ASML’s product pages, read in December 2026. The wafer rates are measured at different light doses, so compare them loosely. In 2025 ASML booked €11.6bn for 48 EUV systems, about €240m each on average by our arithmetic. In September 2026 Intel and ASML said that more than one million wafers had been processed on High-NA machines, and that Intel uses them for some layers of its Panther Lake processor.'},
+    {t:'Deposition, etch, implant and clean',d:'Light only draws. Other machines lay down material, cut it, change it and wash it, and then the wafer goes back for the next layer.',rows:[
+      {t:'One layer, one loop',d:'A wafer goes round this loop once for every layer, for up to four months. Lithography only draws the pattern; these machines turn it into material. The pictures show one maker’s model of each kind.',c:3,p:[
+        {s:'assets/images/fab/tel-deposition.jpg',h:'Deposition',x:'Lays down a thin film, sometimes one layer of atoms at a time. Applied Materials leads this market. Shown: Tokyo Electron Episode 1',cr:'Tokyo Electron'},
+        {s:'assets/images/fab/tel-track.jpg',h:'Coat and develop',x:'Spins on the light-sensitive resist, and after the exposure washes away the part the light changed. It stands joined to the scanner. Shown: Tokyo Electron LITHIUS Pro DICE',cr:'Tokyo Electron'},
+        {s:'assets/images/fab/tel-etch.jpg',h:'Etch',x:'A plasma cuts the pattern into the film below. Lam Research is the largest maker. Shown: Tokyo Electron Episode UL',cr:'Tokyo Electron'},
+        {s:'assets/images/fab/implant.jpg',h:'Ion implantation',x:'Shoots charged atoms into the silicon to set where it conducts. Shown: wafers inside an Axcelis Purion H6',cr:'Axcelis'},
+        {s:'assets/images/fab/tel-clean.jpg',h:'Cleaning',x:'Washes the wafer between steps, because one particle can ruin a chip. Shown: Tokyo Electron CELLESTA-i',cr:'Tokyo Electron'}]}]},
+    {t:'Process control, metrology and inspection',d:'Every layer is checked before the next one goes on top.',rows:[
+      {t:'Checking the result',c:3,p:[
+        {s:'assets/images/fab/yieldstar.jpg',h:'Measuring with light',x:'Checks that each layer sits exactly on the one below. KLA leads measuring and inspection. Shown: ASML YieldStar',cr:'ASML'},
+        {s:'assets/images/fab/ebeam.jpg',h:'Looking with electrons',x:'An electron beam sees defects too small for light. It is slow, so it checks samples. Shown: ASML’s HMI eP5',cr:'ASML'},
+        {s:'assets/images/fab/wafer-close.jpg',h:'A patterned wafer',x:'Close up, each repeated block is a chip. The colours come from light splitting on structures finer than its wavelength',cr:'ASML'}]}]},
+    {t:'Cleanroom, water and abatement',d:'A fab is a factory built around clean air. Its best rooms hold no more than ten tiny particles in a cubic metre of air, about 10,000 times cleaner than outside.',rows:[
+      {t:'The clean room',c:2,p:[
+        {s:'assets/images/fab/clean-room.jpg',h:'Machines in a row',x:'The dark boxes at the front hold wafers. The machine opens them itself, so the wafers almost never touch the air of the room',cr:'source not confirmed'},
+        {s:'assets/images/fab/suit.jpg',h:'Dressed for the clean room',x:'People are the dirtiest thing in the building, so they cover up completely. This hood gets clean air from a pack on the belt',cr:'source not confirmed'}]}]}]},
+  {b:'Production',g:[
+    {t:'Front-end fabrication',d:'The building where it all comes together. A wafer spends months here, going from machine to machine.',rows:[
+      {t:'The building',c:2,p:[
+        {s:'assets/images/fab/fab52.jpg',h:'A leading-edge fab',x:'Intel’s Fab 52 in Chandler, Arizona, in September 2025. The clean room is one floor of it; the rest moves air, water, gas and power',cr:'Intel'}]},
+      {t:'TSMC’s fabs',d:'TSMC makes chips that other companies design, among them NVIDIA, AMD and Apple.',c:2,p:[
+        {f:1.9,s:'assets/images/fab/tsmc-arizona.jpg',h:'Phoenix, Arizona',x:'Fab 21, TSMC’s site in the United States, seen from the air while it was being built in November 2023',cr:'<a href="https://commons.wikimedia.org/wiki/File:231105-1_TSMC_Fab_21_construction.jpg" target="_blank" rel="noopener noreferrer">Hunter Trick</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, cropped'},
+        {s:'assets/images/fab/tsmc-arizona-front.jpg',h:'Arizona, finished',x:'The entrance of TSMC’s site in Phoenix',cr:'Okland and SmithGroup'},
+        {s:'assets/images/fab/tsmc-arizona-side.jpg',h:'Arizona, from the side',x:'The glass front, with the fab behind it on the right',cr:'Okland and SmithGroup'},
+        {f:1.777,s:'assets/images/fab/tsmc-fab16-day.jpg',h:'Fab 16, Nanjing',x:'The gate and the main building of TSMC’s fab in Nanjing, China',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'},
+        {a:1.537,s:'assets/images/fab/tsmc-fab16-dusk.jpg',h:'Fab 16 at dusk',x:'The end of the main building, mirrored in the lake in front of it',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'},
+        {a:1.537,s:'assets/images/fab/tsmc-rd.jpg',h:'The research centre, Hsinchu',x:'The Global R&amp;D Center, where TSMC develops the next generations of its process (August 2023)',cr:'<a href="https://commons.wikimedia.org/wiki/File:TSMC_Global_R%EF%BC%86D_Center_at_night.jpg" target="_blank" rel="noopener noreferrer">曾 成訓</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>'},
+        {a:1.5,s:'assets/images/fab/tsmc-fab14-aisle.jpg',h:'Inside Fab 14, Tainan',x:'Machines on both sides of the aisle. The light is yellow because the light-sensitive coating on the wafers reacts to blue',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'},
+        {a:1.5,s:'assets/images/fab/tsmc-fab14-rails.jpg',h:'Above the machines',x:'Rails under the ceiling of Fab 14. Carriers bring the wafers from one machine to the next',cr:'Taiwan Semiconductor Manufacturing Co., Ltd.'}]},
+      {t:'How a wafer travels',c:2,p:[
+        {f:2.928,s:'assets/images/fab/rails-white.jpg',h:'Traffic under the ceiling',x:'Carriers run on rails above the machines and lower each box to where it is needed',cr:'source not confirmed'},
+        {s:'assets/images/fab/foup-open.jpg',h:'The box',x:'A sealed box called a FOUP holds up to 25 wafers, each in its own slot. The black plate on top is where the carrier grips it',cr:'source not confirmed'},
+        {s:'assets/images/fab/rails-yellow.jpg',h:'Carriers waiting',x:'Each one has a number, and software decides which box goes where',cr:'source not confirmed'}]}]},
+    {t:'Wafer probe and sort',d:'The finished wafer is tested before anyone pays to package it.',rows:[
+      {t:'Finding the good chips',c:2,p:[
+        {s:'assets/images/fab/pack-frame.jpg',h:'Test and sort',x:'Chips are tested while still on the wafer, and only good ones go on. Here a wafer sits in its frame at Intel’s packaging plant in Rio Rancho, New Mexico',cr:'Intel'},
+        {s:'assets/images/fab/tel-prober.jpg',h:'Wafer prober',x:'Presses fine needles onto every chip to find the bad ones before they are packaged. Shown: Tokyo Electron Prexa',cr:'Tokyo Electron'}]}]},
+    {t:'Die stacking, bonding and advanced packaging',d:'The wafer is cut into chips, and the good ones are joined with memory in one package. Packaging used to be the cheap last step. For AI chips it is one of the hardest, and one of the scarcest.',why:[
+      ['Why chips are now assembled from pieces','One exposure covers a field of 26 by 33 millimetres, so no single chip can be larger. High-NA halves that field. AI accelerators need more silicon than fits, so several chips, called chiplets, are joined in one package with memory beside them, close enough to act as one.'],
+      ['CoWoS, from TSMC','The compute chips and stacks of memory sit side by side on an <b>interposer</b>, a layer with wiring much finer than a circuit board can carry. The interposer then sits on a normal substrate. Most AI accelerators are built this way, and the lack of it has limited how many could be made.'],
+      ['Foveros and EMIB, from Intel','Foveros stacks chiplets on top of a silicon base. EMIB puts small silicon bridges into the substrate, only where two chiplets meet, and so avoids one large interposer. In July 2026 Intel said its packages reach eight times the size of one exposure field, and more than twelve by 2028.'],
+      ['HBM, memory built upwards','High-bandwidth memory is a stack of DRAM chips joined by copper that runs through thousands of tiny holes in each one. SK hynix made each chip 40% thinner in 2024 so that twelve fit in the height of eight. Micron’s HBM4 moves more than 2.8 terabytes a second per stack, as of December 2026.']],rows:[
+      {t:'Cut, place and join',c:3,p:[
+        {s:'assets/images/fab/pack-wafer.jpg',h:'Into the machine',x:'A patterned wafer enters a tool on an Intel packaging line',cr:'Intel'},
+        {s:'assets/images/fab/pack-place.jpg',h:'Pick and place',x:'Suction heads lift chips and set them down on their packages',cr:'Intel'},
+        {s:'assets/images/fab/pack-attach.jpg',h:'Attach',x:'Packages in a tray, with one lit under the working head',cr:'Intel'},
+        {s:'assets/images/fab/pack-robot.jpg',h:'Move on',x:'A robot arm tends trays of packages at the end of the line',cr:'Intel'},
+        {s:'assets/images/fab/pack-emib.jpg',h:'Check by eye',x:'A technician holds a wafer up to the light at Intel’s packaging plant',cr:'Intel'},
+        {s:'assets/images/fab/tel-bonder.jpg',h:'Wafer bonder',x:'Joins two wafers face to face, copper to copper, with no solder between. Shown: Tokyo Electron Synapse Si',cr:'Tokyo Electron'}]}]}]},
+  {b:'What comes out',g:[
+    {t:'Accelerators and custom ASICs',d:'After packaging, each chip is tested again under power and heat, then shipped to the companies that build servers. This is where layer 3 ends and layer 4 begins.',rows:[
+      {t:'Chips for AI',c:2,p:[
+        {s:'assets/images/chips/rubin-chip.jpg',h:'An AI accelerator',x:'NVIDIA’s Rubin: two compute dies in the middle, HBM4 stacks above and below, all in one package made by TSMC',cr:'NVIDIA'},
+        {s:'assets/images/chips/wse3-wafer.jpg',h:'A whole wafer as one chip',x:'Cerebras does not cut the wafer up. The WSE-3 is a single chip as large as the square that fits inside it',cr:'Cerebras'}]}]},
+    {t:'Host CPUs and control processors',d:'The processors that feed the accelerators come from the same kind of factory.',rows:[
+      {t:'A server processor',c:2,p:[
+        {s:'assets/images/fab/xeon-hand.jpg',h:'A server processor',x:'Intel’s Clearwater Forest, many chiplets in one package, held in Fab 52 where its compute tiles are made',cr:'Intel'}]}]},
+    {t:'HBM, DRAM and NAND',d:'Memory is made in fabs of its own, then stacked.',rows:[
+      {t:'Stacks of memory',c:2,p:[
+        {s:'assets/images/fab/hbm4.jpg',h:'Memory',x:'Micron’s HBM4, front and back. The gold side carries the connections',cr:'Micron'},
+        {s:'assets/images/fab/hbm3e.jpg',h:'A stack of memory',x:'Twelve DRAM chips in one block: HBM3E, shown from both sides',cr:'SK hynix'}]}]}]},
+  {b:'Who makes the machines',g:[
+    {t:'The makers, step by step',d:'Almost every step has a different owner, and several have only one. That is why no country and no company can build a leading-edge chip alone.',tbl:{h:['Step','Leading makers','How easy they are to replace'],r:[
+       ['Design software','Synopsys, Cadence, Siemens EDA','Very hard: a design is tied to its tools and to the fab’s own rules'],
+       ['Wafers','Shin-Etsu, SUMCO, GlobalWafers, Siltronic, SK Siltron','Possible, but each new supplier must be qualified for months'],
+       ['EUV lithography','ASML','Not possible: there is no second maker'],
+       ['Optics and laser for EUV','ZEISS, TRUMPF','Not possible: ASML depends on both'],
+       ['Coat and develop','Tokyo Electron','Very hard at the leading edge'],
+       ['Deposition','Applied Materials, Tokyo Electron, ASM International','Depends on the film; a tuned process is rarely changed'],
+       ['Etch','Lam Research, Tokyo Electron','Hard, above all for deep, narrow holes'],
+       ['Measuring and inspection','KLA, ASML, Hitachi High-Tech','Hard: years of defect data sit in the tools'],
+       ['Making the chip','TSMC, Samsung, Intel','Very hard: a design must be reworked to change foundry'],
+       ['Advanced packaging','TSMC, ASE, Amkor, Intel','Becoming possible as more plants qualify']],co:[1]}}]}],src:[
+  ['ASML, light and lasers','Wavelengths, tin droplets, EUV source','https://www.asml.com/en/technology/lithography-principles/light-and-lasers'],
+  ['ASML, lenses and mirrors','Mirror smoothness, vacuum, numerical aperture, ZEISS optics','https://www.asml.com/en/technology/lithography-principles/lenses-and-mirrors'],
+  ['ASML, mechanics and mechatronics','Exposures per wafer, moving tables','https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics'],
+  ['ASML, measuring accuracy','Overlay, optical and electron-beam measurement','https://www.asml.com/en/technology/lithography-principles/measuring-accuracy'],
+  ['ASML, how microchips are made','Number of layers, time from design to production, cleanliness','https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made'],
+  ['ASML, TWINSCAN NXT:2150i','DUV immersion specifications','https://www.asml.com/en/products/duv-lithography-systems/twinscan-nxt-2150i'],
+  ['ASML, TWINSCAN NXE:3800E','EUV specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3800e'],
+  ['ASML, TWINSCAN EXE:5000','High-NA specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000'],
+  ['ASML, TWINSCAN EXE:5200B','High-NA specifications','https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b'],
+  ['ASML, results for 2025','EUV systems and sales','https://ourbrand.asml.com/m/1a5a2a9d0491701c/original/2026_01_28-Presentation-ASML-Press-Conference-Q4FY2025_FINAL.pdf'],
+  ['Intel, High-NA with ASML, September 2026','Wafers processed on High-NA, use in Panther Lake','https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intel-foundry-asml-accelerate-industry-readiness-for-high-na-euv.html'],
+  ['Intel, first High-NA machine','Crates and weight of the first machine','https://newsroom.intel.com/intel-foundry/intel-foundry-opens-new-frontier-chipmaking'],
+  ['Intel, advanced packaging, July 2026','Foveros, EMIB, package sizes, New Mexico plant','https://www.intel.com/content/www/us/en/newsroom/news/intel-foundry/intels-us-advanced-packaging-enables-next-generation-ai-semiconductors.html'],
+  ['Intel, Technology Tour 2025','Fab 52 and its products','https://www.intel.com/content/www/us/en/newsroom/press-hub/press-kit/client-computing/press-kit-intel-technology-tour-2025.html'],
+  ['SUMCO, how wafers are made','Melting, pulling, slicing, polishing, top layer','https://www.sumcosi.com/english/products/process/step_01.html'],
+  ['Siltronic, Freiberg pulling hall','Days per crystal, size and weight of an ingot','https://www.siltronic.com/en/press/press-releases/siltronic-inaugurates-extension-to-crystal-pulling-hall-at-freiberg-site.html'],
+  ['TSMC, CoWoS','Interposers with compute and memory side by side','https://3dfabric.tsmc.com/english/dedicatedFoundry/technology/cowos.htm'],
+  ['SK hynix, 12-layer HBM3E','Thinner chips and the holes through them','https://news.skhynix.com/en/sk-hynix-begins-volume-production-of-the-world-first-12-layer-hbm3e/'],
+  ['Micron, HBM4','Bandwidth of one stack','https://www.micron.com/products/memory/hbm/hbm4'],
+  ['Tokyo Electron, products','What each of its machines does','https://www.tel.com/product/'],
+  ['OpenROAD','The open-source layout tool in the pictures','https://github.com/The-OpenROAD-Project/OpenROAD']],srcnote:'Read in December 2026. Machine specifications are the makers’ own. Every picture is stored on this site and credited beside it.'},
+4:{d:'The chips and machines that do the work of layer 4, from a single processor to a hall that runs as one computer. NVIDIA and AMD sell to everyone; Google, Amazon, Microsoft and Meta design their own; a few specialists try something different. Click any picture to see it full size.',s:[
+  {b:'Component families',g:[
+    {t:'Compute processors',d:'The accelerator does the arithmetic. A host processor beside it feeds it data and runs the code around it.',rows:[
+      {t:'Accelerators',c:3,p:[
+        {s:'assets/images/racks/rubin-gpu.jpg',h:'NVIDIA · Rubin GPU',x:'Does the arithmetic. Two compute dies ringed by HBM4 memory',cr:'NVIDIA'},
+        {s:'assets/images/racks/mi455x-in-tray.jpg',h:'AMD · Instinct MI455X',x:'The GPU, seated in its tray with the lid off',cr:'AMD'},
+        {s:'assets/images/chips/ironwood-chip.jpg',h:'Google · Ironwood TPU',x:'The chip itself, Google’s seventh-generation TPU',cr:'Google'},
+        {s:'assets/images/chips/trainium3-chip-dark.jpg',h:'Amazon · Trainium3',x:'The chip, designed by Amazon’s own Annapurna Labs',cr:'Amazon'},
+        {s:'assets/images/chips/maia200-chip.jpg',h:'Microsoft · Maia 200',x:'The chip, made for running models',cr:'Microsoft'},
+        {s:'assets/images/chips/wse3-wafer-hand.jpg',h:'Cerebras · The wafer',x:'The wafer-scale engine: one chip as wide as a dinner plate',cr:'Cerebras'},
+        {s:'assets/images/racks/groq3-lpu.jpg',h:'Groq 3 LPU',x:'The chip, with its memory on the same piece of silicon. Rendering',cr:'NVIDIA'}]},
+      {t:'Host processors',c:2,p:[
+        {s:'assets/images/racks/vera-cpu.jpg',h:'NVIDIA · Vera CPU',x:'Feeds the GPUs and runs the code around them',cr:'NVIDIA'},
+        {s:'assets/images/racks/epyc-venice.jpg',h:'AMD · EPYC “Venice”',x:'The CPU, from AMD’s sixth EPYC generation',cr:'AMD'}]}],acc:['cards','build','cpu']},
+    {t:'Memory and storage',d:'The fastest memory sits in the same package as the chip. Ordinary modules and flash drives hold the rest.',rows:[
+      {t:'Memory modules and drives',c:2,p:[
+        {s:'assets/images/world/4-dimm.jpg',h:'Memory modules',x:'Two sticks of DDR4. Servers use the same shape for the memory beside the processor',cr:'<a href="https://commons.wikimedia.org/wiki/File:2*8Go_DDR4_Corsair_-_2018-05-08.jpg" target="_blank" rel="noopener noreferrer">Bretwa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/4-ssd.jpg',h:'A data-centre flash drive',x:'An OCZ drive with the U.2 connector that servers use',cr:'<a href="https://commons.wikimedia.org/wiki/File:OCZ_Z6300_NVMe_flash_SSD,_U.2_(SFF-8639)_form-factor.jpg" target="_blank" rel="noopener noreferrer">Dmitry Nosachev</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Networking and optics',d:'Chips that work as one machine need chips that only talk.',rows:[
+      {t:'Chips that connect',c:3,p:[
+        {s:'assets/images/racks/nvlink6-switch-chip.jpg',h:'NVIDIA · NVLink 6 switch',x:'Connects every GPU in the rack to every other',cr:'NVIDIA'},
+        {s:'assets/images/racks/connectx9-chip.jpg',h:'NVIDIA · ConnectX-9',x:'Carries traffic from one rack to the next',cr:'NVIDIA'},
+        {s:'assets/images/racks/bluefield4-chip.jpg',h:'NVIDIA · BlueField-4',x:'Handles storage, security and the network, so the CPU does not have to',cr:'NVIDIA'},
+        {s:'assets/images/racks/spectrum6-switch.jpg',h:'NVIDIA · Spectrum-6 switch',x:'The Ethernet switch between racks, with its optics built in beside the chip',cr:'NVIDIA'},
+        {s:'assets/images/racks/pensando.jpg',h:'AMD · Pensando',x:'The networking family. Helios uses its Vulcano cards between racks and its Salina chip for storage and security',cr:'AMD'}]}]},
+    {t:'Mechanical, PCB and manufacturing integration',d:'Every chip ends up soldered to a board.',rows:[
+      {t:'Boards on the line',c:2,p:[
+        {s:'assets/images/world/4-pcb.jpg',h:'Placing the parts',x:'A Juki machine takes components from the reels and sets them on the board',cr:'<a href="https://commons.wikimedia.org/wiki/File:Juki_KE-2080L_by_Megger.jpg" target="_blank" rel="noopener noreferrer">Megger Ltd.</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, resized'},
+        {s:'assets/images/world/4-plating.jpg',h:'Copper plating',x:'Circuit boards hang in a bath that grows the copper of their wiring',cr:'<a href="https://commons.wikimedia.org/wiki/File:PCBs_hanging_in_electroplating_machine.jpg" target="_blank" rel="noopener noreferrer">Swoolverton</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]},
+  {b:'Integration to operating cluster',g:[
+    {t:'Compute modules and accelerator boards',d:'Chips, memory and power parts come together on one board.',rows:[
+      {t:'Boards',c:3,p:[
+        {s:'assets/images/racks/vera-rubin-superchip.jpg',h:'NVIDIA · The Vera Rubin board',x:'The superchip: two Rubin GPUs and one Vera CPU on a single circuit board, with the CPU’s memory modules beside it. Rendering',cr:'NVIDIA'},
+        {s:'assets/images/racks/vera-cpu-board.jpg',h:'NVIDIA · Vera CPU board',x:'Two Vera CPUs on one board, the part behind the CPU-only rack. Rendering',cr:'NVIDIA'},
+        {s:'assets/images/racks/ironwood-board.jpg',h:'Google · Ironwood board',x:'Four Ironwood chips side by side on one board',cr:'Google'},
+        {s:'assets/images/racks/ironwood-cold-plates.jpg',h:'Google · Under liquid cooling',x:'The same kind of board with cold plates and water lines fitted over the chips',cr:'Google'},
+        {s:'assets/images/chips/trainium3-board.jpg',h:'Amazon · Trainium3 on its board',x:'Two compute dies in one package, soldered to the board',cr:'Amazon'},
+        {s:'assets/images/racks/maia200-in-place.jpg',h:'Microsoft · On the board',x:'Maia 200 shown among its connectors. Rendering',cr:'Microsoft'},
+        {s:'assets/images/racks/cerebras-exploded.jpg',h:'Cerebras · Inside one module',x:'Cold plate, wafer and power supply stacked in layers, with a data board on each side. Rendering',cr:'Cerebras'}]}]},
+    {t:'Server, storage and network equipment',d:'A board becomes a tray that slides into a rack.',rows:[
+      {t:'Trays',c:2,p:[
+        {s:'assets/images/racks/vera-rubin-compute-tray.jpg',h:'NVIDIA · Compute tray',x:'Two superchips, a BlueField-4 and the ConnectX-9 network cards. No cables, hoses or fans; an NVL72 holds 18 of these. Rendering',cr:'NVIDIA'},
+        {s:'assets/images/racks/helios-compute-tray.jpg',h:'AMD · Compute tray',x:'Four Instinct GPUs along the top and one EPYC CPU below. A Helios rack holds 18 of these',cr:'AMD'},
+        {s:'assets/images/racks/maia200-tray.jpg',h:'Microsoft · Server tray',x:'The tray from above, under its cooling pipes. Each holds four Maia 200 chips',cr:'Microsoft'},
+        {f:2.05,s:'assets/images/racks/groq3-lpx-tray.jpg',h:'Groq 3 · Compute tray',x:'Sixteen LPUs in one tray, eight of them under the board. Sixteen trays fill the rack. Rendering',cr:'NVIDIA'}]}]},
+    {t:'Scale-up interconnect',d:'Inside the rack, switch trays let every accelerator reach every other as if they were one chip.',rows:[
+      {t:'Switch trays',c:3,p:[
+        {s:'assets/images/racks/nvlink6-switch-tray.jpg',h:'NVIDIA · NVLink switch tray',x:'Four NVLink 6 switch chips in an open tray. Nine trays let all 72 GPUs talk as one. Rendering',cr:'NVIDIA'},
+        {s:'assets/images/racks/helios-switch-tray.jpg',h:'AMD · Switch tray',x:'Two switch chips under cold plates, with copper cables running to the back. Six trays join all 72 GPUs',cr:'AMD'},
+        {s:'assets/images/racks/helios-rear.jpg',h:'AMD · The back of the rack',x:'Coolant pipes down both sides, the power busbar in the centre and four cartridges that link the GPUs',cr:'AMD'}]}]},
+    {t:'Scale-out network',d:'Between racks, a second network joins thousands of machines.',rows:[
+      {t:'From rack to rack',c:2,p:[
+        {s:'assets/images/racks/ironwood-network.jpg',h:'Google · The network',x:'Google’s Jupiter network, which joins several superpods into one larger cluster',cr:'Google'},
+        {s:'assets/images/world/4-switch.jpg',h:'Inside an optical plug',x:'A pluggable transceiver taken apart. It turns electrical signals into light for the fibre',cr:'<a href="https://commons.wikimedia.org/wiki/File:Disassembled_QSFP_transciever.jpg" target="_blank" rel="noopener noreferrer">Dragon Sully</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'}]}]},
+    {t:'Rack integration',d:'A chip is bought as part of a rack, and the rack is now the product.',rows:[
+      {t:'Racks',c:2,p:[
+        {s:'assets/images/racks/vera-rubin-coreweave.jpg',h:'NVIDIA · Running at CoreWeave',x:'One Vera Rubin NVL72 rack. The copper-coloured band in the middle is the NVLink switch trays, with compute trays above and below',cr:'CoreWeave, via NVIDIA'},
+        {s:'assets/images/racks/helios-row.jpg',h:'AMD · A row of racks',x:'Three Helios racks from the front, with compute trays above and below the switch trays',cr:'AMD'},
+        {s:'assets/images/racks/trainium3-racks.jpg',h:'Amazon · Trainium racks',x:'Amazon’s picture for Trainium3SR, which pairs Trainium3 with a second chip for faster answers',cr:'Amazon'},
+        {s:'assets/images/racks/trainium-chip-to-rack.jpg',h:'Amazon · From chip to rack',x:'A Trainium chip beside a single rack and a double one',cr:'Amazon'},
+        {s:'assets/images/racks/maia200-racks.jpg',h:'Microsoft · Maia 200 racks',x:'The open racks with the liquid cooling unit that serves them',cr:'Microsoft'},
+        {s:'assets/images/racks/cerebras-cs4-racks.jpg',h:'Cerebras · Front and side',x:'Power comes in at the front; the wafers sit in modules along the back',cr:'Cerebras'},
+        {s:'assets/images/racks/cerebras-cs4-open.jpg',h:'Cerebras · Pulled apart',x:'Power modules slide out of the front and three wafer modules hang on the back. Rendering',cr:'Cerebras'},
+        {s:'assets/images/racks/groq3-lpx-open.jpg',h:'Groq 3 · LPX rack',x:'The front of the rack, with the spine that links its 256 LPUs behind. Rendering',cr:'NVIDIA'}]}],acc:['racks','flops']},
+    {t:'Cluster integration',d:'Repeat the rack and a hall becomes one computer.',rows:[
+      {t:'Halls',c:2,p:[
+        {f:6.286,s:'assets/images/racks/vera-rubin-pod.jpg',h:'NVIDIA · The whole pod',x:'A full Vera Rubin pod, end to end: 40 racks working as one computer. Rendering',cr:'NVIDIA'},
+        {f:2.101,s:'assets/images/racks/vera-rubin-rows.jpg',h:'NVIDIA · Two rows of racks',x:'Vera Rubin racks standing back to back in two rows. Rendering',cr:'NVIDIA'},
+        {s:'assets/images/racks/vera-rubin-google.jpg',h:'NVIDIA · Running at Google Cloud',x:'Vera Rubin NVL72 racks behind Google’s A5X service, wired into its Virgo network',cr:'Google Cloud, via NVIDIA'},
+        {f:2.099,s:'assets/images/racks/helios-hall.jpg',h:'AMD · A hall of Helios',x:'Rows of Helios racks facing each other across the aisles',cr:'AMD'},
+        {f:2.05,s:'assets/images/racks/ironwood-superpod-hall.jpg',h:'Google · Part of a superpod',x:'A wall of Ironwood racks. A full superpod joins 9,216 chips as one',cr:'Google'},
+        {s:'assets/images/racks/ironwood-cooling.jpg',h:'Google · The cooling aisle',x:'Cooling units feeding water to an Ironwood superpod through copper pipes',cr:'Google'},
+        {f:2.049,s:'assets/images/racks/trainium-hall.jpg',h:'Amazon · Inside Project Rainier',x:'The Indiana hall Amazon built for Anthropic. It runs Trainium2, the generation before Trainium3',cr:'Amazon'},
+        {s:'assets/images/world/4-cluster.jpg',h:'MareNostrum 5',x:'The machine at the Barcelona Supercomputing Center, in 2025',cr:'<a href="https://commons.wikimedia.org/wiki/File:BSC_MareNostrum_5_(54686085845).jpg" target="_blank" rel="noopener noreferrer">Steve Jurvetson</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'},
+        {s:'assets/images/world/4-summit.jpg',h:'Summit',x:'At Oak Ridge National Laboratory in 2018, built from IBM processors and NVIDIA GPUs',cr:'<a href="https://commons.wikimedia.org/wiki/File:Summit_(supercomputer).jpg" target="_blank" rel="noopener noreferrer">Carlos Jones/ORNL</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'},
+        {s:'assets/images/world/4-cabling.jpg',h:'Blue Gene/P',x:'An IBM supercomputer at Argonne National Laboratory, in 2007',cr:'<a href="https://commons.wikimedia.org/wiki/File:IBM_Blue_Gene_P_supercomputer.jpg" target="_blank" rel="noopener noreferrer">Argonne National Laboratory</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'}]}]},
+    {t:'Sale, lease or operated compute',d:'Most of this hardware is never sold to the people who use it. It is rented by the hour.',acc:['mix','deep']}]},
+  {b:'Where it is installed',g:[
+    {t:'Edge — inside layer 10',d:'The same kind of computer, small enough to ride in a robot.',rows:[
+      {t:'A computer for a machine',c:2,p:[
+        {s:'assets/images/world/4-edge.jpg',h:'NVIDIA Jetson TK1',x:'The first of NVIDIA’s small computers for robots and machines, from 2014',cr:'<a href="https://commons.wikimedia.org/wiki/File:Nvidia_Jetson_TK1_-_Full_Board_(14672953894).png" target="_blank" rel="noopener noreferrer">Gareth Halfacree</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'}]}]}]}],src:1},
+5:{d:'A data centre is a building, a power plant and a computer at once. These pictures follow one from the empty site to daily work, and then show the different kinds that companies build.',s:[
+  {b:'Site to operating facility',g:[
+    {t:'Market and site selection',d:'A site is chosen for its power first, then for land, fibre and water.',rows:[
+      {t:'A campus and its surroundings',c:2,p:[
+        {s:'assets/images/datacenters/google-the-dalles.jpg',h:'Google, The Dalles',x:'Beside the Columbia River in Oregon, at dusk',cr:'Google'},
+        {s:'assets/images/world/5-google.jpg',h:'Google, The Dalles',x:'The entrance of the campus in Oregon, in 2020',cr:'<a href="https://commons.wikimedia.org/wiki/File:Google_data_center.jpg" target="_blank" rel="noopener noreferrer">Lambtron</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Civil construction and powered shell',d:'Thousands of people work on the largest sites. The building is the quick part; the power is the slow one.',rows:[
+      {t:'Building the halls',c:2,p:[
+        {s:'assets/images/world/5-frame.jpg',h:'A steel frame',x:'A large hall before its roof and walls. Data centres go up the same way',cr:'<a href="https://commons.wikimedia.org/wiki/File:Steel_frame_structure.jpg" target="_blank" rel="noopener noreferrer">Wikideas1</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'},
+        {s:'assets/images/datacenters/meta-hyperion.jpg',h:'Meta Hyperion',x:'The campus in Richland Parish, Louisiana, under construction',cr:'Meta'}]}]},
+    {t:'Electrical and mechanical installation',d:'Behind the walls, a data centre is mostly electrical and cooling equipment.',rows:[
+      {t:'Cooling and safety',c:2,p:[
+        {s:'assets/images/datacenters/microsoft-fairwater-wisconsin.jpg',h:'Microsoft Fairwater',x:'Cooling fans in Mount Pleasant, Wisconsin, during construction',cr:'Microsoft'},
+        {s:'assets/images/world/5-fire.jpg',h:'Fire suppression',x:'Tanks of gas that put out a fire without water',cr:'<a href="https://commons.wikimedia.org/wiki/File:FM200_Three.jpg" target="_blank" rel="noopener noreferrer">Robert.Harker</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Network and IT fit-out',d:'The racks arrive last, and are wired by hand.',rows:[
+      {t:'Racks and cables',c:2,p:[
+        {s:'assets/images/world/5-aisle.jpg',h:'A cold aisle',x:'Cool air goes into the racks from this side and leaves hot from the other. Písek, Czech Republic, in 2013',cr:'<a href="https://commons.wikimedia.org/wiki/File:Datove_centrum_TCP.jpg" target="_blank" rel="noopener noreferrer">Eclipse55</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/5-racks.jpg',h:'Cables behind the servers',x:'The machines of the Wikimedia Foundation, which runs Wikipedia, in 2012',cr:'<a href="https://commons.wikimedia.org/wiki/File:Wikimedia_Foundation_Servers-8055_23.jpg" target="_blank" rel="noopener noreferrer">Victorgrigas</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Operations, maintenance and security',d:'A finished site needs few people, but it needs them at every hour.',rows:[
+      {t:'Watching the systems',c:2,p:[
+        {s:'assets/images/world/5-noc.jpg',h:'A network operations centre',x:'Technicians watch the systems day and night, at Architel in 2007',cr:'<a href="https://commons.wikimedia.org/wiki/File:NOC-Architel.jpg" target="_blank" rel="noopener noreferrer">Mike Reyher</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'}]}]},
+    {t:'Repowering, retrofit and decommissioning',d:'Some data centres move into buildings made for something else.',rows:[
+      {t:'A second life for a building',c:2,p:[
+        {s:'assets/images/world/5-pionen.jpg',h:'Pionen, Stockholm',x:'A shelter cut into the rock, in 2006, just before the internet provider Bahnhof turned it into a data centre',cr:'<a href="https://commons.wikimedia.org/wiki/File:Pionen.jpg" target="_blank" rel="noopener noreferrer">Jonas Krantz</a>, public domain, resized'},
+        {s:'assets/images/world/5-chapel.jpg',h:'A computer in a chapel',x:'MareNostrum 4 in Barcelona, in 2017, installed inside a former chapel',cr:'<a href="https://commons.wikimedia.org/wiki/File:MareNostrum_4_supercomputer_at_Barcelona_Supercomputing_Center_1.jpg" target="_blank" rel="noopener noreferrer">Gemmaribasmaspoch</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]}]},
+  {b:'Commercial structures',g:[
+    {t:'Hyperscale self-build',d:'The largest cloud companies build for themselves, one campus after another.',rows:[
+      {t:'Built for one owner',c:2,p:[
+        {s:'assets/images/world/5-aws.jpg',h:'Amazon Web Services',x:'Three data centres of its Oregon region in 2023, with a fourth being built',cr:'<a href="https://commons.wikimedia.org/wiki/File:Amazon_AWS_us-west-2_morrow_east_AZ_01.jpg" target="_blank" rel="noopener noreferrer">Tedder</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/datacenters/amazon-rainier-aerial.jpg',h:'Amazon Project Rainier',x:'The campus in Indiana that Amazon built for Anthropic',cr:'Amazon'},
+        {s:'assets/images/datacenters/microsoft-fairwater-atlanta.jpg',h:'Microsoft Fairwater',x:'The AI data centre in Atlanta, Georgia',cr:'Microsoft'},
+        {s:'assets/images/datacenters/xai-colossus.jpg',h:'xAI Colossus',x:'The supercomputer site in Memphis, Tennessee',cr:'SpaceX'}]}]},
+    {t:'Build-to-suit and wholesale',d:'A developer builds the campus and one tenant takes all of it.',rows:[
+      {t:'Built for a tenant',c:2,p:[
+        {s:'assets/images/datacenters/openai-stargate-abilene.jpg',h:'Stargate, Abilene',x:'OpenAI’s first Stargate site, in Texas',cr:'OpenAI'}]}]},
+    {t:'Colocation',d:'Many customers rent space in one building and bring their own machines.',rows:[
+      {t:'Shared by many',c:2,p:[
+        {s:'assets/images/world/5-equinix.jpg',h:'Equinix, Silicon Valley',x:'A building shared by many customers, in 2026',cr:'<a href="https://commons.wikimedia.org/wiki/File:Equinix_-_Silicon_Valley_Data_Center_(2026).jpg" target="_blank" rel="noopener noreferrer">Equinix</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Sovereign and public-private',d:'Governments pay for national computers so that research does not depend on a foreign cloud.',rows:[
+      {t:'Owned by a country',c:2,p:[
+        {s:'assets/images/world/5-cscs.jpg',h:'A national centre',x:'The Swiss National Supercomputing Centre in Lugano, in 2012',cr:'<a href="https://commons.wikimedia.org/wiki/File:Outside_View_of_the_Swiss_National_Supercomputing_Centre.JPG" target="_blank" rel="noopener noreferrer">CSCS</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Edge and telecom facilities',d:'Small sites stand close to the people or machines they serve.',rows:[
+      {t:'Small and close',c:2,p:[
+        {s:'assets/images/world/5-edge.jpg',h:'A data centre in a container',x:'IBM’s portable model, delivered by truck',cr:'<a href="https://commons.wikimedia.org/wiki/File:IBMPortableModularDataCenter.jpg" target="_blank" rel="noopener noreferrer">Raysonho @ Open Grid Scheduler / Grid Engine</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]}]},
+6:{d:'Data looks like nothing, but it is collected, stored and destroyed in real places. These pictures follow it from the source to the shredder, and then to the world outside the office.',s:[
+  {b:'Origin to governed data product',g:[
+    {t:'Source discovery and rights',d:'The first question is what exists and who owns it. A great deal is still on paper.',rows:[
+      {t:'What is not online yet',c:2,p:[
+        {s:'assets/images/world/6-library.jpg',h:'The Beinecke Library',x:'Rare books behind glass at Yale University. Much of what people know has never been put online',cr:'<a href="https://commons.wikimedia.org/wiki/File:20170420_Beinecke_Rare_Book_Library_Interior_Yale_University_New_Haven_Connecticut.jpg" target="_blank" rel="noopener noreferrer">Michael Kastelic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/6-microfilm.jpg',h:'Microfilm',x:'Reels waiting to be digitised, in 2011',cr:'<a href="https://commons.wikimedia.org/wiki/File:Unrelated_Microfilm.jpg" target="_blank" rel="noopener noreferrer">Jason "Textfiles" Scott</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'}]}]},
+    {t:'Ingestion',d:'Paper, film and sound have to be turned into files before a model can read them.',rows:[
+      {t:'From page to file',c:2,p:[
+        {s:'assets/images/world/6-scan.jpg',h:'A book scanner',x:'At the Internet Archive in San Francisco, in 2008. Two cameras photograph the open pages',cr:'<a href="https://commons.wikimedia.org/wiki/File:Internet_Archive_book_scanner_1.jpg" target="_blank" rel="noopener noreferrer">Dvortygirl</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/6-liege.jpg',h:'Digitising an old book',x:'The scanning laboratory of the University of Liège, in 2016',cr:'<a href="https://commons.wikimedia.org/wiki/File:Book_scanner_digitization_lab_university_of_Li%C3%A8ge_(2).jpg" target="_blank" rel="noopener noreferrer">Sam.Donvil</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Storage and catalogue',d:'Data that is used often sits on fast drives. The rest waits on disks and tape, which cost far less.',rows:[
+      {t:'Where it is kept',c:2,p:[
+        {s:'assets/images/world/6-servers.jpg',h:'The Internet Archive',x:'Servers at its headquarters in San Francisco, in 2013. They hold saved copies of the web',cr:'<a href="https://commons.wikimedia.org/wiki/File:Internet_Archive_servers_5034_-_Jason_Scott.jpg" target="_blank" rel="noopener noreferrer">Jason "Textfiles" Scott</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'},
+        {s:'assets/images/world/6-hdd.jpg',h:'Hard disks, opened',x:'A desktop disk and a laptop disk. Most stored data in the world still sits on platters like these',cr:'<a href="https://commons.wikimedia.org/wiki/File:2019_Rozebrane_dyski_twarde.jpg" target="_blank" rel="noopener noreferrer">Jacek Halicki</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/6-storage.jpg',h:'A storage array',x:'Shelves of disks that a whole company shares, from HP',cr:'<a href="https://commons.wikimedia.org/wiki/File:HP_EVA4400-1.jpg" target="_blank" rel="noopener noreferrer">Redline</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/6-cern.jpg',h:'The CERN computer centre',x:'Racks of the grid that shares the measurements of the Large Hadron Collider, in 2018',cr:'<a href="https://commons.wikimedia.org/wiki/File:Rack_of_Worldwide_LHC_Computing_Grid.jpg" target="_blank" rel="noopener noreferrer">Marián Hubinský</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]},
+      {t:'Tape, then and now',c:2,p:[
+        {s:'assets/images/world/6-tape.jpg',h:'A tape library, 1980',x:'Every reel had to be fetched by hand',cr:'<a href="https://commons.wikimedia.org/wiki/File:Computer_tapes.jpg" target="_blank" rel="noopener noreferrer">Linda Bartlett</a>, public domain, resized'},
+        {s:'assets/images/world/6-silo.jpg',h:'A tape library with a robot',x:'A StorageTek silo in 2004. A robot arm inside finds the tape and loads it',cr:'<a href="https://commons.wikimedia.org/wiki/File:Silo_STK.jpg" target="_blank" rel="noopener noreferrer">Speculos</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Annotation and human feedback',d:'People show the model what is in the picture, or which answer is better.',rows:[
+      {t:'Teaching by example',c:2,p:[
+        {s:'assets/images/world/6-label.jpg',h:'What a label looks like',x:'A model has drawn a box around each object it knows. People draw boxes like these by hand to teach it',cr:'<a href="https://commons.wikimedia.org/wiki/File:Detected-with-YOLO--Schreibtisch-mit-Objekten.jpg" target="_blank" rel="noopener noreferrer">MTheiler</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Retention, deletion and incident response',d:'Some data must be destroyed on time, and someone must be able to prove it.',rows:[
+      {t:'The end of a disk',c:2,p:[
+        {s:'assets/images/world/6-shred.jpg',h:'A destroyed hard disk',x:'Shredding is the only deletion that nobody can undo',cr:'<a href="https://commons.wikimedia.org/wiki/File:Destroyed_Hard_Drive.jpg" target="_blank" rel="noopener noreferrer">IT Liquidators</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]},
+  {b:'Four data products',g:[
+    {t:'Operational sensor and experience data',d:'The web has been read already. The next data comes from machines that look at the world.',rows:[
+      {t:'Machines that collect',c:2,p:[
+        {s:'assets/images/world/6-streetcar.jpg',h:'A Street View car',x:'Google’s camera car in Steveston, Canada, in 2014',cr:'<a href="https://commons.wikimedia.org/wiki/File:2014-04-29_Google_Maps_Streetview_car.jpg" target="_blank" rel="noopener noreferrer">Gordon Leggett</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/6-weather.jpg',h:'A weather station',x:'Being installed near the Rothera base, Antarctica, in 2005. It reports without anyone there',cr:'<a href="https://commons.wikimedia.org/wiki/File:IMG_0430-aws-rothera_1200x900.jpg" target="_blank" rel="noopener noreferrer">William M. Connolley</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/6-sentinel.jpg',h:'Sentinel-2A',x:'Engineers set the European satellite on its rocket adapter in 2015',cr:'<a href="https://commons.wikimedia.org/wiki/File:Sentinel-2A_satellite_-_CSG_-_Carefully_aligning_the_satellite_to_the_adapter.jpg" target="_blank" rel="noopener noreferrer">ESA/M. Pédoussaut</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'},
+        {s:'assets/images/world/6-lava.jpg',h:'What the satellite saw',x:'Lava from the volcano on La Palma reaching the sea, taken by Sentinel-2 in 2021',cr:'<a href="https://commons.wikimedia.org/wiki/File:La_Palma_lava_flows_into_the_sea_(51564701938).jpg" target="_blank" rel="noopener noreferrer">European Space Agency, contains modified Copernicus Sentinel data 2021</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'}]}]}]}]},
+7:{d:'A model is only a file, so there is little to photograph. What can be seen is where it is made, what it runs on, and where people meet it.',s:[
+  {b:'Research to deployed capability',g:[
+    {t:'Research and architecture',d:'Ideas still travel through papers and meetings, and people move with them.',rows:[
+      {t:'Sharing the work',c:2,p:[
+        {s:'assets/images/world/7-conference.jpg',h:'Where results are shared',x:'A computational science symposium in Silver Spring, Maryland, in 2016',cr:'<a href="https://commons.wikimedia.org/wiki/File:PhUSE_Computational_Science_Symposium_2016_C_1089_(26340497691).jpg" target="_blank" rel="noopener noreferrer">The U.S. Food and Drug Administration</a>, public domain, resized'}]}]},
+    {t:'Compute preparation',d:'Before a training run, the machines have to be found, joined and tested.',rows:[
+      {t:'From a few chips to a cluster',c:2,p:[
+        {s:'assets/images/world/7-p100.jpg',h:'A GPU up close',x:'NVIDIA’s Tesla P100: one large chip in the middle and four stacks of memory beside it',cr:'<a href="https://commons.wikimedia.org/wiki/File:Nvidia@16nm@Pascal@GP100@Tesla_P100@T_Taiwan_1912A1_PN9G70.S6W_GP100-897-A1_DSCx01@SWIR.jpg" target="_blank" rel="noopener noreferrer">FritzchensFritz</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'},
+        {s:'assets/images/world/7-gpu.jpg',h:'An early GPU cluster',x:'Installed by CSIRO, the Australian research agency, around 2010',cr:'<a href="https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_11313_The_CSIRO_GPU_cluster_at_the_data_centre.jpg" target="_blank" rel="noopener noreferrer">CSIRO</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, resized'}]}]},
+    {t:'Pre-training',d:'The longest and most expensive step: one job on a whole hall of computers, for weeks or months.',rows:[
+      {t:'Machines that train models',c:2,p:[
+        {s:'assets/images/world/7-frontier.jpg',h:'Frontier',x:'The supercomputer at Oak Ridge National Laboratory, in 2022. Laboratories train scientific models on it',cr:'<a href="https://commons.wikimedia.org/wiki/File:Frontier_Supercomputer_(2).jpg" target="_blank" rel="noopener noreferrer">OLCF at ORNL</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'},
+        {s:'assets/images/world/7-alps.jpg',h:'Alps',x:'The Swiss national supercomputer in Lugano, built for AI as well as simulation',cr:'<a href="https://commons.wikimedia.org/wiki/File:CSCS_Supercomputer_Alps_1.jpg" target="_blank" rel="noopener noreferrer">Marco Abram, CSCS</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/7-water.jpg',h:'The cooling plant',x:'Pumps and pipes carry the cooling water of the Swiss centre',cr:'<a href="https://commons.wikimedia.org/wiki/File:CSCS_Raffreddamento_Watercooling1.jpg" target="_blank" rel="noopener noreferrer">CSCS</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/7-tpu.jpg',h:'A Google TPU board',x:'The third generation, with cooling pipes over its four chips',cr:'<a href="https://commons.wikimedia.org/wiki/File:Tensor_Processing_Unit_3.0.jpg" target="_blank" rel="noopener noreferrer">Zinskauf</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Evaluation, red-teaming and safety validation',d:'A model has to be measured against something. For a long time, that was a game.',rows:[
+      {t:'A famous test',d:'In 2016 AlphaGo beat Lee Sedol, one of the best Go players in the world.',c:2,p:[
+        {s:'assets/images/world/7-go.jpg',h:'The computer behind AlphaGo',x:'The rack that ran Google DeepMind’s Go program, now retired',cr:'<a href="https://commons.wikimedia.org/wiki/File:AlphaGo_computer_rack.jpg" target="_blank" rel="noopener noreferrer">Immigrant laborer</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'}]}]},
+    {t:'Distribution and licensing',d:'A model reaches people as an app, inside another product or as a file to download.',rows:[
+      {t:'Known to everyone',c:2,p:[
+        {s:'assets/images/world/7-books.jpg',h:'ChatGPT in a bookshop',x:'Shelves of guides in Osaka, Japan, in 2024',cr:'<a href="https://commons.wikimedia.org/wiki/File:Books_about_ChatGPT_in_Osaka_bookstore.jpg" target="_blank" rel="noopener noreferrer">Artem.G</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'}]}]}]},
+  {b:'Three deployment modes',g:[
+    {t:'Edge inference',d:'Some models have to run where they are used, because the answer cannot wait for a data centre.',rows:[
+      {t:'In a car and on a face',c:3,p:[
+        {s:'assets/images/world/7-waymo.jpg',h:'A Waymo in San Francisco',x:'Driving with nobody in the driver’s seat, in 2023',cr:'<a href="https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_in_San_Francisco_2023_dllu.jpg" target="_blank" rel="noopener noreferrer">Dllu</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'},
+        {s:'assets/images/world/7-waymoin.jpg',h:'The view from the back seat',x:'A Waymo on the road in San Francisco in 2025. The wheel turns by itself',cr:'<a href="https://commons.wikimedia.org/wiki/File:Waymo_Jaguar_I-Pace_Interior_In_Motion.jpg" target="_blank" rel="noopener noreferrer">9yz</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/7-glasses.jpg',h:'Smart glasses',x:'Ray-Ban Meta glasses with their charging case. They listen, look and answer',cr:'<a href="https://commons.wikimedia.org/wiki/File:Ray-Ban_Meta_Gen_1_smart_glasses_with_charging_case.jpg" target="_blank" rel="noopener noreferrer">CCadio</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'}]}]}]}]},
+8:{d:'Agents are software, and they have no factory to visit. What can be photographed is the work they are joining: the desks, counters and control rooms where people still decide.',s:[
+  {b:'From model access to operated work',g:[
+    {t:'Connectors and tools',d:'An agent is useful when it can read and change the systems that a company already runs on.',rows:[
+      {t:'Systems of record',c:2,p:[
+        {s:'assets/images/world/8-scanner.jpg',h:'A handheld scanner',x:'Each parcel is recorded as it moves, at a GE Healthcare site in England in 2011',cr:'<a href="https://commons.wikimedia.org/wiki/File:Package_tracking_barcode_scanner_3.jpg" target="_blank" rel="noopener noreferrer">IAEA 3</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'}]}]},
+    {t:'Human oversight',d:'In work that matters, the agent prepares and a person decides.',rows:[
+      {t:'The person who signs',c:2,p:[
+        {s:'assets/images/world/8-radiology.jpg',h:'A radiologist at work',x:'Reading scans in San Diego in 2010. Software may point; the doctor signs',cr:'<a href="https://commons.wikimedia.org/wiki/File:Radiologist_in_San_Diego_CA_2010.jpg" target="_blank" rel="noopener noreferrer">Zackstarr</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/8-water.jpg',h:'Running a water plant',x:'A manager in Freer, Texas, checks the filters on a screen in 2013',cr:'<a href="https://commons.wikimedia.org/wiki/File:Freer_Water_Control_and_Improvement_District_-_Diana_Adame.jpg" target="_blank" rel="noopener noreferrer">U.S. Department of Agriculture</a>, public domain, resized'}]}]},
+    {t:'Application and interface',d:'People meet software through a counter, a screen or a call.',rows:[
+      {t:'Where people meet it',c:2,p:[
+        {s:'assets/images/world/8-kiosk.jpg',h:'Self check-out',x:'At the Fullerton Public Library, California, in 2011',cr:'<a href="https://commons.wikimedia.org/wiki/File:Self_check_out_machines.jpg" target="_blank" rel="noopener noreferrer">Shirley Ku</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/8-meeting.jpg',h:'A video meeting room',x:'TANDBERG’s telepresence system, around 2008',cr:'<a href="https://commons.wikimedia.org/wiki/File:Tandberg_Image_Gallery_-_telepresence-t3-side-view-hires.jpg" target="_blank" rel="noopener noreferrer">TANDBERG Corporation</a>, Attribution, resized'},
+        {s:'assets/images/world/8-pair.jpg',h:'Two people, one screen',x:'Pair programming in 2007. A coding agent now often takes the second chair',cr:'<a href="https://commons.wikimedia.org/wiki/File:Pair_programming_1.jpg" target="_blank" rel="noopener noreferrer">Lisamarie Babik</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'},
+        {s:'assets/images/world/8-code.jpg',h:'An editor that completes code',x:'Suggestions in Vim, in 2020, before language models wrote the next line',cr:'<a href="https://commons.wikimedia.org/wiki/File:Vim8-autocompletion-go-syntastic.png" target="_blank" rel="noopener noreferrer">Vitaly Zdanevich</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'}]}]},
+    {t:'Enterprise integration',d:'These are the rooms that agents are being brought into.',rows:[
+      {t:'Rooms full of routine work',c:3,p:[
+        {s:'assets/images/world/8-callcentre.jpg',h:'A call centre',x:'In Lakeland, Florida, in 2006. Customer service was one of the first jobs given to agents',cr:'<a href="https://commons.wikimedia.org/wiki/File:Callcentre.jpg" target="_blank" rel="noopener noreferrer">Petiatil</a>, public domain, resized'},
+        {s:'assets/images/world/8-office.jpg',h:'An office floor',x:'TradeMe in Wellington, New Zealand, in 2006. Work like this is what agents are sold to help with',cr:'<a href="https://commons.wikimedia.org/wiki/File:TradeMe_offices.jpg" target="_blank" rel="noopener noreferrer">Benn</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'},
+        {s:'assets/images/world/8-trading.jpg',h:'The Frankfurt Stock Exchange',x:'The trading floor in 2008, when most orders already went through computers',cr:'<a href="https://commons.wikimedia.org/wiki/File:Deutsche-boerse-parkett-ffm008.jpg" target="_blank" rel="noopener noreferrer">Dontworry</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]},
+  {b:'Control plane',g:[
+    {t:'Identity and permissions',d:'Every person needs a key before a door opens. An agent that acts for someone needs one as well, with limits.',rows:[
+      {t:'Who is allowed in',c:3,p:[
+        {s:'assets/images/world/8-key.jpg',h:'Security keys',x:'Two YubiKeys. A person proves who they are with something they hold',cr:'<a href="https://commons.wikimedia.org/wiki/File:YubiKey_4_and_4C.jpg" target="_blank" rel="noopener noreferrer">Tony Webster, cropped by SUM1</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'},
+        {s:'assets/images/world/8-finger.jpg',h:'A fingerprint reader',x:'At a government building in Brazil',cr:'<a href="https://commons.wikimedia.org/wiki/File:Fingerprint_scanner_identification.jpg" target="_blank" rel="noopener noreferrer">Rachmaninoff</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/8-gates.jpg',h:'Access gates',x:'They open only for a known badge. An agent needs the same kind of rule',cr:'<a href="https://commons.wikimedia.org/wiki/File:Q-Lane_Turnstiles.jpg" target="_blank" rel="noopener noreferrer">Fabtron</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]}]}]},
+9:{d:'The network is made of glass, light and a lot of digging. These pictures follow a signal from the laser that makes it, under streets and seas, to the machine that receives it.',s:[
+  {b:'Component to endpoint',g:[
+    {t:'Optical and electronic components',d:'Every message starts as light from a very small laser.',rows:[
+      {t:'The source of the light',c:2,p:[
+        {s:'assets/images/world/9-laserchip.jpg',h:'A laser chip',x:'In the eye of a needle. NASA’s Jet Propulsion Laboratory made this one to sense gases; the lasers that send data are just as small',cr:'<a href="https://commons.wikimedia.org/wiki/File:Laser_diode_chip.jpg" target="_blank" rel="noopener noreferrer">NASA/JPL</a>, public domain, resized'},
+        {s:'assets/images/world/9-laser.jpg',h:'A packaged laser',x:'A laser diode in its metal case, beside a one-cent coin. Also from NASA’s Jet Propulsion Laboratory',cr:'<a href="https://commons.wikimedia.org/wiki/File:Diode_laser.jpg" target="_blank" rel="noopener noreferrer">NASA/JPL</a>, public domain, resized'}]}]},
+    {t:'Fibre, preforms and cable',d:'A fibre is a thread of very pure glass. Hundreds of them share one cable.',rows:[
+      {t:'Glass and its protection',c:3,p:[
+        {s:'assets/images/world/9-light.jpg',h:'Light through a fibre',x:'A laser shines into one end of the cable and comes out of the other',cr:'<a href="https://commons.wikimedia.org/wiki/File:Fiber_optic_illuminated.jpg" target="_blank" rel="noopener noreferrer">Hustvedt</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/9-ribbon.jpg',h:'Inside a cable',x:'Glass fibres packed in ribbons, cut across',cr:'<a href="https://commons.wikimedia.org/wiki/File:RibbonCutout2.jpg" target="_blank" rel="noopener noreferrer">Infestor</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/9-reels.jpg',h:'Duct for fibre',x:'Reels of the orange pipe that protects cable under the road',cr:'<a href="https://commons.wikimedia.org/wiki/File:Reels_of_orange_HDPE_innerduct_-_Flickr_-_joncutrer.jpg" target="_blank" rel="noopener noreferrer">Jonathan Cutrer</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'}]}]},
+    {t:'Modules, transceivers and cables',d:'A plug at each end turns electricity into light and back.',rows:[
+      {t:'The plug',c:2,p:[
+        {s:'assets/images/world/9-plug.jpg',h:'A plug in its socket',x:'A small pluggable module on a circuit board, with fibre connected',cr:'<a href="https://commons.wikimedia.org/wiki/File:SFP_board_2.jpg" target="_blank" rel="noopener noreferrer">Christophe.Finot</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Switching, routing and transport equipment',d:'Boxes that read where each packet is going and send it on.',rows:[
+      {t:'Sending it on',c:2,p:[
+        {s:'assets/images/world/9-router.jpg',h:'A carrier router',x:'A Cisco ASR 9006, the kind that sends traffic between networks',cr:'<a href="https://commons.wikimedia.org/wiki/File:ASR9006.jpg" target="_blank" rel="noopener noreferrer">Redfox hq at Romanian Wikipedia</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, resized'},
+        {s:'assets/images/world/9-switches.jpg',h:'Switches and patch panels',x:'The ordinary wiring of an office network, in 2009',cr:'<a href="https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg" target="_blank" rel="noopener noreferrer">Dsimic</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]},
+    {t:'Data-centre and metro networks',d:'Inside a city, new fibre goes under the street, and each joint is made one at a time.',rows:[
+      {t:'Under the city',c:3,p:[
+        {s:'assets/images/world/9-street.jpg',h:'New cable under Manhattan',x:'A Stealth Communications crew in Midtown, New York, in 2013',cr:'<a href="https://commons.wikimedia.org/wiki/File:Stealth_Fiber_Crew_installing_fiber_cable_underneath_the_streets_of_Manhattan.jpg" target="_blank" rel="noopener noreferrer">Stealth Communications</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/9-drill.jpg',h:'Drilling under the road',x:'A small rig pulls pipe through the ground without digging a trench',cr:'<a href="https://commons.wikimedia.org/wiki/File:Small_HDD_Rig.jpg" target="_blank" rel="noopener noreferrer">LKyle89</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/9-splice.jpg',h:'Joining two fibres',x:'Two ends melted together in a fusion splicer, in 2013',cr:'<a href="https://commons.wikimedia.org/wiki/File:Optical_fiber_fusion_splicing.jpg" target="_blank" rel="noopener noreferrer">Jérôme Nicolle</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/9-splicer.jpg',h:'The same job in the field',x:'A technician works with a fusion splicer outdoors, in 2020',cr:'<a href="https://commons.wikimedia.org/wiki/File:Fusion_splicer_working.jpg" target="_blank" rel="noopener noreferrer">Yifangzheng</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/9-frame.jpg',h:'A fibre distribution frame',x:'Where the fibres of a cable are sorted and joined to the equipment, in 2007',cr:'<a href="https://commons.wikimedia.org/wiki/File:Optical-fiber-distribution-frame-0a.jpg" target="_blank" rel="noopener noreferrer">Adamantios</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Long-haul and subsea backbone',d:'Almost all traffic between continents runs through cables on the sea floor, laid by a small number of ships.',rows:[
+      {t:'Across the sea',c:3,p:[
+        {s:'assets/images/world/9-decisive.jpg',h:'CS Decisive',x:'A cable-laying ship leaves Charleston, South Carolina, in 2025',cr:'<a href="https://commons.wikimedia.org/wiki/File:CS_Decisive_departing_Charleston.jpg" target="_blank" rel="noopener noreferrer">Pburka</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/9-innovator.jpg',h:'CS Cable Innovator',x:'Few ships in the world can lay or repair a cable on the sea floor',cr:'<a href="https://commons.wikimedia.org/wiki/File:Port_Side_of_CS_Cable_Innovator.jpg" target="_blank" rel="noopener noreferrer">DeVos Max</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/9-landing.jpg',h:'A landing station',x:'Where the SEA-ME-WE 4 cable comes ashore in Bangladesh',cr:'<a href="https://commons.wikimedia.org/wiki/File:Submarine_Landed_in_BD.JPG" target="_blank" rel="noopener noreferrer">Mak</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]},
+      {t:'Through space',c:3,p:[
+        {s:'assets/images/world/9-launch.jpg',h:'A satellite launch',x:'A SpaceX Falcon 9 carries Bangladesh’s first communications satellite from Florida, in May 2018',cr:'<a href="https://commons.wikimedia.org/wiki/File:Bangabandhu_Satellite-1_Mission_(42025498972).jpg" target="_blank" rel="noopener noreferrer">SpaceX</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'},
+        {s:'assets/images/world/9-satellite.jpg',h:'A Starlink satellite',x:'Without its solar panels, at the California Science Center in 2026',cr:'<a href="https://commons.wikimedia.org/wiki/File:Starlink_v1.5_satellite_California_Science_Center.jpg" target="_blank" rel="noopener noreferrer">Blervis</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'},
+        {s:'assets/images/world/9-radome.jpg',h:'A ground station',x:'The radome at Raisting, Germany, in 2011. It protects one of the first big satellite antennas',cr:'<a href="https://commons.wikimedia.org/wiki/File:Radom_2011_mit_neuer_H%C3%BClle-2.jpg" target="_blank" rel="noopener noreferrer">Stevie39, edited by AxelHH</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Peering, exchange and content delivery',d:'Networks meet in ordinary-looking rooms and pass traffic to each other.',rows:[
+      {t:'Where networks meet',c:2,p:[
+        {s:'assets/images/world/9-amsix.jpg',h:'AMS-IX, Amsterdam',x:'An optical patch panel of the internet exchange, in 2008. Each yellow fibre is a connection between networks',cr:'<a href="https://commons.wikimedia.org/wiki/File:AMS-IX_optical_patch_panel.jpg" target="_blank" rel="noopener noreferrer">Fabienne Serriere</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/9-decix.jpg',h:'DE-CIX, Frankfurt',x:'Switch racks of the exchange, in 2011',cr:'<a href="https://commons.wikimedia.org/wiki/File:DE-CIX_GERMANY_-_Switch_Rack_(6218137120).jpg" target="_blank" rel="noopener noreferrer">Stefan Funke</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, resized'}]}]},
+    {t:'Access network',d:'The last step to the user is often by radio.',rows:[
+      {t:'Through the air',c:3,p:[
+        {s:'assets/images/world/9-tower.jpg',h:'A cell tower',x:'A lattice mast from above, in 2023',cr:'<a href="https://commons.wikimedia.org/wiki/File:Lattice_cell_tower-2.jpg" target="_blank" rel="noopener noreferrer">Wikideas1</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" target="_blank" rel="noopener noreferrer">CC0</a>, resized'},
+        {s:'assets/images/world/9-cell.jpg',h:'A small cell',x:'The white disc on the ceiling is a mobile antenna, in a German shopping centre in 2019',cr:'<a href="https://commons.wikimedia.org/wiki/File:Small_Cell.jpg" target="_blank" rel="noopener noreferrer">IToms</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/9-dish.jpg',h:'A Starlink antenna',x:'In the Ternopil region of Ukraine in November 2022, where it kept people online during power cuts',cr:'<a href="https://commons.wikimedia.org/wiki/File:Starlink_antenna_on_the_ground.jpg" target="_blank" rel="noopener noreferrer">Odapresste</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]}]}]}]},
+10:{d:'This is where the other nine layers touch the world. These pictures start with the parts of a robot, go on to the factory and the test, and end with machines already at work.',s:[
+  {b:'Component branches',g:[
+    {t:'Structure and precision mechanics',d:'Gears and screws decide how strong and how exact a movement is.',rows:[
+      {t:'Gears and screws',c:2,p:[
+        {s:'assets/images/world/10-gear.jpg',h:'Planet gears',x:'Inside a car transmission. Robots use small gearboxes built on the same idea',cr:'<a href="https://commons.wikimedia.org/wiki/File:Ford_transmission_planet_gears.JPG" target="_blank" rel="noopener noreferrer">Elacy</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/10-screw.jpg',h:'Ball screws',x:'They turn rotation into a straight push, with steel balls rolling in the thread',cr:'<a href="https://commons.wikimedia.org/wiki/File:BallScrews-with-detail-insets.jpg" target="_blank" rel="noopener noreferrer">Graibeard</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Actuation, transmission and power electronics',d:'Every joint needs a motor.',rows:[
+      {t:'What makes it move',c:2,p:[
+        {s:'assets/images/world/10-motor.jpg',h:'A motor, opened',x:'The part that turns and the copper coils that make it turn',cr:'<a href="https://commons.wikimedia.org/wiki/File:Stator_and_rotor_by_Zureks.JPG" target="_blank" rel="noopener noreferrer">Zureks</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Sensors and perception modules',d:'A machine has to know where things are before it moves.',rows:[
+      {t:'Eyes',c:3,p:[
+        {s:'assets/images/world/10-lidar.jpg',h:'Lidar sensors',x:'Three models from Velodyne, in 2019. They measure distance with laser light',cr:'<a href="https://commons.wikimedia.org/wiki/File:Velodyne_AlphaPuck_W_Velarray_VelaDome_Family_BlueLens.png" target="_blank" rel="noopener noreferrer">APJarvis</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/10-cloud.jpg',h:'What a lidar sees',x:'A street crossing in San Francisco, measured from a moving car in 2019',cr:'<a href="https://commons.wikimedia.org/wiki/File:Ouster_OS1-64_lidar_point_cloud_of_intersection_of_Folsom_and_Dore_St,_San_Francisco.png" target="_blank" rel="noopener noreferrer">Daniel L. Lu</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'},
+        {s:'assets/images/world/10-camera.jpg',h:'A camera sensor and its board',x:'From a small Nikon camera. Robots see through sensors of the same kind',cr:'<a href="https://commons.wikimedia.org/wiki/File:Image_sensor_and_motherbord_nikon_coolpix_l2.JPG" target="_blank" rel="noopener noreferrer">Feudiable</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'Battery, power and thermal',d:'The battery sets how long the machine can work, and adds a good part of its weight.',rows:[
+      {t:'What it carries',c:2,p:[
+        {s:'assets/images/world/10-battery.jpg',h:'A battery in the floor',x:'The Nissan Leaf, cut open at the Tokyo Motor Show in 2009',cr:'<a href="https://commons.wikimedia.org/wiki/File:Nissan_Leaf_012.JPG" target="_blank" rel="noopener noreferrer">Tennen-Gas</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]},
+    {t:'End effectors and application tools',d:'The hand is still the hardest part to copy.',rows:[
+      {t:'The hand',c:2,p:[
+        {s:'assets/images/world/10-gripper.jpg',h:'A robot hand',x:'Shown at the Futur en Seine festival in Paris, in 2012',cr:'<a href="https://commons.wikimedia.org/wiki/File:Futur_en_Seine_2012_51.jpg" target="_blank" rel="noopener noreferrer">Lionel Allorge</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]}]}]},
+  {b:'Integration and lifecycle',g:[
+    {t:'Mechanical and electrical integration',d:'Robots are built where cars and machines are built, often by other robots.',rows:[
+      {t:'On the line',c:2,p:[
+        {s:'assets/images/world/10-carline.jpg',h:'A car assembly line',x:'The Opel factory in Gliwice, Poland, in 2015',cr:'<a href="https://commons.wikimedia.org/wiki/File:002_Production_line_-_car_assembly_line_in_General_Motors_Manufacturing_Poland_-_Gliwice,_Poland.jpg" target="_blank" rel="noopener noreferrer">Marek Ślusarczyk (Tupungato)</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, resized'},
+        {s:'assets/images/world/10-weld.jpg',h:'Welding robots',x:'FANUC arms with six joints each, in 2009',cr:'<a href="https://commons.wikimedia.org/wiki/File:FANUC_6-axis_welding_robots.jpg" target="_blank" rel="noopener noreferrer">Phasmatisnox</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, resized'}]}]},
+    {t:'Simulation and digital twins',d:'A robot can practise in a computer for years before it takes one real step.',rows:[
+      {t:'From people to simulation',c:2,p:[
+        {s:'assets/images/world/10-mocap.jpg',h:'Recording how people move',x:'A motion-capture studio in 2011. The same recordings now teach robots in simulation',cr:'<a href="https://commons.wikimedia.org/wiki/File:Body_Motion_Capture.jpg" target="_blank" rel="noopener noreferrer">Raíssa Ruschel</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, resized'}]}]},
+    {t:'Safety validation and certification',d:'A machine that works beside people has to be shown to be safe near them.',rows:[
+      {t:'Close to people',c:2,p:[
+        {s:'assets/images/world/10-cobot.jpg',h:'Sawing together',x:'A person and a robot arm share one saw at the Italian Institute of Technology, in 2016',cr:'<a href="https://commons.wikimedia.org/wiki/File:Human-Robot-Collaboration-Sawing-2016-Luka-Peternel.jpg" target="_blank" rel="noopener noreferrer">Luka Peternel</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/10-robonaut.jpg',h:'Robonaut 2',x:'Built by NASA and General Motors, in 2009',cr:'<a href="https://commons.wikimedia.org/wiki/File:Robonaut_2_working.jpg" target="_blank" rel="noopener noreferrer">Robert Markowitz</a>, public domain, resized'}]}]},
+    {t:'Application deployment',d:'Robots spread first where the place is known and the task repeats, and reach streets, farms and hospitals later.',rows:[
+      {t:'On the factory and warehouse floor',c:3,p:[
+        {s:'assets/images/world/10-amazon.jpg',h:'An Amazon warehouse robot',x:'It slides under a shelf, lifts it and carries it to the worker',cr:'<a href="https://commons.wikimedia.org/wiki/File:Amazon_warehouse_robot_2020.JPG" target="_blank" rel="noopener noreferrer">Geni</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/10-agv.jpg',h:'A driverless carrier',x:'It moves a trolley across the factory floor, in 2016',cr:'<a href="https://commons.wikimedia.org/wiki/File:AGV_con_carro.jpg" target="_blank" rel="noopener noreferrer">MakoGomez90</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/10-roll.jpg',h:'A driverless lift truck',x:'It grips and stacks rolls of paper, built by Egemin Automation',cr:'<a href="https://commons.wikimedia.org/wiki/File:Roll_Clamp_AGV,_Egemin_Automation_Inc.png" target="_blank" rel="noopener noreferrer">AGVExpertJS</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'}]},
+      {t:'On the road and in the air',c:3,p:[
+        {s:'assets/images/world/10-zoox.jpg',h:'A Zoox robotaxi',x:'With passengers in San Francisco, in May 2025. It has no steering wheel',cr:'<a href="https://commons.wikimedia.org/wiki/File:Zoox_Autonomous_Robotaxi_-_San_Francisco_May_2025_(5).jpg" target="_blank" rel="noopener noreferrer">9yz</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'},
+        {s:'assets/images/world/10-wingcopter.jpg',h:'A delivery drone',x:'Wingcopter carried medical test kits in Scotland in 2020',cr:'<a href="https://commons.wikimedia.org/wiki/File:Wingcopter_Drone_in_Scotland.png" target="_blank" rel="noopener noreferrer">Akash 1997</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'},
+        {s:'assets/images/world/10-zipline.jpg',h:'A parcel by parachute',x:'A Zipline drone drops its delivery, in 2022',cr:'<a href="https://commons.wikimedia.org/wiki/File:Zipline-package-drop.jpg" target="_blank" rel="noopener noreferrer">Roksenhorn</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, resized'}]},
+      {t:'In the field, in hospital and on show',c:2,p:[
+        {s:'assets/images/world/10-tractor.jpg',h:'Tractors without drivers',x:'Two of them spray a vineyard in Texas, watched from one station',cr:'<a href="https://commons.wikimedia.org/wiki/File:Autonomous_compact_tractors_in_a_Texas_vineyard,_Nov_2012.jpg" target="_blank" rel="noopener noreferrer">ASIrobots</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/10-surgical.jpg',h:'A surgical robot',x:'The da Vinci system at a hospital in Cambridge, England, in 2015. The surgeon controls every move',cr:'<a href="https://commons.wikimedia.org/wiki/File:Cmglee_Cambridge_Science_Festival_2015_da_Vinci.jpg" target="_blank" rel="noopener noreferrer">Cmglee</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, resized'},
+        {s:'assets/images/world/10-spot.jpg',h:'Spot',x:'Boston Dynamics’ four-legged robot with a Royal Air Force team, in 2021',cr:'<a href="https://commons.wikimedia.org/wiki/File:Spot_robot_Royal_Air_Force.jpg" target="_blank" rel="noopener noreferrer">Senior Airman John Ennis</a>, public domain, resized'},
+        {s:'assets/images/world/10-humanoids.jpg',h:'Robots on show',x:'At the Japan Mobility Show in Tokyo, in 2025',cr:'<a href="https://commons.wikimedia.org/wiki/File:Japan-Mobility-Show-2025-RuinDig_0538.jpg" target="_blank" rel="noopener noreferrer">RuinDig/Yuki Uchida</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, resized'}]}]}]}]}
 };
 
 const TECH={

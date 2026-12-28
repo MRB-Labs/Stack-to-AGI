@@ -447,33 +447,9 @@ photos:{d:'What the race looks like on the ground: finished campuses and ones st
  ['assets/images/datacenters/openai-stargate-abilene.jpg?v=c557a88e','OpenAI','Stargate in Abilene, Texas, OpenAI’s first Stargate site','OpenAI'],
  ['assets/images/datacenters/xai-colossus.jpg?v=3c414605','SpaceX (xAI)','Colossus in Memphis, Tennessee, the xAI supercomputer','SpaceX']
 ]},
-power:{d:'A campus is only as fast as its electricity. Some of what is shown here feeds the sites above, some is under contract to their owners, and some is the same equipment at work elsewhere.',g:[
- {n:'Solar fields',d:'A solar field can be built faster than a power station, so some new campuses go up right next to one.',p:[
-  ['assets/images/power/google-quantum-solar.jpg?v=27b90c0f','Google','Quantum, a solar and battery project in Haskell County, Texas, built directly beside a Google data centre campus','Intersect']]},
- {n:'Battery fields',d:'Training runs make a campus\u2019s power use jump up and down in seconds. Batteries smooth that out, and carry solar power into the evening.',p:[
-  ['assets/images/power/megapack-field.jpg?v=0c1a23fc','Tesla','A field of Megapacks at a grid storage project. xAI uses Megapacks to steady the power at Colossus in Memphis','Tesla'],
-  ['assets/images/power/megapack-solar.jpg?v=8a1e87a6','Tesla','Megapacks next to the solar field that charges them','Tesla']]},
- {n:'Gas turbines on site',d:'When the grid cannot connect a campus soon enough, the builder brings its own power plant.',p:[
-  ['assets/images/power/abilene-gas-turbines.jpg?v=4fe5a2b2','OpenAI','A row of gas turbines at the Stargate campus in Abilene, Texas, each with its own exhaust stack','Crusoe, via GE Vernova'],
-  ['assets/images/power/gas-turbine-rows.jpg?v=428cbb3b','GE Vernova','Rows of mobile gas turbines, each built on trailers, at a reserve power plant in Birr, Switzerland','GE Vernova'],
-  ['assets/images/power/gas-turbine-package.jpg?v=877c6679','GE','A complete gas turbine power unit seen from the side: air filters on the right, exhaust stack in the middle, generator on the left. Computer image','GE'],
-  ['assets/images/power/gas-turbine-cutaway.jpg?v=27cbedda','Inside a gas turbine','A large gas turbine cut open. Air enters at the front left, the long set of blades squeezes it, fuel burns in the ring of cans, and the hot gas spins the last blades. Computer image','source not confirmed']]},
- {n:'Fuel cells',d:'Fuel cells turn natural gas into electricity without burning it. They come as boxes that can be set out in rows, as many as the site needs.',p:[
-  ['assets/images/power/bloom-korea.jpg?v=08e12fa2','Bloom Energy','A field of Bloom Energy fuel cells in South Korea','Bloom Energy'],
-  ['assets/images/power/bloom-row.jpg?v=2a4ce16f','Bloom Energy','A row of Bloom Energy fuel cells up close, at an office site','Bloom Energy']]},
- {n:'Nuclear plants',d:'Reactors run day and night, which suits a data centre. The big buyers are signing up plants that already exist.',p:[
-  ['assets/images/power/susquehanna-campus.jpg?v=a87c29c6','Amazon (AWS)','The data centre campus, front left, beside the Susquehanna nuclear plant in Pennsylvania. Amazon bought the campus in 2024','via Measured AI'],
-  ['assets/images/power/crane-nuclear.jpg?v=776778dd','Microsoft','The Crane plant in Pennsylvania, formerly Three Mile Island Unit 1, being restarted under a contract with Microsoft','Constellation']]},
- {n:'Substations and transformers',d:'Power arrives at very high voltage and has to be stepped down before any chip can use it. The transformers that do it are among the hardest parts to get.',p:[
-  ['assets/images/power/zaya-transformer.jpg?v=c5cbb33c','Austrian Power Grid','A transformer of about 300 tonnes arrives at the Zaya substation in Austria (July 2024). Behind it, installed units stand between concrete fire walls','APG'],
-  ['assets/images/power/substation-illustration.jpg?v=2334f4a8','Data centre substation','How it fits together: transformers and switchgear in front, the data halls right behind. Computer image','source not confirmed'],
-  ['assets/images/power/transformer-closeup.jpg?v=e2400ebb','A large transformer up close','The three tall insulators carry the high-voltage lines in, and the ribbed panels on the right cool the oil inside','source not confirmed']]},
- {n:'Backup generators',d:'If the power fails, batteries carry the load for a few minutes while the generators start.',p:[
-  ['assets/images/power/backup-generators.jpg?v=04ad33a0','Mesa, Arizona','Rows of backup generators beside a data centre, with their electrical gear','<a href="https://commons.wikimedia.org/wiki/File:Data_center_backup_generators.jpg">Rsparks3</a>, CC0']]},
- {n:'Campuses with their own power',d:'Some new campuses are planned with a power plant inside the fence or next door. Neither of these is finished, so both pictures are computer images, not photos.',p:[
-  ['assets/images/power/peru-ridge-render.jpg?v=55ea4e69','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
-  ['assets/images/power/starbase-render.jpg?v=5f9c7a8e','SpaceX','The Starbase campus in Texas: gas turbines in front, two data halls behind them and rows of further equipment at the back. Computer image','via Measured AI']]}
-]},
+power:{d:'Some new campuses are planned with a power plant inside the fence or next door. Neither of these is finished, so both pictures are computer images, not photos.',p:[
+ ['assets/images/power/peru-ridge-render.jpg?v=55ea4e69','NVIDIA','Peru Ridge in Nevada, leased to NVIDIA: rows of gas generators in front, a switching station on the left and the data centre behind. Computer image','via Measured AI'],
+ ['assets/images/power/starbase-render.jpg?v=5f9c7a8e','SpaceX','The Starbase campus in Texas: gas turbines in front, two data halls behind them and rows of further equipment at the back. Computer image','via Measured AI']]},
 est:'Every figure on this page comes from the company itself, a regulator, a filing, or a named tracker, with its date. The players count gigawatts differently: some give total data-centre power, some only AI chips, some what is under contract. And capacity is counted twice where one player hosts another: Anthropic\u2019s compute sits in Amazon\u2019s, Google\u2019s and Microsoft\u2019s data centres; OpenAI\u2019s in Microsoft\u2019s and Oracle\u2019s.',
 now:{h:['Player','What it has said about its compute','2026 capex guidance','Chips it runs on'],r:[
  {as_of:'October 2026',c:['Google','Gives no gigawatt figure. Rents up to a million TPUs to Anthropic (October 2025)','$195\u2013205bn, kept in October 2026','Mostly its own TPUs; NVIDIA GPUs for cloud customers']},
@@ -679,7 +655,7 @@ src:[
  ['Moomoo — Morgan Stanley on SpaceX\u2019s orbital compute','0.16 GW in orbit in 2028, 2.7 GW in 2030, 21.2 GW in 2032 and 364 GW in 2040, as reported','https://www.moomoo.com/community/feed/market-take-spacex-s-1-million-satellites-ai-s-next-117680266477574'],
  ['Tom\u2019s Hardware — Huawei\u2019s Ascend roadmap','Ascend 950 to 970 and the Atlas SuperPoD','https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints']],
 srcnote:'The custom silicon report of December 2026 suggested which players, comparisons and deals to follow; section 7 checks its figures against these sources. Epoch AI\u2019s data is used under its Creative Commons Attribution licence.'
-};const FAB={};
+};const REAL={};
 const TECH={};
 const LAYER_SHORT={};
 const SANKEY_GW={};

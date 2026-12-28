@@ -35,7 +35,7 @@ from playwright.sync_api import sync_playwright
 from preview import PagesHandler
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ['index.html', 'stack.html', 'technology.html', 'fab.html', 'accelerators.html', 'race.html', 'environment.html',
+PAGES = ['index.html', 'stack.html', 'technology.html', 'race.html', 'environment.html',
          'investor.html', 'method.html', 'sources.html',
     'about.html', 'disclaimer.html', 'privacy.html']
 BASELINE = ROOT / 'content' / 'a11y-baseline.json'
@@ -123,6 +123,16 @@ def visit(browser, base, page_name, viewport, bad, tag):
         if cut:
             say('%d element(s) cut off at the right edge on a phone: %s' % (len(cut), ', '.join(cut[:3])))
 
+    if page_name == 'stack.html' and viewport is DESKTOP:
+        # every layer opens on its real pictures from its own address
+        for n in range(1, 11):
+            page.evaluate("n => { location.hash = 'layer-' + n + '-real'; }", n)
+            page.wait_for_timeout(120)
+            tiles, steps = page.evaluate(
+                "n => { const l = document.getElementById('pn' + n), on = e => e.offsetParent !== null;"
+                " return ['.rk-tile img', '.rw-step'].map(s => l ? [...l.querySelectorAll(s)].filter(on).length : 0); }", n)
+            if tiles < 8 or steps < 4:
+                say('layer %d shows %d real pictures in %d steps' % (n, tiles, steps))
     if page_name == 'investor.html' and viewport is DESKTOP:
         # only the "10 Layers" tab shows the list of layers (it stayed on the
         # last three tabs until 2026-12-28)

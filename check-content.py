@@ -27,12 +27,12 @@ ROOT = pathlib.Path(__file__).parent
 SNAP = ROOT / 'content' / 'copy-snapshot.json'
 
 # the tables that carry prose rather than data, in either file
-TABLES = ['LAYERS','CODLG','PJCARDS','CHAIN','CHAINTXT','STORY','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
+TABLES = ['LAYERS','CODLG','PJCARDS','REAL','CHAIN','CHAINTXT','STORY','HOWTO','TABINTRO','LAYER_MATERIALS','LAYER_RISKS',
           'LAYER_ELEMENTS','MOATWHY','SOURCES','PSOURCES','CONC','PROC','MATS',
           'MATTBL','RISKS','GW','HU','LOOPWHY','DCMAP','SANKEY_GW','TECH','LAYER_SHORT','DEPLOY','ENVIRO','EL_CODES','BREAKS',
           'CDESC','DESIGN_MODEL','COMETA','LAYER_METRICS','METRIC_FRAME','ATLAS_CARDS','ATLAS_REGIONS_TEXT','ATLAS_WORLD_TEXT',
-          'ATLAS_ROUTE_TEXT','ACCEL','RACE','FAB','SPACE','CXINTRO','INVTABS','DCHINT','SRC_SHARED']
-PAGES = ['index.html','stack.html','technology.html','investor.html','fab.html', 'accelerators.html', 'race.html','environment.html',
+          'ATLAS_ROUTE_TEXT','ACCEL','RACE','SPACE','CXINTRO','INVTABS','DCHINT','SRC_SHARED']
+PAGES = ['index.html','stack.html','technology.html','investor.html','race.html','environment.html',
          'method.html','sources.html','404.html',
     'about.html', 'disclaimer.html', 'privacy.html']
 MIN_LEN = 4           # short enough to cover tab labels and buttons
@@ -215,6 +215,20 @@ def check_layers(src=None):
         meta = src[src.index('const COMETA={'):]
         keys = re.findall(r"'%d\|([^']+)'" % n, meta[:meta.index('\n};')])
         assert keys and set(keys) <= set(cos), 'COMETA layer %d names %s, not in its table' % (n, set(keys) - set(cos))
+    # the pictures of every layer follow the stages of its value chain, in order
+    real = src[src.index('const REAL='):]
+    real = real[:real.index('\n};')]
+    chain = src[src.index('const CHAIN='):src.index('const CHAINTXT=')]
+    for n in range(1, 11):
+        stages = re.findall(r"\{t:'((?:[^'\\\\]|\\\\.)*)',w:", re.search(r'(?ms)^%d:\{lead.*?(?=^\d+:\{lead|\Z)' % n, chain).group(0))
+        mine = re.search(r"(?ms)^%d:\{d:.*?(?=^\d+:\{d:|\Z)" % n, real).group(0)
+        shown = re.findall(r"(?m)^ *\{t:'((?:[^'\\\\]|\\\\.)*)',d:'(?:[^'\\\\]|\\\\.)*',(?:rows|tbl|acc|why):", mine)
+        shown = [x for x in shown if x != 'The makers, step by step']
+        at = [stages.index(x) if x in stages else -1 for x in shown]
+        assert len(at) > 3 and -1 not in at and at == sorted(at), \
+            'REAL layer %d does not follow its value chain: %s' % (n, list(zip(shown, at)))
+    for pic in set(re.findall(r'assets/images/[\w./-]+', src)):
+        assert (ROOT / pic).is_file(), 'content.js shows %s, which is not there' % pic
     # one description per value-chain stage, and a reason for each chokepoint
     chain = src[src.index('const CHAIN='):src.index('const CHAINTXT=')]
     text = src[src.index('const CHAINTXT='):src.index('const TICK=')]

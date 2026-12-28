@@ -36,7 +36,9 @@
     "STORY",
     "DCMAP",
     "TVALT",
-    "CODLG"
+    "CODLG",
+    "REAL",
+    "ACCEL"
   ],
   "investor.html": [
     "LAYERS",
@@ -92,26 +94,6 @@
   "about.html": [],
   "disclaimer.html": [],
   "privacy.html": [],
-  "accelerators.html": [
-    "LAYERS",
-    "LAYER_ICONS",
-    "ACCEL",
-    "LOGO",
-    "TVSYM",
-    "TVALT",
-    "CDESC",
-    "CODLG"
-  ],
-  "fab.html": [
-    "LAYERS",
-    "LAYER_ICONS",
-    "FAB",
-    "LOGO",
-    "TVSYM",
-    "TVALT",
-    "CDESC",
-    "CODLG"
-  ],
   "race.html": [
     "LAYERS",
     "LAYER_ICONS",

@@ -77,7 +77,11 @@ def main():
                 bad.append('%s: %s %s="%s" is missing' % (html.name, tag, attr, raw))
                 continue
             if parsed.fragment and target.suffix == '.html':
-                if parsed.fragment not in ids_by_file.get(target.resolve(), set()):
+                # script.js builds the ten layers, and stack#layer-3-real opens one of
+                # its tabs; check-browsers.py opens every one of them
+                made = target.name == 'stack.html' and re.fullmatch(
+                    r'layer-(?:[1-9]|10)(?:-(?:how|chain|real|materials))?', parsed.fragment)
+                if not made and parsed.fragment not in ids_by_file.get(target.resolve(), set()):
                     bad.append('%s: #%s is not present in %s' %
                                (html.name, parsed.fragment, target.relative_to(ROOT)))
 

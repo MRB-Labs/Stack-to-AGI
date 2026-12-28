@@ -9,6 +9,11 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **In the real world.** Every layer in The Infrastructure has a new tab between
+  Value chain and Layer materials: real pictures, in the order of its value chain,
+  with more than 150 new photographs. Inside the FAB is now in layer 3, AI
+  accelerators in layer 4 and the power pictures of Race to AGI in layer 1. The
+  old addresses still work.
 - **Company logos.** Every logo has the same rectangular frame on every page, and
   pressing one opens the company's TradingView pop-up. Where TradingView does not
   allow the home exchange (Korea, Tokyo, Taiwan, Hong Kong, London), the pop-up

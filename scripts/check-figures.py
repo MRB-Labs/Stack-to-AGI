@@ -53,6 +53,7 @@ def survey():
     """{table: [(key, text), …]} for every string holding an undated figure."""
     out = {}
     for _, src, t, key, text in cc.tables():
+        text = re.sub(r'<[^>]+>', '', text)   # a %C3 inside a link address is not a figure
         if FIGURE.search(text) and not DATED.search(text) and not near_as_of(src, text):
             out.setdefault(t, []).append(('%s/%s' % (t, key), text))
     return out
