@@ -1385,10 +1385,16 @@ const LAYER_ICONS={
  market:'<path d="M9 34 H35"/><path d="M9 34 V10"/><path d="M13 28 L19 21 L24 25 L33 14"/><path d="M27 14 H33 V20"/>',
  /* not a layer: the investor page's projects tab, a building drawn on a sheet with its dimension */
  projects:'<path d="M9 9 H35 V35 H9 Z"/><path d="M14 27 V18 L20 14 L26 18 V27 Z"/><path d="M18.5 27 V22.5 H21.5 V27"/><path d="M14 31 H26"/><path d="M14 29.5 V32.5"/><path d="M26 29.5 V32.5"/><path d="M30 14 V30"/>',
- /* not a layer: the investor page's ten-layers tab, three stacked sheets */
- layers:'<path d="M22 8 L36 15 L22 22 L8 15 Z"/><path d="M8 21.5 L22 28.5 L36 21.5"/><path d="M8 28 L22 35 L36 28"/>',
  /* not a layer: the investor page's how-this-breaks tab, a page torn in two */
  breaks:'<path d="M12 22 V7 H27 L32 12 V20 L28 23 L24 19 L20 23 L16 19 Z"/><path d="M27 7 V12 H32"/><path d="M16 12 H23"/><path d="M16 15.5 H26"/><path d="M14 26 L18 23 L22 27 L26 23 L30 27 L34 24 V39 H14 Z"/><path d="M18 32 H30"/><path d="M18 35.5 H26"/>',
+ /* not layers: the views inside a layer, one mark per tab */
+ how:'<path d="M22 12 Q15 7.5 7 9.5 V33 Q15 31 22 35.5 Q29 31 37 33 V9.5 Q29 7.5 22 12 Z"/><path d="M22 12 V35.5"/><path d="M11.5 16 Q15 15.5 18 17"/><path d="M11.5 22 Q15 21.5 18 23"/><path d="M32.5 16 Q29 15.5 26 17"/><path d="M32.5 22 Q29 21.5 26 23"/>',
+ chain:'<circle cx="10" cy="11" r="4"/><circle cx="34" cy="22" r="4"/><circle cx="10" cy="33" r="4"/><path d="M14 11 H27 Q34 11 34 18"/><path d="M34 26 Q34 33 27 33 H14"/>',
+ real:'<rect x="6" y="13" width="32" height="22" rx="3.5"/><path d="M15 13 L17.5 8.5 H26.5 L29 13"/><circle cx="22" cy="24" r="6.5"/><path d="M33 18 H33.4"/>',
+ materials:'<path d="M22 7 L36 14.5 V29.5 L22 37 L8 29.5 V14.5 Z"/><path d="M8 14.5 L22 22 L36 14.5"/><path d="M22 22 V37"/>',
+ thesis:'<circle cx="22" cy="22" r="14"/><circle cx="22" cy="22" r="7.5"/><circle cx="22" cy="22" r="1.4"/>',
+ companies:'<path d="M9 36 V13 L23 8 V36"/><path d="M23 18 H35 V36"/><path d="M6 36 H38"/><path d="M14 17 H18"/><path d="M14 23 H18"/><path d="M14 29 H18"/><path d="M28 24 H30.5"/><path d="M28 30 H30.5"/>',
+ risks:'<path d="M22 8 L38 35 H6 Z"/><path d="M22 18 V26"/><path d="M22 30.4 V30.8"/>',
  0:'<circle cx="22" cy="22" r="15"/><ellipse cx="22" cy="22" rx="6.6" ry="15"/><path d="M7.4 16.5 H36.6"/><path d="M7.4 27.5 H36.6"/>',
  1:'<path d="M22 7 L12 38"/><path d="M22 7 L32 38"/><path d="M9 15 H35"/><path d="M6 23 H38"/><path d="M9 15 V18.5"/><path d="M35 15 V18.5"/><path d="M6 23 V26.5"/><path d="M38 23 V26.5"/><path d="M18.6 11 L25.4 19"/><path d="M25.4 11 L18.6 19"/><path d="M15.4 26 L28.6 36"/><path d="M28.6 26 L15.4 36"/>',
  '1p':'<rect x="8" y="8" width="28" height="28" rx="7"/><path d="M24.5 13.5 L17.5 23 H22.5 L19.5 30.5 L26.5 21 H21.5 Z"/>',
@@ -2309,7 +2315,11 @@ const PJCARDS={
  space:{t:'One gigawatt space data centre',d:'The same computing power moved into orbit, where heat is the problem.',f:[['0 L','cooling water'],['Thermal','main bottleneck'],['LEO first','likely early orbit']]},
  hu:{t:'Ten million humanoids',d:'What the parts industry would have to supply to build that fleet.',f:[['250m','precision reducers'],['450m','actuators'],['~2034','earliest date']]}
 };
-const INVTABS=['Chokepoint and moat','10 Layers','Projects','Deployment and Markets','How this breaks'];
+const INVTABS=[['Chokepoint and moat','The two tests for every layer'],
+ ['10 Layers','The case for each, one by one'],
+ ['Projects','Three large builds, priced'],
+ ['Deployment and Markets','Who spends, and what it earns'],
+ ['How this breaks','The case against the thesis']];
 
 const CXINTRO={
  tab:'Chokepoint and moat',

@@ -486,6 +486,12 @@ const turbine=(k,x,y,h,b)=>{b=b||1.5; const hub=[x+.42,y,h];let s=k.lathe(x,y,[[
     k.vcircle(hub[0]+.02,y,h,.13,'x','t');};
 const FIG={
   /* the three projects of the investor page */
+  /* the Investor space tabs */
+  'it-moat':k=>k.plate(9,9)+k.ellipse(4.5,4.5,.01,4.2,'s2')+k.ellipse(4.5,4.5,.02,3.1,'t')+k.box(3,3,0,3,3,3.6)+
+    [[3,3],[5.1,3],[3,5.1],[5.1,5.1]].map(q=>k.box(q[0],q[1],3.6,.9,.9,.9)).join('')+k.panel(4,6,0,1,1.7,'y','s2')+k.slotsY(3.4,6,2.3,2.2,.7,2),
+  'it-layers':k=>[0,1,2,3,4].map(i=>k.box(0,0,i*1.35,7.5,7.5,.45,i===4?'':'pl')).join(''),
+  'it-market':k=>k.plate(9.5,6)+[1.2,2.1,3.2,4.9].map((h,i)=>k.box(.9+i*2.1,2.2,0,1.3,1.6,h)).join('')+k.line([[1.5,3.8,2.1],[3.6,3.8,3],[5.7,3.8,4.1],[7.8,3.8,5.8]],'w'),
+  'it-breaks':k=>k.box(0,0,0,3.7,7,.9)+k.box(0,0,1.7,3.7,7,.9)+k.box(0,0,3.4,3.7,7,.9)+k.box(5.2,0,-.9,3.7,7,.9)+k.box(5.7,0,.5,3.7,7,.9)+k.box(6.3,0,1.8,3.7,7,.9),
   'pj-gw':k=>LAYER[5](k),
   'pj-space':k=>k.plate(6,6)+sat(k,1.2,1.6,1.6,4),
   'pj-hu':k=>k.plate(6,6)+[[.7,.9],[2.6,.9],[4.5,.9],[.7,3.4],[2.6,3.4],[4.5,3.4]].map(p=>humanoid(k,p[0],p[1],0,1)).join(''),
@@ -1456,81 +1462,101 @@ function campus(k){
 }
 
 /* ── the loop: robots on one plate, the data centre on the other, both built
-   from the campus's own parts. Up: robots, tower, satellite, dish, storage.
+   from the campus's own parts and as wide as the campus, so a cabinet is the
+   same size in both. Over the top: robots, tower, satellite, dish, storage.
    Then training in the racks, the model on its glass deck, a small copy of it,
-   and back along the lower road to the tower and every robot.
+   and back along the lower arrow to the tower and every robot.
    data-s names the step, or steps, a part belongs to; nothing moves unless its
-   step is on. Act, send and store are always on, the other three take turns. lp-only parts show only then, lp-late ones a moment later. ── */
-function loop(k){
-  const D=19, P=11, F=.15, parts=[], n1=v=>v.toFixed(1), leds=lights(k);
+   step is on. Act, send and store are always on, the other three take turns. lp-only parts show only then, lp-late ones a moment later.
+   tall stacks the two plates for a phone, the data centre above. ── */
+function loop(k,tall){
+  const RO=tall?[23.7,32]:[0,29], DC=tall?[0,0]:[29,0], P=16, F=.15, parts=[], n1=v=>v.toFixed(1), leds=lights(k);
   const g=(s,l,b,c)=>parts.push(`<g class="${s?'lp-part':'lp-ground'} ${c||''}"${s?` data-s="${s}"`:''} style="--c:var(--${l})">${b}</g>`);
-  /* an arrowhead on the screen, on the way from a to b */
-  const head=(x,y,dx,dy,r)=>{const L=Math.hypot(dx,dy), u=dx/L*r, v=dy/L*r;
-    return `<path class="lp-tip" d="M${n1(x-u-v*.8)} ${n1(y-v+u*.8)} L${n1(x)} ${n1(y)} L${n1(x-u+v*.8)} ${n1(y-v-u*.8)}"/>`;};
-  const arrow=(a,b,t,r)=>{const A=k.pt(...a), B=k.pt(...b); return head(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t,B[0]-A[0],B[1]-A[1],r||6);};
+  const poly=(a,c)=>`<path class="${c}" d="M${a.map(q=>n1(q[0])+' '+n1(q[1])).join(' L')} Z"/>`;
+  /* a filled arrowhead on the screen, its tip at p, pointing along v */
+  const head=(p,v,r)=>{const L=Math.hypot(...v), u=v[0]/L*r, w=v[1]/L*r;
+    return poly([p,[p[0]-u*1.7-w*.8,p[1]-w*1.7+u*.8],[p[0]-u*1.7+w*.8,p[1]-w*1.7-u*.8]],'lp-head');};
+  const arrow=(a,b,t,r)=>{const A=k.pt(...a), B=k.pt(...b), v=[B[0]-A[0],B[1]-A[1]]; return head([A[0]+v[0]*t,A[1]+v[1]*t],v,r||8);};
   const pulse=(...L)=>L.map(l=>k.line(l,'lp-pulse')).join('');
   const chev=(q,r)=>{const p=k.pt(...q); return `<g class="lp-rise">${[0,1].map(i=>`<path class="lp-chev" d="M${n1(p[0]-r)} ${n1(p[1]+i*r*.8)} l${r} ${-r*.8} l${r} ${r*.8}"/>`).join('')}</g>`;};
-  /* one road from a to b, bulging by h, with what travels on it: a packet moves
+  /* one broad arrow along the curve A, C, B (screen points) from t0 to t1: thin
+     where it starts, w wide at the head, with a row of chevrons inside that
+     shows the direction even when nothing moves */
+  const band=(A,C,B,t0,t1,w)=>{
+    const at=t=>[0,1].map(i=>(1-t)*(1-t)*A[i]+2*t*(1-t)*C[i]+t*t*B[i]), dir=t=>{const v=[0,1].map(i=>2*(1-t)*(C[i]-A[i])+2*t*(B[i]-C[i])), L=Math.hypot(...v); return [v[0]/L,v[1]/L];};
+    const off=(t,d)=>{const p=at(t), v=dir(t); return [p[0]-v[1]*d,p[1]+v[0]*d];};
+    let len=0; for(let i=0,p=at(t0);i<40;i++){const q=at(t0+(t1-t0)*(i+1)/40); len+=Math.hypot(q[0]-p[0],q[1]-p[1]); p=q;}
+    const te=t1-(t1-t0)*w*2.1/len, ts=[...Array(25)].map((_,i)=>t0+(te-t0)*i/24), half=t=>w*(.22+.28*(t-t0)/(te-t0));
+    const n=Math.round(len/46), marks=[...Array(n)].map((_,i)=>{const t=t0+(te-t0)*(i+.6)/n, p=at(t), v=dir(t), r=half(t)*.62;
+      return `<path class="lp-mark" style="animation-delay:${(i*.14).toFixed(2)}s" d="M${n1(p[0]-v[0]*r-v[1]*r)} ${n1(p[1]-v[1]*r+v[0]*r)} L${n1(p[0])} ${n1(p[1])} L${n1(p[0]-v[0]*r+v[1]*r)} ${n1(p[1]-v[1]*r-v[0]*r)}"/>`;}).join('');
+    return poly([...ts.map(t=>off(t,half(t))),off(te,w*1.05),at(t1),off(te,-w*1.05),...ts.slice().reverse().map(t=>off(t,-half(t)))],'lp-band')+marks;};
+  /* a road from a to b, bulging by h = [across, down], and what travels on it: a packet moves
      evenly along the straight line while a second group lifts it along the arc */
-  const road=(s,a,b,h,t,l,cargo,wait)=>{
+  const road=(s,a,b,h,t0,t1,l,cargo,wait)=>{
     const A=k.pt(...a), B=k.pt(...b), X=B[0]-A[0], Y=B[1]-A[1];
-    /* the frame takes in the top of the arc, not the curve's control point */
-    k.pt((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2-(h+Math.sign(h)*8)/U);
-    g(s,'l9',k.free(()=>k.curve(a,b,2*h/U,'lp-road'))+head(A[0]+X*t,A[1]+Y*t+4*h*t*(1-t),X,Y+4*h*(1-2*t),9));
-    parts.push(`<g class="lp-part lp-only" data-s="${s}" style="--c:var(--${l});--mx:${n1(X)}px;--ey:${n1(Y)}px;--my:${n1(h)}px">${cargo.map((c,i)=>{
-      const d=`style="animation-delay:${(wait+i*.5).toFixed(1)}s"`; return `<g class="lp-x" ${d}><g class="lp-y" ${d}>${c}</g></g>`;}).join('')}</g>`);};
+    /* the frame takes in the top of the arc */
+    {const m=h.map(v=>v+Math.sign(v)*22), e=m[0]/(2*CS*U); k.pt((a[0]+b[0])/2+e,(a[1]+b[1])/2-e,(a[2]+b[2])/2-m[1]/U);}
+    g(s,l,band(A,[(A[0]+B[0])/2+2*h[0],(A[1]+B[1])/2+2*h[1]],B,t0,t1,17));
+    parts.push(`<g class="lp-part lp-only" data-s="${s}" style="--c:var(--${l});--mx:${n1(X)}px;--ey:${n1(Y)}px;--bx:${n1(h[0])}px;--my:${n1(h[1])}px">${cargo.map((c,i)=>{
+      const d=`style="animation-delay:${(wait+i*.93).toFixed(2)}s"`; return `<g class="lp-x" ${d}><g class="lp-y" ${d}>${c}</g></g>`;}).join('')}</g>`);};
 
-  /* 10 · the robots, all at work, in front of the 9 · cell tower */
-  const M=[1.6,1.6,7.4], a=[M[0],D+M[1],M[2]], to=[[4.6,4.8,5],[8.6,1.9,3.2],[4.2,8.5,1.7],[9.3,6.4,3.1]];
-  k.at(0,D); g('','muted',k.plate(P,P));
-  const wire=[[P,10.4,.05],[7.3,10.4,.05],[7.3,3.2,.05],[1.6,3.2,.05],[1.6,2.2,.05]], base=k.pt(8.6,1.9,.3);
+  /* 10 · the robots, all at work, in front of the 9 · cell tower. No link
+     passes in front of another robot */
+  const M=[2.2,2.2,11.4], a=[RO[0]+M[0],RO[1]+M[1],M[2]], to=[[5.6,13.2,2.9],[4.6,8.6,6.6],[13,9.6,5.2],[13.2,3.2,4.6]];
+  k.at(...RO); g('','muted',k.plate(P,P));
+  const wire=[[P,6.2,.05],[M[0],6.2,.05],[M[0],3.4,.05]], base=k.pt(13.2,3,.3);
   g('update','l9',k.line(wire,'flow'));
-  g('send update','l9',mast(k,M[0],M[1],6.8,false)+rings(k,...M));
-  g('act update','l10',`<g class="mv-arm" style="transform-origin:${n1(base[0])}px ${n1(base[1])}px">${arm(k,8.6,1.9,0,1.2,1.5)}</g>`+humanoid(k,4.6,4.8,0,1.85)+
-    `<g class="mv-truck" style="--mx:${n1(1.1*CS*U)}px;--my:${n1(.55*U)}px">${car(k,1.7,7.6,1.3)}</g>`+k.ellipse(9.3,6.4,.01,.9,'l f')+`<g class="mv-hover">${drone(k,9.3,6.4,2.6,1.1)}</g>`);
-  /* the links never rest: up to the tower. An update comes down in a lane of its own */
-  const lane=q=>[q[0]+.3,q[1]-.3,q[2]];
-  g('send','l9',to.map(q=>k.line([M,q],'lp-link')).join(''));
-  g('send','l10',pulse(...to.map(q=>[q,M]))+to.map(q=>arrow(q,M,.55)).join(''),'lp-only');
-  g('update','l7',to.map(q=>k.line([lane(M),lane(q)],'lp-link')).join('')+pulse(...to.map(q=>[lane(M),lane(q)]))+to.map(q=>arrow(lane(M),lane(q),.6)).join(''),'lp-only lp-late');
+  g('send update','l9',mast(k,M[0],M[1],10.6,false)+rings(k,...M));
+  g('act update','l10',`<g class="mv-arm" style="transform-origin:${n1(base[0])}px ${n1(base[1])}px">${arm(k,13.2,3,0,1.6,1.5)}</g>`+humanoid(k,4.6,8.6,0,2.4)+
+    k.ellipse(13,9.6,.01,1.3,'l f')+`<g class="mv-hover">${drone(k,13,9.6,3.9,1.5)}</g>`+
+    `<g class="mv-truck" style="--mx:${n1(1.1*CS*U)}px;--my:${n1(.55*U)}px">${car(k,2,12,1.75)}</g>`);
+  /* the links never rest: up to the tower. An update comes down in a lane of
+     its own, on the outer side of the way up */
+  const out=q=>q[1]-q[0]>5?-1:1, lane=q=>[q[0]+.75*out(q),q[1]-.75*out(q),q[2]], top=q=>[M[0]+.3*out(q),M[1]-.3*out(q),M[2]];
+  g('send','l10',to.map(q=>k.line([q,M],'lp-link')).join(''));
+  g('send','l10',pulse(...to.map(q=>[q,M]))+to.map(q=>arrow(q,M,.5)).join(''),'lp-only');
+  g('update','l7',to.map(q=>k.line([top(q),lane(q)],'lp-link')).join('')+pulse(...to.map(q=>[top(q),lane(q)]))+to.map(q=>arrow(top(q),lane(q),.98)).join(''),'lp-only lp-late');
   g('update','l7',pulse(wire),'lp-only lp-late');
-  g('update','l10',[[4.6,4.8,5.6],[8.9,1.9,4.2],[4.2,8.5,3.1],[9.3,6.4,4.6]].map(q=>chev(q,7)).join(''),'lp-only lp-last');
+  g('update','l10',[[2.6,14,3.4],[3.1,10.1,6.4],[15.4,8.4,4.4],[14.6,1.8,5.6]].map(q=>chev(q,8)).join(''),'lp-only lp-last');
 
-  /* the data centre: 5 · its hall, with the 9 · dish outside */
-  const H=4.6, W=15, Q=12.4;
-  k.at(D,0); g('','muted',k.plate(H+W+.6,Q+.6));
+  /* the data centre: 5 · its hall, as large as on the campus, with the 9 · dish outside */
+  const H=6, W=22, Q=16.4;
+  k.at(...DC); g('','muted',k.plate(H+W+.6,Q+.6));
   g('','l5',floor(k,H,.3,W,Q,F)+k.box(H,0,0,W+.3,.3,.7)+k.box(H-.3,0,0,.3,Q+.6,.7));
-  g('','muted',k.box(H+.6,-4,4.2,W-2.4,4.6,.08,'glass'));
-  /* 4 · the compute rows */
-  g('train','l4',[1,3.5,6].map(y=>[0,1,2,3,4,5,6,7,8,9,10].map(i=>cabinet(k,leds,H+2.2+i,y,F,2.4)).join('')).join(''));
+  g('','muted',k.box(H+.6,-4.4,4.2,16,5,.08,'glass'));
+  /* 4 · the compute rows, spaced as on the campus */
+  g('train','l4',[1.2,4.4,7.6].map(y=>[...Array(14)].map((_,i)=>cabinet(k,leds,H+1.8+i,y,F,2.4)).join('')).join(''));
   /* 7 · the model the racks run */
-  const Z=4.3, G=1.62, mx=H+1.4, my=-2;
+  const Z=4.3, G=2.25, mx=H+1.8, my=-2;
   g('train optimise','l7',model(k,mx,my,Z,G));
-  g('train','l4',[3,6,9].map(x=>k.line([[H+x,1.4,F+2.4],[H+x,my,Z]],'d')).join('')+pulse(...[3,6,9].map(x=>[[H+x,1.4,F+2.4],[H+x,my,Z]])),'lp-only');
+  {const L=[4,8.5,13].map(x=>[[H+x,1.6,F+2.4],[H+x,my,Z]]);
+    g('train','l4',L.map(l=>k.line(l,'d')).join('')+pulse(...L)+L.map(l=>arrow(...l,.8,8)).join(''),'lp-only');}
   /* 6 · storage: the databases and the cabinets beside them */
-  const S=10.1;
-  g('store','l6',dbase(k,H+1.7,S+.4,F,1.9,3)+dbase(k,H+3.8,S+.4,F,1.5,2)+[0,1,2,3,4].map(i=>cabinet(k,leds,H+5.1+i,S,F,2.1,7)).join(''));
-  g('store','l10',[[1.7,2.7],[3.8,2.3]].map((q,i)=>`<g class="lp-drop" style="animation-delay:${i*.5}s">${k.ball(H+q[0],S+.4,q[1],.34,'lit')}</g>`).join(''),'lp-only');
-  {const L=[1.7,3.8,6.6,9.6].map(x=>[[H+x,S-.2,F],[H+x,7,F]]);
-    g('train','l6',L.map(l=>k.line(l,'flow')).join('')+pulse(...L)+L.map(l=>arrow(...l,.75)).join(''),'lp-only');}
-  /* 7 · optimised: the same model, small enough to carry */
-  const ox=H+11.2, oy=S+.6, small=G*.31, e=[mx+6*G-.4,my,Z+.3], f=[ox+1.6,oy,F+1.9];
-  g('optimise','l7',model(k,ox,oy,F,small*1.12));
-  g('optimise','l7',k.line([e,f],'d')+pulse([e,f])+arrow(e,f,.62,8),'lp-only');
+  const S=14.2;
+  g('store','l6',dbase(k,H+2.2,S+.4,F,2.2,3)+dbase(k,H+4.6,S+.4,F,1.7,2)+[...Array(7)].map((_,i)=>cabinet(k,leds,H+6.1+i,S,F,2.1,7)).join(''));
+  g('store','l10',[[2.2,3],[4.6,2.5]].map((q,i)=>`<g class="lp-drop" style="animation-delay:${i*.5}s">${k.ball(H+q[0],S+.4,q[1],.4,'lit')}</g>`).join(''),'lp-only');
+  /* the stored data goes to the racks: arrows laid flat on the floor */
+  g('train','l6',[3.4,8.1,11.6].map(x=>k.face([[x-.4,12],[x-.4,10.6],[x-1,10.6],[x,9],[x+1,10.6],[x+.4,10.6],[x+.4,12]].map(q=>[H+q[0],q[1],F+.02]),'lp-band')+pulse([[H+x,11.9,F],[H+x,9.6,F]])).join(''),'lp-only');
+  /* 7 · optimised: the same model, small enough to carry. The arrow to it goes
+     round the end of the racks */
+  const ox=H+15, oy=S+.4, small=.8;
+  g('optimise','l7',model(k,ox,oy,F,small));
+  {const A=k.pt(mx+6*G+.3,my,Z+3.2), B=k.pt(ox+6*small+.2,oy,F+1.5), C=k.pt(H+W+.6,7,1);
+    g('optimise','l7',band(A,C,B,0,1,14),'lp-only');}
   /* 9 · the dish and its fibre into the hall */
-  const dq=[2,6,0], line=[[2.6,6.9,.05],[2.6,S+.4,.05],[H+.9,S+.4,.05]];
-  g('send','l9',k.line(line,'flow')+dish(k,...dq,1.25));
+  const dq=[2.8,7.4,0], line=[[2.8,9,.05],[2.8,S+.4,.05],[H+1.2,S+.4,.05]];
+  g('send','l9',k.line(line,'flow')+dish(k,...dq,1.7));
   g('send','l10',pulse(line),'lp-only lp-late');
   k.at(0,0);
-  const b=[D+2.5,6.4,3.4], c=[D+H+W+.6,Q-1,0], d=[P,D+10.4,0];
-  road('send',a,b,-66,.76,'l10',[0,1,2].map(()=>k.ball(...a,.36,'lit')),.5);
-  g('send','l9',sat(k,(a[0]+b[0])/2-.5,(a[1]+b[1])/2-.5,(a[2]+b[2])/2+66/U-.3,1.3));
-  road('update',c,d,62,.5,'l7',[model(k,c[0]-1.2,c[1],-.8,.42)],0);
+  const up=tall?[-215,0]:[0,-112], b=[DC[0]+3.5,DC[1]+7.9,4.6], c=[DC[0]+H+(tall?20:15),DC[1]+Q+1.2,0], d=[RO[0]+P+.3,RO[1]+6.2,0], e=up[0]/(2*CS*U);
+  road('send',a,b,up,.05,.94,'l10',[0,1,2].map(()=>k.ball(...a,.46,'lit')),.5);
+  g('send','l9',sat(k,(a[0]+b[0])/2+e-.6,(a[1]+b[1])/2-e-.6,(a[2]+b[2])/2-up[1]/U-.4,1.7));
+  road('update',c,d,tall?[105,0]:[0,84],.03,1,'l7',[model(k,c[0]-1.8,c[1],-1,.62)],0);
   return parts.join('');
 }
 
 window.ISO={
-  loop:()=>draw(loop).replace('class="iso"','class="iso lp-svg"'),
+  loop:tall=>draw(k=>loop(k,tall)).replace('class="iso"','class="iso lp-svg"'),
   layer:n=>LAYER[n]?draw(LAYER[n]):'',
   sub:(n,bi)=>SUB[n]&&SUB[n][bi]?draw(SUB[n][bi]):'',
   fig:key=>FIG[key]?draw(FIG[key]):'',

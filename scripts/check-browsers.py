@@ -142,6 +142,10 @@ def visit(browser, base, page_name, viewport, bad, tag):
             lit = page.evaluate("[...document.querySelectorAll('.inv-tab')].findIndex(t => t.getAttribute('aria-selected') === 'true')")
             if shown != (g == 1) or lit != g:
                 say('investor tab %d: layer list %s, tab %d lit' % (g, 'shown' if shown else 'hidden', lit))
+            # the panel is titled exactly as its tab
+            name, title = page.evaluate("[document.querySelector('.inv-tab[aria-selected=true] b'), document.querySelector('.panel.on h3')].map(e => e ? e.textContent.trim() : '')")
+            if g != 1 and name != title:
+                say('investor tab %r opens a panel titled %r' % (name, title))
     mute = page.evaluate("[...document.querySelectorAll('img.co-ilogo')].filter(i => !i.closest('[data-co]')).length")
     if mute:
         say('%d company logo(s) do not open the pop-up' % mute)

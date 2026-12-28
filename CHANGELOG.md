@@ -9,6 +9,11 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **A clearer loop, tabs and value chains.** The loop is larger, its servers match
+  the campus drawing, and broad arrows show which way things travel; phones get
+  a stacked version. Investor Space has picture tabs, the views of every layer
+  have their own marks, and the steps of each value chain are numbered like the
+  layer's story.
 - **In the real world.** Every layer in The Infrastructure has a new tab between
   Value chain and Layer materials: real pictures, in the order of its value chain,
   with more than 150 new photographs. Inside the FAB is now in layer 3, AI

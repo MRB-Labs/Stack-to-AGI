@@ -382,20 +382,20 @@ function chainPane(n,col){
       if(!IS_INVESTOR){
         const [what,why]=CHAINTXT.s[`${n}.${bi}.${si}`]||[st.w];
         return `
-      <tr id="${sid(bi,si)}" class="vt-row is-text${st.c?' is-choke':''}${si%2?' is-alt':''}">
-        <td class="vt-n">${si+1}</td>
+      <tr id="${sid(bi,si)}" class="vt-row is-text${st.c?' is-choke':''}${si===b.stages.length-1?' is-last':''}">
+        <td class="vt-n"><span class="vt-num">${si+1}</span></td>
         <td class="vt-step"><span class="vs-name">${_esc(st.t)}</span>${st.c?'<span class="vs-tag">Chokepoint</span>':''}</td>
         <td class="vt-desc"><p>${_esc(what)}</p>${why?`<div class="vt-why"><p><b>${_esc(CHAINTXT.why)}.</b> ${_esc(why)}</p>${chokeQual(st.cq,CHAINTXT.more)}</div>`:''}</td>
       </tr>`;
       }
       const key=`L${n}.${bi}.${si}`, more=moreN(key,st.n);
       return `
-      <tr id="${sid(bi,si)}" class="vt-row${st.c?' is-choke':''}${si%2?' is-alt':''}">
-        <td class="vt-n">${si+1}</td>
+      <tr id="${sid(bi,si)}" class="vt-row${st.c?' is-choke':''}${si===b.stages.length-1?' is-last':''}">
+        <td class="vt-n"><span class="vt-num">${si+1}</span></td>
         <td class="vt-step"><button type="button" class="vs-step" aria-expanded="false" aria-controls="${sid(bi,si)}-d">${_esc(st.t)}</button>${st.c?'<span class="vs-tag">Chokepoint</span>':''}</td>
         <td class="vt-co"><div class="vt-cos">${st.n.map(x=>chainChip(x)).join('')}${more?`<span class="vt-more">+${more} more</span>`:''}</div></td>
       </tr>
-      <tr class="vt-det" id="${sid(bi,si)}-d" hidden><td colspan="3">
+      <tr class="vt-det${si===b.stages.length-1?' is-last':''}" id="${sid(bi,si)}-d" hidden><td colspan="3">
         ${st.w?`<p class="cs-what">${_esc(st.w)}</p>`:''}
         ${st.c?chokeQual(st.cq):''}
         <ul class="vs-rows">${st.n.map(x=>chainRow(x,n)).join('')}</ul>
@@ -404,7 +404,7 @@ function chainPane(n,col){
       </td></tr>`;}).join('');
     return `<section class="chain-branch" id="vc-${n}-${bi}" data-branch="${bi}"${multi?` role="tabpanel" aria-labelledby="vc-${n}-${bi}-tab"`:''}${multi&&bi?' hidden':''}>
       ${b.w?`<p class="cb-sub">${_esc(b.w)}</p>`:''}
-      <table class="vt">
+      <table class="vt" style="--stage:${col}">
         <thead><tr><th class="vt-n" scope="col">#</th><th scope="col">Step</th><th scope="col">${IS_INVESTOR?'Companies':_esc(CHAINTXT.col)}</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
@@ -1050,8 +1050,8 @@ LAYERS.forEach((L,i0)=>{
       <div class="layer-head-main">${layerIcon(L.n,'head-icon')}<div><div class="layer-index">Layer ${L.n} · dependency map</div><div class="layer-headline"><h3>${L.t}</h3><span class="chip ${L.mk}">${L.moat}</span></div></div></div>
       <div class="layer-score"><i style="background:${col}"></i><div><span>Material constraint</span><b>${mat.severity}</b></div></div>
     </div>
-    <div class="layer-modes" role="tablist" aria-label="${L.t} views">
-      ${MODES.map((m,k)=>`<button class="layer-mode" data-mode="${m}" aria-selected="${k===0}">${MODE_LABEL[m]}</button>`).join('')}
+    <div class="layer-modes" role="tablist" aria-label="${L.t} views" style="--lc:${col}">
+      ${MODES.map((m,k)=>`<button class="layer-mode" data-mode="${m}" aria-selected="${k===0}">${layerIcon(m,'lm-icon',L.n)}<span>${MODE_LABEL[m]}</span></button>`).join('')}
     </div>
     <div class="layer-body">
       ${MODES.map((m,k)=>`<div class="layer-pane${k===0?' on':''}" data-mode-pane="${m}">${PANE[m](L,col,mat,risk,ch)}</div>`).join('')}
@@ -1060,7 +1060,7 @@ LAYERS.forEach((L,i0)=>{
   panels.appendChild(p);
   const modes=[...p.querySelectorAll('.layer-mode')];
   const modePicker=mobilePicker('Choose view',`${L.t} view`,'mobile-mode-select',
-    MODES.map(m=>({value:m,label:MODE_LABEL[m],color:col,icon:pickerLayerIcon(L.n)})));
+    MODES.map(m=>({value:m,label:MODE_LABEL[m],color:col,icon:pickerLayerIcon(m,L.n)})));
   modePicker.querySelectorAll('.mp-option').forEach(option=>option.onclick=()=>{
     const button=modes.find(btn=>btn.dataset.mode===option.dataset.value);
     if(button) button.click();
@@ -1081,11 +1081,11 @@ if(IS_INVESTOR){
   /* after the ten layer cases: the projects built on paper, the commercial
      system around them, then the case against the whole thesis. Each has an address of its own. */
   const src=document.getElementById('markets-src'), pj=document.getElementById('projects-src');
-  [{hash:'projects',icon:'projects',tone:'var(--accent)',label:INVTABS[2],index:'Built on paper',chip:'Bottom-up models',col:'var(--accent)',
+  [{hash:'projects',icon:'projects',tone:'var(--accent)',label:INVTABS[2][0],index:'Built on paper',chip:'Bottom-up models',col:'var(--accent)',
     body:()=>{const d=document.createElement('div'); if(pj){pj.hidden=false; d.appendChild(pj);} return d}},
-   {hash:'markets',icon:'market',tone:4,label:INVTABS[3],index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
+   {hash:'markets',icon:'market',tone:4,label:INVTABS[3][0],index:'Around the layers',chip:'Who pays, and how',col:'var(--accent)',
     body:()=>{const d=document.createElement('div'); if(src){src.hidden=false; src.className='dep-body'; d.appendChild(src);} return d}},
-   {hash:'breaks',icon:'breaks',tone:'var(--flag)',label:INVTABS[4],index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
+   {hash:'breaks',icon:'breaks',tone:'var(--flag)',label:INVTABS[4][0],index:'After the layer cases',chip:'Attack the thesis',warn:1,col:'var(--flag)',
     body:()=>{const d=document.createElement('div'); d.innerHTML=breaksPane(); return d}}]
   .forEach((x,k)=>{
     const i=LAYERS.length+1+k;
@@ -1120,15 +1120,17 @@ if(IS_INVESTOR){
   const stackEl=rail.closest('.stack'), N=LAYERS.length;
   const groupOf=i=>i===0?0:i<=N?1:i-N+1;
   [...rail.querySelectorAll('.tab')].forEach((t,i)=>{ if(groupOf(i)!==1) t.classList.add('inv-off'); });
-  const icons=[['moat',0],['layers','var(--accent)'],['projects','var(--accent)'],['market',4],['breaks','var(--flag)']];
+  /* each tab is a card like the ones in Projects: a drawing, a name, a line */
+  const pics=[['it-moat','--accent'],['it-layers','--l2'],['pj-gw','--l5'],['it-market','--l4'],['it-breaks','--flag']];
   const bar=document.createElement('div');
   bar.className='inv-tabs'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','Investor space');
   let lastLayer=1;
-  const tops=INVTABS.map((label,g)=>{
+  const tops=INVTABS.map(([label,line],g)=>{
     const b=document.createElement('button');
     b.type='button'; b.className='inv-tab'; b.setAttribute('role','tab'); b.id='it'+g;
     b.setAttribute('aria-controls','panels'); b.setAttribute('aria-selected','false');
-    b.innerHTML=`${layerIcon(icons[g][0],'inv-icon',icons[g][1])}<span>${label}</span>`;
+    b.style.setProperty('--lc',`var(${pics[g][1]})`);
+    b.innerHTML=`<span class="it-ico" aria-hidden="true">${ISO.fig(pics[g][0])}</span><span class="it-tx"><b>${_esc(label)}</b><span class="it-d">${_esc(line)}</span></span>`;
     b.onclick=()=>{ const i=[0,lastLayer,N+1,N+2,N+3][g]; const t=rail.querySelectorAll('.tab')[i]; if(t) t.click(); };
     b.onkeydown=e=>{
       const d=['ArrowRight','ArrowDown'].includes(e.key)?1:['ArrowLeft','ArrowUp'].includes(e.key)?-1:0;
@@ -2267,7 +2269,7 @@ function lockPanelHeight(panel, states){
   const S=LOOPWHY.steps, T=LOOPWHY.ui, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const ALWAYS=['act','send','store'], SEQ=S.filter(d=>!ALWAYS.includes(d.k));
   const row=(t,a)=>`<p class="lp-cap">${t}</p>${a.map(d=>`<button type="button" class="lp-step" data-s="${d.k}" aria-pressed="false"><b>${d.t}</b>${d.s}</button>`).join('')}`;
-  root.innerHTML=`<p class="lp-lab lp-up">${T.up}</p><div class="lp-fig"><div aria-hidden="true">${ISO.loop()}</div>`+
+  root.innerHTML=`<p class="lp-lab lp-up">${T.up}</p><div class="lp-fig"><div aria-hidden="true">${ISO.loop(matchMedia('(max-width:760px)').matches)}</div>`+
     `<span class="lp-place lp-a">${T.a}</span><span class="lp-place lp-b">${T.b}</span>`+
     `<div class="lp-mid" data-s="update"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="M8 20 24 6l16 14"/><path d="M8 33 24 19l16 14"/><path d="M8 46 24 32l16 14"/></svg><b>${T.up1}</b><span>${T.up2}</span></div></div>`+
     `<p class="lp-lab lp-down">${T.down}</p>`+

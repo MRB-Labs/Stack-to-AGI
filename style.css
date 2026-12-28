@@ -1270,7 +1270,7 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 .dia-shell.is-loop{grid-template-columns:1fr}
 .dia-shell.is-loop .dia-chart{padding:22px 24px 20px}
 .lp{position:relative}
-.lp-fig{position:relative; max-width:1120px; margin:0 auto}
+.lp-fig{position:relative; max-width:1500px; margin:0 auto}
 .lp-lab{margin:0; text-align:center; font-size:14px; font-weight:600; color:var(--ink)}
 .lp-lab::before{content:''; display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:var(--l10)}
 .lp-down::before{border-radius:2px; background:var(--l7)}
@@ -1287,9 +1287,9 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
 .is-live .lp-only:not(.on),.lp:not(.is-live) .lp-only{opacity:0}
 .iso .lp-link{fill:none; stroke-width:1.2; stroke-dasharray:2 4; opacity:.7}
 .iso .lp-pulse{fill:none; stroke-width:4; stroke-linecap:round; stroke-dasharray:0 16}
-.iso .lp-road{fill:none; stroke-width:2; stroke-dasharray:2 5}
-.iso .lp-tip{fill:none; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round}
-.iso .on .lp-road,.iso .on .lp-tip{stroke-width:2.8}
+.iso .lp-band{fill:color-mix(in srgb,var(--c) 26%,var(--iso-bg)); stroke-width:1.4}
+.iso .lp-mark{fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.75}
+.iso .lp-head{fill:var(--c); stroke-width:1}
 .iso .lp-chev{fill:none; stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
 .lp-steps{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:16px}
 .lp-row{display:grid; grid-template-rows:auto 1fr; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px 10px}
@@ -1310,6 +1310,7 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   /* the new model is sent once, then the tower passes it on */
   .lp-part[data-s=update].on :is(.lp-x,.lp-y){animation-iteration-count:1; animation-fill-mode:both}
   .on .lp-pulse{animation:lp-pulse .9s linear infinite}
+  .on .lp-mark{animation:lp-mark 1.4s linear infinite}
   .on .lp-drop{animation:lp-drop 1.4s ease-in infinite backwards}
   .lp-late.on{animation:lp-in .4s 1.6s backwards}
   .lp-late[data-s=update].on{animation-delay:2.2s}
@@ -1328,19 +1329,20 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   .is-paused .on,.is-paused .on *{animation-play-state:paused!important}
 }
 @keyframes lp-pulse{to{stroke-dashoffset:-16}}
+@keyframes lp-mark{0%,60%,100%{opacity:.3} 25%{opacity:1}}
 @keyframes lp-in{from{opacity:0}}
 @keyframes lp-drop{0%{transform:translateY(-18px); opacity:0} 25%{opacity:1} 80%{opacity:1} 100%{transform:translateY(8px); opacity:0}}
 @keyframes lp-rise{from{transform:translateY(3px)} to{transform:translateY(-4px)}}
 @keyframes lp-lit{0%,70%,100%{opacity:.25} 25%{opacity:1}}
 /* even across, and up and down as a parabola: together they follow the arc */
 @keyframes lp-x{0%{transform:none; opacity:0} 8%,92%{opacity:1} 100%{transform:translate(var(--mx),var(--ey)); opacity:0}}
-@keyframes lp-y{0%{transform:none; animation-timing-function:cubic-bezier(.333,.667,.667,1)} 50%{transform:translateY(var(--my)); animation-timing-function:cubic-bezier(.333,0,.667,.333)} 100%{transform:none}}
+@keyframes lp-y{0%{transform:none; animation-timing-function:cubic-bezier(.333,.667,.667,1)} 50%{transform:translate(var(--bx),var(--my)); animation-timing-function:cubic-bezier(.333,0,.667,.333)} 100%{transform:none}}
 @media (max-width:760px){
   .dia-shell.is-loop .dia-chart{padding:52px 14px 16px}
   .lp-play{top:-40px}
   .lp{display:flex; flex-direction:column}
   .lp-fig{display:contents}
-  .lp-place{font-size:13px; bottom:auto; top:calc(18px + 35vw)}
+  .lp-place{font-size:14px; bottom:auto} .lp-a{left:auto; right:0; top:84vw} .lp-b{left:0; right:auto; top:26px}
   .lp-down{order:1; margin-top:8px} .lp-mid{order:2; position:static; transform:none; width:auto; margin:12px 0 0} .lp-steps{order:3; grid-template-columns:1fr; gap:16px} .lp-row{grid-template-rows:none; grid-template-columns:1fr 1fr} .lp-step:last-child{grid-column:1/-1}
 }
 :root[data-theme="dark"] .dia-shell.is-loop .dia-chart{
@@ -2070,10 +2072,19 @@ nav{
   background:color-mix(in srgb,var(--surface2) 78%,transparent);
   border-color:var(--chrome-line); border-radius:8px; padding:8px 12px;
 }
-.layer-modes{
-  padding:0 24px; background:color-mix(in srgb,var(--surface2) 42%,transparent);
-}
-.layer-mode{padding:11px 13px 12px; border-bottom-width:3px; font-size:13px}
+/* the views of a layer: equal tiles in the layer's colour, the open one
+   pointing down at its content */
+.layer-modes{display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; overflow:visible;
+  padding:12px 24px 13px; background:color-mix(in srgb,var(--surface2) 42%,transparent)}
+.layer-mode{--on:color-mix(in srgb,var(--lc) 15%,var(--surface)); position:relative; display:flex; align-items:center; justify-content:center; gap:10px; min-height:46px; padding:7px 12px;
+  border:1px solid var(--line); border-radius:11px; background:var(--surface); color:var(--ink2); font-size:14px; line-height:1.25; white-space:normal;
+  transition:border-color .2s var(--ease), background-color .2s var(--ease)}
+.layer-mode .lm-icon{width:25px; height:25px; flex:none}
+.layer-mode:hover{border-color:var(--lc)}
+.layer-mode:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.layer-mode[aria-selected="true"]{border-color:var(--lc); box-shadow:0 0 0 1px var(--lc); background:var(--on); font-weight:600}
+.layer-mode[aria-selected="true"]::after{content:""; position:absolute; left:50%; bottom:-7px; width:12px; height:12px; transform:translateX(-50%) rotate(45deg);
+  background:var(--on); border:solid var(--lc); border-width:0 2px 2px 0}
 .layer-pane{padding:22px 26px 30px}
 
 @media(min-width:761px){
@@ -2545,51 +2556,49 @@ footer{
 .chain-branch{margin:0; padding:0; border:0}
 .chain-branch[hidden],.vt-det[hidden]{display:none!important}
 .chain-branch>.cb-sub{margin:0 0 12px}
-.vt{width:100%; border-collapse:collapse; font-size:13px; border:1px solid var(--line); border-radius:10px;
-  overflow:hidden; border-spacing:0}
-.vt th{text-align:left; font:500 11.5px var(--f); color:var(--muted); padding:8px 12px;
-  background:var(--surface2); border-bottom:1px solid var(--line)}
-.vt td{padding:9px 12px; vertical-align:top}
+/* The steps read like the journey in the layer description (.st): a number in
+   a ring, a line on to the next, the name, then what happens. */
+.vt{width:100%; border-collapse:collapse; border-spacing:0}
+.vt thead{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.vt td{padding:18px 0; vertical-align:top; border:0; background:none}
 .vt-row{cursor:pointer}
-.vt-row.is-alt>td{background:color-mix(in srgb, var(--surface2) 55%, transparent)}
-.vt-row:hover>td{background:var(--surface2)}
-.vt-row.is-open>td{background:var(--accent-soft)}
-.vt-row.is-open .vs-step{color:var(--accent)}
-.vt-n{width:36px; text-align:right; font:500 12px var(--f-mono); color:var(--muted);
-  font-variant-numeric:tabular-nums}
-.vt-row.is-choke .vt-n{color:var(--amber)}
-.vt-step{width:30%; min-width:180px}
-.vs-step{appearance:none; background:none; border:0; padding:0; cursor:pointer; font:500 13.5px/1.35 var(--f);
-  color:var(--ink); text-align:left}
+.vt .vt-n{position:relative; width:44px}
+.vt-num{position:relative; z-index:1; display:grid; place-items:center; width:28px; height:28px; margin-top:-2px; border-radius:50%; background:var(--surface);
+  border:2px solid var(--stage); color:var(--ink); font:600 12.5px var(--f); font-variant-numeric:tabular-nums}
+.vt-row.is-choke .vt-num{border-color:var(--amber); background:color-mix(in srgb,var(--amber) 16%,var(--surface))}
+.vt-row:not(.is-last) .vt-n::after,.vt-det:not(.is-last)>td::before{content:""; position:absolute; left:13px; width:2px; background:color-mix(in srgb,var(--stage) 35%,transparent)}
+.vt-row:not(.is-last) .vt-n::after{top:44px; bottom:-16px}
+.vt-det>td{position:relative} .vt-det:not(.is-last)>td::before{top:0; bottom:-16px}
+.vt td.vt-step{width:282px; padding-right:32px}
+.vs-name,.vs-step{font:600 16px/1.5 var(--f); color:var(--ink)}
+.vs-step{appearance:none; background:none; border:0; padding:0; cursor:pointer; text-align:left}
+.vt-row:hover .vs-step,.vt-row.is-open .vs-step{color:var(--accent)}
 .vs-step:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
-.vs-tag{display:block; margin-top:2px; font:500 11px var(--f); color:var(--amber)}
+.vs-tag{display:block; margin-top:2px; font:500 12.5px var(--f); color:var(--amber)}
 .vt-cos{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
 .vt-cos>.chain-node{display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:3px 11px 3px 4px; text-align:left;
   background:var(--surface); border:1px solid var(--line); border-radius:7px}
 .vt-cos>.chain-node:not(:has(img)){padding-left:11px}
 .vt-cos>button.chain-node:hover{border-color:var(--accent)}
-.vs-name{font:500 13.5px/1.35 var(--f); color:var(--ink)}
 .vt-row.is-text{cursor:default}
-.vt-desc p{margin:0; max-width:86ch; font-size:14px; line-height:1.6; color:var(--ink2)}
+.vt-desc p{margin:0; font-size:15.5px; line-height:1.7; color:var(--ink2)}
 .vt-why{margin-top:10px; padding-left:12px; border-left:2px solid var(--amber)}
 .vt-why b{color:var(--ink); font-weight:600}
 .vt-why .cq{margin:8px 0 2px}
 .vt-more{font:400 11.5px var(--f-mono); color:var(--muted); padding:0 4px}
-.vt-det>td{padding:6px 16px 16px 60px; background:var(--accent-soft); border-bottom:1px solid var(--line)}
+.vt .vt-det>td{padding:0 0 18px 44px}
 @media (max-width:640px){
   .vc-grid{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px}
   .vc-card{padding:10px 10px 12px}
   .vcv-ico{height:104px}
   .vt,.vt tbody,.vt tr,.vt td{display:block}
-  .vt thead{display:none}
-  .vt-row{display:grid!important; grid-template-columns:34px minmax(0,1fr); padding:10px 12px 10px 0}
-  .vt-row>td{padding:0; border:0; background:none!important}
-  .vt-row.is-alt{background:color-mix(in srgb, var(--surface2) 55%, transparent)}
-  .vt-row.is-open{background:var(--accent-soft)}
-  .vt-n{width:auto; text-align:right; padding-right:10px!important; line-height:18px}
-  .vt-step{width:auto; min-width:0}
-  .vt-co,.vt-desc{grid-column:2; margin-top:8px}
-  .vt-det>td{padding:4px 10px 14px}
+  .vt .vt-row,.vt .vt-det{margin:0; border:0; border-radius:0; background:none; box-shadow:none}
+  .vt .vt-row{display:grid!important; grid-template-columns:44px minmax(0,1fr); padding:14px 0}
+  .vt .vt-det[hidden]{display:none!important}
+  .vt .vt-row>td{width:auto; padding:0}
+  .vt-row:not(.is-last) .vt-n::after{top:30px; bottom:-26px}
+  .vt-co,.vt-desc{grid-column:2; margin-top:6px}
+  .vt-row .vt-n{grid-row:1/span 2}
 }
 
 /* ── Isometric drawings (assets/iso.js): outlined in the layer colour ──── */
@@ -2822,15 +2831,22 @@ footer{
 
 /* Investor space: four tabs across the top; only "10 Layers" shows the rail */
 #stack>.wrap.has-inv-tabs{grid-template-rows:auto auto minmax(0,1fr)}
-.inv-tabs{display:flex; gap:7px; overflow-x:auto; scrollbar-width:none}
-.inv-tabs::-webkit-scrollbar{display:none}
-.inv-tab{appearance:none; display:flex; align-items:center; gap:8px; margin:0; padding:7px 14px 7px 10px; cursor:pointer;
-  border:1px solid var(--line); border-radius:8px; background:var(--panel-a); color:var(--muted);
-  font:500 13px var(--f); white-space:nowrap}
-.inv-tab:hover{color:var(--ink)}
-.inv-tab .inv-icon{width:22px; height:22px; flex:none}
-.inv-tab[aria-selected="true"]{color:var(--bg); border-color:var(--accent); background:var(--accent)}
-.inv-tab[aria-selected="true"] .inv-icon{stroke:currentColor!important}
+.inv-tabs{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+.inv-tab{--on:color-mix(in srgb,var(--lc) 11%,var(--surface)); appearance:none; position:relative; display:grid; grid-template-columns:64px minmax(0,1fr); gap:12px; align-items:center;
+  margin:0; padding:11px 14px 11px 12px; text-align:left; cursor:pointer; border:1px solid var(--line); border-radius:14px; background:var(--panel-a); color:var(--ink2); font:400 12.5px/1.4 var(--f);
+  transition:border-color .2s var(--ease), background-color .2s var(--ease)}
+.inv-tab:hover{border-color:var(--lc)}
+.inv-tab:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.inv-tab[aria-selected="true"]{border-color:var(--lc); box-shadow:0 0 0 1px var(--lc); background:var(--on)}
+/* the open card points down at what it opens, as in Projects */
+.inv-tab[aria-selected="true"]::after{content:""; position:absolute; left:50%; bottom:-8px; width:14px; height:14px; transform:translateX(-50%) rotate(45deg);
+  background:var(--on); border:solid var(--lc); border-width:0 2px 2px 0}
+.it-ico{height:54px; display:flex; align-items:center} .it-ico svg{width:100%; height:100%; --c:var(--lc)}
+.it-tx{min-width:0} .it-tx b{display:block; font-size:14.5px; font-weight:600; line-height:1.3; color:var(--ink)}
+.it-d{display:block; margin-top:2px}
+@media(max-width:1180px){ .inv-tab{grid-template-columns:44px minmax(0,1fr)} .it-ico{height:40px} .it-d{display:none} }
+@media(max-width:860px){ .inv-tabs{grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-bottom:14px} .inv-tab{padding:8px 10px} .inv-tab:last-child{grid-column:1/-1}
+  .inv-tab[aria-selected="true"]::after{display:none} }
 #rail .tab.inv-off{display:none}
 #stack .stack.no-rail{grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr)}
 #stack .stack.no-rail>.rail,#stack .stack.no-rail>.mobile-layer-select{display:none}
