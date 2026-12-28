@@ -188,6 +188,12 @@ Written down because each cost real time.
   `CHAINTXT` (the words shown per stage on The Infrastructure; the companies of
   `CHAIN` show on Investor Space only); a new branch
   also needs its `SUB` drawing in `iso.js`.
+- **Every company logo is `logoMark()`**: one plate, `.co-ilogo`, always a button
+  that opens the pop-up. A listed company needs `TVSYM` (and its ticker in `CT`);
+  if its exchange is Korea, Tokyo, Taiwan, Hong Kong or London, TradingView's
+  widgets refuse it and `TVALT` names a second listing. A page that shows logos
+  needs `TVSYM`, `TVALT`, `CDESC`, `CODLG` and `LOGO`; `check-browsers.py` fails
+  a logo that opens nothing.
 - **`HOWTO` and `LAYER_METRICS` are shown on Technology & Physics**, not on the
   layer pages (`HOWTO[n].money` and `.econ` on Investor space). A point or a
   technology names its drawing in `FIG` (fourth item in `HOWTO`, `f:` in `TECH`);

@@ -123,6 +123,19 @@ def visit(browser, base, page_name, viewport, bad, tag):
         if cut:
             say('%d element(s) cut off at the right edge on a phone: %s' % (len(cut), ', '.join(cut[:3])))
 
+    if page_name == 'investor.html' and viewport is DESKTOP:
+        # only the "10 Layers" tab shows the list of layers (it stayed on the
+        # last three tabs until 2026-12-28)
+        for g in range(5):
+            page.evaluate("g => document.getElementById('it' + g).click()", g)
+            shown = page.evaluate("getComputedStyle(document.getElementById('rail')).display !== 'none'")
+            lit = page.evaluate("[...document.querySelectorAll('.inv-tab')].findIndex(t => t.getAttribute('aria-selected') === 'true')")
+            if shown != (g == 1) or lit != g:
+                say('investor tab %d: layer list %s, tab %d lit' % (g, 'shown' if shown else 'hidden', lit))
+    mute = page.evaluate("[...document.querySelectorAll('img.co-ilogo')].filter(i => !i.closest('[data-co]')).length")
+    if mute:
+        say('%d company logo(s) do not open the pop-up' % mute)
+
     if page_name == 'index.html':
         drawn, expected = page.evaluate(
             "[document.querySelectorAll('#atlas .nd').length,"

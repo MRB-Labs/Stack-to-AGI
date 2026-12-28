@@ -117,7 +117,6 @@
   "Schneider Electric": "SU.PA",
   "ServiceNow": "NOW",
   "Shin-Etsu": "4063.T",
-  "Shinko": "6967.T",
   "Siemens": "SIE.DE",
   "Siemens EDA": "SIE.DE",
   "Siemens Energy": "ENR.DE",
@@ -144,6 +143,23 @@
   "Waymo": "GOOGL",
   "Wistron": "3231.TW",
   "Zscaler": "ZS",
-  "ams OSRAM": "AMS.SW"
+  "ams OSRAM": "AMS.SW",
+  "SpaceX": "SPCX",
+  "Starlink": "SPCX",
+  "xAI": "SPCX",
+  "Anthropic": "ANT",
+  "Claude": "ANT",
+  "Cerebras": "CBRS",
+  "IREN": "IREN",
+  "Agility": "AGLT",
+  "Unitree": "688836.SS",
+  "UBTech": "9880.HK",
+  "Sanhua": "002050.SZ",
+  "InnoLight": "300308.SZ",
+  "JL MAG": "300748.SZ",
+  "Leader Drive": "688017.SS",
+  "Neo Performance": "NEO.TO",
+  "AT&S": "ATS.VI",
+  "OCI": "010060.KS"
  }
 }

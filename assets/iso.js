@@ -485,6 +485,10 @@ const turbine=(k,x,y,h,b)=>{b=b||1.5; const hub=[x+.42,y,h];let s=k.lathe(x,y,[[
   return s+`<g transform="matrix(${m} ${c0[0].toFixed(1)} ${c0[1].toFixed(1)})"><g class="mv mv-rotor" style="animation-delay:-${((x*7+y*3)%5)/2}s">${bl}</g></g>`+
     k.vcircle(hub[0]+.02,y,h,.13,'x','t');};
 const FIG={
+  /* the three projects of the investor page */
+  'pj-gw':k=>LAYER[5](k),
+  'pj-space':k=>k.plate(6,6)+sat(k,1.2,1.6,1.6,4),
+  'pj-hu':k=>k.plate(6,6)+[[.7,.9],[2.6,.9],[4.5,.9],[.7,3.4],[2.6,3.4],[4.5,3.4]].map(p=>humanoid(k,p[0],p[1],0,1)).join(''),
   uranium:k=>k.plate(6,6)+k.lathe(1.9,1.9,[[0,1.25],[1,1],[2,.8],[2.9,.8],[3.5,.92]])+
     k.box(.6,4,0,2,1.3,1.1)+k.slotsY(.8,5.3,.3,1.6,.5,3)+
     k.lathe(4.2,3.6,[[0,1.05],[1.1,1.05],[1.55,.92],[1.95,.66],[2.2,.32],[2.28,.04]]),

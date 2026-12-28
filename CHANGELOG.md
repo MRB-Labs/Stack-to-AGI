@@ -9,6 +9,17 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Company logos.** Every logo has the same rectangular frame on every page, and
+  pressing one opens the company's TradingView pop-up. Where TradingView does not
+  allow the home exchange (Korea, Tokyo, Taiwan, Hong Kong, London), the pop-up
+  shows a second listing or a link. Private companies show their description.
+- **Newly listed companies.** SpaceX, Anthropic, Cerebras, Agility, Unitree and
+  others now carry their tickers. OCI, the Korean polysilicon maker, no longer
+  shows Oracle's logo.
+- **Projects.** The three projects are picture cards; the chapters of the open one
+  are a numbered list inside its frame.
+- **Fixed:** the list of ten layers stayed on screen on the last three tabs of
+  Investor Space.
 - **The value chain, explained.** In The Infrastructure, every step of every value
   chain now has a description in plain words, and every chokepoint says why it is
   one. The version with the companies is now in Investor Space, inside each

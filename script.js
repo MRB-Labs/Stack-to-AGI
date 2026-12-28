@@ -97,16 +97,15 @@ const _esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const _arrow='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2 3 9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 
-/* A logo is a button when we hold an exchange-qualified ticker for it, and a
-   plain image otherwise, so unlisted entities never look interactive.
+/* Every logo on the site is the same rectangular plate, and pressing one opens
+   the company's pop-up: with charts when it is listed, a description when not.
 
    A company with no entry here shows a blank plate rather than a stand-in.
    That is deliberate: an invented mark is worse than no mark, because it
    reads as the company's own. */
 const logoMark=(name,cls)=>{
-  const f=LOGO[name]; if(!f) return '';
-  const img=`<img class="${cls||'co-logo'}" src="assets/logos/${f}.png" alt="" loading="lazy" decoding="async">`;
-  if(typeof TVSYM==='undefined'||!TVSYM[name]) return img;
+  const f=typeof LOGO!=='undefined'&&LOGO[name]; if(!f) return '';
+  const img=`<img class="${cls||'co-ilogo'}" src="assets/logos/${f}.png" alt="" loading="lazy" decoding="async">`;
   return `<button type="button" class="co-logo-btn" data-co="${_escAttr(name)}" `+
          `title="${_escAttr(name)} — market information" aria-label="${_escAttr(name)} — market information">${img}</button>`;
 };
@@ -118,10 +117,10 @@ function chainChip(name){
      failed to load; the name alone reads as what it is. The bare image, never
      logoMark's button: the chip is the button, and a button inside a button
      is split apart by the browser into an empty box and a stray logo. */
-  const plate=f?`<img class="co-logo" src="assets/logos/${f}.png" alt="" loading="lazy" decoding="async">`:'';
+  const plate=f?`<img class="co-ilogo" src="assets/logos/${f}.png" alt="" loading="lazy" decoding="async">`:'';
   const body=`${plate}<span class="cn-text"><span class="cn-name">${_esc(name)}</span>`+
     (c&&c[0]?`<span class="chip-tick">${_esc(c[0])}</span>`:'<span class="chip-tick is-priv">private</span>')+`</span>`;
-  if(typeof TVSYM!=='undefined'&&TVSYM[name])
+  if(f||(typeof TVSYM!=='undefined'&&TVSYM[name]))
     return `<button type="button" class="chain-node is-link" data-co="${_escAttr(name)}" title="${_escAttr(name)} — market information">${body}</button>`;
   return `<span class="chain-node">${body}</span>`;
 }
@@ -149,7 +148,7 @@ const mcapText=n=>{if(n==null)return'';
    design and who only consumes it. Shown in that stage's note column. */
 const DESIGN_MODEL={"NVIDIA": "Fabless chip firm — designs and sells merchant silicon", "AMD": "Fabless chip firm — designs and sells merchant silicon", "Broadcom": "Fabless chip firm — designs custom silicon for others", "Marvell": "Fabless chip firm — designs custom silicon for others", "Google TPU": "Fabless non-chip firm — designs for its own use, does not sell the silicon", "AWS Trainium": "Fabless non-chip firm — designs for its own use, does not sell the silicon", "Microsoft Maia": "Fabless non-chip firm — designs for its own use, does not sell the silicon", "Meta MTIA": "Fabless non-chip firm — designs for its own use, does not sell the silicon", "Tesla AI5": "Fabless non-chip firm — designs for its own use, does not sell the silicon"};
 
-const CALIAS={"ASE": "ASE Technology", "Anthropic": "Anthropic (private)", "Arista": "Arista Networks", "Boston Dynamics": "Hyundai (Boston Dynamics)", "Cadence": "Cadence Design Systems", "Constellation": "Constellation Energy", "DeepSeek": "DeepSeek and Alibaba Qwen", "Alibaba Qwen": "DeepSeek and Alibaba Qwen", "Howmet": "Howmet Aerospace", "Lynas": "Lynas Rare Earths", "Lynas Malaysia": "Lynas Rare Earths", "Marvell": "Marvell Technology", "Meta": "Meta Platforms", "Micron": "Micron Technology", "Microsoft Entra": "Microsoft", "NVIDIA Jetson": "NVIDIA", "NVIDIA NVLink": "NVIDIA", "OpenAI": "OpenAI (private)", "Schneider": "Schneider Electric", "Sibelco": "Sibelco and The Quartz Corp (private)", "The Quartz Corp": "Sibelco and The Quartz Corp (private)", "THK": "THK and Hiwin", "Hiwin": "THK and Hiwin", "TSMC CoWoS": "TSMC", "Google TPU": "Alphabet", "Google": "Alphabet", "Google Cloud": "Alphabet", "Google DeepMind": "Alphabet", "Gemini": "Alphabet", "Waymo": "Alphabet", "AWS": "Amazon", "AWS Trainium": "Amazon", "Azure": "Microsoft", "Copilot": "Microsoft", "ChatGPT": "OpenAI (private)", "Claude": "Anthropic (private)", "Microsoft Maia": "Microsoft", "Meta MTIA": "Meta", "Tesla AI5": "Tesla"};
+const CALIAS={"ASE": "ASE Technology", "Arista": "Arista Networks", "Boston Dynamics": "Hyundai (Boston Dynamics)", "Cadence": "Cadence Design Systems", "Constellation": "Constellation Energy", "DeepSeek": "DeepSeek and Alibaba Qwen", "Alibaba Qwen": "DeepSeek and Alibaba Qwen", "Howmet": "Howmet Aerospace", "Lynas": "Lynas Rare Earths", "Lynas Malaysia": "Lynas Rare Earths", "Marvell": "Marvell Technology", "Meta": "Meta Platforms", "Micron": "Micron Technology", "Microsoft Entra": "Microsoft", "NVIDIA Jetson": "NVIDIA", "NVIDIA NVLink": "NVIDIA", "OpenAI": "OpenAI (private)", "Schneider": "Schneider Electric", "Sibelco": "Sibelco and The Quartz Corp (private)", "The Quartz Corp": "Sibelco and The Quartz Corp (private)", "THK": "THK and Hiwin", "Hiwin": "THK and Hiwin", "TSMC CoWoS": "TSMC", "Google TPU": "Alphabet", "Google": "Alphabet", "Google Cloud": "Alphabet", "Google DeepMind": "Alphabet", "Gemini": "Alphabet", "Waymo": "Alphabet", "AWS": "Amazon", "AWS Trainium": "Amazon", "Azure": "Microsoft", "Copilot": "Microsoft", "ChatGPT": "OpenAI (private)", "Claude": "Anthropic (private)", "Microsoft Maia": "Microsoft", "Meta MTIA": "Meta", "Tesla AI5": "Tesla"};
 
 /* CALIAS maps a chain name to the name the share table uses. The companies
    table starts from the other end, so it needs the reverse to find a logo. */
@@ -225,9 +224,9 @@ function chainRow(name,layer){
      one date for all of it. Falling back keeps the international listings the
      data plan cannot reach. */
   const cap=capFor(name,alias);
-  const mark=logoFor(name,'vr-logo')||'<span class="vr-logo is-blank" aria-hidden="true"></span>';
+  const mark=logoFor(name)||'<span class="co-ilogo is-blank" aria-hidden="true"></span>';
   const desc=CDESC[name]||'';
-  const head=c&&c[1]
+  const head=LOGO[name]||TVSYM[name]
     ? `<button type="button" class="vr-name is-link" data-co="${_escAttr(name)}" title="${_escAttr(name)} — market information">${_esc(name)}</button>`
     : `<span class="vr-name">${_esc(name)}</span>`;
   const tick=c&&c[0]?`<span class="vr-tick">${_esc(c[0])}</span>`:'<span class="vr-tick is-priv">not listed</span>';
@@ -236,7 +235,7 @@ function chainRow(name,layer){
     <div class="vr-main"><div class="vr-top">${head}${tick}</div>${desc?`<p class="vr-desc">${_esc(desc)}</p>`:''}</div>
     <div class="vr-cap" data-cap="${_escAttr(name)}" data-cap-alias="${_escAttr(alias||'')}">${cap!=null
       ?`<b>${mcapText(cap)}</b><span class="vr-lbl" title="${_escAttr(capSource(name,alias))}">${capLive(name,alias)?'market cap · live':'market cap · fixed'}</span>`
-      :'<span class="vr-none">not listed</span>'}</div>
+      :`<span class="vr-none">${c&&c[0]?'no figure stored':'not listed'}</span>`}</div>
     <div class="vr-note">${note?`<span>${_esc(note)}</span>`:'<span class="vr-none">no share stated</span>'}</div>
     <div class="vr-geo">${geo?`<span class="vr-flag" aria-hidden="true">${flagFor(geo)}</span><span>${_esc(geo)}</span>`:''}</div>
   </li>`;
@@ -450,7 +449,7 @@ function chainPane(n,col){
   return `<p class="chain-lead">${d.lead}</p>
     <div class="chain-key">
       <span><i class="k-choke"></i>Chokepoint &mdash; open the stage for what is constrained, where, and for how long</span>
-      <span><i class="k-link"></i>Listed &mdash; opens on Stock Analysis</span>
+      <span><i class="k-link"></i>Press a company &mdash; opens its market pop-up</span>
     </div>
     ${covers}
     ${body}
@@ -685,7 +684,7 @@ function coMarks(text){
   if(typeof LOGO==='undefined') return '';
   const t=String(text).replace(/<[^>]+>/g,''), seen=new Set(), out=[];
   CO_MARKS.forEach(([n,k])=>{ const i=t.search(new RegExp('\\b'+n+'\\b'));
-    if(i<0||!LOGO[k]||seen.has(LOGO[k])) return; seen.add(LOGO[k]); out.push([i,logoMark(k,'co-ilogo')]); });
+    if(i<0||!LOGO[k]||seen.has(LOGO[k])) return; seen.add(LOGO[k]); out.push([i,logoMark(k)]); });
   return out.sort((a,b)=>a[0]-b[0]).slice(0,4).map(x=>x[1]).join('');
 }
 function tblL(o,cols){
@@ -698,8 +697,8 @@ function cotbl(rows,layer){
   const head=`<thead><tr><th>Company</th><th>Country</th><th>Share of its niche</th>`+
     `<th>Key metrics and fundamentals</th><th>Position</th><th>Bulls say</th><th>Bears say</th></tr></thead>`;
   return head+`<tbody>`+rows.map(r=>{ const m=meta(r)||['—','n/d'];
-    const mk=logoFor(r[0],'co-tlogo')||'<span class="co-tlogo is-blank" aria-hidden="true"></span>';
-    return `<tr><td class="co-n"><div class="co-cell">${mk}<div>${coName(r[0])}</div></div></td>`+
+    const mk=logoFor(r[0])||'<span class="co-ilogo is-blank" aria-hidden="true"></span>';
+    return `<tr><td class="co-n"><div class="co-icell">${mk}<div>${coName(r[0])}</div></div></td>`+
       `<td class="sm co-geo"><span class="vr-flag" aria-hidden="true">${flagFor(m[0])}</span>${m[0]}</td><td class="sm co-share">${m[1]}</td>`+
       `<td class="sm">${r[2]}</td><td class="sm">${r[3]}</td>`+
       `<td class="bull">${r[4]}</td><td class="bear">${r[5]}</td></tr>`;}).join('')+`</tbody>`;
@@ -1228,7 +1227,7 @@ function sel(i,focus){
   if(shown&&shown.querySelector(`.layer-mode[data-mode="${CURRENT_MODE}"]`)) selectLayerMode(shown,CURRENT_MODE,false);
   if(focus) document.getElementById('tb'+i).focus();
   syncMobileLayerSelect(i);
-  if(i) placeCampus(shown,LAYERS[i-1].n);
+  if(LAYERS[i-1]) placeCampus(shown,LAYERS[i-1].n);   // the investor tabs after layer 10 have none
   if(invSync) invSync(i);
   fill();
 }
@@ -1311,7 +1310,7 @@ function addMobileProjectPicker(){
   };
   const options=tabs.map((tab,i)=>{
     const m=meta[PROJECTS[i]]||meta.gw;
-    return {value:String(i), label:tab.textContent.trim(), color:m.color, icon:`<b>${m.icon}</b>`};
+    return {value:String(i), label:PJCARDS[PROJECTS[i]].t, color:m.color, icon:`<b>${m.icon}</b>`};
   });
   const picker=mobilePicker('Choose project','Choose project','mobile-project-select',options);
   picker.querySelectorAll('.mp-option').forEach(button=>button.onclick=()=>{
@@ -1321,6 +1320,15 @@ function addMobileProjectPicker(){
   holder.parentNode.insertBefore(picker,holder);
   syncMobileProjectSelect(0);
 }
+/* The projects are picture cards, one of three; the chapters of the open one
+   are a numbered list inside its frame, so the two never look alike. */
+PROJECTS.forEach((k,i)=>{
+  const b=document.getElementById('pt-'+k); if(!b) return;
+  const c=PJCARDS[k];
+  b.innerHTML=`<span class="pt-ico" aria-hidden="true">${ISO.fig('pj-'+k)}</span><span class="pt-tx"><span class="pt-n">${_esc(PJCARDS.of.replace('{n}',i+1))}</span>`+
+    `<b>${_esc(c.t)}</b><span class="pt-d">${_esc(c.d)}</span></span>`+
+    `<span class="pt-f">${c.f.map(([v,l])=>`<span><b>${_esc(v)}</b>${_esc(l)}</span>`).join('')}</span>`;
+});
 function selProject(i,focus){
   PROJECTS.forEach((k,j)=>{
     const t=document.getElementById('pt-'+k); if(t) t.setAttribute('aria-selected', i===j?'true':'false');
@@ -1340,7 +1348,8 @@ const CHAPTER_LABELS={
 };
 function buildProjectChapters(panel,key){
   if(!panel) return;                  // only the projects page carries these
-  const nodes=[...panel.children], groups=[];
+  const head=panel.querySelector(':scope>.sec-head');   // the project's name stays above every chapter
+  const nodes=[...panel.children].filter(n=>n!==head), groups=[];
   let current={title:'Brief',nodes:[]};
   nodes.forEach(node=>{
     if(node.matches&&node.matches('h3.blockhead')){
@@ -1355,19 +1364,21 @@ function buildProjectChapters(panel,key){
   groups.forEach((group,i)=>{
     const short=(CHAPTER_LABELS[key]||[])[i]||group.title;
     const button=document.createElement('button');
-    button.className='chapter-tab'; button.type='button'; button.setAttribute('role','tab'); button.textContent=short;
+    button.className='chapter-tab'; button.type='button'; button.setAttribute('role','tab');
+    button.innerHTML=`<span class="ch-n">${i+1}</span><span>${_esc(short)}</span>`;
     button.setAttribute('aria-selected',i===0?'true':'false'); button.dataset.chapter=i;
     nav.appendChild(button);
     const chapter=document.createElement('section'); chapter.className='project-chapter'+(i===0?' on':''); chapter.tabIndex=0;
     chapter.dataset.chapterPane=i; chapter.setAttribute('aria-label',group.title);
     group.nodes.forEach(n=>chapter.appendChild(n)); wrap.appendChild(chapter);
   });
-  panel.replaceChildren(nav,wrap);
+  const body=document.createElement('div'); body.className='pj-body'; body.append(nav,wrap);
+  panel.replaceChildren(...(head?[head]:[]),body);
   const tabs=[...nav.querySelectorAll('.chapter-tab')];
   const chapterPicker=mobilePicker('Choose chapter','Choose project chapter','mobile-chapter-select',
     tabs.map((tab,i)=>({
       value:String(i),
-      label:tab.textContent.trim(),
+      label:tab.lastChild.textContent,
       color:key==='gw'?'var(--accent)':'var(--flag)',
       icon:`<b>${i+1}</b>`,
     })));
@@ -1375,7 +1386,7 @@ function buildProjectChapters(panel,key){
     selectProjectChapter(panel,Number(option.dataset.value));
     chapterPicker.open=false;
   });
-  panel.insertBefore(chapterPicker,nav);
+  body.insertBefore(chapterPicker,nav);
   tabs.forEach((tab,i)=>{
     tab.onclick=()=>selectProjectChapter(panel,i);
     tab.onkeydown=e=>{
@@ -2415,7 +2426,8 @@ function lockPanelHeight(panel, states){
 /* ══════════════════════════════════════════════════════════════════════════
    COMPANY DIALOG
    Every logo on the site opens the same modal: one component, driven by the
-   exchange-qualified ticker in TVSYM. Quote, chart and fundamentals are
+   exchange-qualified ticker in TVSYM, or by TVALT where TradingView's widgets
+   refuse the home exchange. A company with no ticker gets its description. Quote, chart and fundamentals are
    TradingView's own embeddable widgets, which need no API key — the site is
    static on GitHub Pages, so there is nowhere to keep a secret. See the note
    in Method on what a fundamentals API would require.
@@ -2470,10 +2482,15 @@ function tvTheme(){
     host.appendChild(wrap);
   };
 
+  /* the exchanges TradingView's free widgets refuse; TVALT holds a second listing */
+  const BLOCKED=/^(KRX|TSE|TWSE|HKEX|LSE|LSIN):/;
+  const symOf=n=>TVSYM[n]||TVSYM[CALIAS[n]]||TVSYM[RALIAS[n]]||'';
+  const tvUrl=sym=>`https://www.tradingview.com/symbols/${_esc(sym.replace(':','-'))}/`;
+
   function renderChart(){
     widget(dlg.querySelector('.cod-chart'),
       'https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js',
-      {symbols:[[current.name, current.sym+'|12M']], chartOnly:false,
+      {symbols:[[current.name, current.tv+'|12M']], chartOnly:false,
        width:'100%', height:'100%', locale:'en', colorTheme:tvTheme(),
        autosize:true, showVolume:false, hideDateRanges:false, hideMarketStatus:false,
        hideSymbolLogo:false, scalePosition:'right', scaleMode:'Normal',
@@ -2481,35 +2498,41 @@ function tvTheme(){
   }
 
   function open(name){
-    const sym=TVSYM[name]; if(!sym) return;
+    const sym=symOf(name), tv=TVALT[sym]||(BLOCKED.test(sym)?'':sym);
     if(!dlg) build();
-    current={name,sym};
-    const logo=logoFor(name,'cod-logo')||'';
+    current={name,tv};
+    const f=LOGO[name]||LOGO[CALIAS[name]]||LOGO[RALIAS[name]];
+    const logo=f?`<img class="co-ilogo" src="assets/logos/${f}.png" alt="">`:'';
     const [exch,tick]=sym.split(':');
     const ct=(typeof CT!=='undefined'&&CT[name])||null;
     dlg.querySelector('.cod-head').innerHTML=
       `<div class="cod-id">${logo}<div>
          <h4>${_esc(name)}</h4>
-         <p class="cod-tick"><span class="cod-exch">${_esc(exch)}</span>${_esc(tick)}${ct&&ct[2]?` &middot; ${_esc(ct[2])}`:''}</p>
+         <p class="cod-tick">${sym?`<span class="cod-exch">${_esc(exch)}</span>${_esc(tick)}`:''}${ct&&ct[2]?`${sym?' &middot; ':''}${_esc(ct[2])}`:''}</p>
        </div></div>
        ${CDESC[name]?`<p class="cod-desc">${_esc(CDESC[name])}</p>`:''}
+       ${sym?'':`<p class="cod-nodata">${_esc(CODLG.unlisted)}</p>`}
+       ${sym&&!tv?`<p class="cod-nodata">${_esc(CODLG.blocked)} <a class="cod-go" href="${tvUrl(sym)}" target="_blank" rel="noopener noreferrer">${_esc(CODLG.open)}</a></p>`:''}
+       ${tv&&tv!==sym?`<p class="cod-nodata">${_esc(CODLG.alt.replace('{x}',tv).replace('{h}',exch))}</p>`:''}
        <div class="cod-quote"></div>`;
+    const stats=dlg.querySelector('.cod-stats'), fb=sym&&(tv||(FUNDA&&FUNDA[name]&&FUNDA[name].price!=null))?fundamentalsBlock(name):'';
+    stats.innerHTML=fb; stats.hidden=!fb;
+    dlg.querySelectorAll('.cod-quote,.cod-chart,.cod-fund').forEach(x=>x.hidden=!tv);
+    if(tv){
     widget(dlg.querySelector('.cod-quote'),
       'https://s3.tradingview.com/external-embedding/embed-widget-symbol-info.js',
-      {symbol:sym, width:'100%', locale:'en', colorTheme:tvTheme(), isTransparent:false}, '300px');
+      {symbol:tv, width:'100%', locale:'en', colorTheme:tvTheme(), isTransparent:false}, '300px');
     renderChart();
     widget(dlg.querySelector('.cod-fund'),
       'https://s3.tradingview.com/external-embedding/embed-widget-financials.js',
-      {symbol:sym, colorTheme:tvTheme(), displayMode:'compact', isTransparent:false,
+      {symbol:tv, colorTheme:tvTheme(), displayMode:'compact', isTransparent:false,
        largeChartUrl:'', locale:'en', width:'100%', height:'300'},'300px');
-    const fb=fundamentalsBlock(name);
-    dlg.querySelector('.cod-stats').innerHTML=fb;
-    dlg.querySelector('.cod-stats').hidden=!fb;
+    }
     dlg.querySelector('.cod-foot').innerHTML=
-      `Quote, chart and financials by <a href="https://www.tradingview.com/symbols/${_esc(sym.replace(':','-'))}/" target="_blank" rel="noopener noreferrer">TradingView</a>`+
+      (sym?`Quote, chart and financials by <a href="${tvUrl(sym)}" target="_blank" rel="noopener noreferrer">TradingView</a>`:'')+
       `${ct&&ct[1]?` &middot; <a href="${SA}${ct[1]}/" target="_blank" rel="noopener noreferrer">full profile on Stock Analysis</a>`:''}`+
       `${(FUNDA&&FUNDA[name]&&/^https?:\/\//.test(FUNDA[name].site||''))?` &middot; <a href="${_escAttr(FUNDA[name].site)}" target="_blank" rel="noopener noreferrer">investor site</a>`:''}`+
-      `<br>Market data is delayed and shown for reference. Nothing here is investment advice &mdash; see the <a href="disclaimer">disclaimer</a>.`;
+      `${sym?'<br>':''}Market data is delayed and shown for reference. Nothing here is investment advice &mdash; see the <a href="disclaimer">disclaimer</a>.`;
     dlg.setAttribute('aria-label', name+' — market information');
     dlg.showModal();
   }

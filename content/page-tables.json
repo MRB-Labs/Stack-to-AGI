@@ -34,7 +34,9 @@
     "CONC",
     "TICK",
     "STORY",
-    "DCMAP"
+    "DCMAP",
+    "TVALT",
+    "CODLG"
   ],
   "investor.html": [
     "LAYERS",
@@ -55,6 +57,7 @@
     "CXINTRO",
     "DEPLOY",
     "INVTABS",
+    "PJCARDS",
     "PSOURCES",
     "GW",
     "SANKEY_GW",
@@ -63,7 +66,9 @@
     "HOWTO",
     "CHAIN",
     "MARKET_MAP",
-    "PROC"
+    "PROC",
+    "TVALT",
+    "CODLG"
   ],
   "environment.html": [
     "LAYERS",
@@ -91,18 +96,30 @@
     "LAYERS",
     "LAYER_ICONS",
     "ACCEL",
-    "LOGO"
+    "LOGO",
+    "TVSYM",
+    "TVALT",
+    "CDESC",
+    "CODLG"
   ],
   "fab.html": [
     "LAYERS",
     "LAYER_ICONS",
     "FAB",
-    "LOGO"
+    "LOGO",
+    "TVSYM",
+    "TVALT",
+    "CDESC",
+    "CODLG"
   ],
   "race.html": [
     "LAYERS",
     "LAYER_ICONS",
     "RACE",
-    "LOGO"
+    "LOGO",
+    "TVSYM",
+    "TVALT",
+    "CDESC",
+    "CODLG"
   ]
 }

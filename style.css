@@ -337,19 +337,37 @@ nav{height:var(--nav-h); box-shadow:0 1px 0 rgba(255,255,255,.65); background:rg
 .layer-verdict b{color:#fff}
 
 /* Projects: project tabs + generated chapter tabs */
-.pj-root .ptabs{margin:0; flex-wrap:nowrap; gap:7px; border:0}
-.pj-root .ptab{margin:0; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:rgba(252,251,249,.65); font-size:12.5px}
-.pj-root .ptab[aria-selected="true"]{color:#fff; border-color:var(--accent); background:var(--accent)}
+.pj-root .pj-pick{margin:18px 0 10px}
+.pj-root .ptabs{margin:0 0 18px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; border:0}
+.pj-root .ptab{--lc:var(--l5); position:relative; margin:0; padding:14px 16px; display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px 14px; align-content:start; text-align:left;
+  border:1px solid var(--line); border-radius:14px; color:var(--ink2); font:400 13px/1.45 var(--f)}
+#pt-space{--lc:var(--l9)} #pt-hu{--lc:var(--l10)}
+.pj-root .ptab:hover{border-color:var(--lc)}
+.pj-root .ptab[aria-selected="true"]{border-color:var(--lc); box-shadow:0 0 0 1px var(--lc); background:color-mix(in srgb,var(--lc) 9%,var(--surface))}
+/* the open card points down at the frame it opens */
+.pj-root .ptab[aria-selected="true"]::after{content:""; position:absolute; left:50%; bottom:-8px; width:14px; height:14px; transform:translateX(-50%) rotate(45deg);
+  background:color-mix(in srgb,var(--lc) 9%,var(--surface)); border:solid var(--lc); border-width:0 2px 2px 0}
+.pt-ico{height:84px; display:flex; align-items:center} .pt-ico svg{width:100%; height:100%; --c:var(--lc)}
+.pt-tx{display:flex; flex-direction:column; gap:2px; min-width:0}
+.pt-tx b{font-size:16px; font-weight:600; line-height:1.25; color:var(--ink)}
+.pt-n{font-size:11.5px; color:var(--muted)}
+.pt-f{grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding-top:10px; border-top:1px solid var(--line); font-size:11.5px; color:var(--muted)}
+.pt-f b{display:block; font-size:14.5px; font-weight:600; color:var(--ink); font-variant-numeric:tabular-nums}
+.pj-root .ppanel{--lc:var(--l5); border:1px solid var(--lc); border-radius:14px; background:var(--surface); overflow:clip}
+#pj-space{--lc:var(--l9)} #pj-hu{--lc:var(--l10)}
+#stack .ppanel>.sec-head{border-radius:0; box-shadow:none; display:block; max-width:none; margin:0; padding:16px 22px; border:0; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--lc) 7%,transparent)}
+#stack .ppanel>.sec-head h3{font-size:22px; margin:0}
+#stack .ppanel>.sec-head p{font-size:14px; margin:4px 0 0; max-width:none; text-align:left}
+.pj-body{display:grid; grid-template-columns:206px minmax(0,1fr)}
 .pj-root .ppanel:not(.on){display:none}
 .pj-root .ppanel.on{display:block}
-.project-chapter-nav{display:flex; gap:3px; overflow-x:auto; padding:1px 0 8px; scrollbar-width:none}
-.project-chapter-nav::-webkit-scrollbar{display:none}
-.chapter-tab{appearance:none; border:0; background:transparent; color:var(--muted); padding:6px 10px; border-radius:6px;
-  font:500 11.5px var(--f); cursor:pointer; white-space:nowrap}
+.project-chapter-nav{display:flex; flex-direction:column; gap:2px; align-self:start; position:sticky; top:calc(var(--nav-h) + 12px); padding:14px 10px}
+.chapter-tab{appearance:none; border:0; background:transparent; color:var(--ink2); padding:8px 10px; border-radius:8px; display:flex; align-items:baseline; gap:9px; text-align:left;
+  font:500 13px/1.3 var(--f); cursor:pointer}
+.ch-n{flex:none; width:17px; text-align:right; font:400 11.5px var(--f-mono); color:var(--muted)}
 .chapter-tab:hover{color:var(--ink); background:rgba(0,0,0,.035)}
-.chapter-tab[aria-selected="true"]{color:var(--accent-d); background:var(--accent-soft)}
-.project-chapters{min-height:0; height:100%; position:relative; border:1px solid var(--line); border-radius:12px;
-  background:rgba(252,251,249,.72); overflow:hidden; box-shadow:0 12px 38px rgba(38,32,23,.045)}
+.chapter-tab[aria-selected="true"]{color:var(--ink); background:color-mix(in srgb,var(--lc) 18%,transparent)}
+.project-chapters{min-height:0; height:100%; position:relative; border-left:1px solid var(--line); min-width:0}
 .project-chapter{display:none; position:absolute; inset:0; overflow:auto; padding:21px 24px 30px; scrollbar-gutter:stable}
 .project-chapter.on{display:block; animation:fade .22s ease-out}
 .project-chapter>.blockhead:first-child{margin-top:0}
@@ -444,8 +462,7 @@ nav{background:var(--bg); box-shadow:none; border-bottom:1px solid var(--line)}
 .navlinks{background:var(--surface)}
 .navlinks a:hover,.navlinks button:hover{background:var(--surface2)}
 .navlinks a[aria-current="page"],.navlinks button[aria-selected="true"]{color:var(--bg); background:var(--accent); box-shadow:none}
-#overview .strip,#overview .dia,#stack .rail,.project-chapters,.pj-root .ptab{background:var(--panel-a)}
-.pj-root .ptab[aria-selected="true"]{color:var(--bg)}
+#overview .strip,#overview .dia,#stack .rail,.pj-root .ptab{background:var(--panel-a)}
 .chapter-tab:hover,.tab:hover,.layer-mode:hover{background:var(--surface2)}
 .bar .tr,.risk-meter .meter-track{background:var(--track)}
 .verdict,.layer-verdict{background:var(--invert-bg); color:var(--invert-fg2)}
@@ -718,9 +735,9 @@ table.co td.co-n,table.co td.co-geo{white-space:normal}
 }
 
 /* Geometry: V2 uses 10px as the default radius and lets borders do the work */
-.card,.dia,.strip,.block,.mat,.risk,.cw,.figwrap,.material-hero,.humanoid-blueprint,.project-chapters,.navlinks,#stack .rail,.tw{border-radius:var(--r)}
+.card,.dia,.strip,.block,.mat,.risk,.cw,.figwrap,.material-hero,.humanoid-blueprint,.navlinks,#stack .rail,.tw{border-radius:var(--r)}
 dialog,#overview .dia{border-radius:var(--r-lg)}
-.card,.dia,.block,.cw,.figwrap,.project-chapters{box-shadow:none}
+.card,.dia,.block,.cw,.figwrap{box-shadow:none}
 nav{box-shadow:none; border-bottom:1px solid var(--line)}
 .navlinks{box-shadow:var(--shadow-sm)}
 
@@ -936,12 +953,8 @@ body.doc footer>.wrap{max-width:1280px; padding:0 30px}
 /* Company marks on the value-chain chips. Logos sit on a light plate so marks
    drawn in dark ink stay legible on the dark theme, where many would otherwise
    disappear into the chip. */
-.co-logo{width:15px; height:15px; flex:none; object-fit:contain;
-  background:#fff; border-radius:3px; padding:1px; box-shadow:0 0 0 1px rgba(23,32,42,.07)}
-:root[data-theme="dark"] .co-logo{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .co-logo{box-shadow:0 0 0 1px rgba(255,255,255,.12)}
-}
+.co-ilogo{height:36px; width:84px; flex:none; box-sizing:border-box; object-fit:contain; background:#fff; border-radius:8px; padding:4px 6px; box-shadow:0 0 0 1px rgba(23,32,42,.08)}
+.co-ilogo.is-blank{background:var(--surface2); box-shadow:inset 0 0 0 1px var(--line)}
 
 /* ──────────────────────────────────────────────────────────────────────────
    THE VALUE CHAIN
@@ -967,11 +980,7 @@ a.chain-node.is-link .cn-name{color:var(--ink)}
 a.chain-node.is-link:hover .cn-name{color:var(--accent)}
 .chain-node .chip-tick{font-size:8.5px; border:0; padding:0; background:none}
 .chip-tick.is-priv{font-style:italic}
-.chain-node .co-logo{width:20px; height:20px; margin-top:1px}
-/* Kept for the value-chain rows, where the column has to line up. Chips do not
-   use it: an empty square there reads as a broken image. */
-.co-logo.is-blank{background:var(--surface2); box-shadow:inset 0 0 0 1px var(--line)}
-.chain-node:not(:has(img,.co-logo)){padding-left:11px}
+.chain-node:not(:has(img)){padding-left:11px}
 a.chain-node.is-link>svg{margin-left:auto; opacity:.35}
 .chain-note{font-size:11px; margin-top:auto; padding-top:11px}
 
@@ -1016,16 +1025,9 @@ a.chain-node.is-link>svg{margin-left:auto; opacity:.35}
 
 .vs-rows{list-style:none; margin:0; padding:0; display:grid; gap:9px}
 .vrow{display:grid;
-  grid-template-columns:60px minmax(0,1fr) 104px minmax(150px,232px) minmax(120px,164px);
+  grid-template-columns:84px minmax(0,1fr) 104px minmax(150px,232px) minmax(120px,164px);
   gap:16px; align-items:center; padding:12px 14px; border:1px solid var(--line);
   border-radius:10px; background:var(--surface2)}
-.vr-logo{width:52px; height:52px; object-fit:contain; background:#fff; border-radius:8px;
-  padding:4px; box-shadow:0 0 0 1px rgba(23,32,42,.08)}
-.vr-logo.is-blank{background:var(--surface3,var(--surface2)); box-shadow:inset 0 0 0 1px var(--line)}
-:root[data-theme="dark"] .vr-logo{box-shadow:0 0 0 1px rgba(255,255,255,.13)}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .vr-logo{box-shadow:0 0 0 1px rgba(255,255,255,.13)}
-}
 .vr-main{min-width:0}
 .vr-top{display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
 .vr-name{font-size:14.5px; font-weight:600; letter-spacing:0; color:var(--ink);
@@ -1040,8 +1042,7 @@ a.vr-name svg{width:9px; height:9px; opacity:.4}
 .vr-lbl{display:block; font:400 9.5px var(--f-mono); letter-spacing:0; color:var(--muted); margin-top:4px}
 
 @media (max-width:820px){
-  .vrow{grid-template-columns:40px minmax(0,1fr); gap:12px}
-  .vr-logo{width:36px; height:36px}
+  .vrow{grid-template-columns:84px minmax(0,1fr); gap:12px}
   .vr-lbl{margin-top:0}
   
   
@@ -1052,13 +1053,6 @@ a.vr-name svg{width:9px; height:9px; opacity:.4}
    be laid out to fit the pane instead of scrolling sideways. */
 table.co{min-width:0; width:100%; table-layout:fixed}
 table.co th,table.co td{overflow-wrap:anywhere}
-table.co th:nth-child(1),table.co td:nth-child(1){width:15%}
-table.co th:nth-child(2),table.co td:nth-child(2){width:9%}
-table.co th:nth-child(3),table.co td:nth-child(3){width:13%}
-table.co th:nth-child(4),table.co td:nth-child(4){width:18%}
-table.co th:nth-child(5),table.co td:nth-child(5){width:13%}
-table.co th:nth-child(6),table.co td:nth-child(6){width:16%}
-table.co th:nth-child(7),table.co td:nth-child(7){width:16%}
 @media (max-width:900px){
   table.co{min-width:820px; table-layout:auto}
   table.co th,table.co td{width:auto!important}
@@ -1083,36 +1077,26 @@ table.co th:nth-child(7),table.co td:nth-child(7){width:16%}
   font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 
 /* Company marks in the companies table, at the same size as the chain rows. */
-.co-cell{display:flex; align-items:flex-start; gap:11px}
-.co-tlogo{width:52px; height:52px; flex:none; object-fit:contain; background:#fff;
-  border-radius:9px; padding:5px; box-shadow:0 0 0 1px rgba(23,32,42,.08)}
-.co-tlogo.is-blank{background:var(--surface2); box-shadow:inset 0 0 0 1px var(--line)}
-:root[data-theme="dark"] .co-tlogo{box-shadow:0 0 0 1px rgba(255,255,255,.13)}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .co-tlogo{box-shadow:0 0 0 1px rgba(255,255,255,.13)}
-}
-table.co th:nth-child(1),table.co td:nth-child(1){width:19%}
-table.co th:nth-child(2),table.co td:nth-child(2){width:10%}
-table.co th:nth-child(3),table.co td:nth-child(3){width:12%}
-table.co th:nth-child(4),table.co td:nth-child(4){width:17%}
-table.co th:nth-child(5),table.co td:nth-child(5){width:12%}
-table.co th:nth-child(6),table.co td:nth-child(6){width:15%}
-table.co th:nth-child(7),table.co td:nth-child(7){width:15%}
+table.co th:nth-child(1),table.co td:nth-child(1){width:23%}
+table.co th:nth-child(2),table.co td:nth-child(2){width:9%}
+table.co th:nth-child(3),table.co td:nth-child(3){width:11%}
+table.co th:nth-child(4),table.co td:nth-child(4){width:16%}
+table.co th:nth-child(5),table.co td:nth-child(5){width:13%}
+table.co th:nth-child(6),table.co td:nth-child(6){width:14%}
+table.co th:nth-child(7),table.co td:nth-child(7){width:14%}
 td.co-geo{white-space:nowrap}
 
 @media (max-width:1180px){
-  .vrow{grid-template-columns:52px minmax(0,1fr) 96px minmax(120px,190px)}
+  .vrow{grid-template-columns:84px minmax(0,1fr) 96px minmax(120px,190px)}
   .vr-geo{grid-column:2/-1; padding-left:0; border-left:0; padding-top:8px;
     border-top:1px solid var(--line)}
 }
 @media (max-width:820px){
-  .vrow{grid-template-columns:44px minmax(0,1fr)}
-  .vr-logo{width:44px; height:44px}
+  .vrow{grid-template-columns:84px minmax(0,1fr)}
   .vr-cap{grid-column:2; text-align:left}
   .vr-note{grid-column:1/-1; padding-left:0; border-left:0; padding-top:8px;
     border-top:1px solid var(--line)}
   .vr-geo{grid-column:1/-1; padding-top:6px; border-top:0}
-  .co-tlogo{width:40px; height:40px}
 }
 
 td.co-geo{white-space:normal}
@@ -1428,11 +1412,8 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   font:400 24px/1 var(--f); color:var(--muted); cursor:pointer; padding:4px 7px; border-radius:7px;
   z-index:2}
 .cod-close:hover{color:var(--ink); background:var(--surface2)}
-.cod-head{padding-right:34px}
+.cod-id{padding-right:34px}
 .cod-id{display:flex; align-items:center; gap:13px; margin-bottom:4px}
-.cod-logo{width:40px; height:40px; object-fit:contain; background:#fff; border-radius:8px;
-  padding:3px; box-shadow:0 0 0 1px rgba(23,32,42,.08); flex:none}
-:root[data-theme="dark"] .cod-logo{box-shadow:0 0 0 1px rgba(255,255,255,.14)}
 .co-dialog h4{font-size:21px; font-weight:600; letter-spacing:-.022em; margin:0}
 .cod-tick{font:500 12px var(--f-mono); color:var(--muted); margin:3px 0 0; letter-spacing:.02em}
 .cod-exch{display:inline-block; background:var(--surface2); border:1px solid var(--line);
@@ -1449,7 +1430,8 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   .co-dialog h4{font-size:18px}
 }
 @media (prefers-reduced-motion:reduce){
-  .co-logo-btn img,}
+  .co-logo-btn img{transition:none}
+}
 
 /* Widget loading state, replaced when the TradingView iframe paints. */
 .cod-loading{position:absolute; inset:0; z-index:0; display:flex; align-items:center;
@@ -1486,6 +1468,8 @@ svg.mx-hl .mx-pt:not(.on) text{opacity:.4}
   border:1px solid var(--line); border-radius:10px;
   margin:0 0 12px}
 .cod-fund{margin-bottom:0}
+.cod-quote[hidden],.cod-chart[hidden],.cod-fund[hidden]{display:none}
+.cod-go{color:var(--accent); font-weight:600; white-space:nowrap}
 /* the widget fills its box and stacks above the loading placeholder */
 .cod-quote>.tradingview-widget-container,.cod-chart>.tradingview-widget-container,.cod-fund>.tradingview-widget-container{position:relative; z-index:1; height:100%}
 .cod-quote .tradingview-widget-container__widget,.cod-chart .tradingview-widget-container__widget,.cod-fund .tradingview-widget-container__widget{height:100%}
@@ -1996,7 +1980,7 @@ nav{
 .landing-rail .lede{font-size:17px; max-width:70ch; color:var(--ink2); margin-top:2px}
 
 #overview .dia-grid{gap:22px}
-#overview .dia,.card,.project-chapters,#stack .rail,.tw,.cw,.figwrap,
+#overview .dia,.card,#stack .rail,.tw,.cw,.figwrap,
 .block,.verdict,.material-hero,.risk-scorecard,.risk-item,.env-bd,.env-fc,
 .env-layer,.env-open li,.mkt,.mfr{
   border-color:var(--chrome-line);
@@ -2354,7 +2338,7 @@ footer{
     display:flex; flex-direction:column; height:auto;
     gap:14px; margin:0; padding:0; border:0;
   }
-  #overview .dia,.card,.project-chapters,#stack .rail,
+  #overview .dia,.card,#stack .rail,
   .tw,.cw,.figwrap,.block,.verdict,.material-hero,.risk-scorecard,.env-bd,
   .env-fc,.env-layer,.mkt,.mfr{
     border-radius:14px;
@@ -2478,8 +2462,9 @@ footer{
   .project-chapter{position:static; inset:auto; overflow:visible; padding:16px 14px 20px}
   /* Project and chapter navigation becomes a picker on phones; the desktop
      tab strips stay in the DOM for larger screens and keyboard parity. */
-  .pj-root .ptabs,.project-chapter-nav{display:none}
-  .mobile-project-select,.mobile-chapter-select{margin:0 0 12px}
+  .pj-root .ptabs,.pj-root .pj-pick,.project-chapter-nav{display:none}
+  .pj-body{display:block} .project-chapters{border-left:0}
+  .mobile-project-select{margin:0 0 12px} .mobile-chapter-select{margin:12px 12px 0}
   .mobile-chapter-select{padding:0 0 2px}
   .pj-root .mp-icon b{font-size:11px; letter-spacing:.02em}
 
@@ -2519,21 +2504,18 @@ footer{
      of description; the share across the full width. The "market cap · live"
      tag and the "no share stated" placeholder stay on desktop only. #main is
      what outranks the older breakpoint rules. */
-  #main .vrow{display:grid; grid-template-columns:30px minmax(0,1fr) auto;
+  #main .vrow{display:grid; grid-template-columns:84px minmax(0,1fr) auto;
     column-gap:10px; row-gap:2px; align-items:start; padding:9px 10px}
-  #main .vrow .vr-logo{grid-column:1; grid-row:1 / span 3; width:30px; height:30px; border-radius:6px}
+  #main .vrow>:first-child{grid-column:1; grid-row:1}
   #main .vrow .vr-main{grid-column:2; grid-row:1 / span 2; min-width:0}
   #main .vrow .vr-top{gap:6px; row-gap:2px}
   #main .vrow .vr-name{font-size:14px}
   #main .vrow .vr-tick{font-size:10px}
-  #main .vrow .vr-desc{font-size:12.5px; line-height:1.4; margin-top:2px;
-    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  #main .vrow .vr-desc{font-size:12.5px; line-height:1.4; margin-top:2px}
   #main .vrow .vr-cap{grid-column:3; grid-row:1; text-align:right; padding:0; border:0}
   #main .vrow .vr-cap b{font-size:13px}
   #main .vrow .vr-lbl{display:none}
-  #main .vrow .vr-geo{grid-column:3; grid-row:2; justify-self:end; justify-content:flex-end;
-    flex-wrap:wrap; gap:3px 5px; max-width:130px; text-align:right; line-height:1.25;
-    padding:0; border:0; margin:0; font-size:11.5px}
+  #main .vrow .vr-geo{grid-column:1; grid-row:2; align-self:start; padding:4px 0 0; border:0; font-size:11px; gap:4px}
   #main .vrow .vr-flag{font-size:12px}
   #main .vrow .vr-note{grid-column:2 / -1; grid-row:3; padding:3px 0 0; border:0; font-size:12px; line-height:1.4}
   #main .vrow .vr-note:has(> .vr-none){display:none}
@@ -2582,12 +2564,10 @@ footer{
 .vs-step:focus-visible{outline:2px solid var(--accent); outline-offset:3px; border-radius:3px}
 .vs-tag{display:block; margin-top:2px; font:500 11px var(--f); color:var(--amber)}
 .vt-cos{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
-.vt-cos>.chain-node{display:inline-flex; align-items:center; gap:6px; padding:3px 8px 3px 4px;
+.vt-cos>.chain-node{display:inline-flex; align-items:center; gap:9px; min-height:44px; padding:3px 11px 3px 4px; text-align:left;
   background:var(--surface); border:1px solid var(--line); border-radius:7px}
-.vt-cos>.chain-node:not(:has(img)){padding-left:8px}
+.vt-cos>.chain-node:not(:has(img)){padding-left:11px}
 .vt-cos>button.chain-node:hover{border-color:var(--accent)}
-.vt-cos>.chain-node .cn-text{flex-direction:row; align-items:baseline; gap:5px}
-.vt-cos>.chain-node .co-logo{width:18px; height:18px; margin:0; flex:none}
 .vs-name{font:500 13.5px/1.35 var(--f); color:var(--ink)}
 .vt-row.is-text{cursor:default}
 .vt-desc p{margin:0; max-width:86ch; font-size:14px; line-height:1.6; color:var(--ink2)}
@@ -2836,7 +2816,6 @@ footer{
 /* Company marks inline, on the accelerators and race pages */
 /* one size on both pages: 36 px tall, and wide wordmarks get up to 84 px so they stay legible */
 /* one rectangle for every mark, wide or square, the mark fitted inside it */
-.co-ilogo{height:36px; width:84px; flex:none; box-sizing:border-box; object-fit:contain; background:#fff; border-radius:8px; padding:4px 6px; box-shadow:0 0 0 1px rgba(23,32,42,.08)}
 .co-icell{display:flex; align-items:center; gap:10px}
 .co-imarks{display:flex; gap:6px; flex:none}
 .acc-mk{display:flex; align-items:center; gap:8px}
