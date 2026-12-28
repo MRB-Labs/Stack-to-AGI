@@ -180,7 +180,8 @@ Written down because each cost real time.
   by its id. Charts in `script.js` that pick a colour with `LC(n)` now draw the
   new layer's colour. Five tables (`HOWTO`, `LAYER_METRICS`, `SOURCES`,
   `LAYER_ICONS`, `ENVIRO.layers`) were missed and showed 6–9 the wrong text until
-  2026-12-22; `check-content.py` now fails if one slips again.
+  2026-12-22, and `COMETA` (country and share in Top companies) until 2026-12-28;
+  `check-content.py` now fails if one slips again.
 - **The layer description is `STORY`**: the layer's value chain told from start to
   finish, under the overview's campus drawing with that layer lit. There is one
   drawing, moved into the open layer by `placeCampus()`, so the id `dcmap` stays

@@ -16,8 +16,13 @@ step in `docs/RELEASE.md`.
 - **Newly listed companies.** SpaceX, Anthropic, Cerebras, Agility, Unitree and
   others now carry their tickers. OCI, the Korean polysilicon maker, no longer
   shows Oracle's logo.
+- **Listed labs.** Layer 7, Race to AGI and Sources now use the filed accounts of
+  Anthropic and SpaceX, both listed in 2026, instead of private estimates.
+  Anthropic's announced spending is $901bn (it was "at least $180bn").
 - **Projects.** The three projects are picture cards; the chapters of the open one
   are a numbered list inside its frame.
+- **Fixed:** country and market share were missing or wrong in Top companies on
+  layers 6 to 10.
 - **Fixed:** the list of ten layers stayed on screen on the last three tabs of
   Investor Space.
 - **The value chain, explained.** In The Infrastructure, every step of every value

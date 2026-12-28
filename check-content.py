@@ -204,6 +204,17 @@ def check_layers(src=None):
         for n, w in zip((6, 7, 8, 9), words):
             entry = re.search(r'(?ms)^ ?%d:\{.*?(?=^ ?\d+:\{)' % n, body).group(0)
             assert w in entry, '%s[%d] does not read like layer %d: no "%s"' % (name, n, n, w)
+    # each country and market share belongs to a company in that layer's own table
+    layers = src[src.index('const LAYERS='):]
+    layers = layers[:layers.index('\n];')]
+    for part in re.split(r'\n\{n:(?=\d)', layers)[1:]:
+        n = int(re.match(r'\d+', part).group(0))
+        if n < 6:
+            continue
+        cos = re.findall(r"\n \['([^']+)'", part[part.index('\n co:['):part.index('\n wrong:')])
+        meta = src[src.index('const COMETA={'):]
+        keys = re.findall(r"'%d\|([^']+)'" % n, meta[:meta.index('\n};')])
+        assert keys and set(keys) <= set(cos), 'COMETA layer %d names %s, not in its table' % (n, set(keys) - set(cos))
     # one description per value-chain stage, and a reason for each chokepoint
     chain = src[src.index('const CHAIN='):src.index('const CHAINTXT=')]
     text = src[src.index('const CHAINTXT='):src.index('const TICK=')]
