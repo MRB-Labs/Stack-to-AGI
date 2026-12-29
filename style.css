@@ -2899,7 +2899,7 @@ footer{
 @media(max-width:720px){ .rk-c2{grid-template-columns:minmax(0,1fr)} .rk-c3{grid-template-columns:repeat(2,minmax(0,1fr))} .rk-c3 .rk-tile figcaption{padding:8px 11px 10px} }
 @media(prefers-reduced-motion:reduce){ .rk-tile img{transition:none} .rk-tile a:hover img{transform:none} }
 .rk-tile figcaption a{display:inline; background:none; color:inherit}
-.rw-step{scroll-margin-top:92px; padding-top:22px}
+.rw-step{padding-top:22px}
 .rw-step+.rw-step{margin-top:30px; border-top:1px solid var(--line)}
 .rw-t{margin:0 0 4px; font-size:20px; letter-spacing:-.02em; color:var(--ink)}
 .rw-d{margin:0 0 14px; font-size:14px; line-height:1.6; color:var(--ink2); max-width:none}
@@ -2907,8 +2907,5 @@ footer{
 .layer-pane .sec-frame>.blockhead{font-size:22px; margin-bottom:0; padding-bottom:18px; border-bottom:1px solid var(--line)}
 .rk-row+.acc-gd{margin:-4px 0 12px}
 .sec-frame .acc-gd{max-width:none}
-.rk-jump{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 30px}
-.rk-jump button{font-family:inherit; cursor:pointer; padding:8px 14px; border:1px solid var(--line); border-radius:8px; background:var(--surface2); color:var(--ink); font-size:13px; text-decoration:none}
-.rk-jump button:hover{border-color:var(--accent)}
 .acc-sub{margin:26px 0 4px; font-size:18px; letter-spacing:-.015em; color:var(--ink)}
 #acc-cards+.acc-sub,#acc-racks+.acc-sub{margin-top:44px}

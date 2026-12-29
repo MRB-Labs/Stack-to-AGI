@@ -1958,18 +1958,15 @@ function realPane(n){
     return `<h6 class="acc-sub">${t}</h6><p class="acc-gd">${d}</p>`+
       (w?`<div class="tw"><table class="dat" id="acc-${k}" style="min-width:${w}px"></table></div>`:`<div id="acc-${k}"></div>`)+
       (k==='build'?'<p class="tnote" id="acc-buildnote"></p><div class="deep" id="acc-arm"></div>':''); };
-  const stage=(g,id)=>`<div class="rw-step" id="${id}"><h5 class="rw-t">${g.t}</h5>${g.d?`<p class="rw-d">${g.d}</p>`:''}`+
+  const stage=g=>`<div class="rw-step"><h5 class="rw-t">${g.t}</h5>${g.d?`<p class="rw-d">${g.d}</p>`:''}`+
     (g.why?`<div class="deep">${g.why.map(([h,p])=>`<div><h6 class="acc-dh">${h}</h6><p>${p}</p></div>`).join('')}</div>`:'')+
     (g.rows?picRows(g.rows,g.t,REAL.open,'h6'):'')+
     (g.tbl?`<div class="tw rw-tbl"><table class="dat" style="min-width:${g.tbl.w||760}px">${tblL(g.tbl,g.tbl.co||[])}</table></div>`:'')+
     (g.note?`<p class="tnote">${g.note}</p>`:'')+(g.acc||[]).map(part).join('')+'</div>';
   return `<p class="chain-lead">${R.d}</p>`+
-    `<div class="rk-jump" role="group" aria-label="${_escAttr(REAL.jump)}">${R.s.map((b,i)=>b.g.map((g,j)=>`<button type="button" data-rw="rw-${n}-${i}-${j}">${g.t}</button>`).join('')).join('')}</div>`+
-    R.s.map((b,i)=>`<div class="sec-frame"><h4 class="blockhead">${b.b}</h4>${b.g.map((g,j)=>stage(g,`rw-${n}-${i}-${j}`)).join('')}</div>`).join('')+
+    R.s.map(b=>`<div class="sec-frame"><h4 class="blockhead">${b.b}</h4>${b.g.map(stage).join('')}</div>`).join('')+
     (R.src?`<div class="sec-frame"><h4 class="blockhead">${REAL.srch}</h4>${n===4?'<div id="acc-src"></div>':srcList(R.src,R.srcnote)}</div>`:'');
 }
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-rw]'); if(!b) return;
-  document.getElementById(b.dataset.rw).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}); });
 
 /* Rows of pictures, each opening its image, and the numbered source list. */
 function picRows(rows,name,open,tag='h5'){

@@ -112,7 +112,7 @@ GB200-based prototype, not Vera Rubin.
 
 ## Photographs in the tab In the real world
 
-`assets/images/world/` holds these photographs, added on 2026-12-28, all from
+`assets/images/world/` holds these photographs, added on 2026-12-28 (the newer layer 1 pictures have their own table below), all from
 Wikimedia Commons under a free licence or in the public domain, resized to at most
 1200 px. The number in the name is the layer. The credit with its licence link is
 shown under each picture, which the licences ask for: keep it. Captions say only
@@ -121,27 +121,12 @@ what the file page or the picture itself shows.
 | File | Author and source page | Licence |
 |---|---|---|
 | 1-fuel-uranium | [IAEA Imagebank](https://commons.wikimedia.org/wiki/File:Yellowcake_(03010301).jpg) | CC BY-SA 2.0 |
-| 1-fuel-gas | [Joshua Doubek](https://commons.wikimedia.org/wiki/File:Frac_job_in_process.JPG) | CC BY-SA 3.0 |
 | 1-enrich | [U.S. Department of Energy](https://commons.wikimedia.org/wiki/File:Gas_centrifuge_cascade.jpg) | public domain |
 | 1-pellet | [NRC](https://commons.wikimedia.org/wiki/File:Fuel_Pellet.jpg) | public domain |
-| 1-wind | [Matthew T Rader](https://commons.wikimedia.org/wiki/File:Roscoe_Wind_Farm_in_West_Texas.jpg) | CC BY-SA 4.0 |
-| 1-hydro | [Le Grand Portage, edited by Rehman](https://commons.wikimedia.org/wiki/File:ThreeGorgesDam-China2009.jpg) | CC BY 2.0 |
-| 1-turbinehall | [NRC](https://commons.wikimedia.org/wiki/File:Modern_Steam_Turbine_Generator.jpg) | public domain |
 | 1-lines | [Hubert Berberich (HubiB)](https://commons.wikimedia.org/wiki/File:Stromtrasse_bei_Mannheim-Seckenheim.jpg) | CC BY 3.0 |
 | 1-hvdc | [Marshelec](https://commons.wikimedia.org/wiki/File:Pole_2_Thyristor_Valve.jpg) | CC BY-SA 3.0 |
-| 1-distribution | [Dave Pape](https://commons.wikimedia.org/wiki/File:Lineman_changing_transformer.jpg) | public domain |
 | 1-xfmr-factory | [Faruku](https://commons.wikimedia.org/wiki/File:Leistungstrafo_Wicklungen.jpg) | public domain |
 | 1-gis | [Dingy](https://commons.wikimedia.org/wiki/File:GIS_420kV.jpg) | CC BY-SA 3.0 |
-| 1-mv | [P199](https://commons.wikimedia.org/wiki/File:Electrical_switchgear.JPG) | public domain |
-| 1-rackpower | [Robert.Harker](https://commons.wikimedia.org/wiki/File:UPS_PDU_Open.jpg) | CC BY-SA 3.0 |
-| 1-vrm | [DivF](https://commons.wikimedia.org/wiki/File:Voltage_regulator_module_for_an_Intel_Xeon_500_MHz_processor.jpg) | CC BY 2.5 |
-| 1-coldplate | [Phiarc](https://commons.wikimedia.org/wiki/File:Watercool_Heatkiller_IV_waterblock_for_Titan_X_mounted_on_1080_Ti.jpg) | CC BY-SA 4.0 |
-| 1-cdu | [P199](https://commons.wikimedia.org/wiki/File:Chiller.jpg) | public domain |
-| 1-chiller | [Saud](https://commons.wikimedia.org/wiki/File:Air_Cooled_Liquid_Chiller.jpg) | CC BY-SA 4.0 |
-| 1-tower | [Aloofmanish](https://commons.wikimedia.org/wiki/File:Induced_Draft_Cooling_Tower_for_HVAC.jpg) | CC BY-SA 4.0 |
-| 1-evcharge | [Leesieoh](https://commons.wikimedia.org/wiki/File:Model_Y_Charging_In_North_Coogee.jpg) | CC BY-SA 4.0 |
-| 1-evcharge2 | [IToms](https://commons.wikimedia.org/wiki/File:Aral_Pulse_Ladestationen.jpg) | CC BY-SA 4.0 |
-| 1-inverter | [Pslawinski](https://commons.wikimedia.org/wiki/File:CM600DU-24NFH.jpg) | CC BY-SA 3.0 |
 | 2-drillcore | [Blastcube](https://commons.wikimedia.org/wiki/File:Diamond_Core.jpeg) | CC BY-SA 3.0 |
 | 2-copperpit | [Eric.Prado](https://commons.wikimedia.org/wiki/File:Bingham_Canyon_Mine,_2018.jpg) | CC BY-SA 4.0 |
 | 2-haul | [Diego Delso](https://commons.wikimedia.org/wiki/File:Mina_de_Chuquicamata,_Calama,_Chile,_2016-02-01,_DD_115.JPG) | CC BY-SA 4.0 |
@@ -272,6 +257,37 @@ what the file page or the picture itself shows.
 | 10-mocap | [Raíssa Ruschel](https://commons.wikimedia.org/wiki/File:Body_Motion_Capture.jpg) | CC BY 2.0 |
 | 10-robonaut | [Robert Markowitz](https://commons.wikimedia.org/wiki/File:Robonaut_2_working.jpg) | public domain |
 | 10-cobot | [Luka Peternel](https://commons.wikimedia.org/wiki/File:Human-Robot-Collaboration-Sawing-2016-Luka-Peternel.jpg) | CC BY-SA 4.0 |
+
+### Layer 1: pictures from the makers and operators
+
+Added on 2026-12-29, replacing fifteen Commons photographs. They come from the
+owner's or maker's own pages, or from the press where the table says so. Hoover
+Dam is a US government picture. For the others no written reuse licence was found;
+if an owner objects, delete the file and its entry in `REAL[1]`.
+
+| File | Where it came from |
+|---|---|
+| 1-lng | cheniere.com: Sabine Pass page |
+| 1-vestas | vestas.com: offshore product page. The page does not name the site |
+| 1-hoover | usbr.gov: Hoover Dam gallery, C45-300-21092. US Bureau of Reclamation |
+| 1-vogtle-ring | bechtel.com: Vogtle Unit 4 |
+| 1-reactor, 1-turbine-hall | vogtlegallery.georgiapower.com, October 2022 and September 2023. Georgia Power, all rights reserved. Its caption strip is cropped off; the credit is in our caption |
+| 1-arabelle | ge.com: news report on the Arabelle turbine, 2020 |
+| 1-dc-transformer, 1-dc-substation | mortenson.com: Abilene data centre, phase 2 substation |
+| 1-switchgear | Schneider Electric, from storagereview.com. Computer image |
+| 1-busbar | servethehome.com: LITEON at OCP Summit 2024 |
+| 1-power-module | Infineon, from electronicdesign.com. Computer image |
+| 1-blackwell-tray | blogs.nvidia.com: Blackwell water efficiency |
+| 1-microchannels | news.microsoft.com: microfluidic cooling, September 2025. Dan DeLong |
+| 1-colossus-hoses, 1-colossus-cdu, 1-colossus-pipes | servethehome.com: visit to xAI Colossus, October 2024 |
+| 1-york-chiller | Johnson Controls, from buildings.com. Computer image |
+| 1-fairwater, 1-fairwater-fans | blogs.microsoft.com: Fairwater post, September 2025 |
+| 1-dalles-steam | Google, The Dalles, Oregon |
+| 1-supercharger | tesla.com: Supercharger page |
+| 1-lost-hills | Tesla, from electrek.co, July 2025 |
+| 1-lost-hills-solar | Tesla, from cleantechnica.com, November 2025 |
+| 1-tesla-inverter | automoto.it, August 2023. 625 px, the largest found, set on white by us. The photographer is not named there |
+| 1-tesla-drive | electrek.co: Model 3 teardown, July 2018 |
 
 ## Pictures of layer 3, In the real world
 

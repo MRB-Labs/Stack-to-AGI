@@ -9,6 +9,10 @@ step in `docs/RELEASE.md`.
 
 ## Unreleased — since revision 11
 
+- **Better pictures for layer 1.** In the real world now shows official pictures of
+  data centre equipment: a look into a reactor, transformers, switchgear, cooling
+  blocks, chillers, Superchargers and a Tesla inverter. The row of step buttons
+  above the pictures is gone on every layer.
 - **A clearer loop, tabs and value chains.** The loop is larger, its servers match
   the campus drawing, and broad arrows show which way things travel; phones get
   a stacked version. Investor Space has picture tabs, the views of every layer
